@@ -81,7 +81,7 @@ try {
     var out = { push: 0, sm: 0, re: 0, rows: 0, pushOn404: 0, smPaths: [] };
     Array.prototype.forEach.call(b.querySelectorAll('tr'), function (tr) {
       var cells = tr.querySelectorAll('td');
-      if (!cells.length) return;
+      if (cells.length < 3) return;
       out.rows++;
       var path = cells[1].textContent;
       var status = cells[2].textContent;

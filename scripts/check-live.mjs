@@ -651,6 +651,7 @@ push('后台能填定时令牌（输入框 + 生成 + 保存 + 状态行）', ad
 {
   const rl = await fetch(base + '/api/index-log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
   push('收录历史接口要密码（不带密码 403）', rl.status === 403, 'HTTP ' + rl.status);
+  try { const gi = admHtml.indexOf('.ick-links{display:grid'); const mi = admHtml.indexOf('@media (max-width:480px)'); push('收录自查平台链接 2×2 网格在通用区（桌面也生效）', gi >= 0 && mi >= 0 && gi < mi, 'grid@' + gi + ' 480@' + mi); } catch (e) {}
   try { push('文章视图筛选进地址栏（artvUrlSync 在首页）', homeHtml.includes('function artvUrlSync'), ''); } catch (e) {}
   try { push('提交结果渲染包含站点地址提示（悬空表达式已修）', admHtml.includes('<p class="note">站点地址：<code>') && !admHtml.includes('subNext();' + String.fromCharCode(10) + '        + (r.root'), ''); } catch (e) {}
 }

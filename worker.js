@@ -1841,7 +1841,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v307';
+const ASSET_V = 'v308';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4586,6 +4586,8 @@ td>.empty-card{margin:0}
 .ick-i.bad>span{color:var(--bad)}
 .ick-i.good>span{color:#15803d}
 .ick-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px}
+.ick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ick-links a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 10px;text-align:center;border-radius:10px;background:var(--chip);color:var(--fg);text-decoration:none}
 .ick-act{white-space:nowrap}
 .ick-act .mini{margin:2px 6px 2px 0}
 .dg{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.7}
@@ -4612,9 +4614,7 @@ td>.empty-card{margin:0}
   .ick-row{flex-direction:column;align-items:stretch}
   .ick-row input{flex:1 1 auto}
   .ick-row #ickRun{width:100%;min-height:42px}
-  .ick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .ick-links a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 8px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-  .ick-why{margin-top:8px}
+    .ick-why{margin-top:8px}
 }
 @media (max-width:760px){
   #ickLogBox table{display:block;width:100%;min-width:0;table-layout:auto}
