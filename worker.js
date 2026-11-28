@@ -1841,7 +1841,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v310';
+const ASSET_V = 'v311';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4641,7 +4641,8 @@ td>.empty-card{margin:0}
 .ick-batch textarea{width:100%;margin-top:8px;min-height:84px;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
 .ick-batch .ick-row{margin-top:8px}
 .ick-sum{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
-.ick-tw{margin-top:8px;overflow-x:auto}
+.ick-tw{margin-top:8px;overflow-x:auto;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%)}
+  .ick-tw.at-end{mask-image:none}
 .ick-tw table{width:100%;border-collapse:collapse;font-size:12.5px}
 .ick-tw th,.ick-tw td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 .ick-tw td.path{white-space:normal;word-break:break-all;min-width:150px}
@@ -5437,8 +5438,8 @@ tr:hover td{background:#fcfbf8}
           <summary>批量查（一次最多 20 条，一行一条）</summary>
           <textarea id="ickBatch" rows="4" aria-label="批量检查的地址，一行一条" placeholder="一行一条；可以填 /、/articles 或某篇文章地址"></textarea>
           <div class="ick-row"><button class="btn ghost" type="button" id="ickFillSitemap">把 sitemap 里的地址填进来</button><button class="btn" type="button" id="ickBatchRun">批量查一下</button></div>
+          <p class="ick-hint">↔ 表格列比较多：窄屏时可以左右滑动查看。</p>
           <div id="ickTable" class="ick-out"></div>
-          <p class="ick-hint">表格列比较多：窄屏时可以点左右滑动查看，或把浏览器窗口拉宽。</p>
         </details>
         <details id="ickLogWrap">
           <summary>最近查询记录（保留最近 50 条，存在边缘缓存里）</summary>
@@ -8427,6 +8428,23 @@ function saveMsgFor(btn) {
     });
   })();
   setTimeout(bindIckLog, 300);
+  (function bindTwFade(){
+    function paint(box){
+      var max = box.scrollWidth - box.clientWidth;
+      if (max <= 4 || box.scrollLeft >= max - 4) box.classList.add('at-end');
+      else box.classList.remove('at-end');
+    }
+    function hook(){
+      document.querySelectorAll('.ick-tw').forEach(function (box){
+        if (box.__fadeHooked) return;
+        box.__fadeHooked = 1;
+        box.addEventListener('scroll', function(){ paint(box); }, { passive: true });
+        paint(box);
+      });
+    }
+    setInterval(hook, 1200);
+    window.addEventListener('resize', hook);
+  })();
   setTimeout(bindCron, 320);
   setTimeout(bindCronTok, 360);
   function cronSnippetText() {
