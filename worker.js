@@ -1841,7 +1841,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v309';
+const ASSET_V = 'v310';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4960,8 +4960,8 @@ tr:hover td{background:#fcfbf8}
   #app .qa-q,#app .qa-tag,#app .nav-table input{font-size:16px;min-height:36px}
   /* #qaList .qa-a 的 (1,1,0) 比 #app textarea 高，要单独压 */
   #app #qaList .qa-a{font-size:16px;min-height:120px}
-  .status-item{flex-wrap:wrap;row-gap:2px}
-  .status-item>span:not(.dot){flex:1 1 100%;color:var(--muted);font-size:13px;padding-left:18px}
+  .status-item{flex-wrap:wrap;row-gap:2px;column-gap:8px}
+  .status-item>span:not(.dot){flex:1 1 auto;min-width:0;color:var(--muted);font-size:13px;word-break:break-all}
   .main .btn,.main button,.main a.btn,.ghost.small{min-height:38px;display:inline-flex;align-items:center;justify-content:center}
   .card .actions{position:sticky;bottom:0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 12px 70px;margin-top:8px;background:var(--card);border-top:1px solid var(--line)}
   .card .actions>button,.card .actions>.btn{flex:1 1 100%;min-height:44px}
