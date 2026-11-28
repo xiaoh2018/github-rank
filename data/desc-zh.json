@@ -5740,5 +5740,10 @@
  "Download and decrypt App Store & TestFlight IPAs. Historical App Store versions, reusable FairPlay credentials, and local Mac model recovery.": "下载并解密 App Store 和 TestFlight IPA。App Store 历史版本、可重复使用的 FairPlay 凭据以及本地 Mac 型号恢复。",
  "Rob Run Mod Menu Trainer Latest update free download.": "Rob Run Mod菜单辅助工具最新更新免费下载。",
  "Checks LLM model files for hidden malware and poisoned chat templates without running them, and builds clean copies of GGUF files.": "检查 LLM 模型文件是否存在隐藏的恶意软件和被篡改的聊天模板（无需运行这些文件），并生成 GGUF 文件的干净副本。",
- "Explain code that AI wrote for you, in an interview or at work. An open source Claude Code skill that asks how you would build each part of your repo, so you re-derive its design decisions yourself. It also works on open source repos you want to learn.": "在面试或工作中解释 AI 为您编写的代码。一款开源的 Claude Code 技能，它会询问您将如何构建代码库的每个部分，以便您自行重新推导出其设计决策。它还适用于您想要学习的开源代码库。"
+ "Explain code that AI wrote for you, in an interview or at work. An open source Claude Code skill that asks how you would build each part of your repo, so you re-derive its design decisions yourself. It also works on open source repos you want to learn.": "在面试或工作中解释 AI 为您编写的代码。一款开源的 Claude Code 技能，它会询问您将如何构建代码库的每个部分，以便您自行重新推导出其设计决策。它还适用于您想要学习的开源代码库。",
+ "Unlock FPS on Vice City for jailbroken PS5 [.elf]": "为越狱的 PS5 解锁《侠盗猎车手：罪恶都市》的帧率 [.elf]",
+ "12 个视觉参考图库与浏览器无限画布 AI 创作台（5,700+ 素材、中英提示词、多图对比、ComfyUI & MCP）· Visual reference library & infinite-canvas AI studio in the browser": "12 个视觉参考图库与浏览器无限画布 AI 创作台（5,700+ 素材、中英提示词、多图对比、ComfyUI & MCP）· 浏览器中的视觉参考图库与无限画布 AI 创作台",
+ "Windows overlay that reduces motion sickness in first-person games: dynamic edge mask + fixed reference dots.": "减少第一人称游戏中晕动症的窗口叠加层：动态边缘遮罩 + 固定参考点。",
+ "A background virtual screen on your Android phone for any AI agent, on the phone, a computer or the cloud: it operates apps on a separate display while you keep using the phone. CLI / MCP / HTTP, via Shizuku or root. 安卓手机上的后台副屏：手机、电脑或云端的 AI agent 都能用它操作应用。": "安卓手机上的后台虚拟屏幕，适用于手机、电脑或云端的任何 AI 代理：它在独立显示屏上操作应用，同时您仍可继续使用手机。CLI/MCP/HTTP，通过 Shizuku 或 Root。安卓手机上的后台副屏：手机、电脑或云端的 AI agent 都能用它操作应用。",
+ "A desktop reader for PDF, books and Markdown, written in Rust and drawn on the GPU with GPUI. MuPDF renders the pages. There is no browser engine inside.": "一款用于阅读 PDF、书籍和 Markdown 的桌面阅读器，使用 Rust 编写，并使用 GPUI 在 GPU 上绘制。MuPDF 负责渲染页面。内部没有浏览器引擎。"
 }
