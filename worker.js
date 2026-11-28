@@ -1841,7 +1841,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v313';
+const ASSET_V = 'v314';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4645,7 +4645,7 @@ td>.empty-card{margin:0}
   .ick-tw.at-end{mask-image:none}
 .ick-tw table{width:100%;border-collapse:collapse;font-size:12.5px}
 .ick-tw th,.ick-tw td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-.ick-tw td.path{white-space:normal;word-break:break-all;min-width:150px}
+.ick-tw td.path{white-space:normal;word-break:break-all;min-width:96px;max-width:130px}
 .ick-tw .bad{color:var(--bad)}
 .ick-tw .good{color:#15803d}
 .ick-tw .dim{color:var(--muted)}
@@ -8602,7 +8602,7 @@ function saveMsgFor(btn) {
       var table = document.createElement('table');
       var thead = document.createElement('thead');
       var hr = document.createElement('tr');
-      ['地址', 'HTTP', 'robots', 'canonical', '在 sitemap', '上次提交'].forEach(function (h) {
+      ['地址', 'HTTP', 'robots', 'canon.', 'sitemap', '提交'].forEach(function (h) {
         var th = document.createElement('th');
         th.textContent = h;
         hr.appendChild(th);
@@ -8616,7 +8616,7 @@ function saveMsgFor(btn) {
           [it.error ? it.url + '（' + it.error + '）' : it.path, 'path'],
           [it.error ? '—' : (it.status || '打不开'), !it.error && it.status === 200 ? 'good' : 'bad'],
           [it.error ? '—' : (it.noindex ? 'noindex' : (it.robotsMeta || '默认')), !it.error && it.noindex ? 'bad' : ''],
-          [it.error ? '—' : (it.canonicalSelf === true ? '自指' : it.canonicalSelf === false ? '指向别处' : '没写'), !it.error && it.canonicalSelf === false ? 'bad' : ''],
+          [it.error ? '—' : (it.canonicalSelf === true ? '自指' : it.canonicalSelf === false ? '→别处' : '没写'), !it.error && it.canonicalSelf === false ? 'bad' : ''],
           [it.error ? '—' : (it.inSitemap === true ? '在' : it.inSitemap === false ? '不在' : '读不到'), !it.error && it.inSitemap === false ? 'bad' : (!it.error && it.inSitemap === null ? 'dim' : '')],
           [it.error ? '—' : (it.inLastSubmit ? '推过' : '没推过'), it.error ? 'dim' : (it.inLastSubmit ? 'good' : 'dim')],
         ];
