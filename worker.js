@@ -1841,7 +1841,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v312';
+const ASSET_V = 'v313';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -7716,7 +7716,9 @@ function saveMsgFor(btn) {
     });
     if (!anyHit) {
       var allN = gs.reduce(function (n, g) { return n + (g.items || []).length; }, 0);
-      box.innerHTML = '<div class="empty-card" role="status"><b>没有匹配的站点</b><p>换个关键词试试，或清空筛选看全部 ' + allN + ' 个站点。</p><button type="button" class="btn ghost" data-navfreset="1">清空筛选</button></div>';
+      var qs = q ? String(q).replace(/[<>&"]/g, '') : '';
+      var why = qs ? '（筛了 关键词「' + qs + '」）' : '';
+      box.innerHTML = '<div class="empty-card" role="status"><b>没有匹配的站点' + why + '</b><p>换个关键词试试，或清空筛选看全部 ' + allN + ' 个站点。</p><button type="button" class="btn ghost" data-navfreset="1">清空筛选</button></div>';
       return;
     }
     box.innerHTML = gs.map(function (g, gi) {
