@@ -1841,7 +1841,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v308';
+const ASSET_V = 'v309';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -8844,6 +8844,18 @@ function saveMsgFor(btn) {
   }
   function bindQaActions() {
     var box = $('qaList');
+    if (box && !box.__qaclear) {
+      box.__qaclear = true;
+      box.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-qaclear]');
+        if (!btn) return;
+        var f = $('qaFilter'), t = $('qaTagFilter');
+        if (f) f.value = '';
+        if (t) t.value = '';
+        renderQa();
+      });
+    }
+    var box = $('qaList');
     if (!box || box.dataset.bound === '1') return;
     box.dataset.bound = '1';
     box.addEventListener('click', function (e) {
@@ -8898,7 +8910,14 @@ function saveMsgFor(btn) {
         }
         rows.push(qaRow(it, i));
       });
-      box.innerHTML = rows.length ? rows.join('') : '<div class="empty">没有匹配的问答</div>';
+      if (rows.length) {
+        box.innerHTML = rows.join('');
+      } else {
+        var why = [];
+        if (q) why.push('关键词「' + q.replace(/[<>&"]/g, '') + '」');
+        if (tag) why.push('标签「' + String(tag).replace(/[<>&"]/g, '') + '」');
+        box.innerHTML = '<div class="empty">没有匹配的问答' + (why.length ? '（筛了 ' + why.join(' · ') + '）' : '') + '。<button class="linkbtn" type="button" data-qaclear>清空筛选</button></div>';
+      }
     }
     var m = $('qaMsg');
     if (m) m.textContent = (q || tag)
