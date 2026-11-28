@@ -1841,7 +1841,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v304';
+const ASSET_V = 'v305';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4194,7 +4194,7 @@ async function handleArticles(request, env) {
     if (ids.length > 200) return json({ ok: false, error: '一次最多批量处理 200 篇' }, 400);
     const set = new Set(ids);
     const stalePaths = [];
-    const op = body.op === 'category' ? 'category' : 'remove';
+    const op = body.op === 'category' ? 'category' : (body.op === 'draft' ? 'draft' : (body.op === 'publish' ? 'publish' : 'remove'));
     const hasCat = typeof body.category === 'string';
     const cat = hasCat ? body.category.trim().slice(0, 24) : '';
     if (op === 'category' && !hasCat) return json({ ok: false, error: '改分类要带 category 字段（要清空就传空字符串）' }, 400);
@@ -4205,6 +4205,8 @@ async function handleArticles(request, env) {
     for (const a of list) {
       if (a && set.has(String(a.id))) {
         if (op === 'remove') { stalePaths.push(artPathOf(a)); removed += 1; continue; }
+        if (op === 'draft') { if (a.draft === true) { next.push(a); continue; } a.draft = true; changed += 1; next.push(a); continue; }
+        if (op === 'publish') { if (a.draft !== true) { next.push(a); continue; } delete a.draft; changed += 1; }
         a.category = cat;
         changed += 1;
         if (!cat) { next.push(a); continue; }
@@ -4223,7 +4225,7 @@ async function handleArticles(request, env) {
       }
       next.push(a);
     }
-    const msg = 'chore: 批量' + (op === 'remove' ? '删除 ' + removed + ' 篇' : (cat ? '把 ' + changed + ' 篇改成分类「' + cat + '」' : '把 ' + changed + ' 篇清空分类'));
+    const msg = 'chore: 批量' + (op === 'remove' ? '删除 ' + removed + ' 篇' : (op === 'draft' ? '把 ' + changed + ' 篇转为草稿' : (op === 'publish' ? '发布 ' + changed + ' 篇' : (cat ? '把 ' + changed + ' 篇改成分类「' + cat + '」' : '把 ' + changed + ' 篇清空分类'))));
     const w = await writeArticles(env, next, cur.sha, msg);
     if (!w.ok) return json({ ok: false, error: w.error }, 500);
     await purgeEdge(['/articles', '/articles.html', '/data/articles.json', '/sitemap.xml'].concat(stalePaths).concat(next.map(artPathOf)));
@@ -5618,6 +5620,8 @@ tr:hover td{background:#fcfbf8}
           <button type="button" class="ghost" id="artBulkDel" disabled>删除选中</button>
           <select id="artBulkCat" aria-label="批量改成哪个分类" style="max-width:170px"><option value="">改成分类…</option></select>
           <button type="button" class="ghost" id="artBulkApply" disabled>应用分类</button>
+          <button type="button" class="ghost" id="artBulkDraft" disabled>转为草稿</button>
+          <button type="button" class="ghost" id="artBulkPub" disabled>发布选中</button>
           <button type="button" class="ghost" id="artAllMatch">全选所有匹配</button>
           <select id="artSort" aria-label="文章排序方式" style="max-width:150px">
             <option value="date-desc">日期（新→旧）</option>
@@ -7399,8 +7403,11 @@ function saveMsgFor(btn) {
       var n = artPicked().length;
       var d = $('artBulkDel');
       var a = $('artBulkApply');
+      var bd = $('artBulkDraft'); var bp = $('artBulkPub');
       if (d) { d.disabled = !n; d.textContent = n ? '删除选中（' + n + '）' : '删除选中'; }
       if (a) a.disabled = !n;
+      if (bd) bd.disabled = !n;
+      if (bp) bp.disabled = !n;
       artSelNote();
     }
     if ($('artAll')) {
@@ -7518,6 +7525,32 @@ function saveMsgFor(btn) {
             return r;
           });
         }, '确定修改');
+      });
+    }
+    if ($('artBulkDraft')) {
+      $('artBulkDraft').addEventListener('click', function () {
+        var ids = artPicked();
+        if (!ids.length) { toast('先勾选文章', true); return; }
+        api('/api/articles', { method: 'POST', body: { password: pw, action: 'bulk', op: 'draft', ids: ids } }).then(function (r) {
+          if (r.ok) { state.articles = r.articles; state.artSel.clear(); renderArticles(); toast('已把 ' + r.changed + ' 篇转为草稿（前台不再显示）', true); }
+          else toast('转草稿失败：' + (r.error || '未知原因'), true);
+        });
+      });
+    }
+    if ($('artBulkPub')) {
+      $('artBulkPub').addEventListener('click', function () {
+        var ids = artPicked();
+        if (!ids.length) { toast('先勾选文章', true); return; }
+        // 发布做前端预检：空正文草稿挡在发出请求之前，比等服务端 400 更早说清
+        var empty = state.articles.filter(function (a) { return ids.indexOf(String(a.id)) >= 0 && a.draft === true && !a.body && !(a.lock && a.lock.ct); });
+        if (empty.length) { toast('有 ' + empty.length + ' 篇草稿还没有正文，先补上再发布', true); return; }
+        var prevSnapshot = state.articles.slice();
+        askConfirm('批量发布', '把选中的 ' + ids.length + ' 篇发布到前台（进文章列表、站点地图和数据文件）？', function () {
+          return api('/api/articles', { method: 'POST', body: { password: pw, action: 'bulk', op: 'publish', ids: ids } }).then(function (r) {
+            if (r.ok) { state.articles = r.articles; state.artSel.clear(); artUndoSet(prevSnapshot); renderArticles(); toast('已发布 ' + r.changed + ' 篇 · 可撤销', true); }
+            return r;
+          });
+        });
       });
     }
 
