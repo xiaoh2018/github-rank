@@ -5731,5 +5731,11 @@
  "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.": "f*ck_data_brokers.py 是一款免费的开源 Python 脚本，可代您向数据经纪商发送退出和删除请求。",
  "VIctory LITE — VIctory fork optimized for 4 GB VRAM GPUs and 16 GB RAM (native 1080p menus/loading, low SHARED footprint, fast scene streaming)": "VIctory LITE — 针对 4 GB VRAM GPU 和 16 GB RAM 优化的 VIctory 分支（原生 1080p 菜单/加载、低共享占用空间、快速场景流式传输）",
  "Unlock Google 11's Gemini \"Rambler\" Natural Voice Dictation & AI Writing Tools on ANY Android phone. No root required.": "在任何安卓手机上解锁 Google 11 的 Gemini “Rambler”自然语音听写和 AI 写作工具。无需 Root。",
- "🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home.": "🙃 一个令人愉悦的、由社区驱动的框架，用于管理您的 zsh 配置。由 2,600 多名贡献者打造，拥有数百款插件（git、rails、laravel、node、python、docker、kubectl、aws 等）、让您的终端焕然一新的主题，以及让您的命令行始终如一的自动更新功能。"
+ "🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home.": "🙃 一个令人愉悦的、由社区驱动的框架，用于管理您的 zsh 配置。由 2,600 多名贡献者打造，拥有数百款插件（git、rails、laravel、node、python、docker、kubectl、aws 等）、让您的终端焕然一新的主题，以及让您的命令行始终如一的自动更新功能。",
+ "Fortnite Skin Changer: Customize and Preview Rare Skins Locally": "《堡垒之夜》皮肤更换器：本地自定义和预览稀有皮肤",
+ "MintMousse Console: A polished web console for streamlined project contribution.": "MintMousse 控制台：一个经过精心设计的 Web 控制台，用于简化项目贡献流程。",
+ "Bike For Enhancer: Script-Based Game Boost for Windows and Mobile": "Bike For Enhancer：适用于 Windows 和移动设备的脚本式游戏加速器",
+ "A Kubernetes cluster whose nodes are browser tabs": "其节点为浏览器标签页的Kubernetes集群",
+ "Self-hosted, multi-tenant agent harness for SRE incident diagnosis — risk-gated tool approvals, durable resumable runs, audit trail, model gateway, MCP tools, and a native desktop chat client. Written in Go.": "用于SRE事件诊断的自托管多租户代理框架——风险管控工具审批、持久可恢复运行、审计跟踪、模型网关、MCP工具和原生桌面聊天客户端。使用Go语言编写。",
+ "Download and decrypt App Store & TestFlight IPAs. Historical App Store versions, reusable FairPlay credentials, and local Mac model recovery.": "下载并解密 App Store 和 TestFlight IPA。App Store 历史版本、可重复使用的 FairPlay 凭据以及本地 Mac 型号恢复。"
 }
