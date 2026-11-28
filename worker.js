@@ -1841,7 +1841,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v311';
+const ASSET_V = 'v312';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -6930,7 +6930,13 @@ function saveMsgFor(btn) {
       return;
     }
     if (!list.length) {
-      $('artTbody').innerHTML = '<tr><td colspan="5"><div class="empty-card" role="status"><b>没有匹配的文章</b><p>换个关键词，或清掉分类筛选看全部。</p><button type="button" class="btn ghost" data-empty-act="artreset">清空搜索与筛选</button></div></td></tr>';
+      var conds = [];
+      if (q) conds.push('关键词「' + String(q).replace(/[<>&"]/g, '') + '」');
+      if (cat) conds.push('分类「' + String(cat).replace(/[<>&"]/g, '') + '」');
+      if (draftWant === 'draft') conds.push('只看草稿');
+      if (draftWant === 'live') conds.push('只看已发布');
+      var why = conds.length ? '（筛了 ' + conds.join(' · ') + '）' : '';
+      $('artTbody').innerHTML = '<tr><td colspan="5"><div class="empty-card" role="status"><b>没有匹配的文章' + why + '</b><p>换个关键词，或清掉分类筛选看全部。</p><button type="button" class="btn ghost" data-empty-act="artreset">清空搜索与筛选</button></div></td></tr>';
       if ($('artPager')) $('artPager').hidden = true;
       return;
     }
