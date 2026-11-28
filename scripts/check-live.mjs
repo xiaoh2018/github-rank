@@ -653,7 +653,7 @@ push('后台能填定时令牌（输入框 + 生成 + 保存 + 状态行）', ad
   push('收录历史接口要密码（不带密码 403）', rl.status === 403, 'HTTP ' + rl.status);
   try { const gi = admHtml.indexOf('.ick-links{display:grid'); const mi = admHtml.indexOf('@media (max-width:480px)'); push('收录自查平台链接 2×2 网格在通用区（桌面也生效）', gi >= 0 && mi >= 0 && gi < mi, 'grid@' + gi + ' 480@' + mi); } catch (e) {}
   try { push('文章视图筛选进地址栏（artvUrlSync 在首页）', homeHtml.includes('function artvUrlSync'), ''); } catch (e) {}
-  try { push('文章筛选空态说清筛了什么（源码含 conds）', admHtml.includes('var conds = []') && admHtml.includes('conds.length ? （筛了 '), ''); } catch (e) {}
+  try { push('文章筛选空态说清筛了什么（源码含 conds）', admHtml.includes('var conds = []') && admHtml.includes("conds.length ? '（筛了 '"), ''); } catch (e) {}
 try { push('批量查结果表滚动提示前置（↔ 在表格前）', admHtml.indexOf('↔ 表格列比较多') > 0 && admHtml.indexOf('↔ 表格列比较多') < admHtml.indexOf('id="ickTable"'), ''); } catch (e) {}
 try { push('收录状态条短值同行（flex:1 1 auto 替代 1 1 100%）', admHtml.includes('.status-item>span:not(.dot){flex:1 1 auto;min-width:0;color:var(--muted);font-size:13px;word-break:break-all}'), ''); } catch (e) {}
 try { push('问答筛选空态说清筛了什么（源码含筛了与 data-qaclear）', admHtml.includes('筛了') && admHtml.includes('data-qaclear'), ''); } catch (e) {}
