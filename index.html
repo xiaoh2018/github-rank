@@ -17,6 +17,17 @@ window.__wantNav = (function () {
   } catch (e) {}
   return false;
 })();
+// 文章视图的筛选/排序参数：bundle.js 初始化会清掉地址栏，先把它们记下来（aq / acat / asort）
+window.__artvUrl = (function () {
+  try {
+    var p = new URLSearchParams(location.search);
+    var q = (p.get('aq') || '').trim().slice(0, 80).toLowerCase();
+    var cat = p.get('acat') || '';
+    var sort = p.get('asort') || '';
+    if (!q && !cat && !sort) return null;
+    return { q: q, cat: (cat && cat !== 'all') ? cat.slice(0, 40) : 'all', sort: (sort === 'old' || sort === 'title') ? sort : 'new' };
+  } catch (e) { return null; }
+})();
 // 文章视图的直达标记：/ ?page=articles、#artView
 window.__wantArt = (function () {
   try {
@@ -1395,6 +1406,30 @@ window.__imeBind = function (el, fn) {
 
     // ---------- 文章视图（页内 tab，不整页跳转）----------
     var artv={loaded:false,loading:null,list:[],q:'',cat:'all',sort:'new'};
+(function(){
+  var m = window.__artvUrl;
+  if (!m) return;
+  artv.q = m.q; artv.cat = m.cat; artv.sort = m.sort;
+  var sb = document.getElementById('artSearch'); if (sb && m.q) sb.value = m.q;
+  var so = document.getElementById('artSort'); if (so && m.sort && m.sort !== 'new') so.value = m.sort;
+  if (m.q || (m.cat && m.cat !== 'all') || (m.sort && m.sort !== 'new')) {
+    // bundle 的 syncHash() 初始化会按白名单重建地址栏；回填完成后立刻把筛选参数写回去
+    setTimeout(function(){ try { artvUrlSync(); } catch(e){} }, 0);
+  }
+})();
+function artvUrlSync(){
+  try{
+    if(!history.replaceState) return;
+    if(!/[?&]page=articles/.test(location.search)) return;
+    var u=new URL(location.href);
+    if(artv.q) u.searchParams.set('aq',artv.q); else u.searchParams.delete('aq');
+    if(artv.cat&&artv.cat!=='all') u.searchParams.set('acat',artv.cat); else u.searchParams.delete('acat');
+    if(artv.sort&&artv.sort!=='new') u.searchParams.set('asort',artv.sort); else u.searchParams.delete('asort');
+    u.searchParams.delete('post');
+    var qs=u.searchParams.toString();
+    history.replaceState(null,'',u.pathname+(qs?('?'+qs):''));
+  }catch(e){}
+}
     window.__artv=artv;
     function artvEsc(s){
       return String(s==null?'':s).replace(/[&<>"']/g,function(c){
@@ -1528,6 +1563,7 @@ window.__imeBind = function (el, fn) {
       });
       if(!items.length){
         box.innerHTML=artEmptyHtml();
+        artvUrlSync();
         return;
       }
       var grid=document.createElement('div');
@@ -1535,6 +1571,7 @@ window.__imeBind = function (el, fn) {
       items.forEach(function(it){ grid.appendChild(artCardEl(it)); });
       box.replaceChildren(grid);
     }
+    artvUrlSync();
     function loadArtView(){
       if(artv.loaded){ renderArtView(); return; }
       if(artv.loading) return;
@@ -1986,7 +2023,12 @@ getJSON('/data/site.json').then(function(site){
         el.classList.toggle('is-on',on);
         el.setAttribute('aria-selected',String(on));
       });
-      try{ if(history.replaceState){ var keepPost=(/[?&]post=([^&]+)/.exec(location.search)||[])[1]; var viewUrl=v2==='nav'?'/?page=nav':(v2==='articles'?'/?page=articles':(v2==='faq'?'/?page=faq':'/')); if(v2==='articles'&&keepPost) viewUrl+='&post='+keepPost; var keepQ=(/[?&]q=([^&]+)/.exec(location.search)||[])[1]; if(v2==='nav'&&keepQ) viewUrl+='&q='+keepQ; history.replaceState(null,'',viewUrl); } }catch(e){}
+      try{ if(history.replaceState){ var keepPost=(/[?&]post=([^&]+)/.exec(location.search)||[])[1]; var viewUrl=v2==='nav'?'/?page=nav':(v2==='articles'?'/?page=articles':(v2==='faq'?'/?page=faq':'/')); if(v2==='articles'&&keepPost) viewUrl+='&post='+keepPost;
+        var keepAA=[].concat(keepAq||[],keepAcat||[],keepAsort||[]).join('');
+        if(v2==='articles'&&keepAA) viewUrl+='&'+keepAA; var keepQ=(/[?&]q=([^&]+)/.exec(location.search)||[])[1]; if(v2==='nav'&&keepQ) viewUrl+='&q='+keepQ;
+        var keepAq=(/[?&]aq=([^&]+)/.exec(location.search)||[])[1];
+        var keepAcat=(/[?&]acat=([^&]+)/.exec(location.search)||[])[1];
+        var keepAsort=(/[?&]asort=([^&]+)/.exec(location.search)||[])[1]; history.replaceState(null,'',viewUrl); } }catch(e){}
       if(v2==='nav') loadNav();
       if(v2==='articles') loadArtView();
       if(v2==='faq') loadFaq();
@@ -2010,24 +2052,24 @@ getJSON('/data/site.json').then(function(site){
     var artMore=document.getElementById('artMore');
     if(artMore) artMore.addEventListener('click',function(e){ e.preventDefault(); setView('articles'); if(window.scrollTo) window.scrollTo({top:0,behavior: window.__sb()}); });
     var artSearchBox=document.getElementById('artSearch');
-    if(artSearchBox) window.__imeBind(artSearchBox, function(){ artv.q=str(artSearchBox.value).toLowerCase(); renderArtView(); });
+    if(artSearchBox) window.__imeBind(artSearchBox, function(){ artv.q=str(artSearchBox.value).toLowerCase(); try{ artvUrlSync(); }catch(e){} renderArtView(); });
     var artListBox=document.getElementById('artViewList');
     if(artListBox) artListBox.addEventListener('click',function(e){
       var b=e.target&&e.target.closest?e.target.closest('[data-avf]'):null;
       if(!b) return;
       var what=b.getAttribute('data-avf');
       if(what==='q'||what==='all'){ artv.q=''; if(artSearchBox) artSearchBox.value=''; }
-      if(what==='cat'||what==='all'){ artv.cat='all'; }
+      if(what==='cat'||what==='all'){ artv.cat='all'; } try{ artvUrlSync(); }catch(e){}
       renderArtView();
       if(artSearchBox && what!=='q') artSearchBox.focus();
     });
     var artSortBox=document.getElementById('artSort');
-    if(artSortBox) artSortBox.addEventListener('change',function(){ artv.sort=this.value||'new'; renderArtView(); });
+    if(artSortBox) artSortBox.addEventListener('change',function(){ artv.sort=this.value||'new'; try{ artvUrlSync(); }catch(e){} renderArtView(); });
     var artChipsBox=document.getElementById('artChips');
     if(artChipsBox) artChipsBox.addEventListener('click',function(e){
       var b=e.target&&e.target.closest?e.target.closest('[data-artcat]'):null;
       if(!b) return;
-      artv.cat=b.getAttribute('data-artcat')||'all';
+      artv.cat=b.getAttribute('data-artcat')||'all'; try{ artvUrlSync(); }catch(e){}
       artvChips();
       renderArtView();
     });

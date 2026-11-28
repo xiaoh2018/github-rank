@@ -1187,6 +1187,11 @@ let legacyRange = false; // 从旧链接 #week/... 进来时，地址里明确�
   // ?q= 是导航页的搜索关键词（可分享的筛选视图），同步地址时也要原样保留
   const navQMark = new URLSearchParams(location.search).get('q');
   if (pageMark === 'nav' && navQMark) sp.set('q', navQMark);
+  // ?aq / ?acat / ?asort 是文章视图的筛选关键词/分类/排序（可分享的筛选视图），同步地址时原样保留
+  const sp0 = new URLSearchParams(location.search);
+  if (pageMark === 'articles') {
+    ['aq', 'acat', 'asort'].forEach((k) => { const v = sp0.get(k); if (v) sp.set(k, v); });
+  }
   const qs = sp.toString();
   history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
 }

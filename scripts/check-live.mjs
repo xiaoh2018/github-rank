@@ -651,6 +651,7 @@ push('后台能填定时令牌（输入框 + 生成 + 保存 + 状态行）', ad
 {
   const rl = await fetch(base + '/api/index-log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
   push('收录历史接口要密码（不带密码 403）', rl.status === 403, 'HTTP ' + rl.status);
+  try { push('文章视图筛选进地址栏（artvUrlSync 在首页）', homeHtml.includes('function artvUrlSync'), ''); } catch (e) {}
 }
 
 let bad = 0;
