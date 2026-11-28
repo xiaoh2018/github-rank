@@ -1841,7 +1841,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v306';
+const ASSET_V = 'v307';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -8764,8 +8764,8 @@ function saveMsgFor(btn) {
         return;
       }
       var res = r.results || {};
-      out.innerHTML = subHead(r) + subBox('IndexNow（Bing / Yandex / Naver）', res.indexNow, 'indexnow') + subBox('百度普通收录', res.baidu, 'baidu') + subNext();
-        (r.root ? '<br>站点地址：<code>' + navEsc(r.root) + '</code>（必须与百度验证、key 文件同域）' : '') + '</div>' +
+      out.innerHTML = subHead(r) + subBox('IndexNow（Bing / Yandex / Naver）', res.indexNow, 'indexnow') + subBox('百度普通收录', res.baidu, 'baidu') + subNext()
+        + (r.root ? '<p class="note">站点地址：<code>' + navEsc(r.root) + '</code>（必须与百度验证、key 文件同域）</p>' : '');
 
       toast('提交完成', true);
       loadSubmit();
