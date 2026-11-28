@@ -3,9 +3,22 @@
 import { openCdp } from './lib/cdp.mjs';
 
 const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
+const REMOTE = !!process.env.PROBE_BASE;
 const results = [];
 const push = (name, ok, note) => results.push({ name, ok, note: note || '' });
 
+if (REMOTE) {
+  // 线上：没有口令，只验源码级结构（grid 规则在通用区、不在 480 媒体块里）
+  const html = await (await fetch(BASE + '/admin?v=' + Date.now())).text();
+  const g = html.indexOf('.ick-links{display:grid');
+  const m = html.indexOf('@media (max-width:480px)');
+  push('线上：grid 规则在通用区（480 之前）', g >= 0 && m >= 0 && g < m, 'grid@' + g + ' 480@' + m);
+  push('线上：链接按钮样式 min-height:40px 存在', html.includes('.ick-links a{display:inline-flex') && html.includes('min-height:40px'));
+  let fail = 0;
+  for (const r of results) { console.log((r.ok ? 'OK   ' : 'FAIL ') + r.name); if (!r.ok) fail++; }
+  console.log(fail ? fail + ' FAILED' : 'ALL OK (' + results.length + ')');
+  process.exit(fail ? 1 : 0);
+}
 const cdp = await openCdp({ onEvent: () => {} });
 try {
   for (const W of [1440, 390]) {
