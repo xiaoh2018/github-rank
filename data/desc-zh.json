@@ -5737,5 +5737,8 @@
  "Bike For Enhancer: Script-Based Game Boost for Windows and Mobile": "Bike For Enhancer：适用于 Windows 和移动设备的脚本式游戏加速器",
  "A Kubernetes cluster whose nodes are browser tabs": "其节点为浏览器标签页的Kubernetes集群",
  "Self-hosted, multi-tenant agent harness for SRE incident diagnosis — risk-gated tool approvals, durable resumable runs, audit trail, model gateway, MCP tools, and a native desktop chat client. Written in Go.": "用于SRE事件诊断的自托管多租户代理框架——风险管控工具审批、持久可恢复运行、审计跟踪、模型网关、MCP工具和原生桌面聊天客户端。使用Go语言编写。",
- "Download and decrypt App Store & TestFlight IPAs. Historical App Store versions, reusable FairPlay credentials, and local Mac model recovery.": "下载并解密 App Store 和 TestFlight IPA。App Store 历史版本、可重复使用的 FairPlay 凭据以及本地 Mac 型号恢复。"
+ "Download and decrypt App Store & TestFlight IPAs. Historical App Store versions, reusable FairPlay credentials, and local Mac model recovery.": "下载并解密 App Store 和 TestFlight IPA。App Store 历史版本、可重复使用的 FairPlay 凭据以及本地 Mac 型号恢复。",
+ "Rob Run Mod Menu Trainer Latest update free download.": "Rob Run Mod菜单辅助工具最新更新免费下载。",
+ "Checks LLM model files for hidden malware and poisoned chat templates without running them, and builds clean copies of GGUF files.": "检查 LLM 模型文件是否存在隐藏的恶意软件和被篡改的聊天模板（无需运行这些文件），并生成 GGUF 文件的干净副本。",
+ "Explain code that AI wrote for you, in an interview or at work. An open source Claude Code skill that asks how you would build each part of your repo, so you re-derive its design decisions yourself. It also works on open source repos you want to learn.": "在面试或工作中解释 AI 为您编写的代码。一款开源的 Claude Code 技能，它会询问您将如何构建代码库的每个部分，以便您自行重新推导出其设计决策。它还适用于您想要学习的开源代码库。"
 }
