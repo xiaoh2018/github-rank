@@ -6038,5 +6038,9 @@
  "A benchmark for AI agents operating with real money.": "使用真钱运作的AI代理的基准。",
  "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.": "使用 Inkling、Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 和其他模型快速上手。",
  "Isolated local experiment harness for Antigravity on macOS (Apple Silicon and Intel), Windows x64, and Linux x64 with native third-party OpenAI-compatible models, ChatGPT subscription sign-in, multi-account switching, and optional Chinese UI integration.": "适用于 macOS（Apple Silicon 和 Intel）、Windows x64 和 Linux x64 的独立本地实验版 Antigravity 线束，具备原生第三方 OpenAI 兼容模型、ChatGPT 订阅登录、多账户切换以及可选的中文 UI 集成。",
- "鸽子下载 —— Windows 上的四网盘下载器，支持夸克、UC、阿里云盘、迅雷云盘，可分享链接解析、免转存直链、多连接并发、边下边播与断点续传。": "鸽子下载 —— Windows 上的四网盘下载器，支持夸克、UC、阿里云盘、迅雷云盘，可分享链接解析、免转存直链、多连接并发、边下边播与断点续传。"
+ "鸽子下载 —— Windows 上的四网盘下载器，支持夸克、UC、阿里云盘、迅雷云盘，可分享链接解析、免转存直链、多连接并发、边下边播与断点续传。": "鸽子下载 —— Windows 上的四网盘下载器，支持夸克、UC、阿里云盘、迅雷云盘，可分享链接解析、免转存直链、多连接并发、边下边播与断点续传。",
+ "Tunnel: Discord без блокировок — переключатель обхода (zapret) прямо в окне звонка. Windows 10/11.": "隧道：Discord 无封锁 — 绕行开关 (zapret) 直接位于通话窗口中。Windows 10/11。",
+ "Unified multi-fork VIctory D3D12 runtime & shader recompiler for GTA 6 Xbox Series recompilation — combining cool_fox, Neptune_VI, fxceless, Vice-Tay & community fixes for NVIDIA RTX / AMD.": "用于 GTA 6 Xbox Series 重新编译的统一多分支 VIctory D3D12 运行时和着色器重新编译器——结合了 cool_fox、Neptune_VI、fxceless、Vice-Tay 和社区针对 NVIDIA RTX/AMD 的修复。",
+ "天賦 Tinfu：易用、易理解的免費紫微斗數插件（Claude Code 與 Codex），以廣東話或台灣華語回答，資料只存在本機": "天賦 Tinfu：易用、易理解的免费紫微斗数插件（Claude Code 与 Codex），以粤语或台湾国语回答，数据仅存储于本地",
+ "文明中国：用真实公开数据把中国画成《文明》风格的策略地图（fork 自 Karpathy 的 usaciv）": "文明中国：用真实公开数据把中国画成《文明》风格的策略地图（fork 自 Karpathy 的 usaciv）"
 }
