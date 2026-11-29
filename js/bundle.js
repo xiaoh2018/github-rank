@@ -1590,7 +1590,7 @@ function renderFavs() {
     const li = el("li", "item empty-item");
     const wrap = el("div", "empty-c");
     wrap.append(el("b", null, "还没有收藏"));
-    wrap.append(el("p", "hint", "在榜单里点卡片上的 ☆ 就能收藏。收藏只存在这台设备，换浏览器或清缓存会丢 —— 记得偶尔「导出收藏」存一份。"));
+    wrap.append(el("p", "hint", "在榜单里点卡片上的 ☆ 就能收藏。收藏只存在这台设备，换浏览器或清缓存会丢 —— 记得偶尔「导出备份」存一份。"));
     const b1 = el("button", "btn ghost", "去项目榜");
     b1.onclick = function () { setView("repos"); };
     const b2 = el("button", "btn ghost", "去设置里导出");
@@ -1930,7 +1930,7 @@ function favStatPaint() {
   const at = Number(localStorage.getItem(FAV_EXPORTED_AT) || 0);
   if (!n) { box.textContent = '还没有收藏。点卡片上的 ☆ 收藏；收藏只保存在这台设备的浏览器里。'; return; }
   const stamp = at ? new Date(at).toLocaleString() : '';
-  if (!at) { box.textContent = '本地有 ' + n + ' 个收藏，还没备份过：换浏览器或清缓存就没了，建议点「导出收藏」存一份。'; return; }
+  if (!at) { box.textContent = '本地有 ' + n + ' 个收藏，还没备份过：换浏览器或清缓存就没了，建议点「导出备份」存一份。'; return; }
   if (favsUnsaved()) { box.textContent = '本地有 ' + n + ' 个收藏；上次备份是 ' + stamp + '，之后还有改动，可以再导出一份。'; return; }
   box.textContent = '本地有 ' + n + ' 个收藏，已备份（' + stamp + '）。';
 }
@@ -1941,13 +1941,25 @@ function favsUnsaved() {
 }
 
 // ---------- 收藏导出 / 导入（JSON 文件，换浏览器或换电脑时带过去） ----------
+// 备份载荷：收藏（可转移的主内容）+ 屏蔽（本机偏好）+ 少数显示偏好
+function backupPayload() {
+  const prefs = {};
+  const d = localStorage.getItem(DENS_KEY);
+  if (d === 'compact' || d === 'standard' || d === 'card') prefs.dens = d;
+  const l = localStorage.getItem('ghrank:lang');
+  if (l === 'zh' || l === 'en') prefs.lang = l;
+  const f = parseInt(localStorage.getItem('ghrank-reader-font'), 10);
+  if (f >= 12 && f <= 32) prefs.font = f;
+  return { app: 'github-rank', type: 'backup', v: 2, t: Date.now(), favs: [...getFavs()], blocked: getBlocked(), prefs };
+}
+
 function exportFavs() {
   const favs = [...getFavs()];
   if (!favs.length) { setStatus('还没有收藏的项目。', true); return; }
-  const data = JSON.stringify({ app: 'github-rank', type: 'favs', t: Date.now(), favs }, null, 2);
+  const data = JSON.stringify(backupPayload(), null, 2);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-  a.download = 'github-rank-收藏.json';
+  a.download = 'github-rank-备份.json';
   a.click();
   localStorage.setItem(FAV_EXPORTED_KEY, favSnapshot());
   localStorage.setItem(FAV_EXPORTED_AT, String(Date.now()));
@@ -1957,7 +1969,7 @@ function exportFavs() {
 
 // 合并收藏（导入用）：把「新增 / 已收藏过 / 文件内重复 / 格式不对 / 文件不对」分开说清楚
 // —— 用户要能判断「是文件坏了」「是我早就收藏过」还是「文件里自己重复了」，这决定他下一步做什么
-function mergeFavs(list, fileName) {
+function mergeFavs(list, fileName, opts) {
   const name = fileName || '收藏文件';
   if (!Array.isArray(list)) {
     setStatus('「' + name + '」不是收藏备份：找不到 favs 数组（导出时生成的是 {type:"favs", favs:[…]}）。', true);
@@ -1985,13 +1997,68 @@ function mergeFavs(list, fileName) {
     const head = invalid.slice(0, 3).map(x => '「' + String(x).slice(0, 24) + '」').join('、');
     parts.push('格式不对 ' + invalid.length + ' 条（' + head + (invalid.length > 3 ? ' 等' : '') + '）');
   }
-  setStatus(
-    '已导入「' + name + '」：' + (parts.length ? parts.join(' · ') : '文件里没有可用的收藏') + '；当前共 ' + f.size + ' 个。',
-    !added && !already && !!invalid.length
-  );
+  if (!opts || !opts.silent) {
+    setStatus(
+      '已导入「' + name + '」：' + (parts.length ? parts.join(' · ') : '文件里没有可用的收藏') + '；当前共 ' + f.size + ' 个。',
+      !added && !already && !!invalid.length
+    );
+  }
   return { ok: true, added, total: f.size, inFile: names.length, already, dupInFile, invalid: invalid.length };
 }
 window.__favMerge = mergeFavs;
+
+// 统一入口：v2 备份（收藏 + 屏蔽 + 偏好）、老收藏文件（type:favs）、纯数组都接受
+function mergeBackupFile(obj, fileName) {
+  const name = fileName || '备份文件';
+  let list = null, blocked = null, prefs = null;
+  if (Array.isArray(obj)) list = obj;
+  else if (obj && obj.type === 'backup') {
+    list = Array.isArray(obj.favs) ? obj.favs : [];
+    blocked = Array.isArray(obj.blocked) ? obj.blocked : null;
+    prefs = obj.prefs && typeof obj.prefs === 'object' ? obj.prefs : null;
+  } else if (obj && obj.type === 'favs' && Array.isArray(obj.favs)) list = obj.favs;
+  if (!list) {
+    setStatus('「' + name + '」不是备份文件：找不到 favs 数组（导出的是 {type:"backup", v:2, favs:[…], blocked:[…], prefs:{…}}）。', true);
+    return { ok: false };
+  }
+  const r = mergeFavs(list, name, { silent: true });
+  let blkAdded = 0;
+  if (blocked) {
+    const isRepo = (x) => typeof x === "string" && /^[\w.-]+\/[\w.-]+$/.test(x);
+    const cur = getBlocked();
+    const add = blocked.filter(isRepo).filter((x) => cur.indexOf(x) < 0);
+    if (add.length) { saveBlocked(cur.concat(add)); blkAdded = add.length; }
+  }
+  if (blkAdded) { paintBlockBar(); if (window.__blkPaint) window.__blkPaint(); }
+  const applied = [];
+  if (prefs) {
+    if (prefs.dens === 'compact' || prefs.dens === 'standard' || prefs.dens === 'card') {
+      localStorage.setItem(DENS_KEY, prefs.dens);
+      applied.push('列表密度');
+      try { densApply(); } catch (e) {}
+    }
+    if (prefs.lang === 'zh' || prefs.lang === 'en') {
+      localStorage.setItem('ghrank:lang', prefs.lang);
+      applied.push('描述语言');
+      try { refreshLangBtn(); render(); } catch (e) {}
+    }
+    if (typeof prefs.font === "number" && prefs.font >= 12 && prefs.font <= 32) {
+      localStorage.setItem('ghrank-reader-font', String(prefs.font));
+      applied.push('阅读字号（刷新后生效）');
+    }
+  }
+  const parts = [];
+  if (r.added) parts.push('新增 ' + r.added + ' 个收藏');
+  if (r.already) parts.push('已收藏过 ' + r.already + ' 个');
+  if (r.dupInFile) parts.push('文件内重复 ' + r.dupInFile + ' 条');
+  if (r.invalid) parts.push('格式不对 ' + r.invalid + ' 条');
+  if (blkAdded) parts.push('新增 ' + blkAdded + ' 个屏蔽');
+  if (applied.length) parts.push('偏好恢复：' + applied.join('、'));
+  if (!r.added && !r.already && !blkAdded && !applied.length) parts.push('文件里没有可用的内容');
+  setStatus('已导入「' + name + '」：' + parts.join(' · ') + '；当前共 ' + getFavs().size + ' 个收藏。', !r.added && !r.already && !blkAdded);
+  return r;
+}
+window.__backupMerge = mergeBackupFile;
 
 function importFavs() {
   const input = document.createElement('input');
@@ -2000,14 +2067,11 @@ function importFavs() {
   input.onchange = async () => {
     const file = input.files && input.files[0];
     if (!file) return;
-    let list;
+    let obj = null;
     try {
-      const obj = JSON.parse(await file.text());
-      list = obj && obj.type === 'favs' && Array.isArray(obj.favs)
-        ? obj.favs.filter(x => typeof x === 'string' && /^[\w.-]+\/[\w.-]+$/.test(x))
-        : null;
-    } catch (e) { list = null; }
-    mergeFavs(list, file.name);
+      obj = JSON.parse(await file.text());
+    } catch (e) { obj = null; }
+    mergeBackupFile(obj, file.name);
   };
   input.click();
 }
@@ -2202,7 +2266,7 @@ function favUndoPaint() {
 function clearFavs() {
   const n = getFavs().size;
   if (!n) { setStatus('本地本来就没有收藏。', true); return; }
-  if (!window.confirm('要清空本地 ' + n + ' 个收藏吗？清完 60 秒内还能点「撤销清空」拿回来（也可以先「导出收藏」存一份）。')) return;
+  if (!window.confirm('要清空本地 ' + n + ' 个收藏吗？清完 60 秒内还能点「撤销清空」拿回来（也可以先「导出备份」存一份）。')) return;
   favUndoSnap = [...getFavs()];
   localStorage.removeItem(FAV_KEY);
   localStorage.removeItem(FAV_EXPORTED_KEY);

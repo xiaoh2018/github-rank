@@ -1,6 +1,6 @@
-feat: 设置面板「本地数据」一览（几项/多大/逐项清除/全部清空）
+feat: 「不感兴趣」闭环 —— 屏蔽清单能查看、能逐条解除
 
-- index.html: 新增「本地数据」卡（汇总 + 折叠列表 + 清除全部）+ .local-row 样式（390 单行不换行）
-- js/bundle.js: localDataRows/localPaint/localDel/localClearAll，按 ghrank* 前缀自动扫描，名字走 LD_NAMES 人话映射
-- scripts/check-localdata.mjs: 11 项门禁
-- docs §297
+- index.html: 数据卡内新增「屏蔽的项目（N）」折叠清单 + .blk-row/.blk-name 样式
+- js/bundle.js: blkPaint()/unblockOne()；点「解除」同步本地、条数、列表上方提示并重渲染；恢复全部后清单同步清空
+- scripts/check-blocked-list.mjs: 12 项门禁
+- docs §298
