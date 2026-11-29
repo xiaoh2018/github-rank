@@ -609,7 +609,11 @@ function renderItem(r, rank, maxStars, trend) {
   noThanks.type = "button";
   noThanks.title = "不再显示这个项目（只存在这台设备，可一键恢复）";
   noThanks.setAttribute("aria-label", "不再显示「" + (r.name || "这个项目") + "」");
-  noThanks.onclick = () => { blockRepo(r.name); render(); };
+  noThanks.onclick = () => {
+    blockRepo(r.name);
+    if (typeof blockUndoStart === "function") blockUndoStart(r.name);
+    render();
+  };
   meta.append(noThanks);
 
   const mshare = el('button', 'mini mshare', '分享');
@@ -1255,6 +1259,26 @@ function blockRepo(name) {
 }
 function unblockAll() { saveBlocked([]); }
 
+// 刚屏蔽的那一条给 5 秒撤销（和收藏清空、批量操作的撤销口径一致）
+let blkUndoName = "";
+let blkUndoTimer = null;
+function blockUndoStart(name) {
+  blkUndoName = String(name || "");
+  if (blkUndoTimer) clearTimeout(blkUndoTimer);
+  blkUndoTimer = setTimeout(function () { blkUndoName = ""; paintBlockBar(); }, 5000);
+  paintBlockBar();
+}
+function blockUndoNow() {
+  const nm = blkUndoName;
+  blkUndoName = "";
+  if (blkUndoTimer) { clearTimeout(blkUndoTimer); blkUndoTimer = null; }
+  if (!nm) return;
+  unblockOne(nm);
+  const st = document.getElementById("status");
+  if (st) st.textContent = "已恢复「" + nm + "」";
+}
+if (typeof window !== "undefined") { window.__blockUndoStart = blockUndoStart; window.__blockUndoNow = blockUndoNow; }
+
 function blkPaint() {
   const box = document.getElementById("blkBox");
   if (!box) return;
@@ -1300,14 +1324,21 @@ function paintBlockBar() {
   }
   bar.textContent = "";
   const sp = document.createElement("span");
-  sp.textContent = "已屏蔽 " + n + " 个项目（只存在这台设备）";
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "btn ghost";
-  btn.id = "blockRestore";
-  btn.textContent = "恢复全部";
   btn.style.cssText = "min-height:32px";
-  btn.onclick = () => { unblockAll(); blkPaint(); render(); };
+  if (blkUndoName) {
+    sp.textContent = "已屏蔽「" + blkUndoName + "」（5 秒内可以撤销）";
+    btn.id = "blockUndo";
+    btn.textContent = "撤销";
+    btn.onclick = () => blockUndoNow();
+  } else {
+    sp.textContent = "已屏蔽 " + n + " 个项目（只存在这台设备）";
+    btn.id = "blockRestore";
+    btn.textContent = "恢复全部";
+    btn.onclick = () => { unblockAll(); blkPaint(); render(); };
+  }
   bar.append(sp, btn);
 }
 

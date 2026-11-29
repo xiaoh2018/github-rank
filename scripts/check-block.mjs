@@ -34,7 +34,7 @@ try {
     return {bar: bar? bar.textContent : '', still: still};
   })()`);
   push('点了之后那张卡从列表消失', after.still === false, JSON.stringify(after));
-  push('顶部出现「已屏蔽 1 个项目」', /已屏蔽 1 个项目/.test(after.bar || ''), after.bar);
+  push('顶部出现「已屏蔽「X」（5 秒内可以撤销）」', /已屏蔽「Marvisak\/VIctory」（5 秒内可以撤销）/.test(after.bar || ''), after.bar);
 
   await cdp.js('location.reload()');
   await new Promise((r) => setTimeout(r, 3500));

@@ -1,5 +1,5 @@
-feat: 批量操作自报范围 —— 「已选 3 篇 · 其中 2 篇不在当前筛选里」+ 只保留可见的；有隐藏选中时转草稿先确认
+feat: 「设置与密钥」一屏密钥自检（IndexNow/key 文件/百度/定时令牌/AI 额度/站点数据/友链检查）
 
-- worker.js: artHiddenCount()/artScopeLine() 共用口径；artSelNote 显示筛选外篇数并给 data-artseldrop 出口；删除/改分类/发布确认句带上范围，转草稿仅在隐藏 >0 时确认
-- scripts/check-bulk-scope.mjs: 9 项门禁（本地）+ 2 项线上
-- docs §309
+- worker.js: keysCheckPaint()/loadKeysCheck() 一次 /api/health 收齐七行，状态点 + 人话 + 可复制值；fillSite 末尾自动跑一次（此时定时令牌哈希已回填）；keysReload 手动刷新
+- scripts/check-keys-check.mjs: 11 项门禁（本地）+ 2 项线上
+- docs §310
