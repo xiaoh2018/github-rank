@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v335';
+const ASSET_V = 'v336';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -5335,6 +5335,11 @@ tr:hover td{background:#fcfbf8}
         <div class="bar-actions"><button class="btn primary" type="button" data-save="runtime">保存设置</button></div>
       </div>
       <p class="intro">这些值存在 <code>data/site.json</code> 的 <code>runtime</code> 分组里，保存后<b>立刻生效</b>，不需要去 Cloudflare 改任何变量。留空的项会自动回落到环境变量或内置默认值。</p>
+      <div class="card" id="keysCheck">
+        <div class="card-head"><div><h2>密钥自检</h2><p class="desc">一屏看完全部密钥与入口：哪项配了、哪项没配、地址对不对。只显示「有没有」，密钥内容只在 IndexNow Key 与 key 文件地址里出现（它们本来就是公开的）。</p></div><button type="button" class="ghost small" id="keysReload">重新检查</button></div>
+        <div class="status-list" id="keysCheckBox"><p class="empty">读取中…</p></div>
+        <div class="hint">GitHub Token 与 Workers AI 只能配在 Cloudflare（后台不保存），这里只反映「当前有没有生效」。</div>
+      </div>
       <div class="card">
         <div class="card-head"><div><h2>服务状态</h2><p class="desc">只显示「有没有」，不会显示任何密钥内容。</p></div><button type="button" class="ghost small" id="trReload">刷新</button></div>
         <div class="status-list" id="trStatus"><p class="empty">读取中…</p></div>
@@ -6474,6 +6479,7 @@ tr:hover td{background:#fcfbf8}
       if ($('artUnlockHint')) $('artUnlockHint').value = (s && s.article && s.article.unlockHint) || '';
     $('beian-enabled').checked = !!b.enabled;
     window.__cronTokHash = (o && o.indexCronTokenHash) || '';
+    try { loadKeysCheck(); } catch (e) {}
     var src = { contact: c, beian: b, seo: o, geo: g };
     Object.keys(src).forEach(function (sec) {
       FIELDS[sec].forEach(function (k) {
@@ -7911,6 +7917,42 @@ function saveMsgFor(btn) {
       }[m[1]] || m[1];
       return label + '：' + m[2];
     }
+    // ---- 密钥自检：一次 /api/health，把分散在三处的密钥状态收成一屏 ----
+    function keysCheckPaint(h) {
+      var box = $('keysCheckBox');
+      if (!box) return;
+      h = h || {};
+      var sub = h.submit || {};
+      var ai = h.ai || {};
+      var age = h.dataAge || null;
+      var lk = h.linksChecked || null;
+      var srcText = { admin: '后台填的', env: '环境变量', auto: '自动生成', default: '默认值', none: '没配' };
+      var rows = [];
+      rows.push(['IndexNow Key', !!sub.indexNowKey, (sub.indexNowKey || '（没取到）') + ' · ' + (srcText[sub.indexKeySource] || sub.indexKeySource || ''), sub.indexNowKey || '']);
+      rows.push(['key 文件', sub.keyFileOk === true, sub.keyFileOk === true
+        ? ('可访问且内容一致 · /' + (sub.indexNowKey || '') + '.txt')
+        : ('打不开或内容不对：' + (sub.keyFileNote || '未知')), sub.indexNowKey ? (location.origin + '/' + sub.indexNowKey + '.txt') : '']);
+      rows.push(['百度准入密钥', !!sub.baiduToken, sub.baiduToken ? ('已配置 · ' + (srcText[sub.baiduTokenSource] || sub.baiduTokenSource)) : '没配（百度推送会跳过）', '']);
+      rows.push(['定时自查令牌', !!window.__cronTokHash, window.__cronTokHash ? ('已配置 · 哈希前 8 位 ' + String(window.__cronTokHash).slice(0, 8)) : '还没配（定时自查跑不起来）', '']);
+      rows.push(['Workers AI 额度', ai && ai.cap !== 0, ai ? ((ai.cap === 0 ? '不限制' : (ai.cap + ' 次/天')) + ' · 今天已用 ' + (ai.used || 0) + ' 次 · ' + (srcText[ai.capSource] || ai.capSource || '')) : '读取失败', '']);
+      rows.push(['站点数据', !!age, age ? ('上次生成 ' + (age.minutes < 60 ? (age.minutes + ' 分钟前') : (Math.round(age.minutes / 60) + ' 小时前'))) : '读不到 data/repos-meta.js', (location.origin + '/sitemap.xml')]);
+      rows.push(['友链检查', lk ? lk.bad === 0 : null, lk ? ('上次检查 ' + (lk.count + ' 条 · ' + (lk.bad ? (lk.bad + ' 条打不开') : '都能打开'))) : '还没检查过', '']);
+      var html = rows.map(function (r) {
+        var dot = r[1] === true ? 'ok' : (r[1] === false ? 'warn' : 'dot-wait');
+        return '<div class="status-item kc-item"><span class="dot ' + dot + '"></span><b>' + esc(r[0]) + '</b><small>' + esc(r[2]) + '</small>' +
+          (r[3] ? '<button type="button" class="ghost small" data-copy="' + esc(r[3]) + '">复制</button>' : '') + '</div>';
+      }).join('');
+      box.innerHTML = html;
+    }
+    function loadKeysCheck() {
+      var box = $('keysCheckBox');
+      if (box) box.innerHTML = '<p class="empty">读取中…</p>';
+      api('/api/health').then(function (h) { keysCheckPaint(h); }).catch(function (e) {
+        if (box) box.innerHTML = '<p class="empty">读不到：' + esc((e && e.message) || '网络问题') + '（点「重新检查」再试一次）</p>';
+      });
+    }
+    window.__keysCheckPaint = keysCheckPaint;
+    if ($('keysReload')) $('keysReload').addEventListener('click', loadKeysCheck);
     function paintTranslate(st) {
       st = st || {};
       var rows = [

@@ -699,6 +699,7 @@ push('导航页后台边填边校验（整行错误提示 + 汇总 + 保存禁�
 push('写文章时有字数/段数/阅读时长与可点击大纲', admHtml.includes('id="artStats"') && admHtml.includes('function bindArtStats') && admHtml.includes('id="artOutlineWrap"'), '');
 push('问答面板边填边校验（整行标红 + 汇总 + 保存禁用）', admHtml.includes('id="qaErrSum"') && admHtml.includes('function qaValidate') && admHtml.includes('.qa-errt') && admHtml.includes('先修掉标红的问答再保存'), '');
 push('批量操作会自报范围（选中的有几篇不在当前筛选里）', admHtml.includes('function artScopeLine') && admHtml.includes('data-artseldrop') && admHtml.includes('篇不在当前筛选里'), '');
+push('「设置与密钥」有一屏密钥自检（七行 + 可复制）', admHtml.includes('id="keysCheckBox"') && admHtml.includes('function keysCheckPaint') && admHtml.includes('id="keysReload"'), '');
 let bad = 0;
 for (const r of rows) {
   if (!r.ok) bad++;

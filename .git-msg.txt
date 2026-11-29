@@ -1,5 +1,5 @@
-feat: 问答面板边填边校验 —— 整行标红 + 行内说明 + 汇总 + 保存禁用（与导航/友链同口径）
+feat: 批量操作自报范围 —— 「已选 3 篇 · 其中 2 篇不在当前筛选里」+ 只保留可见的；有隐藏选中时转草稿先确认
 
-- worker.js: qaValidate()一次只报第一条（问题为空/太短、答案为空/太短）+ qaErrPaint() 汇总与禁用；#qaList 上 input 委托；renderQa 末尾 rAF 复跑
-- scripts/check-qa-validate.mjs: 9 项门禁（本地）+ 2 项线上
-- docs §308
+- worker.js: artHiddenCount()/artScopeLine() 共用口径；artSelNote 显示筛选外篇数并给 data-artseldrop 出口；删除/改分类/发布确认句带上范围，转草稿仅在隐藏 >0 时确认
+- scripts/check-bulk-scope.mjs: 9 项门禁（本地）+ 2 项线上
+- docs §309
