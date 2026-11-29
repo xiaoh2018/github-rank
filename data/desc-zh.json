@@ -6077,5 +6077,15 @@
  "Input-agnostic reference-to-game skill: preserve style and colors while building playable games. Includes tools, fal asset workflows and four Three.js examples.": "输入无关的参考到游戏技能：在构建可玩游戏的同时保留风格和色彩。包括工具、fal 资产工作流和四个 Three.js 示例。",
  "二次元角色换装库 · 中文版（发型 / 服装 / 姿势 / 组装）": "二次元角色换装库 · 中文版（发型/服装/姿势/组装）",
  "A team of Hermes agents you chat with, each with its own screen on one Orgo computer. Composio apps, xAI voice and X research.": "您与之聊天的Hermes代理团队，每位代理在一台Orgo电脑上都有自己的屏幕。Composio 应用、xAI 语音和 X 研究。",
- "Official PyTorch inference for Breeze TTS 2": "Breeze TTS 2 的官方 PyTorch 推理"
+ "Official PyTorch inference for Breeze TTS 2": "Breeze TTS 2 的官方 PyTorch 推理",
+ "Project Leonida GTA VI Port: Static Recompilation Brings Vice City to PC": "Project Leonida GTA VI移植：静态重编译将《罪恶都市》带到PC上",
+ "Native Windows x64 + DirectX 12 static recompilation and remaster patch for Silent Hill 3 (2003 PC).": "《寂静岭3》（2003年PC版）原生Windows x64 + DirectX 12静态重编译和重制补丁。",
+ "不压缩包 Evihcra：生成更大的标准压缩包，不填充无效数据。C++ / Win32 + GDI+ / CLI。": "不压缩包 Evihcra：生成更大的标准压缩包，不填充无效数据。C++ / Win32 + GDI+ / CLI。",
+ "Metal Gear Solid: The Twin Snakes (GameCube) as a native PC port, by static recompilation. Bring your own discs.": "《合金装备：孪蛇》（GameCube）通过静态重编译成为原生PC移植版。请自带光盘。",
+ "DaeStudio: dae eBPF 管理面板，支持 iStoreOS、OpenWrt 和 Linux。": "DaeStudio：dae eBPF 管理面板，支持 iStoreOS、OpenWrt 和 Linux。",
+ "Browser editor for homelab network diagrams that knows switch ports, VLANs, servers and VMs. Describe your lab or let an AI do it, then fine-tune by drag and drop. C#/Blazor.": "用于家庭实验室网络图的浏览器编辑器，可识别交换机端口、VLAN、服务器和虚拟机。描述您的实验室，或让 AI 来完成，然后通过拖放进行微调。C#/Blazor。",
+ "A tiny native macOS menu bar app for battery time. Apple Silicon, Chinese / English, no dependencies.": "一款小巧的 macOS 原生菜单栏应用，用于显示电池续航时间。Apple Silicon，中文/英文，无依赖项。",
+ "ncnn implementation of MiniMax-H3 for video and stereo audio generation from text, keyframes or multimodal references": "MiniMax-H3 的 ncnn 实现，用于根据文本、关键帧或多模态参考生成视频和立体声音频",
+ "面向 Android 的模块化媒体客户端，支持按需安装和独立更新运行时与播放插件。": "面向 Android 的模块化媒体客户端，支持按需安装和独立更新运行时与播放插件。",
+ "BKN Foundry is the Ontology back-end foundation of OpenBKN. It transforms ontology-driven business semantics into runtime services: data, logic, actions, security governance, and observability.": "BKN Foundry 是 OpenBKN 的本体后端基础。它将本体驱动的业务语义转换为运行时服务：数据、逻辑、操作、安全治理和可观察性。"
 }
