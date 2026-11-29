@@ -1653,14 +1653,17 @@ async function handleLinksProbe(request, env) {
       items.push({ url: u, ok: false, status: 0, ms: Date.now() - t0, note: String((e && e.message) || '打不开').slice(0, 60) });
     }
   }
-  return json({ ok: true, items: items });
+  const bad = items.filter((it) => !it.ok).length;
+  const stamp = { at: Date.now(), count: items.length, bad: bad };
+  await writeLinksChecked(stamp);
+  return json({ ok: true, items: items, checkedAt: stamp });
 }
 
 async function handleLinks(request, env) {
   if (request.method === 'GET') {
     const r = await readLinks(env);
     if (!r.ok) return json({ ok: false, error: r.error }, 502);
-    return json({ ok: true, links: r.links });
+    return json({ ok: true, links: r.links, checkedAt: await readLinksChecked() });
   }
 
   if (!env.ADMIN_PASSWORD) {
@@ -1871,7 +1874,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v327';
+const ASSET_V = 'v328';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -3227,6 +3230,27 @@ async function handleSubmit(request, env, origin) {
 
 // 收录自查的历史：存边缘缓存（不写仓库，否则每查一次都产生一次提交）
 const INDEX_LOG_KEY = EDGE_KEY_BASE + '/__index_log';
+const LINKS_CHECKED_KEY = EDGE_KEY_BASE + '/__links_checked';
+
+async function readLinksChecked() {
+  try {
+    const r = await EDGE_CACHE.match(LINKS_CHECKED_KEY);
+    if (!r) return null;
+    const j = await r.json();
+    if (!j || typeof j.at !== "number") return null;
+    return { at: j.at, count: Number(j.count) || 0, bad: Number(j.bad) || 0 };
+  } catch (e) {
+    return null;
+  }
+}
+
+async function writeLinksChecked(j) {
+  try {
+    await EDGE_CACHE.put(LINKS_CHECKED_KEY, new Response(JSON.stringify(j), { headers: { "cache-control": "max-age=2592000" } }));
+  } catch (e) {
+    /* 存不下就算了：只是少一行「上次检查」 */
+  }
+}
 const INDEX_LOG_MAX = 50;
 async function readIndexLog() {
   try {
@@ -4448,6 +4472,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .draft-bar{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:2px 0 0;padding:9px 12px;border:1px solid #fde68a;border-radius:10px;background:#fffbeb;font-size:12.5px;color:#92400e;line-height:1.6}
 .lk-probe{display:none;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:600}
 .lk-probe.ok{display:inline-block;background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+.probe-at{color:var(--muted);font-size:12px;margin-left:8px}
 .lk-probe.bad{display:inline-block;background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
 .draft-bar[hidden]{display:none}
 .draft-bar>span{flex:1 1 100%;min-width:0}
@@ -5228,7 +5253,7 @@ tr:hover td{background:#fcfbf8}
     <section class="pane" id="pane-links" hidden>
       <div class="bar">
         <div><h1>友链</h1><div class="sub">显示在排行榜页面上的友情链接</div></div>
-        <button type="button" class="ghost" id="linkProbe" title="逐个请求一次，检查网址现在还能不能打开">检查链接</button> <button type="button" id="addLinkBtn">添加友链</button>
+        <button type="button" class="ghost" id="linkProbe" title="逐个请求一次，检查网址现在还能不能打开">检查链接</button> <button type="button" id="addLinkBtn">添加友链</button> <span class="probe-at" id="linkProbeAt" aria-live="polite"></span>
       </div>
       <div class="intro">友链会显示在排行榜页面的友情链接区域。名称建议 40 字以内，网址必须以 http:// 或 https:// 开头，最多 50 条。删除后刷新首页立刻生效（浏览器若还留着旧页面，Ctrl+F5 一次即可）。</div>
       <div class="card">
@@ -6165,6 +6190,12 @@ tr:hover td{background:#fcfbf8}
   // ---- 友链 ----
   function renderLinks() {
     $('linkCount').textContent = state.links.length;
+    var pb0 = $('linkProbe');
+    if (pb0) {
+      pb0.disabled = !state.links.length;
+      pb0.title = state.links.length ? "逐个请求一次，检查网址现在还能不能打开" : "还没有友链，先添加一条再检查";
+    }
+    linkProbeAtPaint();
     var b = $('linkBody');
     if (!state.links.length) {
       b.innerHTML = '<tr><td colspan="4"><div class="empty-card" role="status"><b>还没有友链</b><p>友链会显示在首页底部，建议 4–12 个、每个带一句描述。</p><button type="button" class="btn" data-empty-act="link-add">添加友链</button></div></td></tr>';
@@ -6180,6 +6211,23 @@ tr:hover td{background:#fcfbf8}
         '<button type="button" class="danger small" data-del="' + i + '">删除</button></td></tr>';
     }).join('');
   }
+  function agoText(ms) {
+    var d = Math.max(0, Date.now() - ms);
+    var m = Math.round(d / 60000);
+    if (m < 1) return "刚刚";
+    if (m < 60) return m + " 分钟前";
+    var h = Math.round(m / 60);
+    if (h < 24) return h + " 小时前";
+    return Math.round(h / 24) + " 天前";
+  }
+  function linkProbeAtPaint() {
+    var el = $("linkProbeAt");
+    if (!el) return;
+    var st = state.linksCheckedAt;
+    if (!st || !st.at) { el.textContent = "还没检查过"; el.title = "点「检查链接」逐个请求一次，结果会记在这里"; return; }
+    el.textContent = "上次检查：" + agoText(st.at) + " · " + (st.bad ? st.count + " 条里 " + st.bad + " 条打不开" : st.count + " 条都能打开");
+    el.title = new Date(st.at).toLocaleString() + " 检查的 " + st.count + " 条";
+  }
   function loadLinks() {
     api('/api/links').then(function (r) {
       if (!r.ok) {
@@ -6187,6 +6235,7 @@ tr:hover td{background:#fcfbf8}
         return;
       }
       state.links = r.links || [];
+      state.linksCheckedAt = r.checkedAt || null;
       renderLinks();
     });
   }
@@ -6229,6 +6278,8 @@ tr:hover td{background:#fcfbf8}
           el.title = (it.note || '打不开') + '（' + it.ms + 'ms）';
         }
       });
+      state.linksCheckedAt = r.checkedAt || { at: Date.now(), count: list.length, bad: bad };
+      linkProbeAtPaint();
       var line = '检查了 ' + list.length + ' 条：' + (list.length - bad) + ' 条能打开' + (bad ? '，' + bad + ' 条有问题（红色）' : '');
       paintDelMsg('#pane-links .bar', line, false);
     });

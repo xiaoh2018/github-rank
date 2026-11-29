@@ -1,1 +1,5 @@
-test: check-live 的行内发布断言改用 admHtml（原来查的是首页 HTML）
+feat: 友链「检查链接」—— 每条网址现在还能不能打开
+
+- worker.js: 新增 POST /api/links-probe（口令校验、最多 20 条、6 秒超时、只认 http(s)）；友链面板加「检查链接」按钮 + 每行 .lk-probe 状态位（绿 200/红 404）+ 汇总一行
+- scripts/check-links-probe.mjs: 13 项门禁（接口 6 + 界面 5 + 清理 1 + 溢出 1）
+- docs §301
