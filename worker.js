@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v340';
+const ASSET_V = 'v341';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -2444,7 +2444,8 @@ async function handleIndexLog(request, env) {
   const list = await readIndexLog();
   const entries = indexLogWithDelta(list);
   const summary = indexLogSummary(list);
-  return json({ ok: true, cap: INDEX_LOG_MAX, total: entries.length, entries: entries, summary: summary, daily: indexLogDaily(list, 7) });
+  return json({ ok: true, cap: INDEX_LOG_MAX, total: entries.length, entries: entries, summary: summary, daily: indexLogDaily(list, 7),
+    cron: { last: await readCronLast(), next: nextCronAt() } });
 }
 // 单条地址推一次 IndexNow：收录记录里「200 但还没被收录」时直接推，不用去改整批
 async function handleIndexPush(request, env, origin) {
@@ -2501,6 +2502,28 @@ async function handleIndexPush(request, env, origin) {
     return json({ ok: false, url: want, status: 0, note: '连不上 api.indexnow.org：' + ((e && e.message) || 'network') }, 502);
   }
 }
+const CRON_LAST_KEY = EDGE_KEY_BASE + '/__cron_last';
+async function readCronLast() {
+  try {
+    const r = await EDGE_CACHE.match(CRON_LAST_KEY);
+    if (!r) return null;
+    const j = await r.json();
+    return j && typeof j.at === "number" ? j : null;
+  } catch (e) {
+    return null;
+  }
+}
+async function writeCronLast(j) {
+  try {
+    await EDGE_CACHE.put(CRON_LAST_KEY, new Response(JSON.stringify(j), { headers: { "content-type": "application/json", "cache-control": "max-age=2592000" } }));
+  } catch (e) {}
+}
+// 每天 01:00 UTC（北京 09:00）跑一次：算下一次的毫秒时间戳
+function nextCronAt(now) {
+  const d = new Date(now == null ? Date.now() : now);
+  const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 1, 0, 0, 0);
+  return t > Date.now() ? t : t + 86400000;
+}
 // 定时自查：Action 每天带 token 调一次，人不用点也有记录
 async function handleIndexCron(request, env, url) {
   const origin = url.origin;
@@ -2549,8 +2572,11 @@ async function handleIndexCron(request, env, url) {
       items.push({ path: u, error: (j && j.error) || 'query failed' });
     }
   }
+  const cronBad = items.filter(function (it) { return it.error || it.status !== 200 || it.noindex === true || it.inSitemap === false; }).length;
+  const cronStamp = { at: Date.now(), checked: items.length, bad: cronBad };
+  await writeCronLast(cronStamp);
   const list = await readIndexLog();
-  return json({ ok: true, checked: items.length, items: items, summary: indexLogSummary(list) });
+  return json({ ok: true, checked: items.length, items: items, summary: indexLogSummary(list), last: cronStamp, next: nextCronAt() });
 }
 async function handleIndexCheck(request, env, origin) {
   if (!env.ADMIN_PASSWORD) return json({ ok: false, error: '没有设置 ADMIN_PASSWORD，后台已关闭' }, 403);
@@ -5565,6 +5591,7 @@ tr:hover td{background:#fcfbf8}
           </div>
           <p class="note" id="cronState">还没有配置定时令牌：在下面这段配置里填一个，或给 Worker 加 <code>CRON_TOKEN</code> 环境变量。</p>
           <pre class="cron-snip" id="cronSnippet"></pre>
+          <p class="note" id="cronNext" aria-live="polite">定时状态还没读到。</p>
           <div class="ick-row"><button class="btn ghost" type="button" id="cronCopy">复制这段配置</button><button class="btn" type="button" id="cronRun">现在跑一次</button></div>
           <p class="note" id="cronMsg"></p>
         </details>
@@ -8776,8 +8803,12 @@ function ickLogPaint(r) {
     }
   }
   function loadIckLog() {
-    api('/api/index-log', { method: 'POST', body: { password: pw } }).then(ickLogPaint).catch(function () {
+    api('/api/index-log', { method: 'POST', body: { password: pw } }).then(function (r) {
+      ickLogPaint(r);
+      cronNextPaint(r && r.cron);
+    }).catch(function () {
       ickLogPaint({ ok: false, error: '网络问题' });
+      cronNextPaint(null);
     });
   }
   window.__loadIckLog = loadIckLog;
@@ -8948,6 +8979,22 @@ function ickLogPaint(r) {
   })();
   setTimeout(bindCron, 320);
   setTimeout(bindCronTok, 360);
+  function cronNextPaint(cn) {
+    var el = $('cronNext');
+    if (!el) return;
+    if (!cn) {
+      el.textContent = '定时状态还没读到（等记录加载完，或点「最近查询记录」刷新一下）。';
+      return;
+    }
+    var nx = cn.next ? new Date(cn.next) : null;
+    var hh = nx ? ((nx.getUTCHours() + 8) % 24) : 0;
+    var nxs = nx ? ((nx.getUTCMonth() + 1) + '/' + nx.getUTCDate() + ' ' + (hh < 10 ? '0' : '') + hh + ':00') : '—';
+    var last = cn.last
+      ? ('上次运行：' + agoText(cn.last.at) + ' · 查了 ' + cn.last.checked + ' 条' + (cn.last.bad ? '，' + cn.last.bad + ' 条有问题' : '，都能打开'))
+      : '还没有跑过（配好 secret 后，明天 09:00 会出现第一条记录）';
+    el.textContent = '下次自动运行：' + nxs + '（北京时间） · ' + last;
+  }
+  window.__cronNextPaint = cronNextPaint;
   function cronSnippetText() {
     var lines = [
       '# 仓库里已经有 .github/workflows/index-check.yml（每天北京 09:00 跑一次），你只需要配一个 secret：',
@@ -9018,6 +9065,7 @@ function ickLogPaint(r) {
   function bindCron() {
     var snip = $('cronSnippet');
     if (snip && !snip.textContent) snip.textContent = cronSnippetText();
+    loadIckLog();
     var copy = $('cronCopy');
     if (copy) {
       copy.addEventListener('click', function () {

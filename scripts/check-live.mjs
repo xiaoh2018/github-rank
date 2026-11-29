@@ -703,6 +703,7 @@ push('「设置与密钥」有一屏密钥自检（七行 + 可复制）', admHt
 push('「不感兴趣」有 5 秒撤销（撤销刚才那一条，而不是恢复全部）', bundleJs.includes('5 秒内可以撤销') && bundleJs.includes('function blockUndoNow') && bundleJs.includes('blockUndo'), '');
 push('收藏空态给三条出路（榜单 / 导入备份 / 看文章）', home.includes('.empty-acts{display:flex') && bundleJs.includes('导入备份') && bundleJs.includes('看文章') && !bundleJs.includes('去设置里导出'), '');
 push('摘要框下方常驻「会出现在列表 + AI 引用」提示（含字数）', admHtml.includes('function sumAudit') && admHtml.includes('id="artSumAuto"') && admHtml.includes('列表里会显示这句'), '');
+push('定时自查写着「下次自动运行 + 上次运行结果」', admHtml.includes('id="cronNext"') && admHtml.includes('function cronNextPaint') && admHtml.includes('下次自动运行'), '');
 push('收录批量查有「只看有问题的」与「把有问题的填进批量框」', admHtml.includes('function ickIsBad') && admHtml.includes('ickOnlyBad') && admHtml.includes('ickFillBad'), '');
 let bad = 0;
 for (const r of rows) {

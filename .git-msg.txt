@@ -1,7 +1,6 @@
-feat: 收藏空态从「劝你导出」改成三条出路（v339）
+feat: 摘要框下方常驻「会出现在列表 + AI 引用」提示（含字数）+ 导入 .md 自动补摘要（v340）
 
-- js/bundle.js: renderFavs() 空态文案补全（☆ 怎么收藏 / 换设备会丢 / 有备份就导入）；三个按钮「去项目榜逛逛 / 导入备份 / 看文章」，导入直接唤起 #btnFavImport 的文件选择；状态行同步
-- index.html: .empty-acts{display:flex;flex-wrap:wrap;gap:8px}（390 下三键 110/82/68、高 40）
-- scripts/check-favs-empty.mjs: 14 项门禁（含 stub HTMLInputElement.click 验真的唤起文件选择）
-- scripts/check-favs-view.mjs: 过期断言「去项目榜」→ /去项目榜/（按钮已改「去项目榜逛逛」）
-- docs §313
+- worker.js: sumAudit() 三态文案（有内容给字数 / 空给「留空会用正文开头」/ 导入后说明是自动填的），挂在打开对话框、摘要 input、导入完成三处
+- worker.js: autoSumOf() 从正文首段兜底（跳过标题/引用/表格/围栏，剥标记，取 120 字）；标题为空时用文件名兜底
+- scripts/check-md-summary.mjs: 13 项门禁（含「只有小标题时不硬编摘要」与 390 不撑破）
+- docs §314
