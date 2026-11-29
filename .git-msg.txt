@@ -1,5 +1,6 @@
-feat: 概览「站点体检」加一行友链检查（共 N 条 · 上次检查 X 前 · M 条打不开）
+feat: 导航页后台边填边校验（23 个站点逐个标红 + 整行说明 + 保存禁用），顺手修描述列被挤成「全…」
 
-- worker.js: /api/health 带 linksChecked（边缘缓存里的 {at,count,bad}）；loadHealth() 三态渲染（还没有友链 / 还没检查过 / 都能打开 / 有死链亮红点）
-- scripts/check-health-links.mjs: 9 项门禁
-- docs §305
+- worker.js: navValidate()/navHasBadChar()/navErrPaint()，命中行下方插一行 colspan=5 说明，修好自动移除；汇总条挪到工具栏；表头列宽 170/205/190/105/278（描述 66→190px）
+- scripts/check-nav-validate.mjs: 9 项门禁（本地）+ 2 项线上
+- scripts/check-worker.mjs: 列宽断言改 278/190
+- docs §306
