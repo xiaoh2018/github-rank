@@ -6026,5 +6026,15 @@
  "Launcher open-source que mantém o Victory NVIDIA atualizado (com backup das releases). Não inclui arquivos do jogo.": "开源启动器，用于保持 Victory NVIDIA 更新（并备份版本）。不包含游戏文件。",
  "张滚滚的电商 AI Skill 导航：按平台与需求发现开源技能，包含中文目录、可安装导航 Skill 和可视化网页。": "张滚滚的电商 AI Skill 导航：按平台和需求发现开源技能，包含中文目录、可安装导航 Skill 和可视化网页。",
  "a quiet theme for x.com in chrome: one column, one gutter, and words instead of icons": "适用于 Chrome 浏览器的 x.com 简洁主题：单列、单边距，并使用文字代替图标",
- "One timeline of every PR on its way to production, and the agent on it": "每个 PR 在进入生产环境过程中的一条时间线，以及负责该 PR 的客服代表"
+ "One timeline of every PR on its way to production, and the agent on it": "每个 PR 在进入生产环境过程中的一条时间线，以及负责该 PR 的客服代表",
+ "DupeDealer: auto-list duplicate Steam cards and items on the Community Market": "DupeDealer：在社区市场自动上架重复的Steam卡片和物品",
+ "GTA VI XML patches for PS5 and PS5 Pro (PPSA38500). Includes 16 entries for 01.002.002 and 18 for 01.002.001, with first-person mode, visual mods and FPS presets.": "适用于PS5和PS5 Pro（PPSA38500）的《GTA VI》XML补丁。包含 16 个适用于 01.002.002 的条目和 18 个适用于 01.002.001 的条目，包括第一人称模式、视觉模组和帧率预设。",
+ "Unofficial Enhanced Edition of the Jenny Mod (Fapcraft) for Minecraft Java and Bedrock. Upgraded NPC AI, new interactions, and full compatibility with modern versions.": "适用于 Minecraft Java 版和基岩版的 Jenny 模组（Fapcraft）非官方增强版。升级了NPC AI，增加了新的互动，并与最新版本完全兼容。",
+ "PiuLink 远程桌面与游戏串流。自有独立组件按非商业许可公开，Moonlight 和 Sunshine 衍生组件采用 GPLv3。": "PiuLink 远程桌面与游戏串流。自有独立组件按非商业许可公开，Moonlight 和 Sunshine 衍生组件采用 GPLv3。",
+ "Unified AMD + NVIDIA Runtime Hub, Mods Warehouse, Repo Combinator, MegaFork Studio, Dev Window & P2P Chat — Compatible with Miami Simulator | CHECK SITE FOR DEMO PREVIEW": "统一的AMD + NVIDIA运行时中心、模组仓库、仓库组合器、MegaFork Studio、开发窗口和P2P聊天——兼容Miami Simulator | 请访问网站查看演示预览",
+ "DON! A 106-second One Piece fan film drawn, scored and sung entirely in code": "DON！一部106秒的《海贼王》粉丝电影，完全以代码绘制、配乐和演唱",
+ "Free low-poly 3D models for three.js and the web: 3,666 GLB models and 38 themed kits, CC BY 4.0. The public index of polyfork.dev.": "适用于 three.js 和 Web 的免费低多边形 3D 模型：3,666 个 GLB 模型和 38 个主题套件，CC BY 4.0。polyfork.dev 的公共索引。",
+ "Claude Code skills that turn your PC into an animation studio: 3D cartoon story Shorts (three.js + Remotion), word-synced green-screen captions, Minecraft short scripts and multi-agent Minecraft story videos. No AI video generator.": "Claude Code 技能可将您的电脑变成动画工作室：3D 卡通故事短片（three.js + Remotion）、与字幕同步的绿幕字幕、Minecraft 短脚本和多智能体 Minecraft 故事视频。无需 AI 视频生成器。",
+ "A benchmark for AI agents operating with real money.": "使用真钱运作的AI代理的基准。",
+ "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.": "使用 Inkling、Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 和其他模型快速上手。"
 }
