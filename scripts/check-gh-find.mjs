@@ -16,8 +16,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const r = await fetch(BASE + '/api/gh-find?q=react' + BUST);
   const j = await r.json().catch(() => null);
   push('接口 /api/gh-find 返回 200', r.status === 200, r.status);
-  push('接口返回 ok + 3 条结果', j && j.ok === true && Array.isArray(j.items) && j.items.length === 3, JSON.stringify(j).slice(0, 140));
-  push('缓存 10 分钟（max-age=600）', String(r.headers.get('cache-control') || '').includes('max-age=600'), r.headers.get('cache-control'));
+  const n = j && Array.isArray(j.items) ? j.items.length : -1;
+  push(REMOTE ? '接口返回 ok + 1~20 条结果' : '接口返回 ok + 3 条结果（本地 mock）',
+    j && j.ok === true && (REMOTE ? n > 0 && n <= 20 : n === 3), 'items=' + n + ' ' + JSON.stringify(j).slice(0, 100));
+  const cc = String(r.headers.get('cache-control') || '');
+  const ccAge = Number((cc.match(/max-age=(\d+)/) || [])[1] || 0);
+  // 线上被 Zone 级 Browser Cache TTL 放大过（实测 14400），所以只要求「至少缓存 10 分钟」
+  push('缓存不下于 10 分钟（max-age≥600）', ccAge >= 600, cc);
   push('每条都裁剪成前台能画的字段', j && j.items.every((it) => it.name && it.url && typeof it.stars === 'number' && typeof it.lang === 'string'), '');
   const empty = await fetch(BASE + '/api/gh-find?q=' + BUST);
   push('空关键词被挡（400）', empty.status === 400, empty.status);
