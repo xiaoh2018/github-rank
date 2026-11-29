@@ -6018,5 +6018,9 @@
  "DeepSeek V4.1 Flash on 4x DGX Spark: 90/144 tok/s chat/code single-user, 376 tok/s at 16 distinct users, 1M context, images. Fork of blaesus/dsgx10.": "DeepSeek V4.1 Flash 在 4 台 DGX Spark 上：90/144 tok/s 聊天/代码单用户，16 个不同用户时为 376 tok/s，1M 上下文，图像。blaesus/dsgx10 的分支。",
  "Local-first video downloader and Al clipper for YouTube, Reels, and TikTok.": "本地优先的视频下载器和适用于 YouTube、Reels 和 TikTok 的 AI 剪辑工具。",
  "Open-source managed agents you host yourself: your own AI Agent for real work, every Work in its own sandbox on your infrastructure.": "您自行托管的开源托管代理：您自己的 AI 代理，用于开展实际工作，每项工作都在您基础设施上的专属沙盒中运行。",
- "Open-source AI video style cloning for 2D animation. Give it a reference video or YouTube link; Claude Code or Codex agents rebuild its pacing, shots and transitions as a new original animation.": "用于 2D 动画的开源 AI 视频风格克隆。为其提供一段参考视频或 YouTube 链接；Claude Code 或 Codex 代理将重建其节奏、镜头和转场，制作成一段全新的原创动画。"
+ "Open-source AI video style cloning for 2D animation. Give it a reference video or YouTube link; Claude Code or Codex agents rebuild its pacing, shots and transitions as a new original animation.": "用于 2D 动画的开源 AI 视频风格克隆。为其提供一段参考视频或 YouTube 链接；Claude Code 或 Codex 代理将重建其节奏、镜头和转场，制作成一段全新的原创动画。",
+ "Server-authoritative anti-cheat for Unity VR with Gorilla locomotion, /gtagac": "适用于 Unity VR 的服务器权威反作弊功能，支持 Gorilla 移动方式，/gtagac",
+ "Rewrites Windows programs, old 32-bit Mac apps and VST plug-ins into 64-bit Mac apps. Full source.": "将Windows程序、旧版32位Mac应用程序和VST插件重写为64位Mac应用程序。完整源代码。",
+ "Chrome Extension (MV3) to downgrade Google cross-device QR code verification back to 6-digit SMS verification.": "Chrome 扩展程序 (MV3)，用于将 Google 的跨设备二维码验证降级回 6 位短信验证。",
+ "Skills, prompts, and scripts used to build and reproduce Gemini model demos": "用于构建和重现 Gemini 模型演示的技能、提示和脚本"
 }
