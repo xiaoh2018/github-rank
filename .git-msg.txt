@@ -1,6 +1,7 @@
-feat: 前台「清空收藏」清完 60 秒内可撤销
+feat: 文章分享（手机系统分享 / 桌面复制链接），两处入口对齐
 
-- index.html: 数据卡加「撤销清空」按钮（默认隐藏）
-- js/bundle.js: clearFavs() 留内存快照 + favUndoDo() 恢复；确认框文案同步说明可撤销；60 秒后自动丢弃快照
-- scripts/check-fav-undo.mjs: 11 项门禁（含「取消不清空」「不能撤两次」）
-- docs §294
+- index.html: 文章弹窗工具条加「分享」，navigator.share 存在才显示，分享规范地址
+- articles.html: 静态阅读页工具栏加「分享」，与弹窗同口径；AbortError 静默、失败回退复制
+- scripts/check-article-share.mjs: 9 项（含「无系统分享能力时隐藏」）
+- fix(gate): check-reader-parity 改走真实路径（?post= 深链第 19 轮已移除），17/17 恢复
+- docs §295/§296

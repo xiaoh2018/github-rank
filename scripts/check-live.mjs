@@ -683,6 +683,7 @@ try {
   push('清空收藏可在 60 秒内撤销', home.includes('btnFavUndo') && js.includes('撤销清空（') && js.includes('60 秒内可撤销'), '');
   const artsPage = await (await fetch(base + '/articles?v=' + t)).text();
   push('文章分享：弹窗与静态页都有入口', home.includes('id="adlShare"') && artsPage.includes('id="rShare"'), '');
+  push('设置面板能看见并清理本地数据', home.includes('id="localSum"') && js.includes('function localPaint') && js.includes('data-ldel'), '');
 } catch (e) {}
 push('后台文章编辑器支持 Ctrl/⌘ + S 保存', admHtml.includes('kb-hint') && admHtml.includes("toLowerCase() !== 's'"), '');
 push('批量转草稿也能撤销（含深拷贝快照）', admHtml.includes('JSON.parse(JSON.stringify(prev || []))') && admHtml.includes('· 可撤销'), '');

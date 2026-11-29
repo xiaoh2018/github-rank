@@ -217,6 +217,14 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--gold);outl
 .empty-item .hint{margin:6px 0 12px}
 /* 收藏视图的键盘光标：j/k 移动时给一条明显的环，别让人猜焦点在哪 */
 .fav-item.is-cursor{outline:2px solid var(--accent,#2563eb);outline-offset:2px;border-radius:var(--radius)}
+.local-box{margin-top:10px}
+.local-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border)}
+.local-row:last-child{border-bottom:0}
+.local-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.local-size{flex:0 0 auto;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.local-row .btn{flex:0 0 auto;min-height:32px;padding:0 10px}
+.local-empty{margin:10px 0 0;color:var(--muted);font-size:13px}
+@media (max-width:480px){.local-row{gap:8px}.local-size{font-size:12px}}
 .fresh{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
 @keyframes shine{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}}
@@ -891,6 +899,19 @@ window.__imeBind = function (el, fn) {
       <button class="btn ghost" id="btnFavUndo" hidden>撤销清空</button>
     </div>
     <p class="msg" id="favStat" aria-live="polite">正在读本地收藏…</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>本地数据</b><span class="msg">只存在这台设备的浏览器里，清掉不影响榜单</span></div>
+    <p class="msg" id="localSum" aria-live="polite">正在统计…</p>
+    <details id="localWrap">
+      <summary>逐项查看（<span id="localCount">0</span> 项）</summary>
+      <div id="localBox" class="local-box"></div>
+      <div class="controls" style="margin-top:12px">
+        <button class="btn ghost" id="localClear" type="button">清除全部本地数据</button>
+      </div>
+    </details>
+    <p class="msg" id="localMsg" aria-live="polite"></p>
   </div>
   </section>
 

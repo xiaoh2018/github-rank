@@ -2203,6 +2203,79 @@ if ($('btnFavUndo')) $('btnFavUndo').onclick = favUndoDo;
 favStatPaint();
 $('btnFavImport').onclick = importFavs;
 
+// ---- 本地数据一览（设置面板）----
+const LD_NAMES = {
+  'ghrank:favs': '收藏的项目',
+  'ghrank:blocked': '屏蔽的项目',
+  'ghrank:token': 'GitHub Token',
+  'ghrank:dens': '列表密度',
+  'ghrank:lang': '描述语言',
+  'ghrank:theme': '站点主题',
+  'ghrank-theme': '站点主题（问答页）',
+  'ghrank-reader-font': '阅读字号',
+  'ghrank-nav-open': '导航展开的分组',
+  'ghrank-nav-closed': '导航收起的分组',
+  'ghrank:favs-exported': '导出提醒',
+  'ghrank:favs-exported-at': '导出提醒时间',
+};
+function ldLabel(k) {
+  if (LD_NAMES[k]) return LD_NAMES[k];
+  if (k.indexOf('ghrank:cache:') === 0) return '榜单缓存';
+  if (k.indexOf('ghrank:snap:') === 0) return '趋势快照';
+  return '其他本地数据';
+}
+function localDataRows() {
+  const out = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k.indexOf('ghrank') !== 0) continue;
+      const v = localStorage.getItem(k) || '';
+      out.push({ k: k, label: ldLabel(k), bytes: (k + v).length * 2 });
+    }
+  } catch (e) {}
+  out.sort(function (a, b) { return b.bytes - a.bytes; });
+  return out;
+}
+function ldFmt(bytes) { return bytes < 1024 ? bytes + ' B' : (Math.round(bytes / 102.4) / 10) + ' KB'; }
+function localPaint() {
+  const box = $('localBox'); if (!box) return;
+  const rows = localDataRows();
+  const total = rows.reduce(function (s, r) { return s + r.bytes; }, 0);
+  if ($('localCount')) $('localCount').textContent = String(rows.length);
+  if ($('localSum')) $('localSum').textContent = rows.length ? ('本地存了 ' + rows.length + ' 项，共 ' + ldFmt(total) + '。') : '本地没有存任何东西。';
+  if (!rows.length) { box.innerHTML = '<p class="local-empty">没有需要清理的数据。</p>'; return; }
+  box.innerHTML = rows.map(function (r) {
+    return '<div class="local-row"><span class="local-name" title="' + r.k + '">' + r.label + '</span>' +
+      '<span class="local-size">' + ldFmt(r.bytes) + '</span>' +
+      '<button class="btn ghost" type="button" data-ldel="' + r.k + '">清除</button></div>';
+  }).join('');
+}
+function localDel(k) {
+  try { localStorage.removeItem(k); } catch (e) {}
+  localPaint();
+  const msg = $('localMsg');
+  if (msg) msg.textContent = '已清除「' + ldLabel(k) + '」，刷新页面后完全生效。';
+}
+function localClearAll() {
+  const rows = localDataRows();
+  if (!rows.length) return;
+  if (!window.confirm('要清除全部 ' + rows.length + ' 项本地数据吗？收藏、屏蔽、主题、字号都会恢复默认，且不能撤销。')) return;
+  try { rows.forEach(function (r) { localStorage.removeItem(r.k); }); } catch (e) {}
+  location.reload();
+}
+if ($('localBox')) {
+  $('localBox').addEventListener('click', function (e) {
+    const b = e.target.closest && e.target.closest('[data-ldel]');
+    if (!b) return;
+    localDel(b.getAttribute('data-ldel'));
+  });
+}
+if ($('localClear')) $('localClear').addEventListener('click', localClearAll);
+if ($('btnSettings')) $('btnSettings').addEventListener('click', function () { setTimeout(localPaint, 0); });
+localPaint();
+window.__localPaint = localPaint;
+
 hooks.onLangPick = lang => { state.lang = lang; $('lang').value = lang; state.page = 1; syncHash(); load(); };
 hooks.onLangClear = () => { state.lang = ''; $('lang').value = ''; state.page = 1; syncHash(); load(); };
 hooks.onFavChanged = render;
