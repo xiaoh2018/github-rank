@@ -695,6 +695,7 @@ try {
 push('后台文章编辑器支持 Ctrl/⌘ + S 保存', admHtml.includes('kb-hint') && admHtml.includes("toLowerCase() !== 's'"), '');
   push('文章编辑器预览里有列表卡片（标题/摘要截断/封面）', admHtml.includes('function prevCardHtml') && admHtml.includes('pc-sum') && admHtml.includes('-webkit-line-clamp:2'), '');
 push('批量转草稿也能撤销（含深拷贝快照）', admHtml.includes('JSON.parse(JSON.stringify(prev || []))') && admHtml.includes('· 可撤销'), '');
+push('导航页后台边填边校验（整行错误提示 + 汇总 + 保存禁用）', admHtml.includes('function navValidate') && admHtml.includes('nav-errt') && admHtml.includes('先修掉标红的站点再保存'), '');
 let bad = 0;
 for (const r of rows) {
   if (!r.ok) bad++;

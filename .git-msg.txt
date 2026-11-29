@@ -1,5 +1,5 @@
-feat: 文章编辑器预览补上「列表卡片」（标题 / 两行摘要 / 封面 / 分类 / 日期 / 阅读时长）
+feat: 概览「站点体检」加一行友链检查（共 N 条 · 上次检查 X 前 · M 条打不开）
 
-- worker.js: prevCardHtml() + paintPreview() 先卡片后正文；空字段给填写提示；标题/摘要/封面/分类/日期 改动即时重画；.prev-card 系列样式（pc-sum 两行截断）
-- scripts/check-prev-card.mjs: 11 项门禁
-- docs §304
+- worker.js: /api/health 带 linksChecked（边缘缓存里的 {at,count,bad}）；loadHealth() 三态渲染（还没有友链 / 还没检查过 / 都能打开 / 有死链亮红点）
+- scripts/check-health-links.mjs: 9 项门禁
+- docs §305

@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v331';
+const ASSET_V = 'v332';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4564,6 +4564,12 @@ td>.empty-card{margin:0}
     .ad-note{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin-top:8px}
     .ad-note b{color:var(--text)}
     /* ---- 导航页后台 ---- */
+    .nav-table tr.bad td{background:#fff7ed}
+    .nav-err{display:block;color:#b45309;font-size:11.5px;margin-top:3px}
+    .nav-err[hidden]{display:none}
+    .nav-errsum{color:#b45309;font-size:13px;margin-left:6px}
+    .nav-errt td{background:#fff7ed;color:#b45309;font-size:12.5px;padding:5px 12px;border-top:0}
+    .nav-errsum[hidden]{display:none}
     .nav-toolbar{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding:12px 14px}
     .nav-toolbar input{flex:1 1 260px;max-width:420px}
     .nav-stat,.nav-cnt{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
@@ -4574,6 +4580,12 @@ td>.empty-card{margin:0}
     .ic-prev{width:24px;height:24px;border-radius:6px;object-fit:contain;background:#f8fafc;border:1px solid var(--line);flex:none}
     .ic-none{display:inline-flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:12px}
     .nav-table input{width:100%;font-size:12.5px;padding:6px 8px}
+    .nav-table td{overflow:hidden;text-overflow:ellipsis}
+    @media (max-width:900px){
+      .nav-table{table-layout:auto}
+      .nav-table thead th{width:auto}
+      .nav-table td{overflow:visible}
+    }
     .row-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
     #navImpDlg{width:min(720px,calc(100% - 28px))}
     #navImpDlg textarea{min-height:220px;font-family:ui-monospace,Consolas,monospace}
@@ -5473,6 +5485,7 @@ tr:hover td{background:#fcfbf8}
       <div class="card nav-toolbar">
         <input type="search" id="navFilter" aria-label="筛选常用站点" placeholder="筛选站点：名称 / 网址 / 描述">
         <span class="nav-stat" id="navStat">—</span>
+        <span class="nav-errsum" id="navErrSum" hidden aria-live="polite"></span>
       </div>
       <div id="navAdmin"><p class="empty">读取中…</p></div>
       <div class="card">
@@ -7902,7 +7915,70 @@ function saveMsgFor(btn) {
     gs.forEach(function (g) { n += (g.items || []).length; });
     var el = $('navStat');
     if (el) el.textContent = gs.length + ' 个分类 · ' + n + ' 个站点';
+    requestAnimationFrame(function () { navValidate(); });
   }
+  function navErrPaint(n) {
+    var el = $('navErrSum');
+    if (el) { el.textContent = n ? n + ' 个站点有问题，先修掉再保存' : ''; el.hidden = !n; }
+    var btn = document.querySelector('#pane-nav [data-save="nav"]');
+    if (btn) { btn.disabled = n > 0; btn.title = n ? '先修掉标红的站点再保存' : ''; }
+  }
+  // 网址里的空格与引号：用 charCodeAt 判断，别在模板字面量里写正则转义
+  function navHasBadChar(v) {
+    for (var i = 0; i < v.length; i++) {
+      var c = v.charCodeAt(i);
+      if (c <= 32 || c === 34 || c === 39) return true;
+    }
+    return false;
+  }
+  function navValidate() {
+    var box = $('navAdmin');
+    if (!box) return 0;
+    var badN = 0;
+    Array.prototype.forEach.call(box.querySelectorAll('tr[data-g]'), function (tr) {
+      var nm = tr.querySelector('[data-f="name"]'), ur = tr.querySelector('[data-f="url"]'), dc = tr.querySelector('[data-f="desc"]');
+      if (!nm || !ur) return;
+      var name = String(nm.value || '').trim(), url = String(ur.value || '').trim(), desc = String(dc ? dc.value : '').trim();
+      var msg = '';
+      if (!name) msg = '名称不能为空';
+      else if (name.length > 40) msg = '名称最多 40 个字（现在 ' + name.length + ' 个）';
+      else if (/^[0-9]+$/.test(name) || /^(test|todo|asdf|demo|placeholder|abc|foo|bar|示例|测试|占位)$/i.test(name)) msg = '这个名字看起来是占位内容，请写站点真名';
+      else if (!/^https?:/.test(url)) msg = '网址必须以 http:// 或 https:// 开头';
+      else if (url.length > 300) msg = '网址最多 300 个字符（现在 ' + url.length + ' 个）';
+      else if (navHasBadChar(url)) msg = '网址里不能有空格或引号';
+      else if (desc.length > 80) msg = '描述最多 80 个字（现在 ' + desc.length + ' 个）';
+      var sp = tr.querySelector('.nav-err');
+      if (msg) {
+        badN++;
+        tr.classList.add('bad');
+        if (sp) { sp.hidden = true; }
+        var er = tr.nextElementSibling;
+        if (!er || !er.classList || !er.classList.contains('nav-errt')) {
+          var mk = document.createElement('tr');
+          mk.className = 'nav-errt';
+          mk.innerHTML = '<td colspan="5"></td>';
+          tr.parentNode.insertBefore(mk, tr.nextSibling);
+          er = mk;
+        }
+        er.firstChild.textContent = msg;
+      } else {
+        tr.classList.remove('bad');
+        if (sp) { sp.hidden = true; sp.textContent = ''; sp.title = ''; }
+        var nx = tr.nextElementSibling;
+        if (nx && nx.classList && nx.classList.contains('nav-errt')) nx.remove();
+      }
+    });
+    navErrPaint(badN);
+    return badN;
+  }
+  window.__navValidate = navValidate;
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || !t.getAttribute('data-f')) return;
+    if (!t.closest || !t.closest('#navAdmin')) return;
+    navValidate();
+  });
+
   function navRowHtml(gi, ii, it) {
     var icon = (it && it.icon) ? navEsc(it.icon) : '';
     var prev = icon
@@ -7910,7 +7986,7 @@ function saveMsgFor(btn) {
       : '<span class="ic-prev ic-none">—</span>';
     return '<tr data-g="' + gi + '" data-i="' + ii + '">' +
       '<td class="cell-name"><div class="nm">' + prev +
-      '<input type="text" data-f="name" value="' + navEsc(it.name || '') + '" placeholder="名称"></div></td>' +
+      '<input type="text" data-f="name" value="' + navEsc(it.name || '') + '" placeholder="名称"><span class="nav-err" hidden></span></div></td>' +
       '<td><input type="url" data-f="url" value="' + navEsc(it.url || '') + '" placeholder="https://…"></td>' +
       '<td><input type="text" data-f="desc" value="' + navEsc(it.desc || '') + '" placeholder="一句话描述"></td>' +
       '<td><input type="url" data-f="icon" value="' + icon + '" placeholder="图标 URL（可不填）"></td>' +
@@ -7964,7 +8040,7 @@ function saveMsgFor(btn) {
         '<button type="button" class="ghost small" data-gadd="' + gi + '">＋ 站点</button>' +
         '<button type="button" class="ghost small danger" data-gdel="' + gi + '">删分类</button></div></div>' +
         (shown.length
-          ? '<table class="nav-table"><thead><tr><th style="width:215px">名称</th><th style="width:255px">网址</th><th>描述</th><th style="width:200px">图标</th><th style="width:262px">操作</th></tr></thead><tbody>' + rows + '</tbody></table>'
+          ? '<table class="nav-table"><thead><tr><th style="width:170px">名称</th><th style="width:205px">网址</th><th style="width:190px">描述</th><th style="width:105px">图标</th><th style="width:278px">操作</th></tr></thead><tbody>' + rows + '</tbody></table>'
           : (q
             ? '<div class="empty-card" role="status"><b>这个分类里没有匹配的站点</b><p>换个关键词，或清空筛选看这个分类的全部 ' + items.length + ' 个站点。</p><button type="button" class="btn ghost" data-navfreset="1">清空筛选</button></div>'
             : '<div class="empty-card" role="status"><b>这个分类还没有站点</b><p>加站点时填「名称 | 网址 | 描述 | 图标」，图标可留空，前台会自动取站名首字母。</p><button type="button" class="btn" data-gadd="' + gi + '">＋ 站点</button></div>')) +
