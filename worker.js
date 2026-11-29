@@ -188,6 +188,9 @@ export default {
       if (url.pathname === '/api/links' && (request.method === 'GET' || request.method === 'POST')) {
         return handleLinks(request, env);
       }
+      if (url.pathname === '/api/links-probe' && request.method === 'POST') {
+        return handleLinksProbe(request, env);
+      }
       if (url.pathname === '/api/site' && (request.method === 'GET' || request.method === 'POST')) {
         return handleSite(request, env);
       }
@@ -1627,6 +1630,32 @@ async function writeLinks(env, links, sha, msg) {
   return { ok: true };
 }
 
+// 友链探活：逐个请求一次，告诉后台「这条网址现在还能不能打开」
+async function handleLinksProbe(request, env) {
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== 'object') return json({ ok: false, error: '请求体要是 JSON' }, 400);
+  if (!env.ADMIN_PASSWORD) return json({ ok: false, error: '还没有设置管理口令：在「设置与密钥」里填一个' }, 400);
+  if (String(body.password || '') !== env.ADMIN_PASSWORD) return json({ ok: false, error: '口令不对' }, 403);
+  const urls = Array.isArray(body.urls) ? body.urls.map((x) => String(x)).slice(0, 20) : [];
+  if (!urls.length) return json({ ok: false, error: '没有要检查的网址' }, 400);
+  const items = [];
+  for (const u of urls) {
+    if (!/^https?:\/\//i.test(u)) { items.push({ url: u, ok: false, status: 0, ms: 0, note: '不是 http(s) 网址' }); continue; }
+    const t0 = Date.now();
+    try {
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), 6000);
+      const r = await fetch(u, { redirect: 'follow', signal: ac.signal, cf: { cacheTtl: 0 } });
+      clearTimeout(timer);
+      const ok2 = r.status >= 200 && r.status < 400;
+      items.push({ url: u, ok: ok2, status: r.status, ms: Date.now() - t0, note: ok2 ? '' : 'HTTP ' + r.status });
+    } catch (e) {
+      items.push({ url: u, ok: false, status: 0, ms: Date.now() - t0, note: String((e && e.message) || '打不开').slice(0, 60) });
+    }
+  }
+  return json({ ok: true, items: items });
+}
+
 async function handleLinks(request, env) {
   if (request.method === 'GET') {
     const r = await readLinks(env);
@@ -1842,7 +1871,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v326';
+const ASSET_V = 'v327';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4417,6 +4446,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .dirt[hidden]{display:none}
 .draft-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-size:11px;font-weight:700}
 .draft-bar{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:2px 0 0;padding:9px 12px;border:1px solid #fde68a;border-radius:10px;background:#fffbeb;font-size:12.5px;color:#92400e;line-height:1.6}
+.lk-probe{display:none;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:600}
+.lk-probe.ok{display:inline-block;background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+.lk-probe.bad{display:inline-block;background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
 .draft-bar[hidden]{display:none}
 .draft-bar>span{flex:1 1 100%;min-width:0}
 .save-msg{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin-left:10px;font-size:12.5px;line-height:1.7;color:var(--muted)}
@@ -5196,7 +5228,7 @@ tr:hover td{background:#fcfbf8}
     <section class="pane" id="pane-links" hidden>
       <div class="bar">
         <div><h1>友链</h1><div class="sub">显示在排行榜页面上的友情链接</div></div>
-        <button type="button" id="addLinkBtn">添加友链</button>
+        <button type="button" class="ghost" id="linkProbe" title="逐个请求一次，检查网址现在还能不能打开">检查链接</button> <button type="button" id="addLinkBtn">添加友链</button>
       </div>
       <div class="intro">友链会显示在排行榜页面的友情链接区域。名称建议 40 字以内，网址必须以 http:// 或 https:// 开头，最多 50 条。删除后刷新首页立刻生效（浏览器若还留着旧页面，Ctrl+F5 一次即可）。</div>
       <div class="card">
@@ -6140,7 +6172,7 @@ tr:hover td{background:#fcfbf8}
     }
     b.innerHTML = state.links.map(function (l, i) {
       return '<tr><td>' + esc(l.name) + '</td>' +
-        '<td><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.url) + '</a></td>' +
+        '<td><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.url) + '</a><span class="lk-probe" data-lp="' + i + '"></span></td>' +
         '<td class="muted-cell">' + esc(l.desc || '—') + '</td>' +
         '<td class="row-actions"><button type="button" class="ghost small" data-up="' + i + '" title="上移"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
         '<button type="button" class="ghost small" data-down="' + i + '" title="下移"' + (i === state.links.length - 1 ? ' disabled' : '') + '>↓</button>' +
@@ -6171,6 +6203,37 @@ tr:hover td{background:#fcfbf8}
     $('addDlg').showModal();
   }
   $('addLinkBtn').addEventListener('click', function () { openLinkDlg(-1); });
+  function probeLinks() {
+    var btn = $('linkProbe');
+    var urls = state.links.map(function (l) { return l.url; });
+    if (!urls.length) { paintDelMsg('#pane-links .bar', '还没有友链可检查', false); return; }
+    btn.disabled = true;
+    btn.textContent = '检查中…';
+    api('/api/links-probe', { method: 'POST', body: { password: pw, urls: urls.slice(0, 20) } }).then(function (r) {
+      btn.disabled = false;
+      btn.textContent = '检查链接';
+      if (!r.ok) { paintDelMsg('#pane-links .bar', r.error || '检查失败', false); return; }
+      var bad = 0;
+      var list = r.items || [];
+      list.forEach(function (it, i) {
+        var el = document.querySelector('.lk-probe[data-lp="' + i + '"]');
+        if (!el) return;
+        if (it.ok) {
+          el.className = 'lk-probe ok';
+          el.textContent = it.status + ' · ' + it.ms + 'ms';
+          el.title = '能打开（HTTP ' + it.status + '，' + it.ms + ' 毫秒）';
+        } else {
+          bad++;
+          el.className = 'lk-probe bad';
+          el.textContent = it.status ? it.status + ' 打不开' : '打不开';
+          el.title = (it.note || '打不开') + '（' + it.ms + 'ms）';
+        }
+      });
+      var line = '检查了 ' + list.length + ' 条：' + (list.length - bad) + ' 条能打开' + (bad ? '，' + bad + ' 条有问题（红色）' : '');
+      paintDelMsg('#pane-links .bar', line, false);
+    });
+  }
+  $('linkProbe').addEventListener('click', probeLinks);
   $('addSubmit').addEventListener('click', function () {
     var name = $('addName').value.trim();
     var url = $('addUrl').value.trim();

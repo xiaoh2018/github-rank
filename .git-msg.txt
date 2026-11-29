@@ -1,5 +1,1 @@
-feat: 文章列表行内「发布 / 转草稿」按钮（复用 bulk 接口）
-
-- worker.js: 每行加 data-artdraft 按钮，文案随状态变（草稿→发布、已发布→转草稿）；委托里调 POST /api/articles {action:'bulk', op} 并就地重渲染 + 状态行说明
-- scripts/check-art-publish.mjs: 11 项门禁（按钮文案/徽章/接口 draft 位/前台数据文件 不出现→出现 /390 不溢出）
-- docs §300
+test: check-live 的行内发布断言改用 admHtml（原来查的是首页 HTML）
