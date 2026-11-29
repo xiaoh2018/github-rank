@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v339';
+const ASSET_V = 'v340';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -5862,6 +5862,7 @@ tr:hover td{background:#fcfbf8}
       <label class="toggle inline" title="草稿只存在后台：前台列表、站点地图、/api/rank 都不会出现"><input type="checkbox" id="artDraft"> 草稿（不在前台显示）</label>
       <label for="artSummary">摘要</label>
       <textarea id="artSummary" maxlength="300" style="min-height:74px" placeholder="一两句话说清这篇讲什么，会显示在列表里，也会被 AI 搜索引用。"></textarea>
+      <div class="hint" id="artSumAuto" style="margin-top:4px">留空时列表会用正文开头；建议写一句。</div>
       <div class="lockrow">
         <label class="toggle inline"><input type="checkbox" id="artLock"> 加密这篇（读者要输密码才能看）</label>
         <input type="password" id="artPw" maxlength="60" autocomplete="new-password" placeholder="访问密码，至少 4 位；编辑时留空 = 沿用原密码">
@@ -7206,6 +7207,7 @@ function saveMsgFor(btn) {
     if ($('artPinned')) $('artPinned').checked = !!(a && a.pinned);
     if ($('artDraft')) $('artDraft').checked = !!(a && a.draft);
     $('artBody').value = a ? a.body : '';
+    sumAudit('');
     $('artLock').checked = !!(a && a.locked);
     $('artPw').value = '';
     var slugParts = String((a && a.slug) || '').split('/');
@@ -7409,12 +7411,51 @@ function saveMsgFor(btn) {
         if (p.date) $('artDate').value = p.date;
         $('artSummary').value = p.summary;
         $('artBody').value = p.body;
+        var autoSum = false;
+        if (!$('artTitleIn').value.trim()) {
+          $('artTitleIn').value = String(f.name || '').split('.md').join('').split('.markdown').join('').split('.txt').join('').trim();
+        }
+        if (!$('artSummary').value.trim()) {
+          var ay = autoSumOf(p.body);
+          if (ay) { $('artSummary').value = ay; autoSum = true; }
+        }
+        sumAudit(autoSum ? '已按正文首段自动填好，可以直接改。' : '');
         $('artErr').textContent = '';
-        toast('已导入，请检查后保存', true);
+        toast(autoSum ? '已导入，摘要按正文首段自动填好了' : '已导入，请检查后保存', true);
         paintPreview();
       };
       rd.readAsText(f, 'utf-8');
     });
+    function sumAudit(prefix) {
+      var el = $("artSumAuto");
+      if (!el) return;
+      var v = ($("artSummary").value || "").trim();
+      el.textContent = prefix ? prefix : (v ? "列表里会显示这句（" + v.length + " 字），也会被 AI 搜索引用。" : "留空时列表会用正文开头；建议写一句（会出现在列表和 AI 搜索里）。");
+    }
+    function autoSumOf(body) {
+      var LF = String.fromCharCode(10);
+      var lines = String(body || "").split(LF);
+      var buf = "";
+      for (var i = 0; i < lines.length && buf.length < 160; i++) {
+        var t = (lines[i] || "").trim();
+        if (!t) { if (buf) break; continue; }
+        var c0 = t.charAt(0);
+        if (c0 === "#" || c0 === ">" || c0 === "|" || c0 === "!") continue;
+        if (t.slice(0, 3) === String.fromCharCode(96, 96, 96) || t.indexOf("---") === 0 || t.indexOf("===") === 0) continue;
+        var drop = "#*_>[]()!" + String.fromCharCode(96);
+        var plain = "";
+        for (var k = 0; k < t.length; k++) {
+          var ch = t.charAt(k);
+          if (drop.indexOf(ch) < 0) plain += ch;
+        }
+        plain = plain.split("  ").join(" ").trim();
+        if (plain) buf += (buf ? " " : "") + plain;
+      }
+      buf = buf.trim();
+      if (!buf) return "";
+      if (buf.length > 120) buf = buf.slice(0, 120) + "…";
+      return buf;
+    }
     function prevCardHtml() {
       var title = ($('artTitleIn').value || '').trim();
       var sum = ($('artSummary').value || '').trim();
@@ -7495,6 +7536,7 @@ function saveMsgFor(btn) {
       $('artPrev').innerHTML = card + (body.trim() ? KeeMd.render(body) : '<p class="empty">左边写正文，这里实时显示渲染效果</p>');
     }
     $('artBody').addEventListener('input', paintPreview);
+  $('artSummary').addEventListener('input', function () { sumAudit(''); });
     bindArtStats();
     ['artTitleIn', 'artSummary', 'artCover', 'artCategory', 'artDate'].forEach(function (id) {
       var el = $(id);

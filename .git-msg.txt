@@ -1,1 +1,7 @@
-test: check-live 表头断言改成实际数组片段（canon., sitemap, 提交）
+feat: 收藏空态从「劝你导出」改成三条出路（v339）
+
+- js/bundle.js: renderFavs() 空态文案补全（☆ 怎么收藏 / 换设备会丢 / 有备份就导入）；三个按钮「去项目榜逛逛 / 导入备份 / 看文章」，导入直接唤起 #btnFavImport 的文件选择；状态行同步
+- index.html: .empty-acts{display:flex;flex-wrap:wrap;gap:8px}（390 下三键 110/82/68、高 40）
+- scripts/check-favs-empty.mjs: 14 项门禁（含 stub HTMLInputElement.click 验真的唤起文件选择）
+- scripts/check-favs-view.mjs: 过期断言「去项目榜」→ /去项目榜/（按钮已改「去项目榜逛逛」）
+- docs §313
