@@ -1842,7 +1842,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v318';
+const ASSET_V = 'v319';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -7482,7 +7482,10 @@ function saveMsgFor(btn) {
       });
     }
     function artUndoSet(prev) {
-      state.artUndo = { articles: prev, at: Date.now() };
+      // 深拷贝：state.articles 里的对象可能被后续操作改过（比如 draft 标记），浅拷贝会把改后的状态当快照
+      var snap = [];
+      try { snap = JSON.parse(JSON.stringify(prev || [])); } catch (e) { snap = (prev || []).slice(); }
+      state.artUndo = { articles: snap, at: Date.now() };
       var b = $('artUndo');
       if (b) b.disabled = false;
     }
@@ -7553,8 +7556,9 @@ function saveMsgFor(btn) {
       $('artBulkDraft').addEventListener('click', function () {
         var ids = artPicked();
         if (!ids.length) { toast('先勾选文章', true); return; }
+        var prevSnapshot = state.articles.slice();
         api('/api/articles', { method: 'POST', body: { password: pw, action: 'bulk', op: 'draft', ids: ids } }).then(function (r) {
-          if (r.ok) { state.articles = r.articles; state.artSel.clear(); renderArticles(); toast('已把 ' + r.changed + ' 篇转为草稿（前台不再显示）', true); }
+          if (r.ok) { state.articles = r.articles; state.artSel.clear(); artUndoSet(prevSnapshot); renderArticles(); toast('已把 ' + r.changed + ' 篇转为草稿（前台不再显示）· 可撤销', true); }
           else toast('转草稿失败：' + (r.error || '未知原因'), true);
         });
       });
