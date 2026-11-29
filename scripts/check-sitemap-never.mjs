@@ -39,7 +39,7 @@ if (REMOTE) {
 
     const fill1 = await cdp.js(`(function(){document.getElementById('smNeverFill').click(); var b=document.getElementById('ickBatch'); return {v: (b.value||'').split(String.fromCharCode(10)).filter(Boolean), msg: (document.getElementById('smNeverMsg')||{}).textContent||''};})()`);
     ok('点按钮把地址填进批量框', fill1 && fill1.v.length > 0 && fill1.v.every((x) => x.indexOf('http') === 0), JSON.stringify(fill1.v.slice(0, 2)));
-    ok('填完就地给提示', fill1 && /填进批量框/.test(fill1.msg), fill1 && fill1.msg);
+    ok('填完就地给提示（含「立即查一遍」）', fill1 && /已填入 \d+ 条/.test(fill1.msg) && /立即查一遍/.test(fill1.msg), fill1 && fill1.msg);
 
     await api('/api/index-check', { password: PW, url: '/articles' });
     await new Promise((r) => setTimeout(r, 300));

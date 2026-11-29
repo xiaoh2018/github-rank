@@ -37,7 +37,7 @@ if (REMOTE) {
 
     const f1 = await cdp.js(`(function(){document.getElementById('logBadFill').click(); var b=document.getElementById('ickBatch'); return {v:(b.value||'').split(String.fromCharCode(10)).filter(Boolean), msg:(document.getElementById('logBadMsg')||{}).textContent||''};})()`);
     ok('点「填进批量框」写绝对地址', f1 && f1.v.length === 1 && f1.v[0].indexOf('http') === 0 && f1.v[0].includes('/nope-logbad-404'), JSON.stringify(f1 && f1.v));
-    ok('填完就地提示', f1 && /填进批量框/.test(f1.msg), f1 && f1.msg);
+    ok('填完就地提示 + 给「立即查一遍」', f1 && /已填入 \d+ 条/.test(f1.msg) && /立即查一遍/.test(f1.msg), f1 && f1.msg);
 
     const c1 = await cdp.js(`(function(){var m=document.getElementById('logBadMsg'); m.textContent=''; document.getElementById('logBadCopy').click(); return (document.getElementById('logBadMsg')||{}).textContent||'';})()`);
     ok('点「复制清单」有反馈（或说明不支持）', c1 && (/已复制/.test(c1) || /不支持复制/.test(c1)), c1);

@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v344';
+const ASSET_V = 'v345';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -8840,14 +8840,7 @@ function ickLogPaint(r) {
         ? '<strong>' + never.length + ' 条从没被检查过</strong> <button type="button" class="linkbtn" id="smNeverFill">把没检查过的填进批量框</button> <span class="ick-badmsg" id="smNeverMsg" aria-live="polite"></span>'
         : '全部都查过至少一次');
       var fill = $('smNeverFill');
-      if (fill) fill.onclick = function () {
-        var batch = $('ickBatch');
-        if (!batch) return;
-        batch.value = never.slice(0, 20).map(function (p) { return location.origin + p; }).join(String.fromCharCode(10));
-        batch.focus();
-        var msg = $('smNeverMsg') || $('ickBadMsg');
-        if (msg) msg.textContent = '已把 ' + Math.min(never.length, 20) + ' 条从没查过的地址填进批量框';
-      };
+      if (fill) fill.onclick = function () { ickFillAndOffer(never, $('smNeverMsg')); };
     }).catch(function () { box.hidden = true; });
   }
   window.__smNeverPaint = sitemapNeverPaint;
@@ -8870,14 +8863,7 @@ function ickLogPaint(r) {
       ' <button type="button" class="linkbtn" id="logBadCopy">复制清单</button>' +
       ' <span class="ick-badmsg" id="logBadMsg" aria-live="polite"></span>';
     var fill = $('logBadFill');
-    if (fill) fill.onclick = function () {
-      var batch = $('ickBatch');
-      if (!batch) return;
-      batch.value = bad.slice(0, 20).map(function (p) { return location.origin + p; }).join(String.fromCharCode(10));
-      batch.focus();
-      var m = $('logBadMsg');
-      if (m) m.textContent = '已把 ' + Math.min(bad.length, 20) + ' 条填进批量框';
-    };
+    if (fill) fill.onclick = function () { ickFillAndOffer(bad, $('logBadMsg')); };
     var cp = $('logBadCopy');
     if (cp) cp.onclick = function () {
       var txt = bad.map(function (p) { return location.origin + p; }).join(String.fromCharCode(10));
@@ -8889,6 +8875,22 @@ function ickLogPaint(r) {
     };
   }
   window.__logBadPaint = logBadPaint;
+  function ickFillAndOffer(paths, msgEl) {
+    var batch = $('ickBatch');
+    if (!batch) return 0;
+    var list = (paths || []).slice(0, 20);
+    batch.value = list.map(function (p) { return location.origin + p; }).join(String.fromCharCode(10));
+    batch.focus();
+    if (msgEl) msgEl.innerHTML = '已填入 ' + list.length + ' 条 <button type="button" class="linkbtn" data-ickgo="1">立即查一遍</button>';
+    return list.length;
+  }
+  window.__ickFillAndOffer = ickFillAndOffer;
+  document.addEventListener('click', function (e) {
+    var go = e.target && e.target.closest ? e.target.closest('[data-ickgo]') : null;
+    if (!go) return;
+    var run = $('ickBatchRun');
+    if (run) run.click();
+  });
   function ickBadUrls() {
     var rows = window.__ickRows || [];
     var seen = {};

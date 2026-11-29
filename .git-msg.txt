@@ -1,5 +1,5 @@
-feat: 收录自查标出 sitemap 里有几条页面从没被检查过（v343）
+feat: 收录记录里「查过还是坏的」地址给出口（v344）
 
-- worker.js: #ickTrend 之后加 #smNever 一行；sitemapNeverPaint() 抓 /sitemap.xml 解析 <loc> 去重、与记录路径比对，给「共 N 条 · M 条从没被检查过」+ 一键把没查过的填进批量框（#smNeverMsg 就地提示）
-- scripts/check-sitemap-never.mjs: 10 项门禁（清空→全部没查过、与 sitemap 数字一致、查过 /articles 后 6→5、点按钮写入批量框、390 不溢出）
-- docs §317
+- worker.js: #logBad 一行（N 条地址是坏的 + 点名路径）+ 两个出口「填进批量框」「复制清单」；logBadPaint() 按路径取最新一条，判据与 ickIsBad 同源（status>=400 / noindex / canonicalSelf===false / inSitemap===false）
+- scripts/check-log-bad.mjs: 7 项门禁（200 那条不进清单、填框写绝对地址、复制有反馈、390 不溢出）
+- docs §318
