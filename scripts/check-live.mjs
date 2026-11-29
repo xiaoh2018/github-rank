@@ -679,6 +679,7 @@ try { push('提交结果渲染包含站点地址提示（悬空表达式已修�
 try {
   const js = await (await fetch(base + '/js/bundle.js?v=' + t)).text();
   push('收藏视图支持键盘操作（j/k 光标环 + 状态行提示）', home.includes('.fav-item.is-cursor') && js.includes('initFavsKeys') && js.includes('j / k 移动'), '');
+  push('收藏导入把「重复」与「格式不对」分开说', js.includes('文件内重复 ') && js.includes('不是收藏备份'), '');
 } catch (e) {}
 push('后台文章编辑器支持 Ctrl/⌘ + S 保存', admHtml.includes('kb-hint') && admHtml.includes("toLowerCase() !== 's'"), '');
 push('批量转草稿也能撤销（含深拷贝快照）', admHtml.includes('JSON.parse(JSON.stringify(prev || []))') && admHtml.includes('· 可撤销'), '');

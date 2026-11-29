@@ -1924,20 +1924,41 @@ function exportFavs() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-// 合并收藏（导入用）：返回「新增几个 / 现在共几个」，供门禁直接调用
+// 合并收藏（导入用）：把「新增 / 已收藏过 / 文件内重复 / 格式不对 / 文件不对」分开说清楚
+// —— 用户要能判断「是文件坏了」「是我早就收藏过」还是「文件里自己重复了」，这决定他下一步做什么
 function mergeFavs(list, fileName) {
-  const raw = (list || []).filter(x => typeof x === 'string' && /^[\w.-]+\/[\w.-]+$/.test(x));
-  const names = [...new Set(raw)];
+  const name = fileName || '收藏文件';
+  if (!Array.isArray(list)) {
+    setStatus('「' + name + '」不是收藏备份：找不到 favs 数组（导出时生成的是 {type:"favs", favs:[…]}）。', true);
+    return { ok: false, added: 0, total: getFavs().size, inFile: 0, already: 0, dupInFile: 0, invalid: 0 };
+  }
+  const raw = list.filter(x => typeof x === 'string' && x.trim());
+  const isRepo = x => /^[\w.-]+\/[\w.-]+$/.test(x);
+  const valid = raw.filter(isRepo);
+  const invalid = raw.filter(x => !isRepo(x));
+  const names = [...new Set(valid)];
+  const dupInFile = valid.length - names.length;
   const f = getFavs();
+  const already = names.filter(n => f.has(n)).length;
   const before = f.size;
   names.forEach(n => f.add(n));
   localStorage.setItem(FAV_KEY, JSON.stringify([...f]));
   render();
   favStatPaint();
   const added = f.size - before;
-  const dup = raw.length - names.length;
-  setStatus('已导入「' + (fileName || '收藏文件') + '」：合并进 ' + added + ' 个新收藏（文件里 ' + names.length + ' 个有效收藏' + (dup ? '，另有 ' + dup + ' 条重复或格式不对' : '') + '），当前共 ' + f.size + ' 个。');
-  return { added, total: f.size, inFile: names.length };
+  const parts = [];
+  if (added) parts.push('新增 ' + added + ' 个');
+  if (already) parts.push('已收藏过 ' + already + ' 个');
+  if (dupInFile) parts.push('文件内重复 ' + dupInFile + ' 条');
+  if (invalid.length) {
+    const head = invalid.slice(0, 3).map(x => '「' + String(x).slice(0, 24) + '」').join('、');
+    parts.push('格式不对 ' + invalid.length + ' 条（' + head + (invalid.length > 3 ? ' 等' : '') + '）');
+  }
+  setStatus(
+    '已导入「' + name + '」：' + (parts.length ? parts.join(' · ') : '文件里没有可用的收藏') + '；当前共 ' + f.size + ' 个。',
+    !added && !already && !!invalid.length
+  );
+  return { ok: true, added, total: f.size, inFile: names.length, already, dupInFile, invalid: invalid.length };
 }
 window.__favMerge = mergeFavs;
 

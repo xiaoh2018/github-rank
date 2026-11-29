@@ -1,6 +1,6 @@
-feat: 后台文章编辑器支持 Ctrl/⌘ + S 保存
+fix: 批量「转为草稿」补上撤销（并与另外三条对齐）
 
-- worker.js: document keydown 接管 (Ctrl|⌘)+s（掐掉浏览器另存为），三道守卫（弹窗未开/按钮 disabled/别的 dialog 压着）
-- 弹窗底部加键位提示 .kb-hint（560px 以下隐藏）
-- scripts/check-admin-keys.mjs: 8 项门禁（Fetch 拦 POST 不写数据）
-- docs §291
+- worker.js: 转草稿分支加 prevSnapshot + artUndoSet()，toast 加「· 可撤销」
+- artUndoSet() 改深拷贝（浅拷贝时快照里的对象会被就地改掉，撤销等于没撤）
+- scripts/check-bulk-undo.mjs: 10 项门禁（真走 UI：勾选 → 转草稿 → 撤销 → 回发布态）
+- docs §292
