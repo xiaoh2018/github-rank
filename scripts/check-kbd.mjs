@@ -92,7 +92,7 @@ await sleep(260);
 const opAfter = await ev(`(() => { const b = document.querySelector('#list .mini'); return b ? getComputedStyle(b).opacity : null; })()`);
 if (opNow && opNow.skip) { pass++; console.log('OK   卡片迷你按钮在此视口不显示（移动端设计如此，跳过隐形焦点检查）'); }
 else ok('聚焦卡片内迷你按钮时它会显形（不是隐形焦点）', Number(opAfter) === 1, 'opacity=' + opAfter + ' focused=' + (opNow && opNow.focused));
-ok('每张卡的可聚焦控件数 ≤ 4（标题 / 复制 / 卡片 / 收藏）', mini && mini.cards > 0 && mini.inList <= mini.cards * 4, JSON.stringify(mini));
+ok('每张卡的可聚焦控件数 ≤ 5（标题 / 收藏 / 复制 / 不感兴趣 / 卡片）', mini && mini.cards > 0 && mini.inList <= mini.cards * 5, JSON.stringify(mini));
 
 console.log(fails.length ? '\nFAILED ' + fails.length + ' / ' + (pass + fails.length) : '\nALL OK (' + pass + ' 项，' + W + 'px)');
 try { await send('Browser.close'); } catch {}

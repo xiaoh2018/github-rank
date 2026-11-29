@@ -1,10 +1,23 @@
-feat: 本站搜不到就顺手去 GitHub 全站找一遍（v346）
+v347：10 条老红清完（8 条是门禁契约过期，2 条是真问题）
 
-- worker.js: 新增 GET /api/gh-find——q 1~80 字、page 1..3、固定 per_page=20，上游 search/repositories 限定 in:name,description,topics 并按星标排；边缘缓存 10 分钟（键 /__ghfind/<词>|<页>，不吃 ?v=），429/504/502 分别给人话；只回裁剪过的 name/url/desc/lang/stars/forks/updated/topics
-- js/bundle.js: paintGhFind(localCount) 挂在 renderRepos 末尾——仓库视图 + 关键词≥2 字 + 本地 0 命中才出现，350ms 防抖 + seq/输入框三重护栏 + 40 条内存缓存；空态加「本站只收 4 个时间窗各前 500 个」与「在 GitHub 上搜」入口；底部标注来源并给「看全部」深链
-- 关键词可分享：syncHash() 写 q、readHash() 无 page 时读回并回填输入框，/?q=rust 直达即兜底
-- index.html: #ghFind 区块（aria-live=polite）+ 配套 CSS（390 不溢出）；关于弹窗补搜索覆盖范围与 Search API 限额
-- scripts/dev-server.mjs: mock /search/repositories（3 条 ghfind-demo/*），本地不联网可测
-- scripts/check-gh-find.mjs: 25 项门禁（接口 6 + 浏览器 19，改用 scripts/lib/cdp.mjs）
-- 门禁维护: check-docs-api 按真实路由数动态比并补 /api/links-probe（《项目介绍》共 25 个接口）；check-dead-js js 总体积 120→128KB；手册体积数字对齐实测（bundle 111KB/31KB）
-- docs §320 + 手册「搜索：本站榜单 + GitHub 全站兜底」+ 两张截图
+门禁（过时契约 → 改成描述现在的界面）
+- check-admin-refs：ickActMsg / ickOnlyBad / subLast 都是 createElement 之后 .id='…' 补上的，白名单不再硬编码，改成扫 `.id = '…'` 自动收集。
+- check-dead-handlers：data-artseldrop / data-qaclear 是裸布尔属性，除 `data-x=` 与 setAttribute 外再认 `\bdata-x(?=[\s>/])`。
+- check-toggle-aria：视图已经是 4 个（项目榜 / 收藏 / 开发者榜 / 组织榜），按 4 个断言，点开发者榜看 [2]。
+- check-kbd：每卡 5 个可聚焦控件（标题 / 收藏 / 复制 / 不感兴趣 / 卡片），上限从 ×4 改 ×5 并把五个角色写进断言。
+- check-admin-del：删友链确认框早就改成「8 秒内可以点撤销」，门禁却要「不可撤销」——门禁在要求界面说谎。改成断言「能撤销 + 8 秒内」，并补一条「撤销浮条真的出现（window.__undo.shown 且文字含友链）」。
+- check-fav-backup：导入提示改成「已导入「x」，合并进 2 个新收藏（文件内重复 1 条）；当前共 3 个。」，保留已收藏过 / 格式不对两段。
+
+真问题
+- 窄屏把「不感兴趣」塞回信息行：信息行被挤成两行 61px，还带 mini 类被当成悬停按钮。改成独立节点 .mini.mblock-m 放进卡片底部 .mshare-row（左不感兴趣、右分享），媒体查询只切换显示；信息行回到 45px / 两行内，check-block 的窄屏断言改为「找那个可见的且 inMeta === false」。
+- 文章深链 /?page=articles&post=… 打不开阅读器：artvUrlSync() 里有 u.searchParams.delete('post')，而它紧跟在 setView('articles') 之后由 setTimeout(…,0) 执行，把刚写进地址的 post 删了 → 启动时 mLoc() 拿不到 slug → 阅读器从不自动打开，连累 aria-modal / 初始焦点 / Tab 不跑出三条（Esc 与关闭后焦点两条反而恒真通过）。改成不动 post。
+
+数据
+- node scripts/sync-data.mjs：本地数据落后 39 小时，repos-meta/week/month/year/total 与 desc-zh.json 一起更新（data/* 一并提交）。
+
+文档
+- docs/优化建议.md 新增 §321：10 条红逐条根因 + 「沉默的失效只能靠带数字的断言抓」+ 三个坑（dev-server 连 js/ 与 index.html 一起快照、门禁源文件 UTF-8 别用 Get-Content 读、深链丢参数要用 replaceState 打点而不是猜）。
+- docs/操作手册.md 新增「卡片：信息行只放数据，操作收成一行」，并在验收三件套里补「改 js/、index.html 也要重启 dev-server」。
+
+版本
+- worker.js ASSET_V / sw.js CACHE → v347。

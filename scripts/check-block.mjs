@@ -60,8 +60,9 @@ try {
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await new Promise((r) => setTimeout(r, 500));
   const w = await cdp.js(`({sw:document.documentElement.scrollWidth, cw:document.documentElement.clientWidth, bar: (document.getElementById('blockBar')||{}).textContent || ''})`);
-  const mb = await cdp.js(`(function(){var b=document.querySelector('#list .item .mini.mblock'); if(!b) return null; var cs=getComputedStyle(b); return {display: cs.display, h: Math.round(b.getBoundingClientRect().height)}})()`);
-  push('390 下「不感兴趣」仍然可用（32px 高）', !!mb && mb.display !== 'none' && mb.h >= 32, JSON.stringify(mb));
+  // 窄屏的「不感兴趣」在卡片底部那行（信息行里的那个是桌面悬停才出的），所以要看「可见的那个」
+  const mb = await cdp.js(`(function(){var all=[].slice.call(document.querySelectorAll('#list .item .mini.mblock'));var b=all.filter(function(x){return getComputedStyle(x).display!=='none';})[0];if(!b) return null;var cs=getComputedStyle(b);return {display:cs.display,h:Math.round(b.getBoundingClientRect().height),inMeta:!!b.closest('.meta')}})()`);
+  push('390 下「不感兴趣」仍然可用（32px 高，且不挤在信息行里）', !!mb && mb.display !== 'none' && mb.h >= 32 && mb.inMeta === false, JSON.stringify(mb));
   push('390 下屏蔽条不撑破页面', w.sw <= w.cw + 1, JSON.stringify(w));
 } finally {
   await cdp.close();

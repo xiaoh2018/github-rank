@@ -25,8 +25,10 @@ const produced = new Set();
 for (const key of reads.keys()) {
   const esc = key.replace(/-/g, '\\-');
   const inHtml = new RegExp(esc + '\\s*=', 'g').test(src);
+  // 裸布尔属性也算产出：`<button ... data-artseldrop>`，后面紧跟空格 / > / 自闭合
+  const bare = new RegExp('\\b' + esc + '(?=[\\s>/])', 'g').test(src);
   const viaSet = new RegExp("setAttribute\\(\\s*'" + esc + "'", 'g').test(src);
-  if (inHtml || viaSet) produced.add(key);
+  if (inHtml || bare || viaSet) produced.add(key);
 }
 
 const missing = [...reads.keys()].filter((k) => !produced.has(k)).sort();

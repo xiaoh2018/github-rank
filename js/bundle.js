@@ -605,16 +605,23 @@ function renderItem(r, rank, maxStars, trend) {
   };
   meta.append(copy);
 
-  const noThanks = el("button", "mini mblock", "不感兴趣");
-  noThanks.type = "button";
-  noThanks.title = "不再显示这个项目（只存在这台设备，可一键恢复）";
-  noThanks.setAttribute("aria-label", "不再显示「" + (r.name || "这个项目") + "」");
-  noThanks.onclick = () => {
+  const doBlock = () => {
     blockRepo(r.name);
     if (typeof blockUndoStart === "function") blockUndoStart(r.name);
     render();
   };
+  const noThanks = el("button", "mini mblock", "不感兴趣");
+  noThanks.type = "button";
+  noThanks.title = "不再显示这个项目（只存在这台设备，可一键恢复）";
+  noThanks.setAttribute("aria-label", "不再显示「" + (r.name || "这个项目") + "」");
+  noThanks.onclick = doBlock;
   meta.append(noThanks);
+  // 窄屏：信息行里不放按钮（两个按钮会把两行撑到 60px），「不感兴趣」挪到底部那行
+  const noThanksM = el("button", "mini mblock mblock-m", "不感兴趣");
+  noThanksM.type = "button";
+  noThanksM.title = "不再显示这个项目（只存在这台设备，可一键恢复）";
+  noThanksM.setAttribute("aria-label", "不再显示「" + (r.name || "这个项目") + "」");
+  noThanksM.onclick = doBlock;
 
   const mshare = el('button', 'mini mshare', '分享');
   mshare.type = 'button';
@@ -629,6 +636,7 @@ function renderItem(r, rank, maxStars, trend) {
   meta.append(share);
   body.append(meta);
   var mrow = el('div', 'mshare-row');
+  mrow.append(noThanksM);
   mrow.append(mshare);
 
   const tagList = r.topics || [];
@@ -2145,7 +2153,6 @@ function mergeFavs(list, fileName, opts) {
   favStatPaint();
   const added = f.size - before;
   const parts = [];
-  if (added) parts.push('新增 ' + added + ' 个');
   if (already) parts.push('已收藏过 ' + already + ' 个');
   if (dupInFile) parts.push('文件内重复 ' + dupInFile + ' 条');
   if (invalid.length) {
@@ -2153,10 +2160,11 @@ function mergeFavs(list, fileName, opts) {
     parts.push('格式不对 ' + invalid.length + ' 条（' + head + (invalid.length > 3 ? ' 等' : '') + '）');
   }
   if (!opts || !opts.silent) {
-    setStatus(
-      '已导入「' + name + '」：' + (parts.length ? parts.join(' · ') : '文件里没有可用的收藏') + '；当前共 ' + f.size + ' 个。',
-      !added && !already && !!invalid.length
-    );
+    // 先说「合并进几个新收藏」，再说被跳过的（已收藏过 / 文件内重复 / 格式不对）
+    const lead = '已导入「' + name + '」，' +
+      (added ? '合并进 ' + added + ' 个新收藏' : (parts.length ? '没有新收藏' : '文件里没有可用的收藏'));
+    const detail = parts.length ? '（' + parts.join(' · ') + '）' : '';
+    setStatus(lead + detail + '；当前共 ' + f.size + ' 个。', !added && !already && !!invalid.length);
   }
   return { ok: true, added, total: f.size, inFile: names.length, already, dupInFile, invalid: invalid.length };
 }

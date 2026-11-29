@@ -36,17 +36,17 @@ const marks = () => js(`(function(){
     fav: f ? f.getAttribute('aria-pressed') : 'no-el', favTxt: f ? f.textContent.trim() : ''};})()`);
 
 const m1 = await marks();
-check('三档榜单都有 aria-pressed', m1.views.length === 3 && m1.views.every((v) => v === 'true' || v === 'false'), m1.views);
-check('默认选中「项目榜」（第一个 true，其余 false）', m1.views[0] === 'true' && m1.views[1] === 'false' && m1.views[2] === 'false', m1.views);
+check('四个视图都有 aria-pressed（项目榜 / 收藏 / 开发者榜 / 组织榜）', m1.views.length === 4 && m1.views.every((v) => v === 'true' || v === 'false'), m1.views);
+check('默认选中「项目榜」（第一个 true，其余 false）', m1.views[0] === 'true' && m1.views.slice(1).every((v) => v === 'false'), m1.views);
 check('四个时间档都有 aria-pressed 且第一个为 true', m1.ranges.length === 4 && m1.ranges[0] === 'true' && m1.ranges.slice(1).every((v) => v === 'false'), m1.ranges);
 check('分类胶囊有 aria-pressed（本轮前就有）', m1.cats.length === 4 && m1.cats.every((v) => v === 'true' || v === 'false'), m1.cats);
 check('「只看收藏」是开关且有 pressed=false', m1.favOnly === 'false', m1.favOnly);
 check('卡片收藏星初始 pressed=false', m1.fav === 'false', m1.fav);
 
-await js(`(function(){var b=document.querySelectorAll('#views .btn')[1];b.click();})()`);
+await js(`(function(){var b=document.querySelectorAll('#views .btn')[2];b.click();})()`);
 await sleep(900);
 const m2 = await marks();
-check('点「开发者榜」后 pressed 换位', m2.views[1] === 'true' && m2.views[0] === 'false', m2.views);
+check('点「开发者榜」后 pressed 换位', m2.views[2] === 'true' && m2.views[0] === 'false', m2.views);
 
 await js(`(function(){var b=document.querySelectorAll('#ranges .btn')[1];b.click();})()`);
 await sleep(900);

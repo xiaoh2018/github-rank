@@ -37,8 +37,10 @@ for (const m of page.matchAll(/getElementById\('([^']+)'\)/g)) {
 const dyn = new Set();
 for (const m of page.matchAll(/id=\\?["'`]?([A-Za-z][\w-]*)["'`]?\s*\$/g)) dyn.add(m[1]);
 
-// 运行时用 createElement 建出来的 id（静态 HTML 里没有）
+// 运行时用 createElement 建出来的 id（静态 HTML 里没有，但脚本里会 `.id = 'x'` 补上）
+// 之前是硬编码 ['subCool']，漏一个就报红；改成扫整页的 id 赋值语句自动收集。
 const RUNTIME_IDS = new Set(['subCool']);
+for (const m of page.matchAll(/\.id\s*=\s*["']([A-Za-z][\w-]*)["']/g)) RUNTIME_IDS.add(m[1]);
 
 const missing = [];
 for (const [id, n] of refs) {

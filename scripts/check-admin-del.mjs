@@ -71,12 +71,14 @@ try {
   await ev("(() => { const tr = [...document.querySelectorAll('#linkBody tr')].find(x => x.textContent.indexOf('__门禁__') >= 0); tr.querySelector('[data-del]').click(); return true; })()");
   await waitFor("document.getElementById('delDlg').open");
   const lnote = await ev("document.getElementById('delNote').textContent");
-  push('删友链确认框说明不可撤销', /不可撤销/.test(lnote), lnote.slice(0, 40));
+  push('删友链确认框说清「能撤销」+「8 秒内」', /撤销/.test(lnote) && /8 秒/.test(lnote), lnote.slice(0, 40));
   await ev("document.getElementById('delSubmit').click(); true");
   await waitFor("!!document.querySelector('#pane-links .save-msg.ok')");
   const lmsg = await ev("(document.querySelector('#pane-links .save-msg.ok') || {}).textContent || ''");
   push('删友链后有常驻结果行且说明已生效', /已删除/.test(lmsg) && /已生效/.test(lmsg), lmsg.trim());
   push('临时友链已从列表消失', !(await ev("[...document.querySelectorAll('#linkBody tr')].some(tr => tr.textContent.indexOf('__门禁__') >= 0)")));
+  const undo = await ev('window.__undo || null');
+  push('删友链给了撤销浮条（8 秒内可点）', !!(undo && undo.shown && /友链/.test(undo.text || '')), undo ? String(undo.text).slice(0, 30) : 'null');
 
   // ---------- 问答：先确认再删 + 说清「要不要保存」 ----------
   await ev("document.querySelector('.nav[data-tab=\"qa\"]').click(); true");

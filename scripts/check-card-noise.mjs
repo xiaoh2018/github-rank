@@ -44,7 +44,14 @@ async function session({ width, height, mobile, touch }) {
   if (touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: !!mobile });
   await send('Page.navigate', { url: BASE + '/' });
-  await sleep(3000);
+  // 等数据真的渲染出来（固定 3 秒在并发时会读到空列表，造出假红）
+  for (let i = 0; i < 60; i++) {
+    const r = await send('Runtime.evaluate', { expression: "document.querySelectorAll('#list .item:not(.ad-inline)').length", returnByValue: true });
+    const n = r && r.result && r.result.result ? r.result.result.value : 0;
+    if (n >= 10) break;
+    await sleep(300);
+  }
+  await sleep(400);
   return { ws, child, send, evalJs };
 }
 
