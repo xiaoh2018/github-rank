@@ -1,7 +1,6 @@
-feat(index): 收录记录详情能看到「这条地址推过几次」（v316）
+feat: 收藏视图支持键盘操作（j/k 移动 · Enter 打开 · f 取消 · Home/End）
 
-- 新增 ickPushHistory(path)：详情里单独一段「推送：08:29 ✗429、08:54 ✓200」
-  （按时间正序、最多 3 次、超过补「共 N 次」、没推过写「还没推过」）
-- 检查历史仍然只统计检查，推送只作为「推过没」的凭据显示
-- 新增门禁 scripts/check-index-push-history.mjs（本地 8 项 / 线上 2 项）
-- 截图 docs/shots/admin-index-push-history-1440.png，文档 §289
+- js/bundle.js: roving tabindex + is-cursor 环 + initFavsKeys()（四道守卫：非收藏视图/组合键/输入框/对话框打开）
+- index.html: .fav-item.is-cursor 样式
+- scripts/check-favs-keys.mjs: 13 项门禁（含 Enter 点链接计数、f 取消后焦点不丢）
+- docs §290

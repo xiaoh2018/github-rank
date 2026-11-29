@@ -16,8 +16,9 @@ function ok(name, cond, detail) {
   }
 }
 
-const html = await (await fetch(BASE + '/', { headers: { 'cache-control': 'no-cache' } })).text();
-const js = await (await fetch(BASE + '/js/bundle.js', { headers: { 'cache-control': 'no-cache' } })).text();
+const cb = '?v=' + Date.now();
+const html = await (await fetch(BASE + '/' + cb, { headers: { 'cache-control': 'no-cache' } })).text();
+const js = await (await fetch(BASE + '/js/bundle.js' + cb, { headers: { 'cache-control': 'no-cache' } })).text();
 ok('首页有收藏视图的光标环样式', html.indexOf('.fav-item.is-cursor') >= 0);
 ok('状态行说明了键盘用法', js.indexOf('j / k 移动 · Enter 打开 · f 取消收藏') >= 0);
 
