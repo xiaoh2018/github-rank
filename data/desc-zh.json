@@ -6022,5 +6022,7 @@
  "Server-authoritative anti-cheat for Unity VR with Gorilla locomotion, /gtagac": "适用于 Unity VR 的服务器权威反作弊功能，支持 Gorilla 移动方式，/gtagac",
  "Rewrites Windows programs, old 32-bit Mac apps and VST plug-ins into 64-bit Mac apps. Full source.": "将Windows程序、旧版32位Mac应用程序和VST插件重写为64位Mac应用程序。完整源代码。",
  "Chrome Extension (MV3) to downgrade Google cross-device QR code verification back to 6-digit SMS verification.": "Chrome 扩展程序 (MV3)，用于将 Google 的跨设备二维码验证降级回 6 位短信验证。",
- "Skills, prompts, and scripts used to build and reproduce Gemini model demos": "用于构建和重现 Gemini 模型演示的技能、提示和脚本"
+ "Skills, prompts, and scripts used to build and reproduce Gemini model demos": "用于构建和重现 Gemini 模型演示的技能、提示和脚本",
+ "Launcher open-source que mantém o Victory NVIDIA atualizado (com backup das releases). Não inclui arquivos do jogo.": "开源启动器，用于保持 Victory NVIDIA 更新（并备份版本）。不包含游戏文件。",
+ "张滚滚的电商 AI Skill 导航：按平台与需求发现开源技能，包含中文目录、可安装导航 Skill 和可视化网页。": "张滚滚的电商 AI Skill 导航：按平台和需求发现开源技能，包含中文目录、可安装导航 Skill 和可视化网页。"
 }
