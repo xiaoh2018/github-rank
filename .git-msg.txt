@@ -1,6 +1,6 @@
-fix: 批量「转为草稿」补上撤销（并与另外三条对齐）
+feat: 收藏导入把「重复」和「格式不对」分开说，坏文件明确报错
 
-- worker.js: 转草稿分支加 prevSnapshot + artUndoSet()，toast 加「· 可撤销」
-- artUndoSet() 改深拷贝（浅拷贝时快照里的对象会被就地改掉，撤销等于没撤）
-- scripts/check-bulk-undo.mjs: 10 项门禁（真走 UI：勾选 → 转草稿 → 撤销 → 回发布态）
-- docs §292
+- js/bundle.js: mergeFavs() 重写 —— 四类计数 added / already / dupInFile / invalid，提醒里点名前 3 条坏数据
+- 文件里没有 favs 数组时明确报「不是收藏备份」，不再静默合并 0 条
+- scripts/check-fav-import.mjs: 11 项门禁
+- docs §293

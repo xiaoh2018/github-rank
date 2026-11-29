@@ -2154,21 +2154,52 @@ $('btnFavFilter').onclick = () => {
 };
 $('btnRefresh').onclick = () => liveRefresh();
 $('btnExport').onclick = exportCSV;
-// 清空收藏：不可撤销，所以要点「确定」确认一次
+// 清空收藏：这是不可撤销的操作，所以既要点「确定」，也要留一条 60 秒的退路
+let favUndoSnap = null;
+let favUndoTimer = 0;
+const FAV_UNDO_MS = 60000;
+function favUndoPaint() {
+  const b = $('btnFavUndo');
+  if (!b) return;
+  if (favUndoSnap) {
+    b.hidden = false;
+    b.textContent = '撤销清空（' + favUndoSnap.length + ' 个）';
+  } else {
+    b.hidden = true;
+  }
+}
 function clearFavs() {
   const n = getFavs().size;
   if (!n) { setStatus('本地本来就没有收藏。', true); return; }
-  if (!window.confirm('要清空本地 ' + n + ' 个收藏吗？点「确定」后不可撤销（可以先「导出收藏」存一份）。')) return;
+  if (!window.confirm('要清空本地 ' + n + ' 个收藏吗？清完 60 秒内还能点「撤销清空」拿回来（也可以先「导出收藏」存一份）。')) return;
+  favUndoSnap = [...getFavs()];
   localStorage.removeItem(FAV_KEY);
   localStorage.removeItem(FAV_EXPORTED_KEY);
   localStorage.removeItem(FAV_EXPORTED_AT);
   render();
   favStatPaint();
-  setStatus('已清空本地收藏。');
+  favUndoPaint();
+  setStatus('已清空本地 ' + n + ' 个收藏（60 秒内可撤销）。');
+  clearTimeout(favUndoTimer);
+  favUndoTimer = setTimeout(function () { favUndoSnap = null; favUndoPaint(); }, FAV_UNDO_MS);
 }
+function favUndoDo() {
+  if (!favUndoSnap) return;
+  const list = favUndoSnap;
+  favUndoSnap = null;
+  clearTimeout(favUndoTimer);
+  localStorage.setItem(FAV_KEY, JSON.stringify(list));
+  render();
+  favStatPaint();
+  favUndoPaint();
+  setStatus('已恢复 ' + list.length + ' 个收藏。');
+}
+window.__favClear = clearFavs;
+window.__favUndoDo = favUndoDo;
 
 $('btnFavExport').onclick = exportFavs;
 $('btnFavClear').onclick = clearFavs;
+if ($('btnFavUndo')) $('btnFavUndo').onclick = favUndoDo;
 favStatPaint();
 $('btnFavImport').onclick = importFavs;
 
