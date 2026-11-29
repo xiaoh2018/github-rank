@@ -1,6 +1,6 @@
-feat: 收藏导入把「重复」和「格式不对」分开说，坏文件明确报错
+feat: 前台「清空收藏」清完 60 秒内可撤销
 
-- js/bundle.js: mergeFavs() 重写 —— 四类计数 added / already / dupInFile / invalid，提醒里点名前 3 条坏数据
-- 文件里没有 favs 数组时明确报「不是收藏备份」，不再静默合并 0 条
-- scripts/check-fav-import.mjs: 11 项门禁
-- docs §293
+- index.html: 数据卡加「撤销清空」按钮（默认隐藏）
+- js/bundle.js: clearFavs() 留内存快照 + favUndoDo() 恢复；确认框文案同步说明可撤销；60 秒后自动丢弃快照
+- scripts/check-fav-undo.mjs: 11 项门禁（含「取消不清空」「不能撤两次」）
+- docs §294

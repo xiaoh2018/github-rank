@@ -34,11 +34,18 @@ const rows = [];
 const push = (name, ok, extra = '') => rows.push({ name, ok: !!ok, extra });
 
 // ---- SPA 阅读器 ----
-await send('Page.navigate', { url: BASE + '/?page=articles&post=' + encodeURIComponent(SLUG) + '&p=' + Date.now() });
+await send('Page.navigate', { url: BASE + '/?page=articles&p=' + Date.now() });
 await sleep(2600);
 await ev(`localStorage.removeItem('ghrank-reader-font')`);
 await send('Page.reload', {});
 await sleep(2400);
+// 走用户真实路径：点文章卡打开弹窗（?post= 深链已在第 19 轮改为静态规范地址，不再自动开弹窗）
+await ev(`(function(){
+  var links=[...document.querySelectorAll('a[href*="/articles/"]')];
+  var a=links.find(function(x){return (x.getAttribute('href')||'').indexOf('/articles/${SLUG}.html')>=0;})||links[0];
+  if(a){a.click();return 1;} return 0;
+})()`);
+await sleep(1400);
 
 push('弹窗打开且标题正确', (await ev(`!!(document.getElementById('artDlg')||{}).open && /目录高亮/.test((document.getElementById('artDlgT')||{}).textContent||'')`)));
 push('工具条可见：目录 / 字号 / 复制链接',

@@ -681,6 +681,8 @@ try {
   push('收藏视图支持键盘操作（j/k 光标环 + 状态行提示）', home.includes('.fav-item.is-cursor') && js.includes('initFavsKeys') && js.includes('j / k 移动'), '');
   push('收藏导入把「重复」与「格式不对」分开说', js.includes('文件内重复 ') && js.includes('不是收藏备份'), '');
   push('清空收藏可在 60 秒内撤销', home.includes('btnFavUndo') && js.includes('撤销清空（') && js.includes('60 秒内可撤销'), '');
+  const artsPage = await (await fetch(base + '/articles?v=' + t)).text();
+  push('文章分享：弹窗与静态页都有入口', home.includes('id="adlShare"') && artsPage.includes('id="rShare"'), '');
 } catch (e) {}
 push('后台文章编辑器支持 Ctrl/⌘ + S 保存', admHtml.includes('kb-hint') && admHtml.includes("toLowerCase() !== 's'"), '');
 push('批量转草稿也能撤销（含深拷贝快照）', admHtml.includes('JSON.parse(JSON.stringify(prev || []))') && admHtml.includes('· 可撤销'), '');

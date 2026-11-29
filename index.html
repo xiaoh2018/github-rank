@@ -2162,6 +2162,7 @@ getJSON('/data/site.json').then(function(site){
         <button type="button" class="rfbtn" id="adlPlus" aria-label="放大字号">A＋</button>
       </span>
       <button type="button" class="adl-t" id="adlCopy">复制链接</button>
+          <button type="button" class="adl-t" id="adlShare" hidden>分享</button>
       <span class="adl-tip" id="adlTip" hidden>已复制</span>
     </div>
   </div>
@@ -2309,6 +2310,18 @@ window.addEventListener("resize", adlProgPaint);
     } else { window.prompt('复制这个地址：', url); }
   }
   if(copyEl) copyEl.onclick=copyLink;
+    var shareEl=document.getElementById("adlShare");
+    if(shareEl && navigator.share){
+      shareEl.hidden=false;
+      shareEl.onclick=function(){
+        if(!cur) return;
+        var url=location.origin+"/articles/"+String(cur.slug||"")+".html";
+        navigator.share({ title:String(cur.title||document.title), url:url }).catch(function(err){
+          if(err && err.name==="AbortError") return;
+          copyLink();
+        });
+      };
+    }
   function navPaint(){
     if(!navEl) return;
     var list=(cache||[]).slice().sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')); });
