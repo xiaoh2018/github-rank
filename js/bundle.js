@@ -1254,6 +1254,37 @@ function blockRepo(name) {
   if (name && l.indexOf(name) < 0) { l.push(name); saveBlocked(l); }
 }
 function unblockAll() { saveBlocked([]); }
+
+function blkPaint() {
+  const box = document.getElementById("blkBox");
+  if (!box) return;
+  const list = getBlocked();
+  const c = document.getElementById("blkCount");
+  if (c) c.textContent = String(list.length);
+  box.textContent = "";
+  if (!list.length) {
+    box.append(el("p", "hint", "还没有屏蔽任何项目。在卡片右上角点「不感兴趣」，它会从这里消失，并记进这张清单。"));
+    return;
+  }
+  list.forEach(function (name) {
+    const row = el("div", "blk-row");
+    const a = el("a", "blk-name", name);
+    a.href = "https://github.com/" + name;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    const b = el("button", "btn ghost blk-del", "解除");
+    b.type = "button";
+    b.setAttribute("data-blkunblock", name);
+    row.append(a, b);
+    box.append(row);
+  });
+}
+function unblockOne(name) {
+  saveBlocked(getBlocked().filter(function (x) { return x !== name; }));
+  paintBlockBar();
+  blkPaint();
+  if (typeof render === "function") render();
+}
 function paintBlockBar() {
   let bar = document.getElementById("blockBar");
   const n = getBlocked().length;
@@ -1276,7 +1307,7 @@ function paintBlockBar() {
   btn.id = "blockRestore";
   btn.textContent = "恢复全部";
   btn.style.cssText = "min-height:32px";
-  btn.onclick = () => { unblockAll(); render(); };
+  btn.onclick = () => { unblockAll(); blkPaint(); render(); };
   bar.append(sp, btn);
 }
 
@@ -1442,7 +1473,7 @@ function renderRepos() {
       wrap.append(el('p', 'hint', '其中有 ' + blockedNow.length + ' 个项目被你标了「不感兴趣」（只存在这台设备）。'));
       const bAll = el('button', 'btn ghost', '恢复全部屏蔽');
       bAll.id = "blockRestoreEmpty";
-      bAll.onclick = () => { unblockAll(); render(); };
+      bAll.onclick = () => { unblockAll(); blkPaint(); render(); };
       wrap.append(bAll);
     }
     if (state.q) {
@@ -2273,6 +2304,14 @@ if ($('localBox')) {
 }
 if ($('localClear')) $('localClear').addEventListener('click', localClearAll);
 if ($('btnSettings')) $('btnSettings').addEventListener('click', function () { setTimeout(localPaint, 0); });
+if ($('btnSettings')) $('btnSettings').addEventListener('click', function () { setTimeout(blkPaint, 0); });
+if ($('blkBox')) $('blkBox').addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-blkunblock]');
+  if (!b) return;
+  unblockOne(b.getAttribute("data-blkunblock"));
+});
+blkPaint();
+window.__blkPaint = blkPaint;
 localPaint();
 window.__localPaint = localPaint;
 

@@ -1,7 +1,6 @@
-feat: 文章分享（手机系统分享 / 桌面复制链接），两处入口对齐
+feat: 设置面板「本地数据」一览（几项/多大/逐项清除/全部清空）
 
-- index.html: 文章弹窗工具条加「分享」，navigator.share 存在才显示，分享规范地址
-- articles.html: 静态阅读页工具栏加「分享」，与弹窗同口径；AbortError 静默、失败回退复制
-- scripts/check-article-share.mjs: 9 项（含「无系统分享能力时隐藏」）
-- fix(gate): check-reader-parity 改走真实路径（?post= 深链第 19 轮已移除），17/17 恢复
-- docs §295/§296
+- index.html: 新增「本地数据」卡（汇总 + 折叠列表 + 清除全部）+ .local-row 样式（390 单行不换行）
+- js/bundle.js: localDataRows/localPaint/localDel/localClearAll，按 ghrank* 前缀自动扫描，名字走 LD_NAMES 人话映射
+- scripts/check-localdata.mjs: 11 项门禁
+- docs §297
