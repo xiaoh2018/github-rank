@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v334';
+const ASSET_V = 'v335';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -7682,17 +7682,46 @@ function saveMsgFor(btn) {
     function artPicked() {
       return Array.from(state.artSel || []);
     }
+    function artVisibleSet() {
+      var keep = {};
+      (state.artFiltered || []).forEach(function (id) { keep[String(id)] = 1; });
+      return keep;
+    }
+    // 选中的文章里有多少篇不在当前筛选结果里（筛选/分页会让人误以为只处理眼前这些）
+    function artHiddenCount(ids) {
+      var keep = artVisibleSet();
+      var n = 0;
+      (ids || []).forEach(function (id) { if (!keep[String(id)]) n++; });
+      return n;
+    }
+    function artScopeLine(ids) {
+      var hidden = artHiddenCount(ids);
+      return hidden ? '其中 ' + hidden + ' 篇不在当前筛选里（被搜索、分类或草稿筛选隐藏）。' : '';
+    }
     function artSelNote() {
-      var n = artPicked().length;
+      var picked = artPicked();
+      var n = picked.length;
+      var hidden = artHiddenCount(picked);
       var note = $('artSelNote');
       if (note) {
-        note.textContent = n ? '已选 ' + n + ' 篇（可跨页）' : '';
+        note.innerHTML = n
+          ? ('已选 ' + n + ' 篇（可跨页）' + (hidden
+            ? ' · 其中 ' + hidden + ' 篇不在当前筛选里 <button class="linkbtn" type="button" data-artseldrop>只保留可见的</button>'
+            : ''))
+          : '';
         // 空提示不要占行：:empty 对「空文本节点」不生效，直接切 hidden
         note.hidden = !n;
       }
       var all = $('artAllMatch');
       if (all) all.disabled = !(state.artFiltered || []).length;
     }
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-artseldrop]') : null;
+      if (!btn) return;
+      var keep = artVisibleSet();
+      artPicked().forEach(function (id) { if (!keep[String(id)]) state.artSel.delete(String(id)); });
+      renderArticles();
+    });
     if ($('artTbody')) {
     $('artTbody').addEventListener('change', function (e) {
       var t = e.target;
@@ -7802,7 +7831,7 @@ function saveMsgFor(btn) {
         var ids = artPicked();
         if (!ids.length) { toast('先勾选文章', true); return; }
         var prevSnapshot = state.articles.slice();
-        askConfirm('批量删除', '会删掉选中的 ' + ids.length + ' 篇，删完可以点「撤销」恢复（只保留最近一次）。', function () {
+        askConfirm('批量删除', '会删掉选中的 ' + ids.length + ' 篇' + (artScopeLine(ids) ? '，' + artScopeLine(ids) : '') + '删完可以点「撤销」恢复（只保留最近一次）。', function () {
           return api('/api/articles', { method: 'POST', body: { password: pw, action: 'bulk', op: 'remove', ids: ids } }).then(function (r) {
             if (r.ok) { state.articles = r.articles; state.artSel.clear(); artUndoSet(prevSnapshot); renderArticles(); paintDelMsg('#pane-articles [data-save="article"]', '已删除 ' + r.removed + ' 篇 · 可撤销', true); }
             return r;
@@ -7823,7 +7852,7 @@ function saveMsgFor(btn) {
         var catHit = null;
         for (var ci = 0; ci < catList.length; ci++) { if (catList[ci].key === cat || catList[ci].name === cat) { catHit = catList[ci]; break; } }
         var catKeyText = (catHit && catHit.key) ? catHit.key : cat;
-        askConfirm('批量改分类', '把选中的 ' + ids.length + ' 篇改成分类「' + cat + '」？改完这些文章的链接会变成 /articles/' + catKeyText + '/序号.html（旧地址会 301 到新地址）。', function () {
+        askConfirm('批量改分类', (artScopeLine(ids) ? artScopeLine(ids) + ' ' : '') + '把选中的 ' + ids.length + ' 篇改成分类「' + cat + '」？改完这些文章的链接会变成 /articles/' + catKeyText + '/序号.html（旧地址会 301 到新地址）。', function () {
           return api('/api/articles', { method: 'POST', body: { password: pw, action: 'bulk', op: 'category', category: cat, ids: ids } }).then(function (r) {
             if (r.ok) { state.articles = r.articles; state.artSel.clear(); artUndoSet(prevSnapshot); renderArticles(); toast('已把 ' + r.changed + ' 篇改成「' + cat + '」（可撤销）', true); }
             return r;
@@ -7836,10 +7865,15 @@ function saveMsgFor(btn) {
         var ids = artPicked();
         if (!ids.length) { toast('先勾选文章', true); return; }
         var prevSnapshot = state.articles.slice();
-        api('/api/articles', { method: 'POST', body: { password: pw, action: 'bulk', op: 'draft', ids: ids } }).then(function (r) {
-          if (r.ok) { state.articles = r.articles; state.artSel.clear(); artUndoSet(prevSnapshot); renderArticles(); toast('已把 ' + r.changed + ' 篇转为草稿（前台不再显示）· 可撤销', true); }
-          else toast('转草稿失败：' + (r.error || '未知原因'), true);
-        });
+        var runDraft = function () {
+          api('/api/articles', { method: 'POST', body: { password: pw, action: 'bulk', op: 'draft', ids: ids } }).then(function (r) {
+            if (r.ok) { state.articles = r.articles; state.artSel.clear(); artUndoSet(prevSnapshot); renderArticles(); toast('已把 ' + r.changed + ' 篇转为草稿（前台不再显示）· 可撤销', true); }
+            else toast('转草稿失败：' + (r.error || '未知原因'), true);
+          });
+        };
+        if (artHiddenCount(ids)) {
+          askConfirm('转为草稿', artScopeLine(ids) + ' 会把选中的 ' + ids.length + ' 篇都转成草稿（草稿不在前台与 sitemap 里出现，可撤销）。', function () { runDraft(); return Promise.resolve({ ok: true }); }, '确定转草稿');
+        } else { runDraft(); }
       });
     }
     if ($('artBulkPub')) {
@@ -7850,7 +7884,7 @@ function saveMsgFor(btn) {
         var empty = state.articles.filter(function (a) { return ids.indexOf(String(a.id)) >= 0 && a.draft === true && !a.body && !(a.lock && a.lock.ct); });
         if (empty.length) { toast('有 ' + empty.length + ' 篇草稿还没有正文，先补上再发布', true); return; }
         var prevSnapshot = state.articles.slice();
-        askConfirm('批量发布', '把选中的 ' + ids.length + ' 篇发布到前台（进文章列表、站点地图和数据文件）？', function () {
+        askConfirm('批量发布', (artScopeLine(ids) ? artScopeLine(ids) + ' ' : '') + '把选中的 ' + ids.length + ' 篇发布到前台（进文章列表、站点地图和数据文件）？', function () {
           return api('/api/articles', { method: 'POST', body: { password: pw, action: 'bulk', op: 'publish', ids: ids } }).then(function (r) {
             if (r.ok) { state.articles = r.articles; state.artSel.clear(); artUndoSet(prevSnapshot); renderArticles(); toast('已发布 ' + r.changed + ' 篇 · 可撤销', true); }
             return r;
