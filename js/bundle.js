@@ -1533,6 +1533,7 @@ async function translateDescs() {
 // ---------- 我的收藏（独立视图） ----------
 function renderFavs() {
   const list = $("list");
+  favCursor = -1;
   list.classList.remove("users-view");
   list.classList.add("favs-view");
   const names = [...getFavs()];
@@ -1540,6 +1541,8 @@ function renderFavs() {
   const nodes = names.map(function (name) {
     const r = known.get(name);
     const li = el("li", "item fav-item");
+    li.tabIndex = -1;
+    li.dataset.favname = name;
     const a = el("a", "name", name);
     a.href = "https://github.com/" + name;
     a.target = "_blank";
@@ -1566,7 +1569,55 @@ function renderFavs() {
     nodes.push(li);
   }
   list.replaceChildren(...nodes);
-  setStatus(names.length ? ("共 " + names.length + " 个收藏（只存在这台设备）") : "还没有收藏");
+  setStatus(names.length ? ("共 " + names.length + " 个收藏（只存在这台设备）　·　j / k 移动 · Enter 打开 · f 取消收藏") : "还没有收藏");
+}
+// ---------- 收藏视图的键盘操作（j/k 上下 · Enter 打开 · f 取消 · Home/End 跳首尾） ----------
+let favCursor = -1;
+function favItems() {
+  const list = $("list");
+  return list ? [...list.querySelectorAll(".fav-item")] : [];
+}
+function favFocus(idx, scroll) {
+  const items = favItems();
+  if (!items.length) return;
+  favCursor = Math.max(0, Math.min(items.length - 1, idx));
+  items.forEach((li, i) => li.classList.toggle("is-cursor", i === favCursor));
+  const li = items[favCursor];
+  try { li.focus({ preventScroll: true }); } catch (e) { li.focus(); }
+  if (scroll !== false) {
+    try { li.scrollIntoView({ block: "nearest", behavior: window.__sb ? window.__sb() : "auto" }); } catch (e) {}
+  }
+}
+function initFavsKeys() {
+  document.addEventListener("keydown", (e) => {
+    if (state.view !== "favs") return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    if (document.querySelector("dialog[open]")) return;
+    const items = favItems();
+    if (!items.length) return;
+    const k = e.key;
+    if (k === "j" || k === "ArrowDown") { favFocus(favCursor + 1); e.preventDefault(); return; }
+    if (k === "k" || k === "ArrowUp") { favFocus(favCursor - 1); e.preventDefault(); return; }
+    if (k === "Home") { favFocus(0); e.preventDefault(); return; }
+    if (k === "End") { favFocus(items.length - 1); e.preventDefault(); return; }
+    if (k === "Enter" && favCursor >= 0) {
+      const a = items[favCursor].querySelector("a.name");
+      if (a) { a.click(); e.preventDefault(); }
+      return;
+    }
+    if ((k === "f" || k === "Delete") && favCursor >= 0) {
+      const name = items[favCursor].dataset.favname;
+      if (!name) return;
+      const keep = favCursor;
+      toggleFav(name);
+      favStatPaint();
+      renderFavs();
+      favFocus(Math.min(keep, favItems().length - 1));
+      e.preventDefault();
+    }
+  });
 }
 function renderUsers() {
   const isOrg = state.view === 'orgs';
@@ -2111,6 +2162,7 @@ window.addEventListener('beforeunload', e => {
 
 // ---------- 启动 ----------
 initDrawer();
+initFavsKeys();
 readHash();
 setRange(state.range);
 document.querySelectorAll('#views .btn').forEach(b => {

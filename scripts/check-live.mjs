@@ -676,6 +676,10 @@ try { push('问答筛选空态说清筛了什么（源码含筛了与 data-qacle
 try { push('提交结果渲染包含站点地址提示（悬空表达式已修）', admHtml.includes('<p class="note">站点地址：<code>') && !admHtml.includes('subNext();' + String.fromCharCode(10) + '        + (r.root'), ''); } catch (e) {}
 }
 
+try {
+  const js = await (await fetch(base + '/js/bundle.js?v=' + t)).text();
+  push('收藏视图支持键盘操作（j/k 光标环 + 状态行提示）', home.includes('.fav-item.is-cursor') && js.includes('initFavsKeys') && js.includes('j / k 移动'), '');
+} catch (e) {}
 let bad = 0;
 for (const r of rows) {
   if (!r.ok) bad++;
