@@ -1,7 +1,1 @@
-feat: 收录批量查「只看有问题的」+ 一键填进批量框（v338）
-
-- worker.js: ickIsBad() 统一判坏（error/status!=200/noindex/canonical 不对/不在 sitemap）；paintIckTable() 可重画 + 空态；ickTableTools() 勾选框「只看有问题的（K）」+「把 K 条有问题的填进批量框」+ 就地提示 #ickBadMsg
-- worker.js: 修 ickSay() 二次查 DOM 拿到已脱离节点的问题 —— ickRun 内改用 say() 直接写已捕获的 out（站外地址的 400 人话原来渲染不出来）
-- scripts/check-ick-bad.mjs: 9 项门禁（含真跑批量查、勾选只剩坏行、填进 #ickBatch）
-- scripts/check-index-batch.mjs: 表头期望改成 canon./sitemap/提交（v314 起的缩写契约）
-- docs §312
+test: check-live 的表头断言跟上 paintIckTable 的新写法（双引号数组）
