@@ -1,5 +1,5 @@
-feat: 友链「检查链接」—— 每条网址现在还能不能打开
+feat: 友链「上次检查」—— 空列表禁用按钮，检查完记住时间
 
-- worker.js: 新增 POST /api/links-probe（口令校验、最多 20 条、6 秒超时、只认 http(s)）；友链面板加「检查链接」按钮 + 每行 .lk-probe 状态位（绿 200/红 404）+ 汇总一行
-- scripts/check-links-probe.mjs: 13 项门禁（接口 6 + 界面 5 + 清理 1 + 溢出 1）
-- docs §301
+- worker.js: 边缘缓存存 {at,count,bad}；GET /api/links 带 checkedAt；探活响应回写戳；按钮随友链条数启用/禁用；#linkProbeAt 写「上次检查：刚刚 · N 条里 M 条打不开」
+- scripts/check-links-checked.mjs: 10 项门禁
+- docs §302

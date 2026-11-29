@@ -689,6 +689,7 @@ try {
   push('文章列表行内可发布 / 转草稿', admHtml.includes('data-artdraft') && admHtml.includes("'转草稿'") && admHtml.includes('已转为草稿（前台与 sitemap 都不再出现）'), '');
   push('友链可以一键检查能不能打开', admHtml.includes('id="linkProbe"') && admHtml.includes('/api/links-probe') && admHtml.includes('.lk-probe.ok'), '');
   push('友链检查过之后会记住「上次检查」时间', admHtml.includes('id="linkProbeAt"') && admHtml.includes('linkProbeAtPaint') && admHtml.includes('pb0.disabled = !state.links.length'), '');
+  push('友链表单边填边校验（超长/重复/非 http 立刻提示）', admHtml.includes('id="addWarn"') && admHtml.includes('function linkValidate') && admHtml.includes('btn.disabled = hardBlock'), '');
 } catch (e) {}
 push('后台文章编辑器支持 Ctrl/⌘ + S 保存', admHtml.includes('kb-hint') && admHtml.includes("toLowerCase() !== 's'"), '');
 push('批量转草稿也能撤销（含深拷贝快照）', admHtml.includes('JSON.parse(JSON.stringify(prev || []))') && admHtml.includes('· 可撤销'), '');

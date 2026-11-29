@@ -1732,12 +1732,13 @@ async function handleLinks(request, env) {
       if (typeof idx !== 'number' || !Number.isInteger(idx) || idx < 0 || idx >= links.length) {
         return json({ ok: false, error: '序号不正确' }, 400);
       }
-      const dup = links.some((l, i) => l && l.url === v.value.url && i !== idx);
-      if (dup) return json({ ok: false, error: '这个网址已经在友链里了' }, 409);
+      const dup = links.find((l, i) => l && l.url === v.value.url && i !== idx);
+      if (dup) return json({ ok: false, error: '这个网址已经在友链里了（「' + dup.name + '」）' }, 409);
       links[idx] = v.value;
     } else {
       if (links.length >= LINKS_MAX) return json({ ok: false, error: '友链最多 ' + LINKS_MAX + ' 条，请先删除再添加' }, 400);
-      if (links.some((l) => l && l.url === v.value.url)) return json({ ok: false, error: '这个网址已经在友链里了' }, 409);
+      const dup2 = links.find((l) => l && l.url === v.value.url);
+      if (dup2) return json({ ok: false, error: '这个网址已经在友链里了（「' + dup2.name + '」）' }, 409);
       links.push(v.value);
     }
   }
@@ -1874,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v328';
+const ASSET_V = 'v329';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4519,6 +4520,8 @@ td>.empty-card{margin:0}
 .faq-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px;align-items:start;margin-top:10px}
 .faq-row textarea{min-height:70px}
 .err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
+    .field-warn{font-size:12px;line-height:1.5;margin:6px 0 0;color:var(--muted);min-height:16px}
+    .field-warn.bad{color:var(--warn,#b45309)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 18px;border-radius:10px;background:#1f2937;color:#fff;font-size:14px;display:none;z-index:50}
 .toast.show{display:block}
 .toast.ok{background:var(--ok)}
@@ -5772,6 +5775,7 @@ tr:hover td{background:#fcfbf8}
   <input type="text" id="addDesc" maxlength="80" placeholder="一句话介绍（可选）">
   <div class="hint">80 字以内，会显示在友链名称下面。</div>
   <div class="err" id="addErr"></div>
+        <p class="field-warn" id="addWarn" aria-live="polite"></p>
   <div class="actions"><button type="button" class="ghost" data-close="addDlg">取消</button><button type="button" id="addSubmit">添加</button></div>
 </dialog>
 <dialog id="delDlg">
@@ -6249,9 +6253,39 @@ tr:hover td{background:#fcfbf8}
     $('addErr').textContent = '';
     if ($('addTitle')) $('addTitle').textContent = linkEdit >= 0 ? '编辑友链' : '添加友链';
     if ($('addSubmit')) $('addSubmit').textContent = linkEdit >= 0 ? '保存' : '添加';
+    linkValidate();
     $('addDlg').showModal();
   }
   $('addLinkBtn').addEventListener('click', function () { openLinkDlg(-1); });
+  function linkValidate() {
+    var name = $('addName').value.trim();
+    var url = $('addUrl').value.trim();
+    var desc = $('addDesc') ? $('addDesc').value.trim() : '';
+    var warn = '';
+    if (name.length > 40) warn = '名称最多 40 个字（现在 ' + name.length + ' 个）';
+    else if (name && (/^[0-9]+$/.test(name) || /^(test|todo|asdf|demo|example|placeholder|abc|foo|bar|示例|测试|占位)$/i.test(name))) warn = '这个名字看起来是占位内容，请写对方的站点名称';
+    else if (url && !/^https?:\\/\\//i.test(url)) warn = '网址必须以 http:// 或 https:// 开头';
+    else if (url.length > 300) warn = '网址最多 300 个字符';
+    else if (desc.length > 80) warn = '描述最多 80 个字（现在 ' + desc.length + ' 个）';
+    else if (url) {
+      var hit = null;
+      (state.links || []).forEach(function (l, i) { if (!hit && l && l.url === url && i !== linkEdit) hit = l; });
+      if (hit) warn = '这个网址已经在友链里了（「' + hit.name + '」），换个地址或去编辑那一条';
+    }
+    var wbox = $('addWarn');
+    if (wbox) { wbox.textContent = warn; wbox.className = 'field-warn' + (warn ? ' bad' : ''); }
+    var btn = $('addSubmit');
+    if (btn) {
+      var hardBlock = !!(name.length > 40 || url.length > 300 || desc.length > 80 || (warn && /已经在友链里|占位内容/.test(warn)));
+      btn.disabled = hardBlock;
+      btn.title = hardBlock ? '先修掉上面提示的问题再保存' : '';
+    }
+  }
+  ['addName', 'addUrl', 'addDesc'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', linkValidate);
+  });
+  window.__linkValidate = linkValidate;
   function probeLinks() {
     var btn = $('linkProbe');
     var urls = state.links.map(function (l) { return l.url; });
