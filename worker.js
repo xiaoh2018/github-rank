@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v337';
+const ASSET_V = 'v338';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4720,6 +4720,10 @@ td>.empty-card{margin:0}
 .ick-batch textarea{width:100%;margin-top:8px;min-height:84px;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
 .ick-batch .ick-row{margin-top:8px}
 .ick-sum{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.ick-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.ick-only{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.ick-empty{margin:8px 0 0}
+.ick-badmsg{font-size:12.5px;color:var(--ok,#15803d)}
 .ick-tw{margin-top:8px;overflow-x:auto;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%)}
   .ick-tw.at-end{mask-image:none}
 .ick-tw table{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -9010,6 +9014,101 @@ function ickLogPaint(r) {
   function ickTime(t) {
     try { return new Date(t).toLocaleString(); } catch (e) { return t || ''; }
   }
+  function ickIsBad(it) {
+    if (!it) return false;
+    return !!it.error || it.status !== 200 || it.noindex === true || it.canonicalSelf === false || it.inSitemap === false;
+  }
+  function ickBadPaths(rows) {
+    return (rows || []).filter(ickIsBad).map(function (it) { return it.path; });
+  }
+  // 只看有问题的（200 + 未被 noindex + canonical 自指 + 在 sitemap 里，四条全过才算没问题）
+  function paintIckTable(rows) {
+    var out = $('ickTable');
+    if (!out) return;
+    var cb = $('ickOnlyBad');
+    var onlyBad = !!(cb && cb.checked);
+    var show = onlyBad ? (rows || []).filter(ickIsBad) : (rows || []);
+    var old = out.querySelector('.ick-tw');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var emptyOld = out.querySelector('.ick-empty');
+    if (emptyOld && emptyOld.parentNode) emptyOld.parentNode.removeChild(emptyOld);
+    var wrap = document.createElement("div");
+    wrap.className = "ick-tw";
+    var table = document.createElement("table");
+    var thead = document.createElement("thead");
+    var hr = document.createElement("tr");
+    ["地址", "HTTP", "robots", "canon.", "sitemap", "提交"].forEach(function (h) {
+      var th = document.createElement("th");
+      th.textContent = h;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var tb = document.createElement("tbody");
+    show.forEach(function (it) {
+      var tr = document.createElement("tr");
+      var cells = [
+        [it.error ? it.url + '（' + it.error + '）' : it.path, 'path'],
+        [it.error ? '—' : (it.status || '打不开'), !it.error && it.status === 200 ? 'good' : 'bad'],
+        [it.error ? '—' : (it.noindex ? 'noindex' : (it.robotsMeta || '默认')), !it.error && it.noindex ? 'bad' : ''],
+        [it.error ? '—' : (it.canonicalSelf === true ? '自指' : it.canonicalSelf === false ? '→别处' : '没写'), !it.error && it.canonicalSelf === false ? 'bad' : ''],
+        [it.error ? '—' : (it.inSitemap === true ? '在' : it.inSitemap === false ? '不在' : '读不到'), !it.error && it.inSitemap === false ? 'bad' : (!it.error && it.inSitemap === null ? 'dim' : '')],
+        [it.error ? '—' : (it.inLastSubmit ? '推过' : '没推过'), it.error ? 'dim' : (it.inLastSubmit ? 'good' : 'dim')]
+      ];
+      cells.forEach(function (c) {
+        var td = document.createElement("td");
+        td.textContent = c[0];
+        if (c[1]) td.className = c[1];
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    wrap.appendChild(table);
+    out.appendChild(wrap);
+    if (!show.length) {
+      var tip = document.createElement("p");
+      tip.className = "note ick-empty";
+      tip.textContent = onlyBad ? "这批地址里没有有问题的（HTTP、robots、canonical、sitemap 都过关）。" : "没有记录。";
+      out.appendChild(tip);
+    }
+  }
+  // 工具条：只看有问题的 + 把有问题的填进批量框
+  function ickTableTools(rows) {
+    var bad = ickBadPaths(rows);
+    var bar = document.createElement("div");
+    bar.className = "ick-actions";
+    var lab = document.createElement("label");
+    lab.className = "ick-only";
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = "ickOnlyBad";
+    cb.onchange = function () { paintIckTable(rows); };
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(" 只看有问题的（" + bad.length + "）"));
+    var fill = document.createElement("button");
+    fill.type = "button";
+    fill.className = "btn ghost";
+    fill.id = "ickFillBad";
+    fill.textContent = "把 " + bad.length + " 条有问题的填进批量框";
+    fill.disabled = !bad.length;
+    fill.onclick = function () {
+      var box = $('ickBatch');
+      if (!box) return;
+      box.value = bad.join(String.fromCharCode(10));
+      box.focus();
+      var m = document.getElementById("ickBadMsg");
+      if (m) m.textContent = "已把 " + bad.length + " 条有问题的填进上面的批量框。";
+    };
+    bar.appendChild(lab);
+    bar.appendChild(fill);
+    var msg = document.createElement("span");
+    msg.id = "ickBadMsg";
+    msg.className = "ick-badmsg";
+    msg.setAttribute("aria-live", "polite");
+    bar.appendChild(msg);
+    return bar;
+  }
   function ickBatchRun() {
     var box = $('ickBatch');
     var btn = $('ickBatchRun');
@@ -9044,40 +9143,8 @@ function ickLogPaint(r) {
       sum.className = 'ick-sum';
       sum.textContent = '共 ' + r.total + ' 条：可访问 ' + (sm.okStatus || 0) + ' · noindex ' + (sm.noindex || 0) + ' · canonical 不自指 ' + (sm.notSelf || 0) + ' · 不在 sitemap ' + (sm.notInSitemap || 0) + ' · sitemap 读不到 ' + (sm.unknownSitemap || 0) + ' · 上次推过 ' + (sm.inLast || 0) + (sm.errors ? ' · 查不了 ' + sm.errors : '');
       out.appendChild(sum);
-      var wrap = document.createElement('div');
-      wrap.className = 'ick-tw';
-      var table = document.createElement('table');
-      var thead = document.createElement('thead');
-      var hr = document.createElement('tr');
-      ['地址', 'HTTP', 'robots', 'canon.', 'sitemap', '提交'].forEach(function (h) {
-        var th = document.createElement('th');
-        th.textContent = h;
-        hr.appendChild(th);
-      });
-      thead.appendChild(hr);
-      table.appendChild(thead);
-      var tb = document.createElement('tbody');
-      (r.items || []).forEach(function (it) {
-        var tr = document.createElement('tr');
-        var cells = [
-          [it.error ? it.url + '（' + it.error + '）' : it.path, 'path'],
-          [it.error ? '—' : (it.status || '打不开'), !it.error && it.status === 200 ? 'good' : 'bad'],
-          [it.error ? '—' : (it.noindex ? 'noindex' : (it.robotsMeta || '默认')), !it.error && it.noindex ? 'bad' : ''],
-          [it.error ? '—' : (it.canonicalSelf === true ? '自指' : it.canonicalSelf === false ? '→别处' : '没写'), !it.error && it.canonicalSelf === false ? 'bad' : ''],
-          [it.error ? '—' : (it.inSitemap === true ? '在' : it.inSitemap === false ? '不在' : '读不到'), !it.error && it.inSitemap === false ? 'bad' : (!it.error && it.inSitemap === null ? 'dim' : '')],
-          [it.error ? '—' : (it.inLastSubmit ? '推过' : '没推过'), it.error ? 'dim' : (it.inLastSubmit ? 'good' : 'dim')],
-        ];
-        cells.forEach(function (c) {
-          var td = document.createElement('td');
-          td.textContent = c[0];
-          if (c[1]) td.className = c[1];
-          tr.appendChild(td);
-        });
-        tb.appendChild(tr);
-      });
-      table.appendChild(tb);
-      wrap.appendChild(table);
-      out.appendChild(wrap);
+      out.appendChild(ickTableTools(r.items || []));
+      paintIckTable(r.items || []);
     });
   }
   if ($('ickBatchRun')) $('ickBatchRun').onclick = ickBatchRun;
@@ -9112,12 +9179,20 @@ function ickLogPaint(r) {
     var btn = $('ickRun');
     var out = $('ickOut');
     if (!inp || !btn || !out) return;
+    function say(t, c) {
+      if (!out) return;
+      out.innerHTML = '';
+      var p = document.createElement('p');
+      p.className = 'note ' + (c || '');
+      p.textContent = t;
+      out.appendChild(p);
+    }
     var v = inp.value.trim();
     btn.disabled = true;
-    ickSay('正在查…');
+    say('正在查…');
     api('/api/index-check', { method: 'POST', body: { password: pw, url: v } }).then(function (r) {
       btn.disabled = false;
-      if (!r.ok) { ickSay(r.error || '查询失败', 'tr-bad'); return; }
+      if (!r.ok) { say(r.error || '查询失败', 'tr-bad'); return; }
       out.innerHTML = '';
       var list = document.createElement('div');
       list.className = 'ick-list';

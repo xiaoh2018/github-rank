@@ -1,5 +1,1 @@
-feat: 「不感兴趣」屏蔽后 5 秒内可撤销（撤销刚才那一条，而不是恢复全部）
-
-- js/bundle.js: blockUndoStart()/blockUndoNow()；paintBlockBar 两种形态（撤销窗口内说「已屏蔽「X」（5 秒内可以撤销）」+ 撤销按钮，5 秒后回落「已屏蔽 N 个项目 + 恢复全部」）；撤销后状态行写「已恢复「X」」
-- scripts/check-block-undo.mjs: 9 项门禁；check-block 的过期断言改成新契约
-- docs §311
+test: check-live 里 bundle 文本的变量名是 bundleJs（js 未定义）

@@ -80,7 +80,7 @@ if (REMOTE) {
     };
   })()`);
   ck('贴 3 条 → 表格 3 行', ui && ui.rows === 3, JSON.stringify({ rows: ui && ui.rows }));
-  ck('表头六列齐全', ui && ui.head && ui.head.join(',') === '地址,HTTP,robots,canonical,在 sitemap,上次提交', JSON.stringify(ui && ui.head));
+  ck('表头六列齐全', ui && ui.head && ui.head.join(',') === '地址,HTTP,robots,canon.,sitemap,提交', JSON.stringify(ui && ui.head));
   ck('有一条汇总说明', ui && /共 3 条/.test(ui.sum) && /可访问/.test(ui.sum), String(ui && ui.sum).slice(0, 60));
   ck('宽表自带横向滚动（不把整页撑开）', ui && ui.scrollable === true && ui.sw === ui.cw, JSON.stringify({ s: ui && ui.sw, c: ui && ui.cw }));
   const pre = await cdp.js(`(() => {

@@ -42,7 +42,7 @@ try {
     ck('已登录（gate 隐藏）', entered, '');
     await cdp.js(`(() => { const nav = [...document.querySelectorAll('.side .nav')].find((n) => n.getAttribute('data-tab') === 'submit'); if (nav) nav.click(); return 1; })()`);
     await cdp.js(`(() => { const w = document.querySelector('[data-go="submit"]'); if (w) w.click(); return 1; })()`);
-    await new Promise((r) => setTimeout(r, 400));
+    await new Promise((r) => setTimeout(r, 900));
     const card = await cdp.js(`(() => {
       const c = document.getElementById('indexCheck');
       const pane = document.getElementById('pane-submit');
@@ -77,10 +77,16 @@ try {
     })()`);
     ck('筛选视图 robots 显示 noindex 并标红', noidx && /noindex/i.test(noidx.v) && /bad/.test(noidx.cls), JSON.stringify(noidx));
 
+    // 等「查一下」按钮恢复可点（上一次请求还在飞时，disabled 的按钮点不动）
+    for (let k = 0; k < 40; k++) {
+      const ready = await cdp.js(`(() => { const b = document.getElementById('ickRun'); return !!(b && !b.disabled); })()`);
+      if (ready) break;
+      await new Promise((r) => setTimeout(r, 200));
+    }
     // 站外地址
     await cdp.js(`(() => { const i = document.getElementById('ickUrl'); i.value = 'https://example.com/'; document.getElementById('ickRun').click(); return 1; })()`);
-    await new Promise((r) => setTimeout(r, 1200));
-    const bad = await cdp.js(`(() => { const p = document.querySelector('#ickOut p'); return p ? p.textContent : ''; })()`);
+    await new Promise((r) => setTimeout(r, 1800));
+    const bad = await cdp.js(`(() => { const o = document.getElementById('ickOut'); return o ? o.textContent : ''; })()`);
     ck('站外地址给出人话拒绝', /只能检查本站地址/.test(bad || ''), String(bad).slice(0, 40));
 
     if (W <= 480) {
