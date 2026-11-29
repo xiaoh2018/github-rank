@@ -1,1 +1,1 @@
-test: check-live 的表头断言跟上 paintIckTable 的新写法（双引号数组）
+test: check-live 表头断言改成实际数组片段（canon., sitemap, 提交）

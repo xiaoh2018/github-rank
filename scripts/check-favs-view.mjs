@@ -67,7 +67,7 @@ try {
   await new Promise((r) => setTimeout(r, 700));
   const empty = await cdp.js(`(function(){
     var it=document.querySelector('#list .item');
-    return {text: it? it.textContent : '', hasGo: !![].some.call(document.querySelectorAll('#list button'), function(b){return b.textContent==='去项目榜'})};
+    return {text: it? it.textContent : '', hasGo: !![].some.call(document.querySelectorAll('#list button'), function(b){return /去项目榜/.test(b.textContent)})};
   })()`);
   push('收藏清空后有引导空态', /还没有收藏/.test(empty.text) && empty.hasGo, empty.text.slice(0, 70));
 

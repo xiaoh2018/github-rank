@@ -1621,17 +1621,30 @@ function renderFavs() {
     const li = el("li", "item empty-item");
     const wrap = el("div", "empty-c");
     wrap.append(el("b", null, "还没有收藏"));
-    wrap.append(el("p", "hint", "在榜单里点卡片上的 ☆ 就能收藏。收藏只存在这台设备，换浏览器或清缓存会丢 —— 记得偶尔「导出备份」存一份。"));
-    const b1 = el("button", "btn ghost", "去项目榜");
+    wrap.append(el("p", "hint", "在榜单里点卡片上的 ☆ 就能收藏。收藏只存在这台设备：换浏览器、清缓存或换手机都会丢 —— 有备份就点「导入备份」，没有就偶尔「导出备份」存一份。"));
+    const b1 = el("button", "btn", "去项目榜逛逛");
     b1.onclick = function () { setView("repos"); };
-    const b2 = el("button", "btn ghost", "去设置里导出");
-    b2.onclick = function () { var sb = document.getElementById("btnSettings"); if (sb) sb.click(); };
-    wrap.append(b1, b2);
+    const b2 = el("button", "btn ghost", "导入备份");
+    b2.onclick = function () {
+      var ib = document.getElementById("btnFavImport");
+      if (ib) { ib.click(); return; }
+      var sb = document.getElementById("btnSettings");
+      if (sb) sb.click();
+    };
+    const b3 = el("button", "btn ghost", "看文章");
+    b3.onclick = function () {
+      var tb = document.getElementById("tabArticles");
+      if (tb) tb.click();
+      else location.href = "/articles";
+    };
+    const row = el("div", "empty-acts");
+    row.append(b1, b2, b3);
+    wrap.append(row);
     li.append(wrap);
     nodes.push(li);
   }
   list.replaceChildren(...nodes);
-  setStatus(names.length ? ("共 " + names.length + " 个收藏（只存在这台设备）　·　j / k 移动 · Enter 打开 · f 取消收藏") : "还没有收藏");
+  setStatus(names.length ? ("共 " + names.length + " 个收藏（只存在这台设备）　·　j / k 移动 · Enter 打开 · f 取消收藏") : "还没有收藏　·　点卡片上的 ☆ 收藏，或点「导入备份」把别处的收藏拿回来");
 }
 // ---------- 收藏视图的键盘操作（j/k 上下 · Enter 打开 · f 取消 · Home/End 跳首尾） ----------
 let favCursor = -1;
