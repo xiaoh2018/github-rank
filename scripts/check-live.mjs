@@ -629,6 +629,12 @@ try {
     admHtml.indexOf("e.kind !== 'push' && e.status >= 200") >= 0 && admHtml.indexOf('推送记录不参与页面健康统计') >= 0,
     ''
   );
+  push(
+    '收录记录详情能看到「这条地址推过几次」（推送历史）',
+    admHtml.indexOf('function ickPushHistory(path)') >= 0 &&
+      admHtml.indexOf('" · 推送：" + ickPushHistory(e.path)') >= 0,
+    ''
+  );
 } catch (e) {}
 push('收录记录每行有动作按钮（推 / 重查）', admHtml.includes('data-ickpush') && admHtml.includes('data-ickre'), '');
 push('收录记录上方有「今天 vs 昨天」摘要', admHtml.includes('id="ickTrend"') && admHtml.includes('把挂着的填进批量框'), '');

@@ -1842,7 +1842,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v315';
+const ASSET_V = 'v316';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -8118,7 +8118,17 @@ function saveMsgFor(btn) {
     row.appendChild(sp);
     return row;
   }
-  function ickLogPaint(r) {
+  // 这条地址最近推过几次、结果如何（推送记录不参与页面健康统计，但「推过没」就是它自己的历史）
+function ickPushHistory(path) {
+  var all = (window.__ickRows || []).filter(function (x) { return x.path === path && x.kind === "push"; });
+  if (!all.length) return "还没推过";
+  var parts = all.slice(0, 3).map(function (x) {
+    var t = ickTime(x.at) || "";
+    return t.slice(-8) + " " + (Number(x.status) >= 200 && Number(x.status) < 400 ? "✓" + x.status : "✗" + x.status);
+  });
+  return parts.reverse().join("、") + (all.length > 3 ? "（共 " + all.length + " 次）" : "");
+}
+function ickLogPaint(r) {
     var box = $('ickLogBox');
     window.__ickRows = (r && r.entries) ? r.entries : [];
     if (!box) return;
@@ -8215,7 +8225,7 @@ function saveMsgFor(btn) {
       var hp = document.createElement("p");
       hp.className = "ick-hist";
       hp.style.cssText = "margin:6px 0 0;padding-top:6px;border-top:1px dashed rgba(0,0,0,.12);opacity:.9";
-      hp.textContent = e.kind === "push" ? "历史：推送记录不参与页面健康统计" : ickPathHistory(e.path);
+      hp.textContent = e.kind === "push" ? "历史：推送记录不参与页面健康统计" : ickPathHistory(e.path) + " · 推送：" + ickPushHistory(e.path);
       dc.appendChild(hp);
       dt.appendChild(dc);
       tbl.appendChild(dt);

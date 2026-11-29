@@ -1,8 +1,7 @@
-fix(index): 推送记录不再冒充「上次检查」（v315）
+feat(index): 收录记录详情能看到「这条地址推过几次」（v316）
 
-- indexLogWithDelta 跳过 kind=push：推送不参与对照，也不覆盖同路径的「上次检查」
-  （修前：推完再查一次，页面没变也会显示假的「新进 sitemap」）
-- indexLogDaily 跳过 kind=push：「今天查了 N 次」不再把推送算进去
-- 记录表推送行不再渲染「推 IndexNow」按钮（已经推过，再推只会拿到 429）
-- 新增门禁 scripts/check-index-log-push.mjs（本地 10 项 / 线上 2 项）
-- 截图 docs/shots/admin-index-log-push-1440.png，文档 §288
+- 新增 ickPushHistory(path)：详情里单独一段「推送：08:29 ✗429、08:54 ✓200」
+  （按时间正序、最多 3 次、超过补「共 N 次」、没推过写「还没推过」）
+- 检查历史仍然只统计检查，推送只作为「推过没」的凭据显示
+- 新增门禁 scripts/check-index-push-history.mjs（本地 8 项 / 线上 2 项）
+- 截图 docs/shots/admin-index-push-history-1440.png，文档 §289
