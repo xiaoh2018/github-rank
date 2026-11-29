@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v332';
+const ASSET_V = 'v333';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4744,7 +4744,13 @@ dialog.wide.full{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
 .art-grid.preview-off .art-prev-col{display:none}
 .art-col{padding:16px 22px 0;overflow:auto;max-height:none;display:flex;flex-direction:column}
 .art-col>.actions{position:sticky;bottom:0;margin-top:auto;padding:12px 0 16px;background:#fff;border-top:1px solid var(--line);z-index:2}
-.art-body{min-height:min(44vh,420px);font-family:Consolas,ui-monospace,monospace;font-size:13px;line-height:1.6}
+    .body-stats{font-size:12px;color:var(--muted);margin:2px 0 8px}
+    .body-outline{margin:0 0 10px;font-size:13px}
+    .body-outline summary{cursor:pointer;color:var(--muted)}
+    .bo-item{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;color:var(--accent);cursor:pointer;font-size:13px}
+    .bo-item:hover{text-decoration:underline}
+    .bo-lv3{padding-left:16px}
+    .art-body{min-height:min(44vh,420px);font-family:Consolas,ui-monospace,monospace;font-size:13px;line-height:1.6}
 .art-prev-col{border-left:1px solid var(--line);background:#f8fafc;display:flex;flex-direction:column;min-height:0}
 .art-prev-head{padding:10px 16px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);font-weight:600}
 .prev-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;background:#fff}
@@ -5859,6 +5865,8 @@ tr:hover td{background:#fcfbf8}
       </div>
       <label for="artBody">正文（Markdown）</label>
       <textarea id="artBody" maxlength="20000" class="art-body" spellcheck="false"></textarea>
+      <div class="body-stats" id="artStats" aria-live="polite">还没写正文</div>
+      <details class="body-outline" id="artOutlineWrap" hidden><summary>大纲（<span id="artOutCount">0</span> 个小标题，点一条跳到那一段）</summary><div id="artOutline"></div></details>
       <div class="hint">20000 字以内。支持标题、列表、表格、代码块、任务清单、删除线；图片写成 ![说明](图片网址)。直接粘 HTML 也可以，保存时会自动转成 Markdown。</div>
       <div class="err" id="artErr"></div>
       <div class="actions"><span class="kb-hint" aria-hidden="true">Ctrl/⌘ + S 保存</span><button type="button" class="ghost" data-close="artDlg">取消</button><button type="button" id="artSubmit">保存文章</button></div>
@@ -7416,6 +7424,54 @@ function saveMsgFor(btn) {
       h += '</div>';
       return h;
     }
+    function bindArtStats(){
+      var body = $('artBody'), stats = $('artStats'), wrap = $('artOutlineWrap'), list = $('artOutline'), cnt = $('artOutCount');
+      if (!body || !stats) return;
+      var LF = String.fromCharCode(10);
+      function linesOf(txt) { return String(txt || '').split(LF).map(function (l) { return l.replace(new RegExp(String.fromCharCode(13) + '$'), ''); }); }
+      function outlineOf(txt) {
+        var out = [], arr = linesOf(txt);
+        for (var i = 0; i < arr.length && out.length < 40; i++) {
+          var m = /^(#{2,3})\\s+(.+)$/.exec(arr[i]);
+          if (m) {
+            var pre = arr.slice(0, i).join(LF);
+            var title = m[2].replace(/[#*]/g, '').split(String.fromCharCode(96)).join('').trim();
+            out.push({ level: m[1].length, text: title, at: i === 0 ? 0 : pre.length + 1 });
+          }
+        }
+        return out;
+      }
+      function paint() {
+        var txt = body.value || '';
+        var chars = txt.replace(/\\s/g, '').length;
+        var paras = txt.split(new RegExp(LF + '{2,}')).filter(function (t) { return t.trim(); }).length;
+        if (!chars) { stats.textContent = '\u8fd8\u6ca1\u5199\u6b63\u6587'; }
+        else {
+          var mins = Math.max(1, Math.round(chars / 450));
+          stats.textContent = '\u6b63\u6587 ' + chars + ' \u5b57 \u00b7 ' + paras + ' \u6bb5 \u00b7 \u7ea6 ' + mins + ' \u5206\u949f\u8bfb\u5b8c';
+        }
+        var items = outlineOf(txt);
+        if (!items.length) { wrap.hidden = true; list.innerHTML = ''; cnt.textContent = '0'; return; }
+        wrap.hidden = false;
+        cnt.textContent = String(items.length);
+        list.innerHTML = items.map(function (it) {
+          return '<button type="button" class="bo-item' + (it.level >= 3 ? ' bo-lv3' : '') + '" data-at="' + it.at + '">' + esc(it.text) + '</button>';
+        }).join('');
+      }
+      var tmr = 0;
+      body.addEventListener('input', function () { clearTimeout(tmr); tmr = setTimeout(paint, 200); });
+      body.addEventListener('focus', paint);
+      list.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-at]'); if (!b) return;
+        var at = Number(b.getAttribute('data-at')) || 0;
+        body.focus();
+        try { body.setSelectionRange(at, at); } catch (err) {}
+        var lh = 22;
+        body.scrollTop = Math.max(0, linesOf(body.value.slice(0, at)).length * lh - lh * 2);
+      });
+      window.__artStatsPaint = paint;
+      paint();
+    }
     function paintPreview() {
       var body = $('artBody').value;
       if ($('artLen')) $('artLen').textContent = body.length ? body.length + ' / 20000 字' : '';
@@ -7427,6 +7483,7 @@ function saveMsgFor(btn) {
       $('artPrev').innerHTML = card + (body.trim() ? KeeMd.render(body) : '<p class="empty">左边写正文，这里实时显示渲染效果</p>');
     }
     $('artBody').addEventListener('input', paintPreview);
+    bindArtStats();
     ['artTitleIn', 'artSummary', 'artCover', 'artCategory', 'artDate'].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener('input', paintPreview);
