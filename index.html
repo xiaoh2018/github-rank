@@ -612,6 +612,7 @@ html[data-artcols="auto"] .artgrid{grid-template-columns:repeat(auto-fill,minmax
   .artcard-top time{margin-left:auto;font-family:Consolas,ui-monospace,monospace}
 .pinchip{padding:2px 8px;border-radius:999px;background:#fff1d6;color:#8a4b00;border:1px solid #f0c887;font-weight:600}
 .artcard-min{font-family:Consolas,ui-monospace,monospace;color:var(--muted);white-space:nowrap}
+.pin-badge{display:inline-block;padding:1px 6px;border-radius:6px;background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-size:11px;font-weight:700}
   .artcard h3{font-size:15px;line-height:1.45;margin:0;overflow-wrap:anywhere}
   .artcard h3 a{color:var(--fg)}
   .artcard h3 a:hover{color:var(--accent);text-decoration:none}
@@ -1515,6 +1516,7 @@ function artvUrlSync(){
       if(date){ var tm=document.createElement('time'); tm.setAttribute('datetime',date); tm.textContent=date.slice(0,10); top.appendChild(tm); }
       var mins=artMins(it);
       if(mins){ var mn=document.createElement('span'); mn.className='artcard-min'; mn.textContent='约 '+mins+' 分钟'; top.appendChild(mn); }
+      if(it.pinned){ var pin=document.createElement('span'); pin.className='pin-badge'; pin.textContent='置顶'; top.appendChild(pin); }
       card.appendChild(top);
       var h=document.createElement('h3');
       var a=document.createElement('a');

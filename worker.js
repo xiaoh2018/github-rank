@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v341';
+const ASSET_V = 'v342';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -7175,7 +7175,7 @@ function saveMsgFor(btn) {
     }
     $('artTbody').innerHTML = pageList.map(function (a) {
       return '<tr><td><input type="checkbox" aria-label="选中这篇文章" data-artpick="' + esc(a.id) + '"' + (state.artSel.has(String(a.id)) ? ' checked' : '') + '></td><td>' + esc(a.date) + '</td><td>' + (a.cover ? '<span class="cthumb" style="background-image:url(' + "'" + esc(a.cover).replace(/["'()<> ]/g, '') + "'" + ')"></span>' : '') + '<b>' + esc(a.title) + '</b>' +
-        (a.locked ? '<span class="art-lock">加密</span>' : '') + (a.draft ? '<span class="draft-badge">草稿</span>' : '') +
+        (a.locked ? '<span class="art-lock">加密</span>' : '') + (a.draft ? '<span class="draft-badge">草稿</span>' : '') + (a.pinned ? '<span class="draft-badge" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe">置顶</span>' : '') +
         '<div class="artcatrow"><select class="artcat" data-artcat="' + esc(a.id) + '" aria-label="《' + esc(a.title) + '》的分类">' + artCatOptions(a.category) + '</select></div>' +
         '<div class="slugline">/articles/' + esc(a.slug || a.id) + '.html' + (a.category ? ' · ' + esc(a.category) : ' · 未分类') + (a.prevCount ? ' · 旧地址 ' + a.prevCount + ' 个（已 301）' : '') + '</div>' +
         '</td><td>' + esc(a.summary) +
