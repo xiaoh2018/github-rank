@@ -1191,6 +1191,8 @@ let legacyRange = false; // 从旧链接 #week/... 进来时，地址里明确�
   // ?q= 是导航页的搜索关键词（可分享的筛选视图），同步地址时也要原样保留
   const navQMark = new URLSearchParams(location.search).get('q');
   if (pageMark === 'nav' && navQMark) sp.set('q', navQMark);
+  // 榜单视图的搜索词也写进地址（可分享 / 刷新不丢）；导航页有自己的 q，别串过去
+  if (!pageMark && state.view === 'repos' && (state.q || '').trim()) sp.set('q', (state.q || '').trim());
   // ?aq / ?acat / ?asort 是文章视图的筛选关键词/分类/排序（可分享的筛选视图），同步地址时原样保留
   const sp0 = new URLSearchParams(location.search);
   if (pageMark === 'articles') {
@@ -1218,6 +1220,8 @@ function readHash() {
   state.cat = CATS.some(c => c.id === sp.get('cat')) ? sp.get('cat') : '';
   if (SORTS.includes(sp.get('sort'))) state.sort = sp.get('sort');
   if (VIEWS.includes(sp.get('view'))) state.view = sp.get('view');
+  // 榜单搜索词（?page=nav 那种整页标记下的 q 归导航页，不要串到榜单）
+  if (sp.get('q') && !sp.get('page')) state.q = sp.get('q');
 }
 
 // ---------- 数据：筛选 + 排序 ----------
@@ -1240,6 +1244,104 @@ function searchMatch(r, tokens) {
     const syn = SEARCH_SYN[tk] || [];
     return syn.some(s => topics.includes(s) || hay.includes(s));
   });
+}
+
+// ---------- 搜不到就去 GitHub 全站找（本站只收 4 个时间窗各前 500 个仓库）----------
+// 走自己的 /api/gh-find（服务端转发 GitHub Search API + 边缘缓存 10 分钟），前台不直连 api.github.com
+const ghFindCache = new Map();   // 小写关键词 -> {ok, items, total, capped, error}
+let ghFindTimer = null, ghFindSeq = 0, ghFindShown = '';
+
+function ghFindDeepLink(q) {
+  return 'https://github.com/search?q=' + encodeURIComponent(q) + '&type=repositories&s=stars&o=desc';
+}
+
+function ghFindHide() {
+  const box = $('ghFind');
+  if (!box) return;
+  box.hidden = true;
+  ghFindShown = '';
+  if (ghFindTimer) { clearTimeout(ghFindTimer); ghFindTimer = null; }
+  if ($('ghFindList')) $('ghFindList').replaceChildren();
+  if ($('ghFindNote')) $('ghFindNote').textContent = '';
+  if ($('ghFindFoot')) $('ghFindFoot').replaceChildren();
+}
+
+function ghFindPaint(q, res) {
+  const box = $('ghFind');
+  if (!box) return;
+  const note = $('ghFindNote'), list = $('ghFindList'), foot = $('ghFindFoot');
+  box.hidden = false;
+  if (!res || !res.ok) {
+    note.textContent = 'GitHub 那边这次没答上来（' + ((res && res.error) || '网络不通') + '），可以直接点下面的链接去 GitHub 搜。';
+    list.replaceChildren();
+  } else if (!res.items || !res.items.length) {
+    note.textContent = 'GitHub 全站里也没找到「' + q + '」相关的仓库（按名字、简介、标签找的）。';
+    list.replaceChildren();
+  } else {
+    note.textContent = 'GitHub 全站按星标找到 ' + fmt(res.total) + ' 个仓库'
+      + (res.capped ? '（GitHub 同一句话最多只给 1000 条）' : '') + '，先看前 ' + res.items.length + ' 个：';
+    list.replaceChildren(...res.items.map((it) => {
+      const li = el('li', 'ghfind-item');
+      const a = el('a', 'ghfind-name', it.name);
+      a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      li.append(a, el('span', 'ghfind-stars', '★ ' + fmt(it.stars)));
+      if (it.desc) li.append(el('p', 'ghfind-desc', it.desc));
+      const meta = [];
+      if (it.lang) meta.push(it.lang);
+      if (it.forks) meta.push('Fork ' + fmt(it.forks));
+      if (it.updated) meta.push('更新于 ' + it.updated);
+      if (meta.length) li.append(el('p', 'ghfind-meta', meta.join(' · ')));
+      return li;
+    }));
+  }
+  foot.replaceChildren();
+  const g = el('a', null, '在 GitHub 上搜「' + q + '」看全部 →');
+  g.href = ghFindDeepLink(q); g.target = '_blank'; g.rel = 'noopener noreferrer';
+  foot.append(g, el('span', null, ' · 这一段是实时查 GitHub 全站，不是本站榜单数据'));
+}
+
+function ghFindRun(q) {
+  const key = q.toLowerCase();
+  if (ghFindShown === key && !$('ghFind').hidden) return;
+  ghFindShown = key;
+  if (ghFindCache.has(key)) { ghFindPaint(q, ghFindCache.get(key)); return; }
+  const box = $('ghFind');
+  if (!box) return;
+  box.hidden = false;
+  $('ghFindNote').textContent = '正在 GitHub 全站找「' + q + '」…';
+  $('ghFindList').replaceChildren();
+  $('ghFindFoot').replaceChildren();
+  const seq = ++ghFindSeq;
+  fetch('/api/gh-find?q=' + encodeURIComponent(q), { headers: { accept: 'application/json' } })
+    .then((r) => r.json())
+    .catch(() => ({ ok: false, error: '接口没连上' }))
+    .then((d) => {
+      const res = d && typeof d === 'object' ? d : { ok: false, error: '返回的不是 JSON' };
+      if (ghFindCache.size > 40) ghFindCache.clear();
+      ghFindCache.set(key, res);
+      // 关键词已经变了 / 已经清空 / 已经有本地命中把它藏起来了 —— 别把过期的结果又画回去
+      if (seq !== ghFindSeq) return;
+      if ($('ghFind').hidden) return;
+      if (($('q').value || '').trim().toLowerCase() !== key) return;
+      ghFindPaint(q, res);
+    });
+}
+
+// 只在「仓库视图 + 搜索词够长 + 数据已加载 + 本地一条都没命中」时出现；其余情况一律收起
+function paintGhFind(localCount) {
+  const box = $('ghFind');
+  if (!box) return;
+  const q = (state.q || '').trim();
+  if (state.view !== 'repos' || q.length < 2 || !state.repos.length || localCount > 0) { ghFindHide(); return; }
+  if (ghFindTimer) clearTimeout(ghFindTimer);
+  const want = q.toLowerCase();
+  if (ghFindCache.has(want)) { ghFindRun(q); return; }   // 命中缓存就立刻画，不用等防抖
+  // 先把「正在找」摆出来，别让人以为点了没反应
+  box.hidden = false;
+  $('ghFindNote').textContent = '正在 GitHub 全站找「' + q + '」…';
+  $('ghFindList').replaceChildren();
+  $('ghFindFoot').replaceChildren();
+  ghFindTimer = setTimeout(() => { ghFindTimer = null; ghFindRun(q); }, 350);
 }
 
 // ---------- 不感兴趣（只存在这台设备，可一键恢复） ----------
@@ -1517,6 +1619,13 @@ function renderRepos() {
       };
       wrap.append(b1);
     }
+    if ((state.q || '').trim()) {
+      const qq = state.q.trim();
+      wrap.append(el('p', 'hint', '本站一共只收 4 个时间窗各前 500 个仓库，关键词搜不到很正常。'));
+      const g = el('a', 'btn ghost', '在 GitHub 上搜「' + qq + '」');
+      g.href = ghFindDeepLink(qq); g.target = '_blank'; g.rel = 'noopener noreferrer';
+      wrap.append(g);
+    }
     if (conds.length) {
       const btn = el('button', 'btn', '清空全部筛选');
       btn.onclick = () => {
@@ -1555,6 +1664,7 @@ function renderRepos() {
     $('pgJump').value = String(state.page);
   }
   translateDescs();
+  paintGhFind(list.length);
 }
 
 // 广告配置比榜单晚到（site.json 后到）：让首页脚本能要求重排一次，补上信息流占位
@@ -1722,6 +1832,7 @@ function renderUsers() {
 function toggleRepoOnly() {
   const isRepo = state.view === 'repos';
   document.querySelectorAll('.repo-only').forEach(e => { e.hidden = !isRepo; });
+  if (!isRepo) ghFindHide();
   ['stats', 'dist', 'authors', 'changes', 'pager'].forEach(id => { if (!isRepo) $(id).hidden = true; });
 }
 
@@ -2214,7 +2325,7 @@ function goList() {
     if (Math.abs(window.scrollY - t) > 24) window.scrollTo(0, t);
   }, 400);
 }
-imeBind($('q'), () => { state.q = $('q').value; state.page = 1; render(); });
+imeBind($('q'), () => { state.q = $('q').value; state.page = 1; syncHash(); render(); });
 // ---------- 翻页位置记忆 ----------
 // 离开一页时记下「看到哪里」，翻回来（上一页 / 点页码）恢复；翻到没去过的页仍回列表顶。
 var pgY = {};
@@ -2444,6 +2555,7 @@ document.querySelectorAll('#views .btn').forEach(b => {
 });
 if (document.getElementById('btnFavFilter')) document.getElementById('btnFavFilter').setAttribute('aria-pressed', String(state.favOnly));
 $('lang').value = state.lang;
+if ($('q') && state.q) $('q').value = state.q;   // ?q= 分享/刷新时把关键词填回搜索框
 $('sort').value = state.sort;
 markCat();
 toggleRepoOnly();

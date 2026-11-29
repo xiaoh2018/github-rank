@@ -11,3 +11,5 @@ docs/tmp-dev.err
 docs/tmp-*.md
 scripts/tmp-*.mjs
 docs/tmp-commit-msg*.txt
+check-all.log
+dev-*.log

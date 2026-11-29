@@ -12,7 +12,7 @@ const panes = [...new Set([...worker.matchAll(/id="pane-([a-z]+)"/g)].map((m) =>
 ok('worker 里能数出接口路由（≥15）', routes.length >= 15, routes.length);
 const missing = routes.filter((r) => !doc.includes(r));
 ok('项目介绍写到了全部接口', missing.length === 0, missing.join(' ') || 'all covered');
-ok('接口总数与文档一致', doc.includes('共 20 个') === (routes.length === 20), 'routes=' + routes.length);
+ok('接口总数与文档一致', doc.includes('共 ' + routes.length + ' 个'), 'routes=' + routes.length);
 ok('后台标签页数与文档一致', doc.includes(panes.length + ' 个标签页'), 'panes=' + panes.length);
 ok('/api/rank 的参数写全了', ['range', 'limit', 'lang', 'topic', 'format=tsv'].every((k) => doc.includes(k)), '');
 ok('文档没再提旧的 9 个标签页', !/9 个标签页/.test(doc), '');

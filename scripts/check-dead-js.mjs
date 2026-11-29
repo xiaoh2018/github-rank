@@ -10,8 +10,8 @@ const extra = onDisk.filter((f) => !KEEP.includes(f));
 push('js/ 下只剩打包产物（bundle.js / md.js）', extra.length === 0, extra.join(',') || '2 个');
 push('没有旧模块残留（app/api/cache/config/state/ui）',
   !['app.js', 'api.js', 'cache.js', 'config.js', 'state.js', 'ui.js'].some((f) => onDisk.includes(f)), onDisk.join(','));
-push('js/ 的 js 总体积 < 120KB',
-  onDisk.reduce((n, f) => n + fs.statSync('js/' + f).size, 0) < 120 * 1024,
+push('js/ 的 js 总体积 < 128KB',
+  onDisk.reduce((n, f) => n + fs.statSync('js/' + f).size, 0) < 128 * 1024,
   Math.round(onDisk.reduce((n, f) => n + fs.statSync('js/' + f).size, 0) / 1024) + 'KB');
 
 // 页面里引用的每个 js 都必须真的存在

@@ -94,6 +94,26 @@ globalThis.fetch = async (input, init) => {
     return buf ? new Response(buf) : new Response('not found', { status: 404 });
   }
   if (url.startsWith('https://api.github.com/')) {
+    // 全站兜底搜索（/api/gh-find 的上游）：固定 3 条，desc 里带上收到的关键词，方便门禁验证透传
+    if (/\/search\/repositories/.test(url)) {
+      const sp = new URL(url).searchParams;
+      const rawQ = (sp.get('q') || '').replace(/\s+in:[a-z,]+$/, '').trim();
+      const demo = [
+        { full_name: 'ghfind-demo/alpha', language: 'Rust', stargazers_count: 9000, forks_count: 1200, pushed_at: '2026-11-20T05:00:00Z' },
+        { full_name: 'ghfind-demo/beta', language: 'Go', stargazers_count: 8900, forks_count: 900, pushed_at: '2026-11-18T05:00:00Z' },
+        { full_name: 'ghfind-demo/gamma', language: 'TypeScript', stargazers_count: 8800, forks_count: 700, pushed_at: '2026-11-15T05:00:00Z' }
+      ];
+      return jsonResp({
+        total_count: 1234,
+        incomplete_results: false,
+        items: demo.map((d, i) => Object.assign({}, d, {
+          html_url: 'https://github.com/' + d.full_name,
+          description: '本地 mock 的全站搜索结果 ' + (i + 1) + (rawQ ? '（关键词：' + rawQ + '）' : ''),
+          topics: ['demo', 'mock'],
+          open_issues_count: 10 + i
+        }))
+      });
+    }
     if (/\/repos\/[^/]+\/[^/]+\/readme/.test(url)) {
       return new Response(SAMPLE_README, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
     }
