@@ -6087,5 +6087,10 @@
  "A tiny native macOS menu bar app for battery time. Apple Silicon, Chinese / English, no dependencies.": "一款小巧的 macOS 原生菜单栏应用，用于显示电池续航时间。Apple Silicon，中文/英文，无依赖项。",
  "ncnn implementation of MiniMax-H3 for video and stereo audio generation from text, keyframes or multimodal references": "MiniMax-H3 的 ncnn 实现，用于根据文本、关键帧或多模态参考生成视频和立体声音频",
  "面向 Android 的模块化媒体客户端，支持按需安装和独立更新运行时与播放插件。": "面向 Android 的模块化媒体客户端，支持按需安装和独立更新运行时与播放插件。",
- "BKN Foundry is the Ontology back-end foundation of OpenBKN. It transforms ontology-driven business semantics into runtime services: data, logic, actions, security governance, and observability.": "BKN Foundry 是 OpenBKN 的本体后端基础。它将本体驱动的业务语义转换为运行时服务：数据、逻辑、操作、安全治理和可观察性。"
+ "BKN Foundry is the Ontology back-end foundation of OpenBKN. It transforms ontology-driven business semantics into runtime services: data, logic, actions, security governance, and observability.": "BKN Foundry 是 OpenBKN 的本体后端基础。它将本体驱动的业务语义转换为运行时服务：数据、逻辑、操作、安全治理和可观察性。",
+ "Portable GPU-accelerated macOS VM launcher for Windows. 在X86 Windows 平台上运行带图形加速的 macOS 虚拟机": "适用于 Windows 的便携式 GPU 加速 macOS 虚拟机启动器。在 X86 Windows 平台上运行带图形加速的 macOS 虚拟机",
+ "Twelve web controls with real-time anime fighting-game effects. Drop-in custom elements, WebGL2, no dependencies.": "十二个具有实时动漫格斗游戏效果的 Web 控件。可直接插入的自定义元素，WebGL2，无依赖项。",
+ "Wired Android Auto and Apple CarPlay for the original BMW NBT head unit (QNX 6.5 x86): sharp full-screen picture, iDrive controller, sound with title and cover, cluster navigation": "适用于原装宝马 NBT 主机的有线 Android Auto 和 Apple CarPlay（QNX 6.5 x86）：清晰的全屏画面、iDrive 控制器、带标题和封面的声音、仪表盘导航",
+ "Free, open-source download manager for macOS, Windows, Linux and Android. Download every photo and video of an Instagram, TikTok or Facebook profile in one click. Up to 256 connections, resume, scheduler, BitTorrent and browser extensions.": "适用于 macOS、Windows、Linux 和 Android 的免费开源下载管理器。一键下载 Instagram、TikTok 或 Facebook 个人资料中的所有照片和视频。最多 256 个连接、断点续传、任务计划程序、BitTorrent 和浏览器扩展。",
+ "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | 跨平台成人内容客户端，提供图集、视频、音声、小说和游戏资源；支持聚合搜索、排行榜、阅读、播放、订阅追更、离线下载和隐私保护"
 }
