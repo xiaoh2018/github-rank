@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v329';
+const ASSET_V = 'v330';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4734,6 +4734,14 @@ dialog.wide.full{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
 .art-body{min-height:min(44vh,420px);font-family:Consolas,ui-monospace,monospace;font-size:13px;line-height:1.6}
 .art-prev-col{border-left:1px solid var(--line);background:#f8fafc;display:flex;flex-direction:column;min-height:0}
 .art-prev-head{padding:10px 16px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);font-weight:600}
+.prev-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;background:#fff}
+.prev-card .pc-cover{width:100%;height:96px;border-radius:9px;object-fit:cover;display:block;margin-bottom:10px;background:var(--chip)}
+.prev-card .pc-title{font-size:16px;font-weight:650;line-height:1.45;margin:0 0 6px;color:var(--fg)}
+.prev-card .pc-sum{font-size:13px;line-height:1.6;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 8px;word-break:break-word}
+.prev-card .pc-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted)}
+.prev-card .pc-meta b{font-weight:600;color:var(--fg)}
+.prev-card .pc-tag{background:var(--chip);border-radius:999px;padding:2px 8px}
+.prev-card .pc-empty{color:var(--warn,#b45309)}
 .art-prev{padding:16px 18px;overflow:auto;flex:1;min-height:0;font-size:14px;line-height:1.75}
 .art-prev h1,.art-prev h2,.art-prev h3{margin:14px 0 8px;font-size:17px;line-height:1.35}
 .art-prev p{margin:8px 0}
@@ -7364,16 +7372,43 @@ function saveMsgFor(btn) {
       };
       rd.readAsText(f, 'utf-8');
     });
+    function prevCardHtml() {
+      var title = ($('artTitleIn').value || '').trim();
+      var sum = ($('artSummary').value || '').trim();
+      var cover = ($('artCover').value || '').trim();
+      var cat = ($('artCategory').value || '').trim();
+      var date = ($('artDate').value || '').trim();
+      var body = $('artBody').value || '';
+      var mins = Math.max(1, Math.round(body.length / 450));
+      var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').split(String.fromCharCode(34)).join('&quot;'); };
+      var h = '<div class="prev-card" id="prevCard">';
+      h += '<div class="pc-meta" style="margin-bottom:8px"><span>列表里读者看到的就是这块</span></div>';
+      if (cover) h += '<img class="pc-cover" alt="" src="' + esc(cover) + '" onerror="this.style.display=&quot;none&quot;">';
+      h += '<div class="pc-title">' + (title ? esc(title) : '<span class="pc-empty">（标题还没写）</span>') + '</div>';
+      h += '<div class="pc-sum">' + (sum ? esc(sum) : '<span class="pc-empty">（摘要留空会用正文开头，超过两行在列表里会被截断）</span>') + '</div>';
+      h += '<div class="pc-meta">';
+      if (cat) h += '<span class="pc-tag">' + esc(cat) + '</span>';
+      if (date) h += '<span><b>' + esc(date) + '</b></span>';
+      h += '<span>约 ' + mins + ' 分钟读完</span></div>';
+      h += '</div>';
+      return h;
+    }
     function paintPreview() {
       var body = $('artBody').value;
       if ($('artLen')) $('artLen').textContent = body.length ? body.length + ' / 20000 字' : '';
+      var card = prevCardHtml();
       if (!window.KeeMd || typeof window.KeeMd.render !== 'function') {
-        $('artPrev').innerHTML = '<p class="empty">渲染器没加载出来（md.js 被缓存了旧的），按 Ctrl+F5 强制刷新一下本页</p>';
+        $('artPrev').innerHTML = card + '<p class="empty">渲染器没加载出来（md.js 被缓存了旧的），按 Ctrl+F5 强制刷新一下本页</p>';
         return;
       }
-      $('artPrev').innerHTML = body.trim() ? KeeMd.render(body) : '<p class="empty">左边写正文，这里实时显示渲染效果</p>';
+      $('artPrev').innerHTML = card + (body.trim() ? KeeMd.render(body) : '<p class="empty">左边写正文，这里实时显示渲染效果</p>');
     }
     $('artBody').addEventListener('input', paintPreview);
+    ['artTitleIn', 'artSummary', 'artCover', 'artCategory', 'artDate'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener('input', paintPreview);
+      if (el) el.addEventListener('change', paintPreview);
+    });
     $('artPreviewBtn').addEventListener('click', function () {
       var grid = document.querySelector('#artDlg .art-grid');
       grid.classList.toggle('preview-off');

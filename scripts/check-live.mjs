@@ -692,6 +692,7 @@ try {
   push('友链表单边填边校验（超长/重复/非 http 立刻提示）', admHtml.includes('id="addWarn"') && admHtml.includes('function linkValidate') && admHtml.includes('btn.disabled = hardBlock'), '');
 } catch (e) {}
 push('后台文章编辑器支持 Ctrl/⌘ + S 保存', admHtml.includes('kb-hint') && admHtml.includes("toLowerCase() !== 's'"), '');
+  push('文章编辑器预览里有列表卡片（标题/摘要截断/封面）', admHtml.includes('function prevCardHtml') && admHtml.includes('pc-sum') && admHtml.includes('-webkit-line-clamp:2'), '');
 push('批量转草稿也能撤销（含深拷贝快照）', admHtml.includes('JSON.parse(JSON.stringify(prev || []))') && admHtml.includes('· 可撤销'), '');
 let bad = 0;
 for (const r of rows) {
