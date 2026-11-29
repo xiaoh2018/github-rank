@@ -36,7 +36,7 @@ if (REMOTE) {
   const html = await (await fetch(BASE + '/admin')).text();
   ok('线上后台有「边填边提示」的节点', html.includes('id="addWarn"'), '');
   ok('线上后台有 linkValidate 与禁用逻辑', html.includes('function linkValidate') && html.includes('btn.disabled = hardBlock'), '');
-  ok('线上重复网址的报错会点名「已有的那条」', html.includes("已经在友链里了（「") && html.includes('dup2.name'), '');
+  ok('线上后台的即时提示会点名「已有的那条」', html.includes('已经在友链里了（「') && html.includes('去编辑那一条'), '');
 } else {
   // ---- 接口层 ----
   const seeded = await api({ password: PW, action: 'add', name: NAMES[0], url: BASE + '/?seed=1', desc: '用来制造重复' });

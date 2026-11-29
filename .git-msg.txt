@@ -1,5 +1,6 @@
-feat: 友链「上次检查」—— 空列表禁用按钮，检查完记住时间
+feat: 友链表单边填边校验（超长 / 重复 / 非 http 立刻提示并禁用保存）
 
-- worker.js: 边缘缓存存 {at,count,bad}；GET /api/links 带 checkedAt；探活响应回写戳；按钮随友链条数启用/禁用；#linkProbeAt 写「上次检查：刚刚 · N 条里 M 条打不开」
-- scripts/check-links-checked.mjs: 10 项门禁
-- docs §302
+- worker.js: dialog 加 #addWarn（aria-live）；linkValidate() 按顺序给出具体文案并在硬错误时禁用 #addSubmit；三个输入框挂 input
+- worker.js: 重复网址的报错点名已有那条（「某某站」）
+- scripts/check-links-validate.mjs: 11 项门禁
+- docs §303
