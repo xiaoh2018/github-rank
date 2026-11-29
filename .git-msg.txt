@@ -1,6 +1,3 @@
-feat: 收藏视图支持键盘操作（j/k 移动 · Enter 打开 · f 取消 · Home/End）
+test: check-favs-keys 抓 bundle 时加 ?v= 破边缘缓存
 
-- js/bundle.js: roving tabindex + is-cursor 环 + initFavsKeys()（四道守卫：非收藏视图/组合键/输入框/对话框打开）
-- index.html: .fav-item.is-cursor 样式
-- scripts/check-favs-keys.mjs: 13 项门禁（含 Enter 点链接计数、f 取消后焦点不丢）
-- docs §290
+线上 /js/bundle.js（不带查询）命中的是旧缓存（600s TTL），导致 REMOTE 模式误报「状态行没有键位提示」。

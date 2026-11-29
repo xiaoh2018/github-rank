@@ -680,6 +680,7 @@ try {
   const js = await (await fetch(base + '/js/bundle.js?v=' + t)).text();
   push('收藏视图支持键盘操作（j/k 光标环 + 状态行提示）', home.includes('.fav-item.is-cursor') && js.includes('initFavsKeys') && js.includes('j / k 移动'), '');
 } catch (e) {}
+push('后台文章编辑器支持 Ctrl/⌘ + S 保存', admHtml.includes('kb-hint') && admHtml.includes("toLowerCase() !== 's'"), '');
 let bad = 0;
 for (const r of rows) {
   if (!r.ok) bad++;

@@ -1842,7 +1842,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v317';
+const ASSET_V = 'v318';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4410,6 +4410,8 @@ button.danger{background:var(--bad)}
 button.small{padding:6px 12px;min-height:32px;font-size:13px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.kb-hint{margin-left:auto;color:var(--muted);font-size:12px;letter-spacing:.02em}
+@media (max-width:560px){.kb-hint{display:none}}
 .msg{color:var(--muted);font-size:14px}
 .dirt{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:600;vertical-align:3px}
 .dirt[hidden]{display:none}
@@ -5776,7 +5778,7 @@ tr:hover td{background:#fcfbf8}
       <textarea id="artBody" maxlength="20000" class="art-body" spellcheck="false"></textarea>
       <div class="hint">20000 字以内。支持标题、列表、表格、代码块、任务清单、删除线；图片写成 ![说明](图片网址)。直接粘 HTML 也可以，保存时会自动转成 Markdown。</div>
       <div class="err" id="artErr"></div>
-      <div class="actions"><button type="button" class="ghost" data-close="artDlg">取消</button><button type="button" id="artSubmit">保存文章</button></div>
+      <div class="actions"><span class="kb-hint" aria-hidden="true">Ctrl/⌘ + S 保存</span><button type="button" class="ghost" data-close="artDlg">取消</button><button type="button" id="artSubmit">保存文章</button></div>
     </div>
     <div class="art-prev-col">
       <div class="art-prev-head">实时预览 · 和读者看到的一致（md.js ${ASSET_V}）</div>
@@ -7135,6 +7137,15 @@ function saveMsgFor(btn) {
   window.addEventListener('beforeunload', function (e) {
     var d = $('artDlg');
     if (artDirty && d && d.open) { e.preventDefault(); e.returnValue = ''; return ''; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey) || String(e.key || '').toLowerCase() !== 's') return;
+    var d = $('artDlg');
+    if (!d || !d.open) return;
+    if (document.querySelector('dialog[open]:not(#artDlg)')) return; // 确认框压在上面时不抢
+    e.preventDefault();
+    var btn = $('artSubmit');
+    if (btn && !btn.disabled) btn.click();
   });
   $('artSubmit').addEventListener('click', function () {
     var article = {
