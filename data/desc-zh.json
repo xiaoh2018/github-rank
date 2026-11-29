@@ -6052,5 +6052,16 @@
  "Free, open-source table assistant for online poker: joins your tables and executes the strategy you tune with four plain sliders. Up to six tables, win rate in bb/100.": "免费的开源在线扑克牌桌助手：加入您的牌桌，并执行您通过四个简单滑块调整的策略。最多六张牌桌，胜率以bb/100表示。",
  "Free poker HUD: VPIP, PFR and 3-bet under each opponent, pot odds and equity-needed panels, hand history import. Open source.": "免费扑克HUD：每个对手下方的VPIP、PFR和3-bet，底池赔率和所需胜率面板，手牌历史记录导入。开源。",
  "eBPF profiler for CPU and GPU wait time, with wakeup causal chains and OpenTelemetry span attribution": "用于 CPU 和 GPU 等待时间的 eBPF 性能分析器，具有唤醒因果链和 OpenTelemetry 跨度归因功能",
- "Antigravity в России без VPN и смены региона аккаунта Google": "在俄罗斯无需 VPN 和更改 Google 账户所在地区即可使用 Antigravity"
+ "Antigravity в России без VPN и смены региона аккаунта Google": "在俄罗斯无需 VPN 和更改 Google 账户所在地区即可使用 Antigravity",
+ "AI API Proxy: Unified Endpoint Router for Multi-Model AI Request Management": "AI API 代理：用于多模型 AI 请求管理的统一端点路由器",
+ "FPS Tweaker: System and Graphics Optimization Suite for Smoother Gaming Performance": "FPS Tweaker：用于更流畅游戏性能的系统和图形优化套件",
+ "AI presentation generator for agents: designs the whole deck as images first, then rebuilds every slide as editable HTML and native PPTX. Also 3:4 Xiaohongshu carousels. 先出整套设计稿，再变成能改字的 PPT。Web app: slide.oiloil.org": "面向代理的人工智能演示文稿生成器：首先将整套幻灯片设计为图像，然后将每张幻灯片重建为可编辑的 HTML 和原生 PPTX。还有 3:4 的小红书轮播图。先出整套设计稿，再变成能改字的 PPT。网页应用：slide.oiloil.org",
+ "Gran Turismo 4 engine reimplementation on GT3 Revisited's engine (bring your own disc)": "在《GT3 Revisited》的引擎上重新实现《Gran Turismo 4》的引擎（请自带光盘）",
+ "Official repository of \"High-Fidelity Image Matting with Pixel-Space Diffusion Transformers\"": "“基于像素空间扩散变换器的高保真图像抠图”的官方代码库",
+ "iQuji Ops — source-available desktop deployment and server monitoring for Docker Swarm and Jenkins.": "iQuji Ops — 针对 Docker Swarm 和 Jenkins 的源代码开放桌面部署和服务器监控。",
+ "Logos of Vietnamese banks and merchant brands, with colours, statement spellings and MCCs. npx CLI, npm package, React components and a shadcn registry.": "越南银行和商家品牌的徽标，包含颜色、名称拼写和MCC。npx CLI、npm包、React组件和shadcn注册表。",
+ "Minimalist PS5 game mounter": "简约风PS5游戏支架",
+ "Rust desktop file recovery with native drive discovery, filtered recovery, and English/Hebrew RTL support": "使用 Rust 开发的桌面文件恢复工具，具备原生驱动器发现、筛选恢复以及英语/希伯来语 RTL 支持功能",
+ "Inkling 2 Mini on one RTX 3090: up to 131 tok/s plain, 231 with DSpark, GSQ-RCO + runtime --ablate, 344K context, images & tools (Maya v1.1.84)": "一张 RTX 3090 上的 Inkling 2 Mini：纯文本最高 131 tok/s，使用 DSpark、GSQ-RCO + runtime --ablate 时最高 231 tok/s，344K 上下文、图像和工具（Maya v1.1.84）",
+ "Official Ombra SDKs — stealth browser automation for Python, Node.js, .NET, Java, Go, PHP, Ruby and Rust.": "官方 Ombra SDK — 用于 Python、Node.js、.NET、Java、Go、PHP、Ruby 和 Rust 的隐身浏览器自动化。"
 }
