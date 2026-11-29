@@ -20,7 +20,8 @@ const ttlOf = (needle) => {
   const m = seg.match(/ttl:\s*(\d+)/);
   return m ? m[1] : '';
 };
-const htmlTtl = ttlOf("pathname === '/'");
+// 页面那一档现在由 isHtmlPage() 统一判断（页面名单在 PAGE_ROUTES），不再内联枚举
+const htmlTtl = ttlOf('isHtmlPage(pathname)');
 const cfgTtl = ttlOf('CONFIG_FILES.indexOf');
 const dataTtl = ttlOf("pathname.indexOf('/data/')");
 const shellTtl = (Array.from(pol.matchAll(/return \{ ttl: (\d+), browser: \d+, sMaxAge: \d+, swr: \d+ \};/g)).pop() || [, ''])[1];

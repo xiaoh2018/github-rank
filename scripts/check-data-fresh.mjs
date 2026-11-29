@@ -19,13 +19,28 @@ push('本地 meta 带 generatedAt', !!localMeta, localMeta);
 
 let remoteMeta = '';
 let remoteErr = '';
-try {
+// raw.githubusercontent 在部分网络下会对 cache-bust 的 URL 直接 reset，重试几次，再退到 API contents 读同一份文件
+const rawOnce = async () => {
   const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/repos-meta.js?cb=${Date.now()}`, { cache: 'no-store' });
-  if (!r.ok) remoteErr = 'HTTP ' + r.status;
-  else remoteMeta = metaOf(await r.text());
-} catch (e) {
-  remoteErr = e.message;
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.text();
+};
+const apiOnce = async () => {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/data/repos-meta.js?ref=main`, {
+    headers: { accept: 'application/vnd.github+json', 'user-agent': 'check-data-fresh' },
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();
+  return Buffer.from(String(j.content || ''), 'base64').toString('utf8');
+};
+let remoteText = '';
+for (let i = 0; i < 3 && !remoteText; i++) {
+  try { remoteText = await rawOnce(); } catch (e) { remoteErr = e.message; await new Promise((r) => setTimeout(r, 700)); }
 }
+if (!remoteText) {
+  try { remoteText = await apiOnce(); remoteErr = ''; } catch (e) { remoteErr += ' / api: ' + e.message; }
+}
+remoteMeta = metaOf(remoteText);
 push('远端 raw 可达且带 generatedAt', !!remoteMeta, remoteErr || remoteMeta);
 
 if (localMeta && remoteMeta) {

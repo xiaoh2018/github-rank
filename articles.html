@@ -48,6 +48,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:ce
 .mnav{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);font:600 13.5px/1 inherit;padding:9px 16px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .mnav:hover{color:var(--text);text-decoration:none}
 .mnav.is-on{background:var(--card);border-color:var(--border);color:var(--accent);box-shadow:var(--shadow)}
+@media (max-width:420px){ .mainnav{gap:3px;padding:3px} .mnav{padding:8px 8px;font-size:12.5px} }
 .head-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .btn{appearance:none;border:1px solid var(--border);background:var(--card);color:var(--text);font:600 13px/1 inherit;padding:9px 14px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:36px;text-decoration:none}
 .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
@@ -358,6 +359,7 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
       <a class="mnav" href="/">榜单</a>
       <a class="mnav" href="/?page=nav">导航</a>
       <a class="mnav is-on" href="/articles" aria-current="page">文章</a>
+      <a class="mnav" href="/selfhost">自托管</a>
       <a class="mnav" href="/?page=faq">问答</a>
     </nav>
     <div class="head-actions">

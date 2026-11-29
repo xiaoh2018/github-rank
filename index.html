@@ -118,6 +118,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:ce
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .mnav.is-on{background:var(--text);color:var(--bg)}
 html[data-theme="dark"] .mnav.is-on{background:var(--gold);color:#0a0e1a}
+@media (max-width:420px){ .mainnav{gap:3px;padding:3px} .mnav{padding:6px 9px;font-size:12.5px} }
 .title-row{display:flex;align-items:baseline;gap:10px}
 h1{font-size:26px;margin:0;font-weight:700;letter-spacing:-.01em}
 .star-dot{color:var(--gold);font-size:20px}
@@ -216,21 +217,6 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--gold);outl
 .empty-item .empty-c{max-width:420px}
 .empty-item .hint{margin:6px 0 12px}
 .empty-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-/* 本站没搜到 → 顺手补一段 GitHub 全站结果（实时查，不是本站数据） */
-.ghfind{margin-top:var(--gap);border:1px dashed var(--border);border-radius:var(--radius);padding:14px 16px;background:var(--card)}
-.ghfind-h{margin:0 0 4px;font-size:15px;color:var(--text)}
-.ghfind-note{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.7;overflow-wrap:anywhere}
-.ghfind-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.ghfind-item{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0;border-bottom:1px dashed var(--border)}
-.ghfind-item:last-child{border-bottom:0}
-.ghfind-name{font-weight:600;font-size:14.5px;color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
-.ghfind-name:hover{text-decoration:underline}
-.ghfind-stars{font-family:Consolas,ui-monospace,monospace;font-size:13px;color:var(--accent);white-space:nowrap}
-.ghfind-desc{grid-column:1 / -1;margin:0;color:var(--muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.ghfind-meta{grid-column:1 / -1;margin:0;color:var(--muted);font-size:12.5px}
-.ghfind-foot{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
-.ghfind-foot a{color:var(--accent)}
-@media (max-width:480px){.ghfind{padding:12px 12px}.ghfind-item{grid-template-columns:1fr}}
 /* 收藏视图的键盘光标：j/k 移动时给一条明显的环，别让人猜焦点在哪 */
 .fav-item.is-cursor{outline:2px solid var(--accent,#2563eb);outline-offset:2px;border-radius:var(--radius)}
 .local-box{margin-top:10px}
@@ -837,6 +823,7 @@ window.__imeBind = function (el, fn) {
       <button class="mnav" id="tabNav" data-view="nav" type="button" aria-selected="false">导航</button>
       <button class="mnav" id="tabArticles" data-view="articles" type="button" aria-selected="false">文章</button>
       <button class="mnav" id="tabFaq" data-view="faq" type="button" aria-selected="false">问答</button>
+      <a class="mnav" href="/selfhost">自托管</a>
     </nav>
     <p class="sr" id="viewLive" aria-live="polite"></p>
     <div class="head-actions">
@@ -1008,12 +995,6 @@ window.__imeBind = function (el, fn) {
     <button class="btn" id="next">下一页</button>
   </nav>
   <div class="ad-slot" id="adList" role="region" aria-label="广告位" hidden></div>
-  <section class="ghfind repo-only" id="ghFind" aria-labelledby="ghFindTitle" aria-live="polite" hidden>
-    <h3 class="ghfind-h" id="ghFindTitle">本站没搜到，顺手在 GitHub 全站找一遍</h3>
-    <p class="ghfind-note" id="ghFindNote"></p>
-    <ol class="ghfind-list" id="ghFindList"></ol>
-    <p class="ghfind-foot" id="ghFindFoot"></p>
-  </section>
     <dialog id="aboutDialog" class="faq" aria-labelledby="faqTitle" tabindex="-1">
             <div class="about-head">
               <h2 id="faqTitle">关于本排行榜</h2>

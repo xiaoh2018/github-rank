@@ -41,6 +41,11 @@ const SITE = {
   '/articles.html': ['articles.html', 'text/html; charset=utf-8'],
   '/faq': ['faq.html', 'text/html; charset=utf-8'],
   '/faq.html': ['faq.html', 'text/html; charset=utf-8'],
+  // 自托管清单：数据由 scripts/sync-selfhost.mjs 从 awesome-selfhosted 解析生成
+  '/selfhost': ['selfhost.html', 'text/html; charset=utf-8'],
+  '/selfhost.html': ['selfhost.html', 'text/html; charset=utf-8'],
+  '/data/selfhost.js': ['data/selfhost.js', 'application/javascript; charset=utf-8'],
+  '/data/selfhost.json': ['data/selfhost.json', 'application/json; charset=utf-8'],
 };
 
 export default {
@@ -132,6 +137,7 @@ export default {
         xml += '  <url><loc>' + origin + '/</loc><lastmod>' + today + '</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>\n';
         xml += '  <url><loc>' + origin + '/nav</loc><lastmod>' + today + '</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>\n';
         xml += '  <url><loc>' + origin + '/faq</loc><lastmod>' + today + '</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n';
+        xml += '  <url><loc>' + origin + '/selfhost</loc><lastmod>' + today + '</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>\n';
         xml += '  <url><loc>' + origin + '/articles</loc><lastmod>' + today + '</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n';
         for (const a of list.slice(0, 2000)) {
           if (!a || !a.id) continue;
@@ -251,9 +257,6 @@ export default {
       if (url.pathname === '/api/gh-search' && request.method === 'GET') {
         return ghSearch(request, env);
       }
-      if (url.pathname === '/api/gh-find' && request.method === 'GET') {
-        return ghFind(request, env, ctx);
-      }
       if (url.pathname === '/api/refresh' && request.method === 'POST') {
         const r = await triggerRefresh(env);
         return json(r, r.ok ? 200 : (r.status || 500));
@@ -333,50 +336,6 @@ async function ghSearch(request, env) {
   }
   if (!r.ok) return new Response('HTTP ' + r.status, { status: r.status, headers: { 'cache-control': 'no-store' } });
   return new Response(await r.text(), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
-}
-
-// 「搜不到就去 GitHub 全站找」：只查一页 20 条，字段裁成前台能直接画的样子，边缘缓存 10 分钟
-// 注意 GitHub 的硬限制：同一查询最多给 1000 条（10 页 × 100），所以这里 page 只放 1..3
-async function ghFind(request, env, ctx) {
-  const u = new URL(request.url);
-  const q = (u.searchParams.get('q') || '').trim().replace(/\s+/g, ' ');
-  const page = Math.min(Math.max(parseInt(u.searchParams.get('page') || '1', 10) || 1, 1), 3);
-  if (!q || q.length > 80 || /[\u0000-\u001f\u007f]/.test(q)) return json({ ok: false, error: '搜索词不对（1~80 个字）' }, 400);
-  const cache = globalThis.caches.default;
-  const key = new Request(new URL('/__ghfind/' + encodeURIComponent(q) + '|' + page, request.url).toString());
-  const hit = await cache.match(key);
-  if (hit) return hit;
-  const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'github-rank-find' };
-  const tok = await serverGhToken(env);
-  if (tok) headers.Authorization = 'Bearer ' + tok;
-  let r;
-  try {
-    r = await fetch('https://api.github.com/search/repositories?q=' + encodeURIComponent(q + ' in:name,description,topics') + '&sort=stars&order=desc&per_page=20&page=' + page,
-      { headers: headers, signal: AbortSignal.timeout(12000) });
-  } catch (e) {
-    return json({ ok: false, error: 'GitHub 那边超时了，稍后再试' }, 504);
-  }
-  if (r.status === 403 || r.status === 429) {
-    return json({ ok: false, error: 'GitHub 搜索额度用完了，过一会儿再来（未登录 10 次/分钟）' }, 429);
-  }
-  if (!r.ok) return json({ ok: false, error: 'GitHub 搜索失败（HTTP ' + r.status + '）' }, 502);
-  const d = await r.json().catch(() => null);
-  if (!d || !Array.isArray(d.items)) return json({ ok: false, error: 'GitHub 返回的数据看不懂' }, 502);
-  const total = Math.max(0, parseInt(d.total_count, 10) || 0);
-  const items = d.items.slice(0, 20).map((it) => ({
-    name: String(it.full_name || ''),
-    url: String(it.html_url || ''),
-    desc: String(it.description || '').replace(/\s+/g, ' ').trim().slice(0, 160),
-    lang: it.language ? String(it.language) : '',
-    stars: Math.max(0, parseInt(it.stargazers_count, 10) || 0),
-    forks: Math.max(0, parseInt(it.forks_count, 10) || 0),
-    updated: it.pushed_at ? String(it.pushed_at).slice(0, 10) : '',
-    topics: Array.isArray(it.topics) ? it.topics.slice(0, 4).map(String) : [],
-  })).filter((x) => x.name && x.url);
-  const resp = json({ ok: true, q: q, page: page, total: total, capped: total > 1000, items: items });
-  resp.headers.set('cache-control', 'public, max-age=600');
-  ctx.waitUntil(cache.put(key, resp.clone()));
-  return resp;
 }
 
 // ---------- README 中文译文（免 Key：MyMemory 公开接口；结果缓存 7 天）----------
@@ -898,8 +857,12 @@ const EDGE_KEY_BASE = 'https://edge.ghrank.internal';
 
 // HTML 页面的缓存键要带 ASSET_V：每次发版自动换键，旧条目立刻失效。
 // 不带版本号时，改完页面最长要等边缘 TTL 过期（历史上 /faq 掉进 js/css 档，白等过 24 小时）。
+// 无扩展名的页面路由清单：isHtmlPage 与 cachePolicy 共用一份，
+// 以前两处各抄一份枚举，加页面时只改一处就会掉进 js/css 那档缓存（/faq 因此等过一天）。
+const PAGE_ROUTES = ['/', '/nav', '/articles', '/faq', '/selfhost'];
+
 function isHtmlPage(pathname) {
-  return pathname === '/' || pathname === '/nav' || pathname === '/articles' || pathname === '/faq' || /\.html$/.test(pathname);
+  return PAGE_ROUTES.indexOf(pathname) >= 0 || /\.html$/.test(pathname);
 }
 
 function edgeKeyOf(pathname, ver) {
@@ -922,9 +885,8 @@ function cachePolicy(pathname) {
   // 所有 HTML 页面都走这一档：改了文案/样式要能在几分钟内生效。
   // 以前白名单漏了 /faq（掉到下面 js/css 那一档 = 边缘 24 小时 + swr 7 天），
   // 结果问答页改一次要等一天才换新，属于「改完看不见」的隐形故障。
-  // 注意 /faq 是「无扩展名的页面路由」，不能只靠 /\.html$/ 判断（漏过它一次：
-  // 结果问答页继续按 js/css 那档缓存 24 小时，改完一天才生效）。
-  if (pathname === '/' || pathname === '/nav' || pathname === '/articles' || pathname === '/faq' || /\.html$/.test(pathname)) {
+  // 页面清单统一在 PAGE_ROUTES（和 isHtmlPage 共用），加页面只改那一处。
+  if (isHtmlPage(pathname)) {
     return { ttl: 600, browser: 300, sMaxAge: 600, swr: 3600 };
   }
   // js / css / 图标 / manifest 这类 shell 文件几个月才变一次，浏览器可以放心长缓存
@@ -1922,7 +1884,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v347';
+const ASSET_V = 'v348';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };

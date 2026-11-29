@@ -15,14 +15,49 @@ const meta = (txt) => {
 };
 const bytes = (n) => (n >= 1024 ? (n / 1024).toFixed(1) + 'K' : n + 'B');
 
+const GH = { accept: 'application/vnd.github+json', 'user-agent': 'sync-data' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// raw.githubusercontent 在某些网络下会被 reset/cut；退到 Git Data API（blobs 支持 >1MB，contents 不支持）
+const rawOnce = async (f) => {
+  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${f}?cb=${Date.now()}`, { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.text();
+};
+let treeMap = null;
+const apiText = async (f) => {
+  if (!treeMap) {
+    const t = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`, { headers: GH });
+    if (!t.ok) throw new Error('tree HTTP ' + t.status);
+    const j = await t.json();
+    treeMap = new Map((j.tree || []).map((x) => [x.path, x.sha]));
+  }
+  const sha = treeMap.get(f);
+  if (!sha) throw new Error('tree 里没有 ' + f);
+  const b = await fetch(`https://api.github.com/repos/${REPO}/git/blobs/${sha}`, { headers: GH });
+  if (!b.ok) throw new Error('blob HTTP ' + b.status);
+  const bj = await b.json();
+  return Buffer.from(String(bj.content || ''), 'base64').toString('utf8');
+};
+const readRemote = async (f) => {
+  let err = null;
+  for (let i = 0; i < 2; i++) {
+    try { return await rawOnce(f); } catch (e) { err = e; await sleep(500); }
+  }
+  try {
+    const text = await apiText(f);
+    console.log('  （raw 不通，改走 Git Data API）', f);
+    return text;
+  } catch (e) {
+    throw new Error(err.message + ' / api: ' + e.message);
+  }
+};
+
 let changed = 0;
 let failed = 0;
 for (const f of FILES) {
-  const url = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${f}?cb=${Date.now()}`;
   try {
-    const r = await fetch(url, { cache: 'no-store' });
-    if (!r.ok) { console.log('FAIL', f, 'HTTP ' + r.status); failed++; continue; }
-    const text = await r.text();
+    const text = await readRemote(f);
     if (!text || text.length < 32) { console.log('FAIL', f, '内容过短'); failed++; continue; }
     const old = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
     if (old === text) { console.log('same', f, bytes(text.length)); continue; }

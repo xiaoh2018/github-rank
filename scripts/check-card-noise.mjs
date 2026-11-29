@@ -83,7 +83,7 @@ const CARD_SEL = "#list .item:not(.ad-inline)";
   const hasAct = metas.every((m) => /活跃度\s*\d+/.test(m));
   const hasOldAct = metas.some((m) => /活跃\s?\d/.test(m) && m.indexOf('活跃度') < 0);
   push('文案改成「活跃度 N」', hasAct && !hasOldAct, metas[0] || '');
-  const shortOk = metas.every((m) => /\d+\s*(秒|分钟|小时|天)前更新/.test(m));
+  const shortOk = metas.every((m) => /(刚刚|\d+\s*(秒|分钟|小时|天|周|个月)前)更新/.test(m));
   const longBad = metas.some((m) => m.indexOf('更新于') >= 0);
   push('更新时间缩短为「N 小时前更新」', shortOk && !longBad, metas[0] || '');
 
