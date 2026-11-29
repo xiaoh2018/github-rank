@@ -1,8 +1,8 @@
-feat(articles): 首页文章弹窗补齐目录/字号/复制链接/上下篇（v211）
+fix(index): 推送记录不再冒充「上次检查」（v315）
 
-- 弹窗与静态页共用字号存档（localStorage['ghrank-reader-font'] + --rfont），档位 15–22 就近吸附
-- 目录从正文 h2~h6 生成（md.js 把 ## 渲染成 h4，选择器必须含 h4），≥3 条才出按钮
-- 复制链接复制静态规范地址；上下篇按日期倒序 + ←/→ 翻篇
-- 弹窗布局改 flex 列 + 头部 grid，修 390px 标题被挤两行、目录被挤成 0 高度
-- 卡片 href 回到 /articles/<slug>.html（爬虫可抓、无 JS 可用），点击仍拦截成页内弹窗
-- 新增 check-reader-parity.mjs（17 项 × 390/1440），check-live +3，docs §176
+- indexLogWithDelta 跳过 kind=push：推送不参与对照，也不覆盖同路径的「上次检查」
+  （修前：推完再查一次，页面没变也会显示假的「新进 sitemap」）
+- indexLogDaily 跳过 kind=push：「今天查了 N 次」不再把推送算进去
+- 记录表推送行不再渲染「推 IndexNow」按钮（已经推过，再推只会拿到 429）
+- 新增门禁 scripts/check-index-log-push.mjs（本地 10 项 / 线上 2 项）
+- 截图 docs/shots/admin-index-log-push-1440.png，文档 §288

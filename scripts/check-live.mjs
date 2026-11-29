@@ -622,6 +622,14 @@ push('批量查支持一键填入 sitemap 地址', admHtml.includes('id="ickFill
 push('宽表旁边提示可左右滑动', admHtml.includes('ick-hint'), '');
 
 push('后台有「最近查询记录」块（可展开）', admHtml.includes('id="ickLogWrap"') && admHtml.includes('id="ickLogBox"'), '');
+
+try {
+  push(
+    '记录里的「推送」不算「检查」（不出现假的「新进 sitemap」）',
+    admHtml.indexOf("e.kind !== 'push' && e.status >= 200") >= 0 && admHtml.indexOf('推送记录不参与页面健康统计') >= 0,
+    ''
+  );
+} catch (e) {}
 push('收录记录每行有动作按钮（推 / 重查）', admHtml.includes('data-ickpush') && admHtml.includes('data-ickre'), '');
 push('收录记录上方有「今天 vs 昨天」摘要', admHtml.includes('id="ickTrend"') && admHtml.includes('把挂着的填进批量框'), '');
 

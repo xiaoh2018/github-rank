@@ -45,6 +45,7 @@ const SITE = {
 
 export default {
   __diag: diagnoseSubmitResult,
+  __log: { delta: indexLogWithDelta, summary: indexLogSummary, daily: indexLogDaily },
   async fetch(request, env, ctx) {
     const res = await this.route(request, env, ctx);
     return withSecurity(res, request);
@@ -1841,7 +1842,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v314';
+const ASSET_V = 'v315';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -2337,6 +2338,7 @@ function indexLogDaily(list, days) {
     const latest = new Map();
     for (const e of arr) {
       const at = Number(e.at) || 0;
+      if (e.kind === 'push') continue;
       if (at < start || at >= end) continue;
       checks++;
       const k = String(e.path || "");
@@ -3231,7 +3233,9 @@ function indexLogWithDelta(list) {
   const lastByPath = {};
   for (let i = list.length - 1; i >= 0; i--) {
     const e = list[i];
-    const prev = lastByPath[e.path];
+    // 推送不是「检查」：不参与对照，也不覆盖同路径的「上次检查」
+    const isPush = e.kind === 'push';
+    const prev = isPush ? null : lastByPath[e.path];
     let deltaSitemap = null;
     let deltaStatus = null;
     if (prev) {
@@ -3243,7 +3247,7 @@ function indexLogWithDelta(list) {
       const nOk = e.status >= 200 && e.status < 400;
       deltaStatus = pOk === nOk ? 'same' : (nOk ? 'fixed' : 'broken');
     }
-    lastByPath[e.path] = e;
+    if (!isPush) lastByPath[e.path] = e;
     const copy = {};
     for (const k in e) copy[k] = e[k];
     copy.deltaSitemap = deltaSitemap;
@@ -8177,7 +8181,7 @@ function saveMsgFor(btn) {
       bd.setAttribute("aria-expanded", "false");
       bd.setAttribute('aria-controls', 'ickDet' + ix);
       c6.appendChild(bd);
-      if (e.status >= 200 && e.status < 400 && !e.noindex) {
+      if (e.kind !== 'push' && e.status >= 200 && e.status < 400 && !e.noindex) {
         var b1 = document.createElement('button');
         b1.type = 'button';
         b1.className = 'mini';
@@ -8798,7 +8802,8 @@ function saveMsgFor(btn) {
     });
   }
   // 给门禁/排查用：把一份「提交结果」直接渲染出来，不真的发请求
-  window.__subRender = function (r) {
+  window.__ickLogPaint = ickLogPaint;
+window.__subRender = function (r) {
     var out = $('subOut');
     if (!out) return false;
     var res = (r && r.results) || {};
