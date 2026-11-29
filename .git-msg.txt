@@ -1,6 +1,5 @@
-feat: 导航页后台边填边校验（23 个站点逐个标红 + 整行说明 + 保存禁用），顺手修描述列被挤成「全…」
+feat: 写文章时显示字数/段数/阅读时长 + 可点击的大纲（## / ###）
 
-- worker.js: navValidate()/navHasBadChar()/navErrPaint()，命中行下方插一行 colspan=5 说明，修好自动移除；汇总条挪到工具栏；表头列宽 170/205/190/105/278（描述 66→190px）
-- scripts/check-nav-validate.mjs: 9 项门禁（本地）+ 2 项线上
-- scripts/check-worker.mjs: 列宽断言改 278/190
-- docs §306
+- worker.js: bindArtStats() —— 正文下方统计条（450 字/分钟，与前台同口径）+ 大纲 details（点一条跳到那一段）；input 防抖 200ms + focus 刷新；aria-live
+- scripts/check-art-stats.mjs: 9 项门禁（本地）+ 2 项线上
+- docs §307（含模板字面量三坑：反引号 / \\\\s / \\\\n）

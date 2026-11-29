@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v333';
+const ASSET_V = 'v334';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -5041,6 +5041,8 @@ tr:hover td{background:#fcfbf8}
 .side-extra a:hover{background:rgba(255,255,255,.08);color:#fff}
 .side .brandlink{display:block;text-decoration:none;color:inherit}
 #qaList .qa-row{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+#qaList .qa-row.bad{border-color:#f3c9a1;background:#fffaf3}
+.qa-errt{margin-top:6px;font-size:12.5px;color:#b45309}
 #qaList .qa-top{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
 #qaList .qa-q{flex:1 1 320px;min-width:0;font-weight:600}
 #qaList .qa-tag{width:110px}
@@ -5683,7 +5685,7 @@ tr:hover td{background:#fcfbf8}
           <div class="card-head"><div><h2>问答列表</h2><p class="desc">问题 ≤200 字、答案 ≤4000 字；标签用来分类（如「数据」「使用」「收录」）。用 ↑↓ 调顺序，前台和 llms.txt 都按这个顺序。</p></div></div>
           <div class="toolbar" style="margin:0 0 10px"><input type="search" id="qaFilter" aria-label="筛选问答（问题、答案、标签）" placeholder="筛问题 / 标签 / 答案里的关键词" autocomplete="off"><select id="qaTagFilter" aria-label="按标签筛问题" style="max-width:150px"><option value="">全部标签</option></select><span class="note" id="qaMsg"></span></div>
           <div id="qaList"></div>
-          <div class="actions"><button type="button" data-save="qa">保存问答</button><span class="hint" id="qaSaveMsg"></span></div>
+          <div class="actions"><span class="nav-errsum" id="qaErrSum" aria-live="polite"></span><button type="button" data-save="qa">保存问答</button><span class="hint" id="qaSaveMsg"></span></div>
         </div>
       </section>
     <section class="pane" id="pane-theme" hidden>
@@ -9254,6 +9256,9 @@ window.__subRender = function (r) {
     var box = $('qaList');
     if (!box || box.dataset.bound === '1') return;
     box.dataset.bound = '1';
+    box.addEventListener('input', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('.qa-q,.qa-a,.qa-tag')) qaValidate();
+    });
     box.addEventListener('click', function (e) {
       // 删除只走下面的「先确认再删」那一条路径：这里曾经也直接 splice 一次，
       // 于是「点删除 + 确认」会连删两条，且取消确认时东西已经没了。
@@ -9286,6 +9291,47 @@ window.__subRender = function (r) {
     }
     if (arr.indexOf(sel.value) < 0) sel.value = '';
   }
+  function qaErrPaint(n) {
+    var sum = $('qaErrSum');
+    if (sum) {
+      sum.textContent = n ? (n + ' 条有问题，先修掉再保存') : '';
+    }
+    var pane = $('pane-qa');
+    var btn = pane ? pane.querySelector('[data-save="qa"]') : null;
+    if (btn) {
+      btn.disabled = n > 0;
+      btn.title = n > 0 ? '先修掉标红的问答再保存' : '';
+    }
+  }
+  function qaValidate() {
+    var box = $('qaList');
+    if (!box) return 0;
+    var bad = 0;
+    Array.prototype.forEach.call(box.querySelectorAll('.qa-row'), function (row) {
+      var qEl = row.querySelector('.qa-q');
+      var aEl = row.querySelector('.qa-a');
+      var q = qEl ? qEl.value.trim() : '';
+      var a = aEl ? aEl.value.trim() : '';
+      var msg = '';
+      if (!q) msg = '问题不能为空';
+      else if (q.length < 4) msg = '问题太短（至少 4 个字）';
+      else if (!a) msg = '答案不能为空';
+      else if (a.length < 5) msg = '答案太短（至少 5 个字）';
+      var old = row.querySelector('.qa-errt');
+      if (old) old.parentNode.removeChild(old);
+      row.classList.toggle('bad', !!msg);
+      if (msg) {
+        bad++;
+        var p = document.createElement('div');
+        p.className = 'qa-errt';
+        p.textContent = msg;
+        row.appendChild(p);
+      }
+    });
+    qaErrPaint(bad);
+    return bad;
+  }
+  window.__qaValidate = qaValidate;
   function renderQa() {
     bindQaActions();
     var box = $('qaList');
@@ -9319,6 +9365,7 @@ window.__subRender = function (r) {
     if (m) m.textContent = (q || tag)
       ? ('显示 ' + rows.length + ' / 共 ' + qaState.items.length + ' 条')
       : ('共 ' + qaState.items.length + ' 条');
+    requestAnimationFrame(qaValidate);
   }
   function readQaForm() {
     var items = [];

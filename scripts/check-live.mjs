@@ -697,6 +697,7 @@ push('后台文章编辑器支持 Ctrl/⌘ + S 保存', admHtml.includes('kb-hin
 push('批量转草稿也能撤销（含深拷贝快照）', admHtml.includes('JSON.parse(JSON.stringify(prev || []))') && admHtml.includes('· 可撤销'), '');
 push('导航页后台边填边校验（整行错误提示 + 汇总 + 保存禁用）', admHtml.includes('function navValidate') && admHtml.includes('nav-errt') && admHtml.includes('先修掉标红的站点再保存'), '');
 push('写文章时有字数/段数/阅读时长与可点击大纲', admHtml.includes('id="artStats"') && admHtml.includes('function bindArtStats') && admHtml.includes('id="artOutlineWrap"'), '');
+push('问答面板边填边校验（整行标红 + 汇总 + 保存禁用）', admHtml.includes('id="qaErrSum"') && admHtml.includes('function qaValidate') && admHtml.includes('.qa-errt') && admHtml.includes('先修掉标红的问答再保存'), '');
 let bad = 0;
 for (const r of rows) {
   if (!r.ok) bad++;
