@@ -690,6 +690,7 @@ try {
   push('友链可以一键检查能不能打开', admHtml.includes('id="linkProbe"') && admHtml.includes('/api/links-probe') && admHtml.includes('.lk-probe.ok'), '');
   push('友链检查过之后会记住「上次检查」时间', admHtml.includes('id="linkProbeAt"') && admHtml.includes('linkProbeAtPaint') && admHtml.includes('pb0.disabled = !state.links.length'), '');
   push('友链表单边填边校验（超长/重复/非 http 立刻提示）', admHtml.includes('id="addWarn"') && admHtml.includes('function linkValidate') && admHtml.includes('btn.disabled = hardBlock'), '');
+  push('概览的站点体检里有一行「友链 · 上次检查」', admHtml.includes('linksChecked') && admHtml.includes("rows.push(healthRow('友链'"), '');
 } catch (e) {}
 push('后台文章编辑器支持 Ctrl/⌘ + S 保存', admHtml.includes('kb-hint') && admHtml.includes("toLowerCase() !== 's'"), '');
   push('文章编辑器预览里有列表卡片（标题/摘要截断/封面）', admHtml.includes('function prevCardHtml') && admHtml.includes('pc-sum') && admHtml.includes('-webkit-line-clamp:2'), '');

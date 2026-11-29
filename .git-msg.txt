@@ -1,1 +1,5 @@
-test: check-links-validate 的线上断言改查后台里的即时提示文案（服务端代码不在 /admin 里）
+feat: 文章编辑器预览补上「列表卡片」（标题 / 两行摘要 / 封面 / 分类 / 日期 / 阅读时长）
+
+- worker.js: prevCardHtml() + paintPreview() 先卡片后正文；空字段给填写提示；标题/摘要/封面/分类/日期 改动即时重画；.prev-card 系列样式（pc-sum 两行截断）
+- scripts/check-prev-card.mjs: 11 项门禁
+- docs §304

@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v330';
+const ASSET_V = 'v331';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -2957,6 +2957,7 @@ async function handleHealth(env, origin) {
     keyFileOk: keyFileOk,
     counts: counts,
     dataAge: dataAge,
+    linksChecked: await readLinksChecked(),
     level: st ? st.level : '',
     stateNote: st ? st.stateNote : '',
     lastKeepalive: st ? st.lastKeepalive : '',
@@ -6122,6 +6123,15 @@ tr:hover td{background:#fcfbf8}
       var cnt = sub && sub.counts;
       if (cnt) {
         rows.push(healthRow('内容量', true, '文章 ' + (cnt.articles || 0) + ' 篇（分类 ' + (cnt.categories || 0) + ' 个）· 导航 ' + (cnt.navGroups || 0) + ' 组 / ' + (cnt.navSites || 0) + ' 站 · 问答 ' + (cnt.qa || 0) + ' 条 · 友链 ' + (cnt.links || 0) + ' 条'));
+        var lk = (h && h.linksChecked) || null;
+        var totalL = (cnt && cnt.links) || 0;
+        if (!totalL) {
+          rows.push(healthRow('友链', true, '还没有友链'));
+        } else if (!lk) {
+          rows.push(healthRow('友链', true, '共 ' + totalL + ' 条 · 还没检查过，去「友链」面板点「检查链接」'));
+        } else {
+          rows.push(healthRow('友链', !(lk.bad > 0), '共 ' + totalL + ' 条 · 上次检查 ' + agoText(lk.at) + (lk.bad > 0 ? (' · ' + lk.bad + ' 条打不开') : ' · 都能打开')));
+        }
       }
       if (ai && typeof ai.used === 'number') {
         var lim = ai.unlimited ? '不限' : String(ai.cap);
