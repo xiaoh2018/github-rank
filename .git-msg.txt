@@ -1,6 +1,6 @@
-feat: 「不感兴趣」闭环 —— 屏蔽清单能查看、能逐条解除
+feat: 备份从「收藏」扩成「收藏 + 屏蔽 + 偏好」（v2 载荷，向后兼容）
 
-- index.html: 数据卡内新增「屏蔽的项目（N）」折叠清单 + .blk-row/.blk-name 样式
-- js/bundle.js: blkPaint()/unblockOne()；点「解除」同步本地、条数、列表上方提示并重渲染；恢复全部后清单同步清空
-- scripts/check-blocked-list.mjs: 12 项门禁
-- docs §298
+- js/bundle.js: backupPayload() 产出 {type:'backup', v:2, favs, blocked, prefs}；新增 mergeBackupFile() 统一吃 v2/老 type:favs/纯数组；偏好白名单校验（dens/lang/font）
+- index.html: 按钮改名「导出备份 / 导入备份」，并修正三处仍写「导出收藏」的提示文案
+- scripts/check-backup.mjs: 15 项门禁（含「页面不允许再出现旧名」反向断言）
+- docs §299

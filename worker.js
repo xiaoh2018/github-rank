@@ -1842,7 +1842,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v325';
+const ASSET_V = 'v326';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -6955,6 +6955,7 @@ function saveMsgFor(btn) {
         '</td><td><button type="button" class="ghost small" data-artedit="' + esc(a.id) + '">编辑</button> ' +
         '<button type="button" class="ghost small" data-artview="' + esc(a.id) + '">预览</button> ' +
         '<a class="ghost small" href="/articles/' + esc(a.slug || a.id) + '.html" target="_blank" rel="noopener">打开</a> ' +
+        '<button type="button" class="ghost small" data-artdraft="' + esc(a.id) + '" title="' + (a.draft ? '发布后前台立刻可见' : '转成草稿后前台与 sitemap 都不再出现') + '">' + (a.draft ? '发布' : '转草稿') + '</button> ' +
         '<button type="button" class="danger small" data-artdel="' + esc(a.id) + '">删除</button></td></tr>';
     }).join('');
     if ($('artAll')) $('artAll').checked = false;
@@ -7310,12 +7311,25 @@ function saveMsgFor(btn) {
     var ed = t.getAttribute && t.getAttribute('data-artedit');
     var dl = t.getAttribute && t.getAttribute('data-artdel');
     var vw = t.getAttribute && t.getAttribute('data-artview');
+    var dr = t.getAttribute && t.getAttribute('data-artdraft');
     if (ed != null) {
       var a = state.articles.filter(function (x) { return String(x.id) === ed; })[0];
       if (a) openArt(a);
     } else if (vw != null) {
       var av = state.articles.filter(function (x) { return String(x.id) === vw; })[0];
       if (av) { openArt(av); var grid = document.querySelector('#artDlg .art-grid'); if (grid.classList.contains('preview-off')) grid.classList.remove('preview-off'); }
+    } else if (dr != null) {
+      var artD = state.articles.filter(function (x) { return String(x.id) === dr; })[0];
+      if (artD) {
+        var toDraft = artD.draft !== true;
+        var artDT = artD.title || '这篇文章';
+        api('/api/articles', { method: 'POST', body: { password: pw, action: 'bulk', op: toDraft ? 'draft' : 'publish', ids: [dr] } }).then(function (r) {
+          if (!r.ok) { paintDelMsg('#pane-articles [data-save="article"]', r.error || '操作失败', false); return; }
+          state.articles = r.articles;
+          renderArticles();
+          paintDelMsg('#pane-articles [data-save="article"]', '《' + artDT + '》' + (toDraft ? '已转为草稿（前台与 sitemap 都不再出现）' : '已发布（前台立刻可见）'));
+        });
+      }
     } else if (dl != null) {
       var art = state.articles.filter(function (x) { return String(x.id) === dl; })[0];
       var artTitle = art ? art.title : '';

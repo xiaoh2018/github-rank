@@ -686,6 +686,7 @@ try {
   push('设置面板能看见并清理本地数据', home.includes('id="localSum"') && js.includes('function localPaint') && js.includes('data-ldel'), '');
   push('屏蔽清单能查看并逐条解除', home.includes('id="blkWrap"') && home.includes('id="blkCount"') && js.includes('function blkPaint') && js.includes('data-blkunblock'), '');
   push('备份含收藏/屏蔽/偏好（v2）', home.includes('导出备份') && js.includes("type: 'backup', v: 2") && js.includes('blocked: getBlocked()'), '');
+  push('文章列表行内可发布 / 转草稿', home.includes('data-artdraft') && home.includes("'转草稿'") && home.includes('已转为草稿（前台与 sitemap 都不再出现）'), '');
 } catch (e) {}
 push('后台文章编辑器支持 Ctrl/⌘ + S 保存', admHtml.includes('kb-hint') && admHtml.includes("toLowerCase() !== 's'"), '');
 push('批量转草稿也能撤销（含深拷贝快照）', admHtml.includes('JSON.parse(JSON.stringify(prev || []))') && admHtml.includes('· 可撤销'), '');
