@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v343';
+const ASSET_V = 'v344';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -5577,6 +5577,7 @@ tr:hover td{background:#fcfbf8}
           <div class="ick-row"><button class="btn ghost" type="button" id="ickLogReload">刷新记录</button><button class="btn ghost" type="button" id="ickLogCopy">复制挂着的地址</button><button class="btn ghost" type="button" id="ickLogCsv">下载 CSV</button><button class="btn ghost" type="button" id="ickLogClear">清空记录</button></div>
           <div id="ickTrend" class="ick-trend" aria-live="polite"></div>
       <p class="ick-hint" id="smNever" aria-live="polite" hidden></p>
+      <p class="ick-hint" id="logBad" aria-live="polite" hidden></p>
           <div id="ickLogBox" class="ick-out"></div>
         </details>
                 <details id="cronWrap">
@@ -8808,9 +8809,11 @@ function ickLogPaint(r) {
       ickLogPaint(r);
       cronNextPaint(r && r.cron);
       sitemapNeverPaint(r);
+      logBadPaint(r);
     }).catch(function () {
       ickLogPaint({ ok: false, error: '网络问题' });
       sitemapNeverPaint(null);
+      logBadPaint(null);
       cronNextPaint(null);
     });
   }
@@ -8848,6 +8851,44 @@ function ickLogPaint(r) {
     }).catch(function () { box.hidden = true; });
   }
   window.__smNeverPaint = sitemapNeverPaint;
+  function logBadPaint(r) {
+    var box = $('logBad');
+    if (!box) return;
+    var rows = (r && r.entries) || [];
+    var seen = {};
+    var bad = [];
+    rows.forEach(function (e) {
+      if (!e || !e.path || seen[e.path]) return;
+      seen[e.path] = 1;
+      if (e.status >= 400 || e.noindex === true || e.canonicalSelf === false || e.inSitemap === false) bad.push(e.path);
+    });
+    window.__logBad = bad;
+    if (!bad.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '记录里还有 <strong>' + bad.length + ' 条地址是坏的</strong>：' + bad.slice(0, 3).join('、') + (bad.length > 3 ? ' 等' : '') +
+      ' <button type="button" class="linkbtn" id="logBadFill">填进批量框</button>' +
+      ' <button type="button" class="linkbtn" id="logBadCopy">复制清单</button>' +
+      ' <span class="ick-badmsg" id="logBadMsg" aria-live="polite"></span>';
+    var fill = $('logBadFill');
+    if (fill) fill.onclick = function () {
+      var batch = $('ickBatch');
+      if (!batch) return;
+      batch.value = bad.slice(0, 20).map(function (p) { return location.origin + p; }).join(String.fromCharCode(10));
+      batch.focus();
+      var m = $('logBadMsg');
+      if (m) m.textContent = '已把 ' + Math.min(bad.length, 20) + ' 条填进批量框';
+    };
+    var cp = $('logBadCopy');
+    if (cp) cp.onclick = function () {
+      var txt = bad.map(function (p) { return location.origin + p; }).join(String.fromCharCode(10));
+      var m = $('logBadMsg');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        if (m) m.textContent = '已复制 ' + bad.length + ' 条';
+        navigator.clipboard.writeText(txt).catch(function () {});
+      } else if (m) m.textContent = '浏览器不支持复制，请用「填进批量框」';
+    };
+  }
+  window.__logBadPaint = logBadPaint;
   function ickBadUrls() {
     var rows = window.__ickRows || [];
     var seen = {};

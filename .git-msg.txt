@@ -1,6 +1,5 @@
-feat: 文章「置顶」在前台卡片与后台列表都可见（v342）
+feat: 收录自查标出 sitemap 里有几条页面从没被检查过（v343）
 
-- index.html: artCardEl() 按 pinned 打 .pin-badge「置顶」（首页最新文章与 /articles 共用）
-- worker.js: 后台文章列表行加「置顶」徽章
-- scripts/check-pinned-badge.mjs: 8 项门禁
-- docs §316
+- worker.js: #ickTrend 之后加 #smNever 一行；sitemapNeverPaint() 抓 /sitemap.xml 解析 <loc> 去重、与记录路径比对，给「共 N 条 · M 条从没被检查过」+ 一键把没查过的填进批量框（#smNeverMsg 就地提示）
+- scripts/check-sitemap-never.mjs: 10 项门禁（清空→全部没查过、与 sitemap 数字一致、查过 /articles 后 6→5、点按钮写入批量框、390 不溢出）
+- docs §317
