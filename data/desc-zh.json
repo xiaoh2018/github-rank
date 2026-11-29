@@ -6024,5 +6024,7 @@
  "Chrome Extension (MV3) to downgrade Google cross-device QR code verification back to 6-digit SMS verification.": "Chrome 扩展程序 (MV3)，用于将 Google 的跨设备二维码验证降级回 6 位短信验证。",
  "Skills, prompts, and scripts used to build and reproduce Gemini model demos": "用于构建和重现 Gemini 模型演示的技能、提示和脚本",
  "Launcher open-source que mantém o Victory NVIDIA atualizado (com backup das releases). Não inclui arquivos do jogo.": "开源启动器，用于保持 Victory NVIDIA 更新（并备份版本）。不包含游戏文件。",
- "张滚滚的电商 AI Skill 导航：按平台与需求发现开源技能，包含中文目录、可安装导航 Skill 和可视化网页。": "张滚滚的电商 AI Skill 导航：按平台和需求发现开源技能，包含中文目录、可安装导航 Skill 和可视化网页。"
+ "张滚滚的电商 AI Skill 导航：按平台与需求发现开源技能，包含中文目录、可安装导航 Skill 和可视化网页。": "张滚滚的电商 AI Skill 导航：按平台和需求发现开源技能，包含中文目录、可安装导航 Skill 和可视化网页。",
+ "a quiet theme for x.com in chrome: one column, one gutter, and words instead of icons": "适用于 Chrome 浏览器的 x.com 简洁主题：单列、单边距，并使用文字代替图标",
+ "One timeline of every PR on its way to production, and the agent on it": "每个 PR 在进入生产环境过程中的一条时间线，以及负责该 PR 的客服代表"
 }
