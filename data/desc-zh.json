@@ -6044,5 +6044,13 @@
  "天賦 Tinfu：易用、易理解的免費紫微斗數插件（Claude Code 與 Codex），以廣東話或台灣華語回答，資料只存在本機": "天賦 Tinfu：易用、易理解的免费紫微斗数插件（Claude Code 与 Codex），以粤语或台湾国语回答，数据仅存储于本地",
  "文明中国：用真实公开数据把中国画成《文明》风格的策略地图（fork 自 Karpathy 的 usaciv）": "文明中国：用真实公开数据把中国画成《文明》风格的策略地图（fork 自 Karpathy 的 usaciv）",
  "AI poker coach that reads your hand histories: why you lose from the small blind, leak reports in bb/100, and drills built from your own hands.": "能够读取您的手牌历史记录的AI扑克教练：您为什么从小盲注输钱、以bb/100为单位的漏洞报告，以及根据您自己的手牌制定的训练。",
- "Free Claude Code skill: paste any video, Claude copies its editing style into a style card and renders an original example in that style.": "免费的 Claude Code 技能：粘贴任意视频，Claude 会将其编辑风格复制到风格卡中，并以该风格呈现一个原始示例。"
+ "Free Claude Code skill: paste any video, Claude copies its editing style into a style card and renders an original example in that style.": "免费的 Claude Code 技能：粘贴任意视频，Claude 会将其编辑风格复制到风格卡中，并以该风格呈现一个原始示例。",
+ "iOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)": "iOS 配件级位置模拟器 (iAP2/MFi-v3/NMEA)",
+ "KLBF Lab: Xbox Series X|S compatibility layer for Windows. Runs the Xbox Series build of a title on PC from your own files. NVIDIA, AMD and Intel Arc, upscaling and frame generation (DLSS, FSR, XeSS), built-in benchmark. No game files.": "KLBF Lab：适用于 Windows 的 Xbox Series X|S 兼容层。从您自己的文件在 PC 上运行游戏的 Xbox Series 版本。NVIDIA、AMD 和英特尔 Arc，支持上采样和帧生成（DLSS、FSR、XeSS），内置基准测试。不包含游戏文件。",
+ "307 procedural graphics studies in GLSL ES 3.00 for WebGL2, from woven cloth and animal fur to glacial terrain and atmospheric optics. Each study includes shader source and a rendered preview.": "307项基于GLSL ES 3.00的WebGL2程序化图形研究，内容涵盖编织布料、动物毛皮、冰川地形和大气光学等。每个案例都包含着色器源代码和渲染预览。",
+ "Poker bankroll tracker and session timer: a session ring, tilt signals, stop-loss limits and a bankroll chart per limit. Free and open source.": "扑克资金跟踪器和对局计时器：对局环、情绪失控信号、止损限额以及每个限额的资金图表。免费且开源。",
+ "Free, open-source table assistant for online poker: joins your tables and executes the strategy you tune with four plain sliders. Up to six tables, win rate in bb/100.": "免费的开源在线扑克牌桌助手：加入您的牌桌，并执行您通过四个简单滑块调整的策略。最多六张牌桌，胜率以bb/100表示。",
+ "Free poker HUD: VPIP, PFR and 3-bet under each opponent, pot odds and equity-needed panels, hand history import. Open source.": "免费扑克HUD：每个对手下方的VPIP、PFR和3-bet，底池赔率和所需胜率面板，手牌历史记录导入。开源。",
+ "eBPF profiler for CPU and GPU wait time, with wakeup causal chains and OpenTelemetry span attribution": "用于 CPU 和 GPU 等待时间的 eBPF 性能分析器，具有唤醒因果链和 OpenTelemetry 跨度归因功能",
+ "Antigravity в России без VPN и смены региона аккаунта Google": "在俄罗斯无需 VPN 和更改 Google 账户所在地区即可使用 Antigravity"
 }
