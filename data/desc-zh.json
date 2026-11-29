@@ -6063,5 +6063,19 @@
  "Minimalist PS5 game mounter": "简约风PS5游戏支架",
  "Rust desktop file recovery with native drive discovery, filtered recovery, and English/Hebrew RTL support": "使用 Rust 开发的桌面文件恢复工具，具备原生驱动器发现、筛选恢复以及英语/希伯来语 RTL 支持功能",
  "Inkling 2 Mini on one RTX 3090: up to 131 tok/s plain, 231 with DSpark, GSQ-RCO + runtime --ablate, 344K context, images & tools (Maya v1.1.84)": "一张 RTX 3090 上的 Inkling 2 Mini：纯文本最高 131 tok/s，使用 DSpark、GSQ-RCO + runtime --ablate 时最高 231 tok/s，344K 上下文、图像和工具（Maya v1.1.84）",
- "Official Ombra SDKs — stealth browser automation for Python, Node.js, .NET, Java, Go, PHP, Ruby and Rust.": "官方 Ombra SDK — 用于 Python、Node.js、.NET、Java、Go、PHP、Ruby 和 Rust 的隐身浏览器自动化。"
+ "Official Ombra SDKs — stealth browser automation for Python, Node.js, .NET, Java, Go, PHP, Ruby and Rust.": "官方 Ombra SDK — 用于 Python、Node.js、.NET、Java、Go、PHP、Ruby 和 Rust 的隐身浏览器自动化。",
+ "Orbit Browser: the fast, quiet browser for the Mac. Rust and gpui over Chromium.": "Orbit 浏览器：适用于 Mac 的快速、安静的浏览器。基于 Chromium 的 Rust 和 gpui。",
+ "Native iOS/iPadOS & macOS SSH client with Ghostty terminal, live telemetry charts, SFTP, iCloud sync, and AI Fleet Assistant (forked from missuo/tamio)": "原生 iOS/iPadOS 和 macOS SSH 客户端，配备 Ghostty 终端、实时遥测图表、SFTP、iCloud 同步和 AI Fleet Assistant（源自 missuo/tamio）",
+ "Remote desktop for Mac, iPhone and iPad. Free and open source. Controls Macs with Apple's High Performance screen sharing, and Linux, Windows and Raspberry Pi over VNC. SSH tunnels and Tailscale built in.": "适用于 Mac、iPhone 和 iPad 的远程桌面。免费且开源。通过 Apple 的高性能屏幕共享功能控制 Mac，并通过 VNC 控制 Linux、Windows 和 Raspberry Pi。内置 SSH 隧道和 Tailscale。",
+ "SOTA model-agnostic quantization for GGUF, local inference and beyond. Quantize and run text, image, video and audio models with llama.cpp, vLLM, Diffusers and PyTorch.": "适用于 GGUF、本地推理及其他应用的 SOTA 模型无关量化。使用 llama.cpp、vLLM、Diffusers 和 PyTorch 量化并运行文本、图像、视频和音频模型。",
+ "A desktop VM for agents: wrap's base image + XFCE, shared Chrome, agent-browser and agent-desktop. Containerfile + Smolfile.": "适用于客服代表的桌面虚拟机：Wrap 的基础镜像 + XFCE、共享 Chrome、客服代表浏览器和客服代表桌面。Containerfile + Smolfile。",
+ "AI Agent failure replay and root cause analysis platform": "AI 代理故障重现和根本原因分析平台",
+ "A PS5 emulator for the PS4. Runs on a jailbroken PS4 with Linux, installed through PS4 Multiboot.": "一款适用于PS4的PS5模拟器。在已越狱并安装了Linux的PS4上运行，通过PS4 Multiboot安装。",
+ "VoxMel: Wavelet-Factorized Autoregressive Mel-Spectrogram Modeling for Zero-Shot Speech Synthesis": "VoxMel：用于零样本语音合成的小波分解自回归梅尔频谱图建模",
+ "Open-source browser profile workspaces": "开源浏览器配置文件工作区",
+ "Lancer Harness — a local runtime for business agents. Follow tasks in GitTree and review their deliverables in Files.": "Lancer Harness — 用于业务代理的本地运行时。在 GitTree 中跟踪任务，并在“文件”中审核其交付成果。",
+ "Input-agnostic reference-to-game skill: preserve style and colors while building playable games. Includes tools, fal asset workflows and four Three.js examples.": "输入无关的参考到游戏技能：在构建可玩游戏的同时保留风格和色彩。包括工具、fal 资产工作流和四个 Three.js 示例。",
+ "二次元角色换装库 · 中文版（发型 / 服装 / 姿势 / 组装）": "二次元角色换装库 · 中文版（发型/服装/姿势/组装）",
+ "A team of Hermes agents you chat with, each with its own screen on one Orgo computer. Composio apps, xAI voice and X research.": "您与之聊天的Hermes代理团队，每位代理在一台Orgo电脑上都有自己的屏幕。Composio 应用、xAI 语音和 X 研究。",
+ "Official PyTorch inference for Breeze TTS 2": "Breeze TTS 2 的官方 PyTorch 推理"
 }
