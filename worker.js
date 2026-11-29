@@ -1875,7 +1875,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v342';
+const ASSET_V = 'v343';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -5576,6 +5576,7 @@ tr:hover td{background:#fcfbf8}
           <summary>最近查询记录（保留最近 50 条，存在边缘缓存里）</summary>
           <div class="ick-row"><button class="btn ghost" type="button" id="ickLogReload">刷新记录</button><button class="btn ghost" type="button" id="ickLogCopy">复制挂着的地址</button><button class="btn ghost" type="button" id="ickLogCsv">下载 CSV</button><button class="btn ghost" type="button" id="ickLogClear">清空记录</button></div>
           <div id="ickTrend" class="ick-trend" aria-live="polite"></div>
+      <p class="ick-hint" id="smNever" aria-live="polite" hidden></p>
           <div id="ickLogBox" class="ick-out"></div>
         </details>
                 <details id="cronWrap">
@@ -8806,12 +8807,47 @@ function ickLogPaint(r) {
     api('/api/index-log', { method: 'POST', body: { password: pw } }).then(function (r) {
       ickLogPaint(r);
       cronNextPaint(r && r.cron);
+      sitemapNeverPaint(r);
     }).catch(function () {
       ickLogPaint({ ok: false, error: '网络问题' });
+      sitemapNeverPaint(null);
       cronNextPaint(null);
     });
   }
   window.__loadIckLog = loadIckLog;
+  function sitemapNeverPaint(r) {
+    var box = $('smNever');
+    if (!box) return;
+    fetch('/sitemap.xml', { cache: 'no-store' }).then(function (res) { return res.text(); }).then(function (xml) {
+      var paths = [];
+      xml.split('<loc>').slice(1).forEach(function (seg) {
+        var u = seg.split('</loc>')[0].trim();
+        if (!u) return;
+        var p = u;
+        try { p = new URL(u).pathname; } catch (e) { p = u.split('?')[0]; }
+        if (p && paths.indexOf(p) < 0) paths.push(p);
+      });
+      var seen = {};
+      ((r && r.entries) || []).forEach(function (e) { if (e && e.path) seen[e.path] = 1; });
+      var never = paths.filter(function (p) { return !seen[p]; });
+      window.__smNever = { total: paths.length, never: never };
+      if (!paths.length) { box.hidden = true; box.innerHTML = ''; return; }
+      box.hidden = false;
+      box.innerHTML = 'sitemap 共 ' + paths.length + ' 条页面 · 其中 ' + (never.length
+        ? '<strong>' + never.length + ' 条从没被检查过</strong> <button type="button" class="linkbtn" id="smNeverFill">把没检查过的填进批量框</button> <span class="ick-badmsg" id="smNeverMsg" aria-live="polite"></span>'
+        : '全部都查过至少一次');
+      var fill = $('smNeverFill');
+      if (fill) fill.onclick = function () {
+        var batch = $('ickBatch');
+        if (!batch) return;
+        batch.value = never.slice(0, 20).map(function (p) { return location.origin + p; }).join(String.fromCharCode(10));
+        batch.focus();
+        var msg = $('smNeverMsg') || $('ickBadMsg');
+        if (msg) msg.textContent = '已把 ' + Math.min(never.length, 20) + ' 条从没查过的地址填进批量框';
+      };
+    }).catch(function () { box.hidden = true; });
+  }
+  window.__smNeverPaint = sitemapNeverPaint;
   function ickBadUrls() {
     var rows = window.__ickRows || [];
     var seen = {};

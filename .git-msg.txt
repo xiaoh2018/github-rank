@@ -1,6 +1,6 @@
-feat: 定时自查显示「下次自动运行（北京时间）」+「上次运行结果」（v341）
+feat: 文章「置顶」在前台卡片与后台列表都可见（v342）
 
-- worker.js: CRON_LAST_KEY + readCronLast/writeCronLast；/api/index-cron 跑完写 {at,checked,bad} 并在响应里回 last/next；nextCronAt() 按每天 01:00 UTC（北京 09:00）算下一次
-- worker.js: /api/index-log 响应加 cron:{last,next}；后台 #cronNext + cronNextPaint()（三种状态：有记录/没跑过/读不到），打开面板与手动跑完都刷新
-- scripts/check-cron-next.mjs: 10 项门禁（含真跑一次、next 是 01:00 UTC、文案三要素、390 不撑破）
-- docs §315
+- index.html: artCardEl() 按 pinned 打 .pin-badge「置顶」（首页最新文章与 /articles 共用）
+- worker.js: 后台文章列表行加「置顶」徽章
+- scripts/check-pinned-badge.mjs: 8 项门禁
+- docs §316
