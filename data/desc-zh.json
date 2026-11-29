@@ -6095,5 +6095,10 @@
  "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | 跨平台成人内容客户端，提供图集、视频、音声、小说和游戏资源；支持聚合搜索、排行榜、阅读、播放、订阅追更、离线下载和隐私保护",
  "Autocompactable ./target dir for cargo projects": "适用于 Cargo 项目的自动压缩 ./target 目录",
  "小鲸：一个会记事、说话像人的 QQ AI 陪伴角色的可复现工程": "小鲸：一个会记事、说话像人的 QQ AI 陪伴角色的可复现工程",
- "Find the holes before someone else does. A security reviewer for your code and your AI agent: 110 rules · 9 languages · 15 lockfile formats · MCP server, Claude Code plugin and GitHub Action. 100% Rust.": "抢在别人之前发现漏洞。您的代码和 AI 代理的安全审查工具：110 条规则 · 9 种语言 · 15 种锁定文件格式 · MCP 服务器、Claude Code 插件和 GitHub Action。100% Rust。"
+ "Find the holes before someone else does. A security reviewer for your code and your AI agent: 110 rules · 9 languages · 15 lockfile formats · MCP server, Claude Code plugin and GitHub Action. 100% Rust.": "抢在别人之前发现漏洞。您的代码和 AI 代理的安全审查工具：110 条规则 · 9 种语言 · 15 种锁定文件格式 · MCP 服务器、Claude Code 插件和 GitHub Action。100% Rust。",
+ "Agent skills that validate, fix and build SKILL.md files with the Skillland validator. For Claude Code, Codex and Cursor.": "使用 Skillland 验证器验证、修复和构建 SKILL.md 文件的代理技能。适用于 Claude Code、Codex 和 Cursor。",
+ "A curated library of AutoCAD 2D blocks and SolidWorks 3D models for rapid prototyping and engineering design.": "精选的 AutoCAD 2D 块和 SolidWorks 3D 模型库，用于快速原型制作和工程设计。",
+ "Reduced-order axisymmetric electrostatic-capillary Taylor-cone solver for electrospray modeling": "用于电喷雾建模的降阶轴对称静电-毛细泰勒锥求解器",
+ "Grok Bot 私有部署方案。自托管 Host，配套安卓、iOS、macOS、Windows 与网页客户端，支持自选模型、云电脑、定时任务和 Webhook。": "Grok Bot 私有部署方案。自托管 Host，配套安卓、iOS、macOS、Windows 与网页客户端，支持自选模型、云电脑、定时任务和 Webhook。",
+ "Fast, native YouTube Music desktop app for Windows, macOS and Linux, built in Rust. No Electron, synced karaoke lyrics, 30 themes.": "使用 Rust 构建的适用于 Windows、macOS 和 Linux 的快速原生 YouTube Music 桌面应用程序。无 Electron，同步卡拉 OK 歌词，30 款主题。"
 }
