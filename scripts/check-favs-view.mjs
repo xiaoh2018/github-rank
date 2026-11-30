@@ -18,11 +18,18 @@ const cdp = await openCdp({ width: 1440, height: 950 });
 try {
   await cdp.send('Page.navigate', { url: BASE + '/' });
   await new Promise((r) => setTimeout(r, 3600));
+  // 收藏哪张卡跟着当天榜单走：第一张卡的仓库名从页面上取，不写死
+  const firstName = await cdp.js(`(function(){
+    var a=document.querySelector('#list .item a.name');
+    if(!a) return '';
+    return (a.getAttribute('href')||'').replace(/^https?:\\/\\/github\\.com\\//,'');
+  })()`);
   await cdp.js(`(function(){
     var key='ghrank:favs';
     var list=JSON.parse(localStorage.getItem(key)||'[]');
-    if (!list.length) list=['Marvisak/VIctory'];
-    list.push('zzz/not-in-list');
+    var name=${JSON.stringify(firstName)};
+    if (name && list.indexOf(name) < 0) list.unshift(name);
+    if (list.indexOf('zzz/not-in-list') < 0) list.push('zzz/not-in-list');
     localStorage.setItem(key, JSON.stringify(list));
     return list.length;
   })()`);
@@ -49,7 +56,7 @@ try {
   })()`);
   push('点「收藏」后视图选中', state1.pressed === 'true', state1.pressed);
   push('列出 2 个收藏', state1.n === 2, state1.n);
-  push('收藏项链到 GitHub 且带星数', state1.href === 'https://github.com/Marvisak/VIctory' && /★\d/.test(state1.firstText), state1.href + ' | ' + state1.firstText.slice(0, 60));
+  push('收藏项链到 GitHub 且带星数', state1.href === 'https://github.com/' + firstName && /★\d/.test(state1.firstText), state1.href + ' | ' + state1.firstText.slice(0, 60));
   push('不在当前榜单的收藏也显示（并说明原因）', /不在当前这次拉到的榜单里/.test(state1.secondText), state1.secondText.slice(0, 60));
 
   await cdp.js(`(function(){

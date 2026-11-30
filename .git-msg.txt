@@ -1,33 +1,8 @@
-v348：删掉「全站兜底搜索」，换一页「自托管清单」/selfhost
+v349：后台 14 个标签进了门禁，首屏预载跟着 ?range= 走
 
-上一版（v346）给搜索加了个「0 命中就把 GitHub 全站结果补在下面」。能用，但它是别人家的接口：同一句话最多 1000 条、未登录 10 次/分钟，点进去就离开本站，还带一整段 DOM、一次请求和 25 项门禁。这一版整块撤掉，换成自己的数据：解析 awesome-selfhosted 清单，单独做一页「自托管清单」。
-
-删除（v346 的全站兜底）
-- worker.js：/api/gh-find 路由与 ghFind()
-- js/bundle.js：ghFindCache / ghFindDeepLink / ghFindHide / ghFindPaint / ghFindRun / paintGhFind，以及空态里的「在 GitHub 上搜」深链
-- index.html：#ghFind 区块、.ghfind* 样式、关于弹窗里两段搜索说明
-- scripts/dev-server.mjs：/search/repositories mock
-- scripts/check-gh-find.mjs：整份门禁
-- ?q= 写地址保留，站内搜索仍可分享
-
-新增：自托管清单 /selfhost
-- scripts/sync-selfhost.mjs：拉 awesome-selfhosted README，按 ### 小节切、列表项解析，[Source Code]/[Demo] 抽成仓库与演示，反引号里的许可证与运行平台单独成字段；GraphQL 每批 80 个仓库补星标与主语言；产出 data/selfhost.json + data/selfhost.js
-- 数据：1199 条 / 84 个小节 / 1168 条有仓库，按星标降序；原始 329KB、brotli 75KB
-- selfhost.html：复用 faq.html 的样式与四套主题，搜索 + 小节下拉 + 「再看 80 个」，?q=&sec= 可分享
-- 首页 / 问答 / 文章页主导航都加「自托管」入口
-
-Worker 与工作流
-- SITE 白名单放行 /selfhost、/selfhost.html、/data/selfhost.js、/data/selfhost.json
-- 页面名单收进 PAGE_ROUTES，isHtmlPage() 与 cachePolicy() 共用一份（以前两处各抄一遍，加页面漏一处就掉进 js/css 那档缓存）
-- sitemap.xml 收录 /selfhost
-- update-data.yml 加一步 node scripts/sync-selfhost.mjs，两个数据文件一起提交
-
-门禁
-- 新增 check-selfhost.mjs（24 项：接口与白名单 6 + 数据契约 9 + 浏览器 9，含深链、小节筛选、增量加载、390 不溢出、主题切换）
-- check-docs-facts 取 TTL 的正则跟着 cachePolicy 一起改成 isHtmlPage(pathname)
-- 全量 225 项通过
-
-文档
-- docs/优化建议.md §322：为什么撤、为什么不在站点里嵌 freebie-radar（它是 SQLite+Node 常驻服务，opensource 569 条里 github 链接只有 10 条）、四个坑
-- docs/操作手册.md：gh-find 小节换成自托管清单小节，体积数字更新
-- docs/项目介绍.md：页面速览、数据目录、接口数 24
+- 下线 /selfhost（上一轮的试验版和需求对不上）：页面、数据、同步脚本、门禁、导航入口、工作流步骤、文档入口全部撤掉，PAGE_ROUTES 回到 4 个页面
+- 新增 scripts/check-admin-ui.mjs：登录 → 14 个标签逐个打开 → 概览体检 / 友链 / 文章 / 问答 / 导航 / 收录 / 密钥都读到数据 → 全程无 JS 异常（25 项；CSP 噪声单独计数）
+- 首屏预载改成 preloadRange()：?range=year 只预载年榜，不再白下 212KB 周榜；给 github.com / avatars 加 preconnect，HTML 里不再重复写 preload
+- /api/index-log 非 POST 返回 405 JSON；/api/fetch-meta 的 http 图标升到 https（页面 CSP 只放 https）
+- check-payload 的预载断言从「源码字面量」改成抓两次响应头（GET / 与 GET /?range=year）
+- 文档：优化建议 §323、操作手册「后台自查」一节；截图 docs/shots/admin-audit-1440.png

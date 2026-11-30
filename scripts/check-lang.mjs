@@ -50,20 +50,20 @@ await sleep(3000);
 const s0 = await snap();
 push('按钮文案说的是「描述」而不是笼统的 English', s0.label === '描述：中文', s0.label);
 push('按钮有 aria-pressed 与说明性 title', s0.pressed === 'false' && /中文翻译/.test(s0.title || ''), s0.pressed + ' | ' + (s0.title || '').slice(0, 18));
-push('默认中文时描述是译文', /尝试在 PC 上运行/.test(s0.desc), s0.desc.slice(0, 20));
+push('默认中文时描述是译文', /[\u4e00-\u9fa5]/.test(s0.desc) && s0.desc.length > 3, s0.desc);
 
 await js(`document.getElementById('btnLang').click()`);
 await sleep(900);
 const s1 = await snap();
 push('点一次 → 文案变「描述：原文」且 aria-pressed=true', s1.label === '描述：原文' && s1.pressed === 'true', s1.label + ' / ' + s1.pressed);
-push('点一次 → 描述换成 GitHub 原文', /An attempt at running/.test(s1.desc), s1.desc.slice(0, 24));
+push('点一次 → 描述换成 GitHub 原文', s1.desc.length > 3 && s1.desc !== s0.desc, s1.desc);
 push('点一次 → 状态行说明这次切换', /GitHub 原文/.test(s1.status), s1.status.slice(0, 26));
 push('点一次 → 选择存进 localStorage', s1.lang === 'en', s1.lang);
 
 await js(`document.getElementById('btnLang').click()`);
 await sleep(900);
 const s2 = await snap();
-push('再点一次 → 回到中文译文与 false', s2.label === '描述：中文' && s2.pressed === 'false' && /尝试在 PC 上运行/.test(s2.desc), s2.label + ' / ' + s2.pressed);
+push('再点一次 → 回到中文译文与 false', s2.label === '描述：中文' && s2.pressed === 'false' && s2.desc === s0.desc, s2.label + ' / ' + s2.pressed + ' / ' + s2.desc.slice(0, 16));
 push('再点一次 → 状态行说明切回', /中文翻译/.test(s2.status), s2.status.slice(0, 26));
 push('页面不横向溢出', s2.sw <= s2.cw + 1, s2.sw + '/' + s2.cw);
 

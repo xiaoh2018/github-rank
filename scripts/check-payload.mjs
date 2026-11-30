@@ -29,9 +29,14 @@ ok('bundle 有 repoUrl() 兜底', bundle.indexOf('function repoUrl(r)') >= 0);
 ok('bundle 时间戳兼容数字与字符串', bundle.indexOf("typeof iso === 'number' ? iso * 1000 : Date.parse(iso)") >= 0);
 ok('bundle 对 topics 做了空值兜底', bundle.indexOf('const tagList = r.topics || [];') >= 0);
 
-// 3) 预载策略
+// 3) 预载策略：按 ?range= 选文件，别再固定 week（看 year 的访客会白下 200KB）
 const worker = fs.readFileSync('worker.js', 'utf8');
-ok('首页预载 repos-week.js', worker.indexOf('</data/repos-week.js>; rel=preload; as=script') >= 0);
+ok('有 preloadRange() 按 range 选数据', worker.indexOf('function preloadRange(url)') >= 0);
+const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
+const homeLink = (await (await fetch(BASE + '/')).headers.get('link')) || '';
+const yearLink = (await (await fetch(BASE + '/?range=year')).headers.get('link')) || '';
+ok('首页预载默认周榜数据', /rel=preload/.test(homeLink) && homeLink.includes('/data/repos-week.js'), homeLink);
+ok('?range=year 只预载 year，不再白下 week', yearLink.includes('/data/repos-year.js') && !yearLink.includes('/data/repos-week.js'), yearLink);
 ok('不再重复预载 bundle.js（会下两份）', worker.indexOf("'</js/bundle.js>; rel=preload; as=script, ") < 0);
 ok('范围文件地址不带 ?v=（与预载 URL 一致）', bundle.indexOf('s.src = file;') >= 0 && bundle.indexOf("file + (meta && meta.generatedAt ? '?v='") < 0);
 

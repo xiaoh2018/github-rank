@@ -41,11 +41,6 @@ const SITE = {
   '/articles.html': ['articles.html', 'text/html; charset=utf-8'],
   '/faq': ['faq.html', 'text/html; charset=utf-8'],
   '/faq.html': ['faq.html', 'text/html; charset=utf-8'],
-  // 自托管清单：数据由 scripts/sync-selfhost.mjs 从 awesome-selfhosted 解析生成
-  '/selfhost': ['selfhost.html', 'text/html; charset=utf-8'],
-  '/selfhost.html': ['selfhost.html', 'text/html; charset=utf-8'],
-  '/data/selfhost.js': ['data/selfhost.js', 'application/javascript; charset=utf-8'],
-  '/data/selfhost.json': ['data/selfhost.json', 'application/json; charset=utf-8'],
 };
 
 export default {
@@ -137,7 +132,6 @@ export default {
         xml += '  <url><loc>' + origin + '/</loc><lastmod>' + today + '</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>\n';
         xml += '  <url><loc>' + origin + '/nav</loc><lastmod>' + today + '</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>\n';
         xml += '  <url><loc>' + origin + '/faq</loc><lastmod>' + today + '</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n';
-        xml += '  <url><loc>' + origin + '/selfhost</loc><lastmod>' + today + '</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>\n';
         xml += '  <url><loc>' + origin + '/articles</loc><lastmod>' + today + '</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n';
         for (const a of list.slice(0, 2000)) {
           if (!a || !a.id) continue;
@@ -225,7 +219,9 @@ export default {
       if (url.pathname === '/api/index-push' && request.method === 'POST') {
         return handleIndexPush(request, env, url.origin);
       }
-      if (url.pathname === '/api/index-log' && request.method === 'POST') {
+      if (url.pathname === '/api/index-log') {
+        // 只写不读：GET 直接说清楚，别掉到 404 页面让人以为路由没部署
+        if (request.method !== 'POST') return json({ ok: false, error: '这个接口要 POST（要带后台密码）' }, 405);
         return handleIndexLog(request, env);
       }
       if (url.pathname === '/api/articles' && (request.method === 'GET' || request.method === 'POST')) {
@@ -859,7 +855,7 @@ const EDGE_KEY_BASE = 'https://edge.ghrank.internal';
 // 不带版本号时，改完页面最长要等边缘 TTL 过期（历史上 /faq 掉进 js/css 档，白等过 24 小时）。
 // 无扩展名的页面路由清单：isHtmlPage 与 cachePolicy 共用一份，
 // 以前两处各抄一份枚举，加页面时只改一处就会掉进 js/css 那档缓存（/faq 因此等过一天）。
-const PAGE_ROUTES = ['/', '/nav', '/articles', '/faq', '/selfhost'];
+const PAGE_ROUTES = ['/', '/nav', '/articles', '/faq'];
 
 function isHtmlPage(pathname) {
   return PAGE_ROUTES.indexOf(pathname) >= 0 || /\.html$/.test(pathname);
@@ -878,6 +874,18 @@ const RAW_TTL = 60;
 const CONFIG_FILES = ['/data/site.json', '/data/links.json', '/data/articles.json', '/data/nav.json', '/data/qa.json'];
 
 // ttl=边缘保留秒数；browser=浏览器 max-age；swr=stale-while-revalidate
+// 首页首屏用哪份榜单数据：地址里 range 合法就用它，否则按默认 week。
+// 别名 all 指 total（旧链接兼容，和 js/bundle.js 的 RANGE_FILES 一致）。
+function preloadRange(url) {
+  let want = '';
+  try {
+    want = new URL(url).searchParams.get('range') || '';
+  } catch (e) {}
+  if (want === 'all') want = 'total';
+  const name = ['week', 'month', 'year', 'total'].indexOf(want) >= 0 ? want : 'week';
+  return '</data/repos-' + name + '.js>; rel=preload; as=script';
+}
+
 function cachePolicy(pathname) {
   if (pathname === '/sw.js') return { ttl: 60, browser: 60, sMaxAge: 60 };
   if (CONFIG_FILES.indexOf(pathname) >= 0) return { ttl: 60, browser: 60, sMaxAge: 60, swr: 300 };
@@ -974,9 +982,10 @@ async function serveSiteEdge(env, pathname, entry, request) {
   headers.set('cache-control', filtered ? 'no-store' : cacheControlOf(pol, immutable));
   headers.set('x-edge', 'MISS');
   if (buf) headers.set('etag', '"h' + hash32(buf) + '"');
-  // 首页提前告诉浏览器马上要用的两个脚本，少一轮「先拿 HTML 再发现脚本」
+  // 首页提前告诉浏览器马上要用的两个脚本，少一轮「先拿 HTML 再发现脚本」。
+  // 旧写法固定预载 week：看 ?range=year 的访客会白下 200KB 再回头去拿 year 那份。
   if (pathname === '/' || pathname === '/index.html') {
-    headers.set('link', '</data/repos-meta.js>; rel=preload; as=script, </data/repos-week.js>; rel=preload; as=script');
+    headers.set('link', '</data/repos-meta.js>; rel=preload; as=script, ' + preloadRange(request.url));
   }
 
   if (!buf) {
@@ -1884,7 +1893,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v348';
+const ASSET_V = 'v349';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -2067,6 +2076,9 @@ async function handleFetchMeta(rawUrl, env) {
     }
   }
   if (!icon) icon = u.origin + '/favicon.ico';
+  // 站点在 https 上，img-src 只放 'self' https: data:：http 图标会被浏览器直接拦掉，
+  // 后台那个位置就剩一个破图 + 一条控制台报错。同主机升到 https 再试一次，升不了就空着。
+  if (/^http:\/\//i.test(icon)) icon = 'https://' + icon.slice(7);
   return json({
     ok: true,
     meta: {

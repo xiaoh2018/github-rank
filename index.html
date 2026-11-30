@@ -49,6 +49,10 @@ window.__wantFaq = (function () {
 <meta name="theme-color" content="#f0b429">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://github.com" crossorigin>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<!-- 榜单数据不在 HTML 里 preload：Worker 首页响应头已经发了 Link: rel=preload，
+     并且按 ?range= 选文件（见 worker.js 的 preloadRange），两边都写会重复。 -->
 <title>GitHub 热门项目排行榜 - 按星标、增速、活跃度发现热门开源项目</title>
 <meta name="description" content="GitHub 热门项目排行榜：按近 7 天、近 30 天、近 1 年查看星标最多的开源仓库，另有 GitHub 全站星标总榜，并提供今日增量、活跃度、语言分布、热门开发者与组织榜单。">
 <meta name="keywords" content="GitHub 排行榜,GitHub 热门项目,GitHub Trending,开源项目,星标排行,热门开发者,GitHub 组织">
@@ -823,7 +827,6 @@ window.__imeBind = function (el, fn) {
       <button class="mnav" id="tabNav" data-view="nav" type="button" aria-selected="false">导航</button>
       <button class="mnav" id="tabArticles" data-view="articles" type="button" aria-selected="false">文章</button>
       <button class="mnav" id="tabFaq" data-view="faq" type="button" aria-selected="false">问答</button>
-      <a class="mnav" href="/selfhost">自托管</a>
     </nav>
     <p class="sr" id="viewLive" aria-live="polite"></p>
     <div class="head-actions">

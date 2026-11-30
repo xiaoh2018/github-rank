@@ -34,7 +34,8 @@ try {
     return {bar: bar? bar.textContent : '', still: still};
   })()`);
   push('点了之后那张卡从列表消失', after.still === false, JSON.stringify(after));
-  push('顶部出现「已屏蔽「X」（5 秒内可以撤销）」', /已屏蔽「Marvisak\/VIctory」（5 秒内可以撤销）/.test(after.bar || ''), after.bar);
+  // 别写死仓库名：榜单每次同步都会换，用点掉的那张卡的名字拼断言
+  push('顶部出现「已屏蔽「X」（5 秒内可以撤销）」', (after.bar || '').indexOf('已屏蔽「' + first + '」（5 秒内可以撤销）') >= 0, after.bar);
 
   await cdp.js('location.reload()');
   await new Promise((r) => setTimeout(r, 3500));

@@ -72,7 +72,6 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:ce
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:13.5px;cursor:pointer}
 .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 @media (max-width:760px){ header{grid-template-columns:1fr;gap:10px} .mainnav{justify-self:start} .head-actions{justify-self:start;flex-wrap:wrap} }
-@media (max-width:420px){ .mainnav{gap:4px} .mnav{padding:4px 9px;font-size:12.5px} }
 .hero{padding:8px 0 20px}
 h1{font-size:26px;margin:6px 0 8px;letter-spacing:-.3px}
 .lead{color:var(--muted);margin:0;max-width:760px}
@@ -196,7 +195,6 @@ html[data-theme="notion"]{
       <a class="mnav" href="/">榜单</a>
       <a class="mnav" href="/?page=nav">导航</a>
       <a class="mnav" href="/?page=articles">文章</a>
-      <a class="mnav" href="/selfhost">自托管</a>
       <a class="mnav is-on" href="/?page=faq" aria-current="page">问答</a>
     </nav>
     <div class="head-actions">
