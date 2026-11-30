@@ -19,6 +19,11 @@ if (!chrome) throw new Error('找不到 Chrome');
 const dataFile = path.resolve('data/site.json');
 const backup = fs.readFileSync(dataFile, 'utf8');
 
+// 源码级：失败要能超时、写请求不自动重试（防止有人改回「吞异常 + 一直转圈」）
+const workerSrc = fs.readFileSync('worker.js', 'utf8');
+push('保存请求有 15 秒超时（AbortController）', /AbortController/.test(workerSrc) && /15000/.test(workerSrc));
+push('写请求失败不自动重试（只有 GET 重试一次）', /method !== 'GET'/.test(workerSrc));
+
 const port = 9300 + Math.floor(Math.random() * 400);
 const dir = path.join(os.tmpdir(), 'cdp-save-' + Date.now());
 const child = spawn(chrome, [

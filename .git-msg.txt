@@ -1,18 +1,21 @@
-v352：三页共用一套设计 token（间距/描边/焦点环），星标条改成渐隐强调
+v354：设置面板收成两列，保存失败不再糊成一句「网络错误」
 
-- 三页（index / faq / articles）第一处 :root 之后插入同一段 11 键 token：
-  --space-1..6、--row-pad-y/--row-pad-x/--card-gap、--hairline、--focus-ring。
-  取值等于改之前的实际计算值，所以几何零变化，量尺寸的老门禁一条没红。
-- 卡片/列表/页头/侧栏描边改吃 token：.item 的 padding/gap/border、
-  #list 的 gap、header 的下边框、.item:focus-within 的焦点环、.dist 的描边；
-  faq.html 8 处、articles.html 2 处 1px 实线一并换掉。
-- 星标条从「横贯卡片的一条实线」改成「一小段渐隐强调」：2px、轨道透明、
-  max-width:72%、渐变到透明；标签胶囊竖向节奏统一。
-- 卡片悬停抬 1px 用 translate 而不是 transform：入场动画 cardIn 带 fill:both，
-  会一直按住 transform，写 transform 的 hover 永远不生效。
-- 新门禁 scripts/check-design-tokens.mjs（16 项）：三页 token 键齐且取值一致、
-  hairline 用量下限、.item 不再写死 padding、悬停位移只在 no-preference、
-  reduce 下兜底；浏览器量 padding/列间距/描边/悬停/过渡/焦点环 + 390 不溢出。
-- 文档：优化建议 §327（含「先统一写法再调数值」「过渡中途读数会骗人」
-  「PowerShell here-string 会被 @media 截断」三个坑）、操作手册补一节。
-- 版本号 v352。
+设置（站点「设置」弹层）
+- 四张卡从竖排改成宽屏两列、窄屏单列：1440 下整块由 636px 压到 389px，390 单列不溢出。
+- 每张卡只留一句说明（只影响这个浏览器 / 可选·不上传 / 收藏只存在这个浏览器 / 就在这台设备上），
+  Token 的「怎么申请」继续收在默认折叠里，六步没删。
+
+后台保存（/admin 所有面板共用一条路径）
+- 原来 api() 把所有 fetch 拒绝都吞成「网络错误，请稍后重试」，而且没有超时，按钮可能一直转。
+- 现在：15 秒超时（AbortController）；非 JSON 响应把 HTTP 状态码与正文前 40 字带出来；
+  只对 GET 自动重试一次，写请求不自动重试（同一份 body 重发可能凭空多一条记录），失败交给「重试」按钮。
+- saveReason() 分四类说清楚：超时 / 连不上 / 密码 / 服务器出错，并明说「改动没丢，点重试」。
+- 门禁 check-admin-save-msg 增加两条源码断言（15 秒超时、写请求不自动重试），
+  失败文案断言保持「以保存失败开头且含网络」「红色状态行里有重试」。
+
+文档
+- 优化建议 §328：设置面板为什么从四行文字变一行，以及「保存失败要对人说实话」。
+- 操作手册：「设置面板：四张卡、宽屏两列」「保存失败提示怎么读」。
+
+版本号
+- ASSET_V 与 SW CACHE → v354。

@@ -1913,7 +1913,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v352';
+const ASSET_V = 'v354';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -6007,18 +6007,37 @@ tr:hover td{background:#fcfbf8}
   }
   function api(path, opt) {
     opt = opt || {};
-    var init = { method: opt.method || 'GET', headers: {}, cache: 'no-store' };
+    var method = opt.method || 'GET';
+    var init = { method: method, headers: {}, cache: 'no-store' };
     if (opt.body) {
       init.headers['Content-Type'] = 'application/json';
       init.body = JSON.stringify(opt.body);
     }
-    return fetch(path, init)
-      .then(function (r) {
-        return r.json().catch(function () {
-          return { ok: false, error: '服务器返回了非 JSON 内容（' + r.status + '）' };
+    // 一次请求：15 秒没回话就主动断掉，别让按钮一直转「保存中…」
+    function once() {
+      var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      var to = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
+      if (ctl) init.signal = ctl.signal;
+      return fetch(path, init).then(function (r) {
+        return r.json().then(function (j) { return j; }, function () {
+          return r.text().then(function (t) {
+            var head = String(t || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+            return { ok: false, error: '服务器返回了非 JSON 内容（HTTP ' + r.status + (head ? '：' + head : '') + '）' };
+          }).catch(function () {
+            return { ok: false, error: '服务器返回了非 JSON 内容（HTTP ' + r.status + '）' };
+          });
         });
-      })
-      .catch(function () { return { ok: false, error: '网络错误，请稍后重试' }; });
+      }).finally(function () { if (to) clearTimeout(to); });
+    }
+    return once().catch(function (e) {
+      var aborted = e && (e.name === 'AbortError' || /abort/i.test(String(e)));
+      if (aborted) return { ok: false, error: '请求超时（15 秒）' };
+      // 只自动重试读请求：写请求重发有可能凭空多一条记录，交给「重试」按钮由人决定
+      if (method !== 'GET') return { ok: false, error: '网络错误，连不上服务器' };
+      return new Promise(function (res) { setTimeout(res, 600); }).then(once);
+    }).catch(function () {
+      return { ok: false, error: '网络错误，连不上服务器' };
+    });
   }
   function today() { return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10); }
 
@@ -6987,10 +7006,11 @@ function saveMsgFor(btn) {
   }
   function saveReason(r) {
     var e = String((r && r.error) || '');
-    if (/网络错误|Failed to fetch|连不上|请求失败/.test(e)) return '网络断了或服务器连不上，检查网络后再试';
+    if (/超时/.test(e)) return '服务器 15 秒没回话（可能正在部署），改动还在，点「重试」';
+    if (/网络错误|Failed to fetch|连不上|请求失败/.test(e)) return '连不上服务器（网络断了或被代理拦了），改动没丢，点「重试」';
     if (/密码/.test(e)) return e + '（刷新页面重新登录）';
-    if (/非 JSON|50[0-9]/.test(e)) return '服务器那边出错了（' + e + '），过一会儿再试';
-    return e || '未知原因';
+    if (/非 JSON|50[0-9]/.test(e)) return '服务器那边出错了（' + e + '），改动没丢，点「重试」';
+    return e || '未知原因，点「重试」';
   }
   function saveRun(btn, task) {
     var msg = saveMsgFor(btn);
@@ -7244,6 +7264,8 @@ function saveMsgFor(btn) {
   }
   // 封面预览：填了就出缩略图并报尺寸；打不开/格式不对当场说清
   var covTimer = 0;
+  // 图片一直不响应（域名解析卡住、图床不返回）时也要有个交代，别永远停在「正在读取…」
+  var covLoad = 0;
   function artCoverPaint() {
     var inp = $('artCover'), wrap = $('covPrevWrap'), img = $('covPrevImg'), st = $('covState');
     if (!inp || !wrap || !img || !st) return;
@@ -7258,9 +7280,13 @@ function saveMsgFor(btn) {
     }
     st.className = 'covstate';
     st.textContent = '正在读取…';
-    img.onload = function () { st.className = 'covstate'; st.textContent = img.naturalWidth + '×' + img.naturalHeight + '，比例 ' + (img.naturalWidth / Math.max(1, img.naturalHeight)).toFixed(2); };
-    img.onerror = function () { st.className = 'covstate bad'; st.textContent = '这张图打不开，检查地址或换个图床'; };
+    img.onload = function () { clearTimeout(covLoad); st.className = 'covstate'; st.textContent = img.naturalWidth + '×' + img.naturalHeight + '，比例 ' + (img.naturalWidth / Math.max(1, img.naturalHeight)).toFixed(2); };
+    img.onerror = function () { clearTimeout(covLoad); st.className = 'covstate bad'; st.textContent = '这张图打不开，检查地址或换个图床'; };
     img.src = v;
+    clearTimeout(covLoad);
+    covLoad = setTimeout(function () {
+      if (st.textContent === '正在读取…') { st.className = 'covstate bad'; st.textContent = '这张图打不开（10 秒没响应），检查地址或换个图床'; }
+    }, 10000);
   }
   if ($('artCover')) $('artCover').addEventListener('input', function () { clearTimeout(covTimer); covTimer = setTimeout(artCoverPaint, 250); });
   if (typeof window !== 'undefined') window.__artCoverPaint = artCoverPaint;

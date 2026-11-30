@@ -29,6 +29,18 @@ const ev = async (expr) => {
 const rows = [];
 const push = (name, ok, extra) => { rows.push({ name, ok: !!ok }); console.log((ok ? 'OK   ' : 'FAIL ') + name + (extra === undefined ? '' : '  -> ' + JSON.stringify(extra))); };
 
+// 图床/域名卡住时页面自己 10 秒会宣判失败，这里等到它宣判为止（别用固定 sleep 赌网速）
+const waitState = async (re, ms) => {
+  const end = Date.now() + ms;
+  let last = '';
+  while (Date.now() < end) {
+    last = await ev("(function(){var s=document.getElementById('covState');return s?s.textContent:'';})()");
+    if (re.test(String(last))) return last;
+    await sleep(200);
+  }
+  return last;
+};
+
 await send('Page.enable'); await send('Runtime.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 950, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: BASE + '/admin?t=' + Date.now() });
@@ -59,7 +71,7 @@ push('非法协议不给预览、文字说清', prevB && !prevB.src && prevB.bad
 
 // C. 打不开的地址 → 明确报错
 await ev("(function(){var i=document.getElementById('artCover'); i.value='https://example.invalid/nope.png'; i.dispatchEvent(new Event('input',{bubbles:true})); return 1;})()");
-await sleep(2200);
+await waitState(/打不开/, 14000);
 const prevC = await ev("(function(){var s=document.getElementById('covState'); return {state:s?s.textContent:'', bad:s?s.classList.contains('bad'):false};})()");
 push('打不开的图会报错（不是静默）', prevC && prevC.bad && /打不开/.test(prevC.state), prevC);
 

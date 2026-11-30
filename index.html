@@ -740,7 +740,7 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
     .card-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
     .card-head b{font-size:14px}
     .card-head .msg{font-size:12px;color:var(--muted)}
-    #settings>.card{margin-top:10px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+    #settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--card-gap);align-items:start}#settings>.card{margin-top:0;padding:12px 14px;border:var(--hairline);border-radius:12px;background:var(--bg)}@media (max-width:900px){#settings{grid-template-columns:minmax(0,1fr)}}
     #settings>.card:first-of-type{margin-top:0}
     #settings .guide{border-top:1px dashed var(--border);padding-top:6px}
 @media (prefers-reduced-motion: reduce){
@@ -883,7 +883,7 @@ window.__imeBind = function (el, fn) {
 
   <section class="panel" id="settings" hidden>
     <div class="card" id="themeRow">
-      <div class="card-head"><b>配色主题</b><span class="msg">只影响这个浏览器，随时可换</span></div>
+      <div class="card-head"><b>配色主题</b><span class="msg">只影响这个浏览器</span></div>
       <div class="theme-picks">
         <button class="btn theme-chip" type="button" data-theme-pick="paper">暖纸白</button>
         <button class="btn theme-chip" type="button" data-theme-pick="ink">Linear 冷暗</button>
@@ -892,13 +892,13 @@ window.__imeBind = function (el, fn) {
       </div>
     </div>
     <div class="card" id="tokenCard">
-      <div class="card-head"><b>GitHub Token</b><span class="msg">可选 · 只存在本机，不上传</span></div>
+      <div class="card-head"><b>GitHub Token</b><span class="msg">可选 · 不上传</span></div>
       <div class="controls">
         <input type="password" id="token" class="grow" placeholder="粘贴以 ghp_ 开头的 Token（可不填）" aria-label="GitHub Token（只存在你自己的浏览器里）" autocomplete="off" spellcheck="false">
         <button class="btn" id="btnSaveToken">保存</button>
         <button class="btn" id="btnClearToken">清除</button>
       </div>
-      <p class="note">只在点「立即刷新」时用到，能把搜索额度从每分钟 10 次提到 30 次。不填也能正常看榜单 —— 默认数据每 3 小时自动更新一次。</p>
+      <p class="note">只在「立即刷新」时用到。不填也能看榜单，数据每 3 小时自动更新。</p>
       <details class="guide">
         <summary>怎么获取 Token（约 1 分钟）</summary>
         <ol>
@@ -915,7 +915,7 @@ window.__imeBind = function (el, fn) {
     </div>
 
   <div class="card">
-    <div class="card-head"><b>数据</b><span class="msg">收藏只存在这个浏览器，换设备要自己导出</span></div>
+    <div class="card-head"><b>数据</b><span class="msg">收藏只存在这个浏览器</span></div>
     <div class="controls">
       <button class="btn ghost" id="btnFavExport">导出备份</button>
       <button class="btn ghost" id="btnFavImport">导入备份</button>
@@ -931,7 +931,7 @@ window.__imeBind = function (el, fn) {
   </div>
 
   <div class="card">
-    <div class="card-head"><b>本地数据</b><span class="msg">只存在这台设备的浏览器里，清掉不影响榜单</span></div>
+    <div class="card-head"><b>本地数据</b><span class="msg">就在这台设备上，清掉不影响榜单</span></div>
     <p class="msg" id="localSum" aria-live="polite">正在统计…</p>
     <details id="localWrap">
       <summary>逐项查看（<span id="localCount">0</span> 项）</summary>
