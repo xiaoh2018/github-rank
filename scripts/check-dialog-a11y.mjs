@@ -46,17 +46,17 @@ const activeDesc = () => ev(`(function(){var a=document.activeElement;return a? 
 const rows = [];
 const push = (name, ok, extra = '') => rows.push({ name, ok: !!ok, extra });
 
-// ---- A. 首页文章弹窗（深链直接打开）----
+// ---- A. 首页文章阅读页（深链直接打开；整页视图，不是模态弹窗）----
 await send('Page.navigate', { url: BASE + '/?page=articles&post=tech/4&a=' + Date.now() });
 await sleep(2600);
-push('[文章弹窗] 打开且有 aria-modal', await ev(`(function(){var d=document.getElementById('artDlg');return !!(d&&d.open)&&d.getAttribute('aria-modal')==='true';})()`));
-push('[文章弹窗] 打开后焦点在弹窗内', await activeIn('artDlg'), await activeDesc());
-let allIn = true;
-for (let i = 0; i < 10; i++) { await tab(1); if (!(await activeIn('artDlg'))) { allIn = false; break; } }
-push('[文章弹窗] 连按 10 次 Tab 焦点不跑出弹窗', allIn, await activeDesc());
+push('[文章页] 打开（open）且不是模态（没有 aria-modal）', await ev(`(function(){var d=document.getElementById('artDlg');return !!(d&&d.open)&&!d.hasAttribute('aria-modal');})()`));
+const artRect = await ev(`(function(){var d=document.getElementById('artDlg');if(!d)return {ok:false};var r=d.getBoundingClientRect(),cs=getComputedStyle(d);return {ok:cs.position==='fixed'&&Math.round(r.width)>=innerWidth-1&&Math.round(r.height)>=innerHeight-1&&Math.round(r.top)===0,pos:cs.position,w:Math.round(r.width),h:Math.round(r.height),iw:innerWidth,ih:innerHeight};})()`);
+push('[文章页] 盖满整屏（fixed，宽高等于视口）', artRect && artRect.ok === true, artRect);
+push('[文章页] 打开后焦点在整页视图里', await activeIn('artDlg'), await activeDesc());
+push('[文章页] 没有把背景锁死（body 不是 overflow:hidden）', await ev(`getComputedStyle(document.body).overflow!=='hidden'`), await ev(`getComputedStyle(document.body).overflow`));
 await esc(); await sleep(350);
-push('[文章弹窗] Esc 关得掉', !(await ev(`(document.getElementById('artDlg')||{}).open`)));
-push('[文章弹窗] 关闭后焦点有落点（不是 body）', await ev(`document.activeElement && document.activeElement!==document.body`), await activeDesc());
+push('[文章页] Esc 能关掉', !(await ev(`(document.getElementById('artDlg')||{}).open`)));
+push('[文章页] 关闭后焦点有落点（不是 body）', await ev(`document.activeElement && document.activeElement!==document.body`), await activeDesc());
 
 // ---- B. 关于本站（按钮打开 → Esc 关闭 → 焦点归位）----
 await send('Page.navigate', { url: BASE + '/?b=' + Date.now() });
