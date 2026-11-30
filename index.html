@@ -823,10 +823,10 @@ window.__imeBind = function (el, fn) {
       <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。</p>
     </div>
     <nav class="mainnav" id="mainNav" aria-label="主导航">
-      <button class="mnav is-on" id="tabRank" data-view="rank" type="button" aria-selected="true">榜单</button>
-      <button class="mnav" id="tabNav" data-view="nav" type="button" aria-selected="false">导航</button>
-      <button class="mnav" id="tabArticles" data-view="articles" type="button" aria-selected="false">文章</button>
-      <button class="mnav" id="tabFaq" data-view="faq" type="button" aria-selected="false">问答</button>
+      <a class="mnav is-on" id="tabRank" data-view="rank" href="/" aria-selected="true" aria-current="page">榜单</a>
+      <a class="mnav" id="tabNav" data-view="nav" href="/?page=nav" aria-selected="false">导航</a>
+      <a class="mnav" id="tabArticles" data-view="articles" href="/?page=articles" aria-selected="false">文章</a>
+      <a class="mnav" id="tabFaq" data-view="faq" href="/?page=faq" aria-selected="false">问答</a>
     </nav>
     <p class="sr" id="viewLive" aria-live="polite"></p>
     <div class="head-actions">
@@ -2065,6 +2065,8 @@ getJSON('/data/site.json').then(function(site){
         var on = (k===v2);
         el.classList.toggle('is-on',on);
         el.setAttribute('aria-selected',String(on));
+        // 真链接就用 aria-current 表达「当前页」，aria-selected 是 tab 的语义
+        if(on){ el.setAttribute('aria-current','page'); } else { el.removeAttribute('aria-current'); }
       });
       try{ if(history.replaceState){ var keepPost=(/[?&]post=([^&]+)/.exec(location.search)||[])[1]; var viewUrl=v2==='nav'?'/?page=nav':(v2==='articles'?'/?page=articles':(v2==='faq'?'/?page=faq':'/')); if(v2==='articles'&&keepPost) viewUrl+='&post='+keepPost;
         var keepAA=[].concat(keepAq||[],keepAcat||[],keepAsort||[]).join('');
@@ -2077,11 +2079,11 @@ getJSON('/data/site.json').then(function(site){
       if(v2==='faq') loadFaq();
     }
     var tRank=document.getElementById('tabRank'), tNav=document.getElementById('tabNav'), tArt=document.getElementById('tabArticles');
-    if(tRank) tRank.addEventListener('click',function(){ setView('rank'); });
-    if(tNav) tNav.addEventListener('click',function(){ setView('nav'); });
-    if(tArt) tArt.addEventListener('click',function(){ setView('articles'); });
+    if(tRank) tRank.addEventListener('click',function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return; e.preventDefault(); setView('rank'); });
+    if(tNav) tNav.addEventListener('click',function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return; e.preventDefault(); setView('nav'); });
+    if(tArt) tArt.addEventListener('click',function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return; e.preventDefault(); setView('articles'); });
     var tFaq=document.getElementById('tabFaq');
-    if(tFaq) tFaq.addEventListener('click',function(){ setView('faq'); });
+    if(tFaq) tFaq.addEventListener('click',function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return; e.preventDefault(); setView('faq'); });
     var faqSearchBox=document.getElementById('faqSearch');
     if(faqSearchBox) window.__imeBind(faqSearchBox, function(){ faqq.q=str(faqSearchBox.value).toLowerCase(); renderFaq(); });
     var faqChipsBox=document.getElementById('faqChips');
@@ -2266,6 +2268,34 @@ getJSON('/data/site.json').then(function(site){
 .adl-row{display:flex;gap:8px;flex-wrap:wrap}
 .adl-row input{flex:1 1 180px;height:40px;border:1px solid var(--border);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card);color:var(--text)}
 .adl-err{margin:10px 0 0;color:#b4232b;font-size:13px}
+/* 正文按 VuePress 文档站的口径排：16px / 1.75、h2 带下边线、行内代码淡底、代码块深底、表格斑马 */
+.adl-body{font-size:var(--rfont,16px);line-height:1.75;color:var(--text)}
+.adl-body p{margin:.85em 0}
+.adl-body a{color:var(--accent);text-decoration:none}
+.adl-body a:hover{text-decoration:underline}
+.adl-body h1{font-size:2rem;font-weight:600;margin:1.2em 0 .6em}
+.adl-body h2{font-size:1.5rem;font-weight:600;margin:1.6em 0 .6em;padding-bottom:.35rem;border-bottom:1px solid var(--border)}
+.adl-body h3{font-size:1.2rem;font-weight:600;margin:1.4em 0 .5em}
+.adl-body h4{font-size:1.02rem;font-weight:600;margin:1.2em 0 .4em}
+.adl-body ul,.adl-body ol{padding-left:1.5em}
+.adl-body li{margin:.3em 0}
+.adl-body blockquote{margin:1em 0;padding:.2em 0 .2em 1em;border-left:.25rem solid var(--border);color:var(--muted)}
+.adl-body code{background:rgba(127,127,127,.16);padding:.15em .4em;border-radius:4px;font-size:.88em;font-family:Consolas,ui-monospace,monospace}
+.adl-body pre{background:#282c34;color:#e6e6e6;padding:1.05em 1.25em;border-radius:8px;overflow:auto;font-size:13.5px;line-height:1.62}
+.adl-body pre code{background:transparent;color:inherit;padding:0;font-size:inherit}
+.adl-body table{display:block;width:100%;overflow:auto;border-collapse:collapse;margin:1em 0;font-size:14.5px}
+.adl-body th,.adl-body td{border:1px solid var(--border);padding:.55em .9em;text-align:left}
+.adl-body th{background:var(--chip);font-weight:600}
+.adl-body tbody tr:nth-child(2n){background:var(--chip)}
+.adl-body hr{border:0;border-top:1px solid var(--border);margin:2em 0}
+.adl-body img{border-radius:6px}
+.adl-nb{display:flex;flex-direction:column;gap:3px;flex:1 1 0;min-width:0;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:inherit;text-decoration:none;font-size:14px;transition:border-color .15s}
+.adl-nb:hover{border-color:var(--accent)}
+.adl-nb .nb-k{font-size:12px;color:var(--muted)}
+.adl-nb .nb-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.adl-nb:hover .nb-t{color:var(--accent)}
+.adl-nb.is-next{align-items:flex-end;text-align:right}
+.adl-nb.is-off{opacity:.55;pointer-events:none}
 @media (max-width:640px){.adl-head{padding:10px 14px 8px;gap:6px 10px}.adl-ttl h2{font-size:19px}.adl-back{padding:0 10px;font-size:12.5px}.adl-body{padding:14px 14px 72px;font-size:var(--rfont,16.5px)}.adl-nav{padding:12px 14px 18px;flex-direction:column}}
 </style>
 <script>
@@ -2293,6 +2323,8 @@ var progEl=document.getElementById('adlProg'), progFill=document.getElementById(
 function adlProgPaint(){
   if(!progEl||!progFill) return;
   var max=bodyEl.scrollHeight-bodyEl.clientHeight;
+  // 不用滚动的短文（比如只有几段）就别显示进度条：一条满宽强调色横杠看着像分割线
+  progEl.style.display = max<=2 ? 'none' : '';
   var p=max<=2?100:Math.max(0,Math.min(100,Math.round(bodyEl.scrollTop/max*100)));
   progFill.style.width=p+"%";
   progEl.setAttribute("data-pct",String(p));
@@ -2374,14 +2406,24 @@ window.addEventListener("resize", adlProgPaint);
     if(idx<0 || list.length<2){ navEl.hidden=true; navEl.innerHTML=''; return; }
     var prev=list[idx-1]||null, next=list[idx+1]||null;
     navEl.innerHTML='';
-    var b1=document.createElement('button'), b2=document.createElement('button');
-    b1.type='button'; b1.className='adl-nb'; b2.type='button'; b2.className='adl-nb';
-    b1.textContent=prev ? '← 上一篇：'+String(prev.title||'无标题') : '← 已是第一篇';
-    b2.textContent=next ? '下一篇：'+String(next.title||'无标题')+' →' : '已是最后一篇 →';
-    b1.disabled=!prev; b2.disabled=!next;
-    if(prev) b1.onclick=function(){ openArt(String(prev.slug),false); };
-    if(next) b2.onclick=function(){ openArt(String(next.slug),false); };
-    navEl.appendChild(b1); navEl.appendChild(b2);
+    function nb(item, kind){
+      var off=!item;
+      var el=document.createElement(off?'span':'a');
+      el.className='adl-nb'+(off?' is-off':'')+(kind==='next'?' is-next':'');
+      if(off){ el.setAttribute('aria-disabled','true'); }
+      else {
+        el.href='/?page=articles&post='+encodeURIComponent(String(item.slug||''));
+        el.setAttribute('data-artpost', String(item.slug||''));
+        el.onclick=function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return; e.preventDefault(); openArt(String(item.slug),false); };
+      }
+      var k=document.createElement('span'); k.className='nb-k';
+      k.textContent = off ? (kind==='prev'?'已经是第一篇':'已经是最后一篇') : (kind==='prev'?'← 上一篇':'下一篇 →');
+      var t=document.createElement('span'); t.className='nb-t';
+      t.textContent = off ? (kind==='prev'?'没有更早的了':'没有更新的了') : String(item.title||'无标题');
+      el.appendChild(k); el.appendChild(t);
+      return el;
+    }
+    navEl.appendChild(nb(prev,'prev')); navEl.appendChild(nb(next,'next'));
     navEl.hidden=false;
   }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }

@@ -55,8 +55,16 @@ async function waitFor(expr, ms = 15000, step = 250) {
 }
 
 try {
-  await sleep(900);
-  const list = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
+  // Chrome 起来有快有慢：别只探一次端口，套件里并发时很容易 ECONNREFUSED
+  let list = null;
+  for (let i = 0; i < 40; i++) {
+    try {
+      list = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
+      if (Array.isArray(list) && list.some((t) => t.type === 'page')) break;
+    } catch (e) {}
+    await sleep(200);
+  }
+  if (!Array.isArray(list) || !list.some((t) => t.type === 'page')) throw new Error('chrome 没起来（端口 ' + port + '）');
   const page = list.find((t) => t.type === 'page');
   ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((r) => (ws.onopen = r));

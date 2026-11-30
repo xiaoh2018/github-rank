@@ -49,7 +49,10 @@ const COLLECT = `(function(){
 await open('/');
 const homeImgs = await ev(COLLECT) || [];
 const avatars = homeImgs.filter((x) => /au-avatar|avatar/.test(x.cls) && !x.hidden);
-push('首页有作者头像（用于断言）', avatars.length >= 3, avatars.length);
+// 作者区只在「有 ≥2 个项目的作者」时出现，数量由榜单数据决定；别把断言绑到具体条数
+const authorsHidden = await ev("document.getElementById('authors').hidden");
+push('首页作者区按数据出现或隐藏', typeof authorsHidden === 'boolean', authorsHidden);
+push('有作者区就有头像（否则整块隐藏）', authorsHidden === true ? avatars.length === 0 : avatars.length >= 1, avatars.length + ' hidden=' + authorsHidden);
 push('头像都是 22×22（或 40/24 的对应尺寸）', avatars.every((a) => Number(a.w) > 0 && Number(a.h) > 0), avatars.slice(0, 3).map((a) => a.w + 'x' + a.h));
 push('头像 alt 是空串（装饰图，名字就在旁边）', avatars.every((a) => a.altAttr && a.alt === ''));
 push('头像惰性加载 + 异步解码', avatars.every((a) => a.loading === 'lazy' && a.decoding === 'async'));

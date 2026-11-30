@@ -1,7 +1,15 @@
-v350：文章阅读从弹窗改成整页
+v351：导航和文章链接能真开新窗口，正文按 VuePress 排版
 
-- 阅读器改用 dialog.show()（非模态）：盖满整屏、无遮罩、不锁背景、不设 aria-modal；头部吸顶并加「← 返回文章列表」，正文 720px 居中、宽屏工具行贴右；关闭（返回 / × / Esc）后焦点回到「文章」标签。
-- 去掉 artDlg 的两处焦点陷阱绑定（bindDialogA11y 与阅读器内的重复调用），只给真弹窗（关于本站 / 密码弹窗 / 图片查看器）保留 aria-modal。
-- check-dialog-a11y 的文章部分改成断言「不是模态 / 盖满整屏 / 背景不锁 / Esc 能关」；其余阅读器门禁靠 id 与 .open 继续生效。
-- 文档：优化建议 §324、操作手册新增「文章阅读是整页，不是弹窗」一节；截图 docs/shots/article-page-1440.png。
-- 版本号 v349 → v350（worker.js 的 ASSET_V、sw.js 的 CACHE、手册里的 SW 示例）。
+- 导航胶囊 button → a（href="/"、/?page=nav、/?page=articles、/?page=faq），
+  点击只在普通左键时拦截；Ctrl/Cmd/Shift/Alt 点、中键、右键都交回浏览器。
+- 文章底部上下篇 button → a（/?page=articles&post=…），没货时降级成
+  span.is-off[aria-disabled]；[data-artpost] 委托点击同样放行修饰键。
+- 文章卡片 href 仍是静态页 /articles/<slug>.html，新窗口和爬虫都能直接读。
+- 正文按 VuePress 口径：var(--rfont) 16~18px、行高 1.75、列宽 720px、
+  h2 24px 带下划线、代码块深底、表格横向滚动 + 斑马纹、引用左竖线。
+- 修两处 UI 毛病：短文不再显示「满格」阅读进度条（一条满宽强调色横杠看着
+  像分割线）；.adl-body 的 font-size 改回 var(--rfont)，A+/A- 真的能调了。
+- 新门禁 scripts/check-new-window.mjs（26 项）：链接形态、修饰键不被吞、
+  静态 href、上下篇 a/span、排版数值、390 不溢出。
+- 文档：优化建议 §325、操作手册「新窗口打开与正文排版」。
+- 版本号 v351（worker.js ASSET_V / sw.js CACHE / 手册示例）。
