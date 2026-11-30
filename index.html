@@ -180,7 +180,7 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--gold);outl
   #status .status-act{margin-left:6px;padding:0 2px;border:0;background:none;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
   #status .status-act:focus-visible{outline:2px solid var(--accent-ink,var(--accent));outline-offset:2px;border-radius:4px}
 #list{list-style:none;padding:0;margin:var(--gap) 0 0;display:flex;flex-direction:column;gap:var(--card-gap);scroll-margin-top:76px}
-.item{background:var(--card);border:var(--hairline);border-radius:var(--radius);padding:var(--row-pad-y) var(--row-pad-x);display:grid;grid-template-columns:44px 1fr auto;gap:var(--card-gap);box-shadow:var(--shadow);transition:border-color .15s}
+.item{position:relative;background:var(--card);border:var(--hairline);border-radius:var(--radius);padding:var(--row-pad-y) var(--row-pad-x);display:grid;grid-template-columns:44px 1fr auto;gap:var(--card-gap);box-shadow:var(--shadow);transition:border-color .15s}
 .item:hover{border-color:var(--gold)}
 .item:focus-within{border-color:var(--gold);box-shadow:var(--focus-ring),var(--shadow)}
 .item.faved{border-color:var(--gold);background:linear-gradient(0deg,rgba(240,180,41,.06),rgba(240,180,41,.06)),var(--card)}
@@ -191,8 +191,8 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--gold);outl
 .rank-3{background:var(--bronze)}
 .name{font-weight:600;font-size:16px;color:var(--accent);text-decoration:none;word-break:normal;overflow-wrap:anywhere}
 .name:hover{text-decoration:underline}
-.desc{margin:4px 0 8px;color:var(--muted)}
-.meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;font-family:Consolas,ui-monospace,"PingFang SC",monospace}
+.desc{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.62}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;color:var(--muted);font-size:12.5px;font-family:Consolas,ui-monospace,"PingFang SC",monospace}
 .meta .stars{color:var(--accent);font-weight:500}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tag{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:12px;line-height:1.5;color:var(--muted)}
@@ -343,6 +343,10 @@ html[data-theme="ink"] .navcard .hitmark,html[data-theme="ink"] .navjump .hitmar
 .mini{background:var(--chip);color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:0 8px;font:inherit;font-size:12px;cursor:pointer}
 #list .item .mshare-row{display:none}
 #list .item .mini.mshare{margin:0}
+/* 桌面操作：浮在卡片右上角，不再占信息行（塞进 .meta 会把信息行挤成两行、卡片底部空一大块） */
+#list .item .item-acts{position:absolute;right:38px;top:8px;display:flex;gap:6px;opacity:0;transition:opacity .15s ease}
+#list .item:hover .item-acts,#list .item:focus-within .item-acts{opacity:1}
+@media (hover:none),(max-width:760px){#list .item .item-acts{display:none}}
 @media (hover:hover) and (pointer:fine){
   #list .item .mini{opacity:0;transition:opacity .15s ease}
   #list .item:hover .mini,#list .item:focus-within .mini{opacity:1}

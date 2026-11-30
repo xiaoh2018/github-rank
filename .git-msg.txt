@@ -1,21 +1,19 @@
-v354：设置面板收成两列，保存失败不再糊成一句「网络错误」
+v355：卡片版面重新收拾（操作按钮搬出信息行）+ 用 rust-anything 实测 Markdown 迁移
 
-设置（站点「设置」弹层）
-- 四张卡从竖排改成宽屏两列、窄屏单列：1440 下整块由 636px 压到 389px，390 单列不溢出。
-- 每张卡只留一句说明（只影响这个浏览器 / 可选·不上传 / 收藏只存在这个浏览器 / 就在这台设备上），
-  Token 的「怎么申请」继续收在默认折叠里，六步没删。
+一、卡片为什么难看，真因不是颜色
+- 根因：复制 / 不感兴趣 / 卡片三个 .mini 按钮塞在 .meta 里，桌面端 opacity:0 却照占布局，把信息行挤成两行（58px），卡片底部空一截、.starbar 被推到底成了「悬空残线」。
+- 改法：按钮搬进新的 .item-acts（绝对定位右上角、hover/focus-within 才显、≤760px 隐藏）；删掉 .starbar；标签移到信息行之前；收紧 .desc / .meta 间距。
+- 结果：卡片 284 → 190px，.meta 58 → 21px；13 个结构与尺寸门禁全绿。
+- 门禁契约同步：check-card-meta 改读 .item-acts .mini（按钮已不在 .meta 里）。
 
-后台保存（/admin 所有面板共用一条路径）
-- 原来 api() 把所有 fetch 拒绝都吞成「网络错误，请稍后重试」，而且没有超时，按钮可能一直转。
-- 现在：15 秒超时（AbortController）；非 JSON 响应把 HTTP 状态码与正文前 40 字带出来；
-  只对 GET 自动重试一次，写请求不自动重试（同一份 body 重发可能凭空多一条记录），失败交给「重试」按钮。
-- saveReason() 分四类说清楚：超时 / 连不上 / 密码 / 服务器出错，并明说「改动没丢，点重试」。
-- 门禁 check-admin-save-msg 增加两条源码断言（15 秒超时、写请求不自动重试），
-  失败文案断言保持「以保存失败开头且含网络」「红色状态行里有重试」。
+二、rust-anything：Markdown 渲染迁 Rust 的实测结论
+- analyze / profile：热点在 js/md.js（render 60%、renderMd 48%、html2md 43%、inline 31%）。
+- 新增 js/md-node.mjs（Node 侧具名导出）+ rust/js-rs（wasm-bindgen，src/port.rs 841 行），record 125 例、diff 125/125、gate 全过。
+- bench：几何平均慢 5.3×；真实体量 160KB 5.23ms vs 20.81ms、12KB 0.46 vs 1.61、120B 0.005 vs 0.008。结论：不 enable，保留为行为基线；规则写进 rust/RULES.md。
 
-文档
-- 优化建议 §328：设置面板为什么从四行文字变一行，以及「保存失败要对人说实话」。
-- 操作手册：「设置面板：四张卡、宽屏两列」「保存失败提示怎么读」。
+三、文档
+- docs/优化建议.md §329（卡片真因）§330（rust 实测），docs/操作手册.md 加「卡片版面」「用 rust-anything 试迁 Markdown」两节。
+- 截图 docs/shots/cards-after-1440.png。
 
-版本号
-- ASSET_V 与 SW CACHE → v354。
+四、版本
+- ASSET_V / SW / 手册示例 → v355。

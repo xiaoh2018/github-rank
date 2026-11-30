@@ -561,6 +561,26 @@ function renderItem(r, rank, maxStars, trend) {
   const descText = (getLang() === 'zh' && r.desc_zh) ? r.desc_zh : r.desc;
   if (descText) body.append(el('p', 'desc', descText));
 
+  // 标签紧跟在描述下面，数据行（语言 / 星标 / 活跃度 / 更新）放最后：
+  // 从上往下读是「是什么 → 什么方向 → 多热」，比数据行夹在中间更顺
+  const tagList = r.topics || [];
+  if (tagList.length) {
+    const tags = el('div', 'tags');
+    const shown = tagList.slice(0, 3);
+    shown.forEach(tp => {
+      const one = el('span', 'tag', tp);
+      one.title = tp;
+      tags.append(one);
+    });
+    if ((r.tcount || r.topics.length) > shown.length) {
+      const extra = Math.max(0, (r.tcount || tagList.length) - shown.length);
+      const more = el('span', 'tag more', '+' + extra);
+      more.title = '另有 ' + extra + ' 个标签';
+      tags.append(more);
+    }
+    body.append(tags);
+  }
+
   const meta = el('div', 'meta');
   if (r.lang) {
     const ls = el('span');
@@ -603,8 +623,6 @@ function renderItem(r, rank, maxStars, trend) {
     catch (e) { copy.textContent = '复制失败'; }
     setTimeout(() => { copy.textContent = '复制'; }, 1500);
   };
-  meta.append(copy);
-
   const doBlock = () => {
     blockRepo(r.name);
     if (typeof blockUndoStart === "function") blockUndoStart(r.name);
@@ -615,7 +633,6 @@ function renderItem(r, rank, maxStars, trend) {
   noThanks.title = "不再显示这个项目（只存在这台设备，可一键恢复）";
   noThanks.setAttribute("aria-label", "不再显示「" + (r.name || "这个项目") + "」");
   noThanks.onclick = doBlock;
-  meta.append(noThanks);
   // 窄屏：信息行里不放按钮（两个按钮会把两行撑到 60px），「不感兴趣」挪到底部那行
   const noThanksM = el("button", "mini mblock mblock-m", "不感兴趣");
   noThanksM.type = "button";
@@ -633,34 +650,16 @@ function renderItem(r, rank, maxStars, trend) {
   share.setAttribute('aria-label', '生成分享卡片');
   share.title = '生成分享卡片图片';
   share.onclick = () => shareCard(r, rank);
-  meta.append(share);
   body.append(meta);
+
+  // 桌面操作：悬停时浮在卡片右上角；放在 .meta 里会把信息行挤成两行（卡片底部空一大块）
+  const acts = el('div', 'item-acts');
+  acts.append(copy, noThanks, share);
+  body.append(acts);
+
   var mrow = el('div', 'mshare-row');
   mrow.append(noThanksM);
   mrow.append(mshare);
-
-  const tagList = r.topics || [];
-  if (tagList.length) {
-    const tags = el('div', 'tags');
-    const shown = tagList.slice(0, 3);
-    shown.forEach(tp => {
-      const one = el('span', 'tag', tp);
-      one.title = tp;
-      tags.append(one);
-    });
-    if ((r.tcount || r.topics.length) > shown.length) {
-      const extra = Math.max(0, (r.tcount || tagList.length) - shown.length);
-      const more = el('span', 'tag more', '+' + extra);
-      more.title = '另有 ' + extra + ' 个标签';
-      tags.append(more);
-    }
-    body.append(tags);
-  }
-  const bar = el('div', 'starbar');
-  const fill = el('i');
-  fill.style.width = (maxStars ? Math.max(2, Math.round(r.stars / maxStars * 100)) : 0) + '%';
-  bar.append(fill);
-  body.append(bar);
   body.append(mrow);
   li.append(body);
 

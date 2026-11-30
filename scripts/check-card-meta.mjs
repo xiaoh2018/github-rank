@@ -46,7 +46,7 @@ const READ = `(() => {
   const meta = card.querySelector('.meta');
   const spans = Array.prototype.slice.call(meta.querySelectorAll(':scope > span'));
   const lines = Array.from(new Set(spans.map(function (s) { return Math.round(s.getBoundingClientRect().top); })));
-  const minis = Array.prototype.slice.call(meta.querySelectorAll('.mini'));
+  const minis = Array.prototype.slice.call(card.querySelectorAll('.item-acts .mini'));
   const mr = meta.getBoundingClientRect();
   return JSON.stringify({
     text: meta.textContent.replace(/\\s+/g, ' ').trim(),
