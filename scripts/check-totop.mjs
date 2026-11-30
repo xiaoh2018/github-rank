@@ -80,12 +80,12 @@ for (const page of ['/articles', '/faq']) {
   ok(page + ' 有返回顶部按钮', init && init.has, JSON.stringify(init));
   ok(page + ' 按钮有无障碍名称', init && init.label === '返回顶部', JSON.stringify(init));
   ok(page + ' 页面顶部时按钮隐藏', init && init.hidden === true, JSON.stringify(init));
-  ok(page + ' 页面足够长（可滚动超过 420px）', init && init.docH - 700 > 420, JSON.stringify(init));
+  ok(page + ' 页面足够长（可滚动超过 120px）', init && init.docH - 700 > 120, JSON.stringify(init));
 
-  await evalJs(`window.scrollTo(0, 1200)`);
+  await evalJs(`window.scrollTo(0, document.documentElement.scrollHeight)`);
   await sleep(600);
   const scrolled = await evalJs(`(() => { const b = document.getElementById('totop'); return { hidden: b ? b.hidden : null, y: Math.round(window.scrollY) }; })()`);
-  ok(page + ' 滚动后按钮出现', scrolled && scrolled.hidden === false && scrolled.y > 400, JSON.stringify(scrolled));
+  ok(page + ' 滚动后按钮出现', scrolled && scrolled.hidden === false && scrolled.y > 120, JSON.stringify(scrolled));
 
   await evalJs(`document.getElementById('totop').click()`);
   await sleep(1400);

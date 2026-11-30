@@ -490,7 +490,7 @@ async function fetchContributors(name) {
 // ---------- 活跃度评分（0-100） ----------
 // 权重：最近 push 40% + 星标量 25% + Fork 20% + open issues 15%
 function activityScore(r) {
-  const daysSincePush = Math.min(730, (Date.now() - new Date(r.pushed || r.updated)) / 86400000);
+  const daysSincePush = Math.min(730, (Date.now() - (tsMs(r.pushed || r.updated) || Date.now())) / 86400000);
   const fresh = Math.max(0, 1 - daysSincePush / 365) * 40;
   const starS = Math.min(1, Math.log10(Math.max(1, r.stars)) / 5.5) * 25;
   const forkS = Math.min(1, Math.log10(Math.max(1, r.forks)) / 4.5) * 20;
@@ -541,6 +541,34 @@ function timeAgo(iso) {
   if (s < 86400 * 30) return Math.floor(s / 86400) + ' 天前';
   if (s < 86400 * 365) return Math.floor(s / 86400 / 30) + ' 个月前';
   return Math.floor(s / 86400 / 365) + ' 年前';
+}
+
+// ---------- 时间与地址：静态数据是 unix 秒、没有 url，接口给的是 ISO ----------
+// 统一在进入 state 前normalize 一次，抽屉 / 分享卡片 / CSV / README 相对链接就都不必各自猜格式。
+function tsMs(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  if (typeof v === 'number') return v < 1e11 ? v * 1000 : v;
+  const s = String(v);
+  if (/^\d+$/.test(s)) { const n = Number(s); return n < 1e11 ? n * 1000 : n; }
+  const t = Date.parse(s);
+  return isFinite(t) ? t : 0;
+}
+function isoDay(v) {
+  const t = tsMs(v);
+  return t ? new Date(t).toISOString().slice(0, 10) : '';
+}
+function isoStamp(v) {
+  const t = tsMs(v);
+  return t ? new Date(t).toISOString() : '';
+}
+function normalizeRepo(r) {
+  if (!r || typeof r !== 'object') return r;
+  const out = Object.assign({}, r);
+  if (!out.url && out.name) out.url = 'https://github.com/' + out.name;
+  out.updated = isoStamp(out.updated);
+  out.pushed = isoStamp(out.pushed || out.updated);
+  out.created = isoStamp(out.created);
+  return out;
 }
 
 // ---------- 列表项 ----------
@@ -845,7 +873,7 @@ async function openDrawer(r) {
   d.hidden = false; bd.hidden = false;
   requestAnimationFrame(() => { d.classList.add('open'); bd.classList.add('show'); });
   $('drawerTitle').textContent = r.name;
-  $('drawerTitle').href = r.url;
+  $('drawerTitle').href = repoUrl(r);
   $('drawerBody').replaceChildren(el('p', 'note', '加载详情…'));
 
   // 详情、README、Release、贡献者并行请求；任何一项慢或失败都不影响其它部分
@@ -940,12 +968,12 @@ function readmeBlock(r, v) {
   }
   const body = el('div', 'article-body readme-body');
   const canRender = window.KeeMd && window.KeeMd.render;
-  body.innerHTML = canRender ? window.KeeMd.render(sanitizeReadme(v.readme.slice(0, LIMIT), r.url)) : '';
+  body.innerHTML = canRender ? window.KeeMd.render(sanitizeReadme(v.readme.slice(0, LIMIT), repoUrl(r))) : '';
   if (!canRender) body.textContent = v.readme.slice(0, LIMIT);
   wrap.append(body);
   if (v.readme.length > LIMIT) wrap.append(el('p', 'note', '（仅显示前 ' + LIMIT + ' 字符，完整内容请到 GitHub 看原文）'));
   const more = el('a', 'btn readme-more', '在 GitHub 看完整 README');
-  more.href = r.url; more.target = '_blank'; more.rel = 'noopener noreferrer';
+  more.href = repoUrl(r); more.target = '_blank'; more.rel = 'noopener noreferrer';
   wrap.append(more);
   return wrap;
 }
@@ -955,7 +983,7 @@ function renderDrawerBody(r, v) {
   const meta = el('div', 'meta');
   meta.append(el('span', 'stars', '★ ' + fmt(r.stars)), el('span', null, 'Fork ' + fmt(r.forks)));
   if (r.license && r.license !== 'NOASSERTION') meta.append(el('span', null, r.license));
-  meta.append(el('span', null, '创建于 ' + (r.created || '').slice(0, 10)));
+  meta.append(el('span', null, '创建于 ' + (isoDay(r.created) || '未知')));
   meta.append(el('span', 'act', '活跃 ' + activityScore(r)));
   rows.push(meta);
   if (v.full) {
@@ -1062,7 +1090,7 @@ function shareCard(r, rank) {
   if (r.lang) x.fillText('语言 ' + r.lang, 40, 305);
   x.fillText('更新于 ' + timeAgo(r.updated), 260, 305);
   x.fillStyle = '#f0b429'; x.font = '600 22px Consolas, monospace';
-  x.fillText(r.url.replace('https://', ''), 40, 400);
+  x.fillText(repoUrl(r).replace('https://', ''), 40, 400);
   x.fillStyle = grad; x.fillRect(0, H - 6, W, 6);
   const a = document.createElement('a');
   a.href = c.toDataURL('image/png');
@@ -1388,7 +1416,7 @@ function visibleRepos() {
     return d == null ? -1e18 : d;
   };
   if (state.sort === 'forks') list.sort((a, b) => b.forks - a.forks);
-  else if (state.sort === 'updated') list.sort((a, b) => new Date(b.updated) - new Date(a.updated));
+  else if (state.sort === 'updated') list.sort((a, b) => tsMs(b.updated) - tsMs(a.updated));
   else if (state.sort === 'trend') list.sort((a, b) => dStars(b) - dStars(a));
   else if (state.sort === 'activity') list.sort((a, b) => activityScore(b) - activityScore(a));
   return list;
@@ -1770,10 +1798,10 @@ function render() {
 
 // ---------- 数据加载 ----------
 function applyRepos(base, repos) {
-  state.repos = repos;
-  state.trend = diffSnap(base, repos);
+  state.repos = (repos || []).map(normalizeRepo);
+  state.trend = diffSnap(base, state.repos);
   state.hasBase = hasBaseSnap(base);
-  state.dropped = state.hasBase ? droppedSnap(base, repos) : [];
+  state.dropped = state.hasBase ? droppedSnap(base, state.repos) : [];
 }
 
 async function loadPeople(bypassCache) {
@@ -2138,7 +2166,7 @@ function exportCSV() {
   const rows = [['排名', '仓库', '链接', '语言', '星标', '较上次增量', 'Fork', '活跃度', '简介', '最近更新']];
   list.forEach((r, i) => {
     const d = (state.trend[r.name] || {}).dStars;
-    rows.push([i + 1, r.name, r.url, r.lang, r.stars, d == null ? '' : d, r.forks, activityScore(r), r.desc, r.updated]);
+    rows.push([i + 1, r.name, repoUrl(r), r.lang, r.stars, d == null ? '' : d, r.forks, activityScore(r), r.desc, r.updated]);
   });
   const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   const blob = new Blob(['\ufeff' + rows.map(r => r.map(esc).join(',')).join('\r\n')], { type: 'text/csv' });

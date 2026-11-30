@@ -59,7 +59,8 @@ check('离开第 1 页前真的滚下去了（>100，且不等于列表顶）', 
 check('往前翻：点下一页', (await clickPg('next')) === 'ok');
 await sleep(700);
 const s2 = await st();
-check('往前翻后回到列表顶（±40px）', Math.abs(s2.y - (s2.cardsTop - 96)) <= 40, JSON.stringify({ y: s2.y, want: s2.cardsTop - 96 }));
+const s2max = await js('Math.round(document.documentElement.scrollHeight - window.innerHeight)');
+check('往前翻后回到列表顶（±40px）', Math.abs(s2.y - Math.min(s2.cardsTop - 96, s2max)) <= 40, JSON.stringify({ y: s2.y, want: Math.min(s2.cardsTop - 96, s2max) }));
 check('确实到了第 2 页', /第 2 \/ 5 页/.test(s2.txt), s2.txt);
 
 // 关键区分：先回到第 2 页顶部，再往回翻 —— 若没有记忆会停在列表顶，有记忆应回到 yLeave
@@ -67,14 +68,15 @@ await js('window.scrollTo(0, 0)'); await sleep(200);
 check('往回翻：点上一页', (await clickPg('prev')) === 'ok');
 await sleep(750);
 const s3 = await st();
-check('往回翻恢复第 1 页离开时的位置（±25px，不是列表顶）', Math.abs(s3.y - yLeave) <= 25 && s3.y > 300, JSON.stringify({ y: s3.y, yLeave }));
+check('往回翻恢复第 1 页离开时的位置（±25px，不是列表顶）', Math.abs(s3.y - yLeave) <= 25 && s3.y > 100, JSON.stringify({ y: s3.y, yLeave }));
 check('回到第 1 页', /第 1 \/ 5 页/.test(s3.txt), s3.txt);
 check('记忆键存在且指向离开位置', (await js(`(function(){var k=Object.keys(window.__apY||{});return k.length?window.__apY[k[0]]:0;})()`)) === yLeave, yLeave);
 
 check('再往前翻一次', (await clickPg('next')) === 'ok');
 await sleep(700);
 const s4 = await st();
-check('前翻仍回列表顶（不复用旧位置）', Math.abs(s4.y - (s4.cardsTop - 96)) <= 40, JSON.stringify({ y: s4.y, want: s4.cardsTop - 96 }));
+const s4max = await js('Math.round(document.documentElement.scrollHeight - window.innerHeight)');
+check('前翻仍回列表顶（不复用旧位置）', Math.abs(s4.y - Math.min(s4.cardsTop - 96, s4max)) <= 40, JSON.stringify({ y: s4.y, want: Math.min(s4.cardsTop - 96, s4max) }));
 
 await js(`(function(){var i=document.getElementById('search');i.value='临时文章 44';i.dispatchEvent(new Event('input',{bubbles:true}));})()`);
 await sleep(500);

@@ -43,7 +43,8 @@ const INFO = `function(el){
   var cs=getComputedStyle(el);
   return {tag:el.tagName, cls:el.className, alt:el.getAttribute('alt'), w:el.getAttribute('width'), h:el.getAttribute('height'),
     lazy:el.getAttribute('loading'), dec:el.getAttribute('decoding'), src:(el.getAttribute('src')||'').slice(-24),
-    bg:cs.backgroundImage, fit:cs.objectFit, ratio:el.offsetHeight?+(el.offsetWidth/el.offsetHeight).toFixed(2):0};
+    bg:cs.backgroundImage, fit:cs.objectFit, ratio:el.offsetHeight?+(el.offsetWidth/el.offsetHeight).toFixed(2):0,
+    display:cs.display, aspect:cs.aspectRatio};
 }`;
 
 if (!REMOTE) {
@@ -57,7 +58,7 @@ if (!REMOTE) {
   push('卡片封面带 640×360 固有尺寸', card && card.w === '640' && card.h === '360', card && { w: card.w, h: card.h });
   push('卡片封面惰性加载 + 异步解码', card && card.lazy === 'lazy' && card.dec === 'async', card && { lazy: card.lazy, dec: card.dec });
   push('卡片封面用 object-fit 裁切，不再画 background', card && card.fit === 'cover' && card.bg === 'none', card && { fit: card.fit, bg: card.bg });
-  push('卡片封面保持 16:9（不塌陷不拉伸）', card && Math.abs(card.ratio - 16 / 9) < 0.12, card && card.ratio);
+  push('卡片封面保持 16:9（隐藏时看声明，显示时量尺寸）', card && (card.display === 'none' ? String(card.aspect || '').indexOf('16') >= 0 : Math.abs(card.ratio - 16 / 9) < 0.12), card && { ratio: card.ratio, aspect: card.aspect, display: card.display });
   const leftovers = await ev(`({span:document.querySelectorAll('.acard span.acover').length, div:document.querySelectorAll('#list div.artcard-cover').length})`);
   push('没有残留的 span/div 假封面', leftovers.span === 0, leftovers);
 

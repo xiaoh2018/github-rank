@@ -569,7 +569,7 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
       var btn = document.getElementById('totop');
       if (!btn || btn.__bound) return;
       btn.__bound = true;
-      var tick = function(){ btn.hidden = (window.scrollY || document.documentElement.scrollTop || 0) < 420; };
+      var tick = function(){ btn.hidden = (window.scrollY || document.documentElement.scrollTop || 0) < 240; };
       window.addEventListener('scroll', tick, { passive: true });
       btn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: window.__sb() }); });
       tick();
