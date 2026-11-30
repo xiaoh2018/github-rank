@@ -463,7 +463,7 @@ push('后台三个筛选框也跳过拼音阶段', admHtml.includes('function im
 
 push('文章卡片列数可设置（首页）', home.includes('html[data-artcols="triple"] .artgrid') && home.includes('applyArtCols'));
 push('文章页跟随列数设置', artListHtml.includes('html[data-artcols="double"] .cards'));
-push('后台有列数开关', admHtml.includes('type="radio" name="article-cols"') && admHtml.includes('文章卡片列数'));
+push('后台有列数开关', admHtml.includes('type="radio" name="article-cols"') && admHtml.includes('文章页布局'));
 
 push('文章详情是页内阅读器（不再跳 /articles/xxx.html）', home.includes('id="artDlg"') && home.includes('class="artdlg"') && home.includes('data-artpost'));
 push('文章详情地址用 ?post= 深链（bundle 也保留它）', home.includes('/?page=articles&post=') && bundleJs.includes("get('post')"));

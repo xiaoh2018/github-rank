@@ -1,19 +1,39 @@
-v355：卡片版面重新收拾（操作按钮搬出信息行）+ 用 rust-anything 实测 Markdown 迁移
+v356：榜单卡片等高、三栏生效、文章页布局入口
 
-一、卡片为什么难看，真因不是颜色
-- 根因：复制 / 不感兴趣 / 卡片三个 .mini 按钮塞在 .meta 里，桌面端 opacity:0 却照占布局，把信息行挤成两行（58px），卡片底部空一截、.starbar 被推到底成了「悬空残线」。
-- 改法：按钮搬进新的 .item-acts（绝对定位右上角、hover/focus-within 才显、≤760px 隐藏）；删掉 .starbar；标签移到信息行之前；收紧 .desc / .meta 间距。
-- 结果：卡片 284 → 190px，.meta 58 → 21px；13 个结构与尺寸门禁全绿。
-- 门禁契约同步：check-card-meta 改读 .item-acts .mini（按钮已不在 .meta 里）。
+上一轮把 index.html 的一段 CSS 拼坏了：`@media (prefers-reduced-motion:no-preference){` 没有闭合，
+把「导航卡网址」「分页器两排网格」「打印样式」全吞进了媒体查询；另有一条悬空选择器
+`body[data-layout="triple"] #list .item,` 把 `.dens{}` 并进了同一条规则。表现就是用户说的
+「越改错误越多」：卡片高低不齐、三栏不生效、后台文章页布局入口被藏。
 
-二、rust-anything：Markdown 渲染迁 Rust 的实测结论
-- analyze / profile：热点在 js/md.js（render 60%、renderMd 48%、html2md 43%、inline 31%）。
-- 新增 js/md-node.mjs（Node 侧具名导出）+ rust/js-rs（wasm-bindgen，src/port.rs 841 行），record 125 例、diff 125/125、gate 全过。
-- bench：几何平均慢 5.3×；真实体量 160KB 5.23ms vs 20.81ms、12KB 0.46 vs 1.61、120B 0.005 vs 0.008。结论：不 enable，保留为行为基线；规则写进 rust/RULES.md。
+一、榜单卡片与窄屏
+- 重写 index.html L385-460（括号 1239/1239 平衡）：`#list` 用 align-items:stretch + grid-auto-rows:1fr，
+  `#list .item{height:100%}`，正文列 flex 纵向，`.meta{margin-top:auto}`。
+- 描述固定两行（`-webkit-line-clamp:2`），`.tags{min-height:24px}` 让没标签的卡也占同一行。
+- ≤899px：`#list,#list.users-view{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}` +
+  `.item{height:auto}`（只改行高不改列数，390 会变成两列各 173px、卡片被拉到 627px）。
+- 打印样式、分页器、导航卡回到顶层，不再依赖「开启动效」。
 
-三、文档
-- docs/优化建议.md §329（卡片真因）§330（rust 实测），docs/操作手册.md 加「卡片版面」「用 rust-anything 试迁 Markdown」两节。
-- 截图 docs/shots/cards-after-1440.png。
+二、三栏
+- `applyLayout()` 接受 `triple`（原来只认 single|double，落回 auto，这是三栏不生效的唯一原因）。
+- 补 `body[data-users="triple"] #list.users-view{grid-template-columns:repeat(3,minmax(0,1fr))}`。
 
-四、版本
-- ASSET_V / SW / 手册示例 → v355。
+三、后台「文章页布局」
+- `#pane-articles` 第一张卡改名「文章页布局」（副标题「列数 + 侧栏位置」），保留四个 article-cols 单选框。
+- 底部加「改文章页侧栏 →」按钮跳到「榜单布局」页签；侧栏只有一处设置，不复制状态。
+- check-live 的线上断言从「文章卡片列数」改成「文章页布局」。
+
+验证
+- 1440：八张卡全部 186px，descClamp=2，align=stretch，autoRows=1fr。
+- /?view=devs：users=triple，三列 334.656/334.672/334.656，50 条。
+- 390：单列、无横向溢出、卡片回到内容高度（259/199）。
+- 后台：#pane-articles 首卡「文章页布局」、跳转按钮可用、sideRadios=3。
+- 门禁：check-card-meta 10 / check-density 9 / check-card-render 14 / check-kbd 18 /
+  check-interaction 16 / check-design-tokens 16 / check-artcols 13 / check-admin-flows 17 /
+  check-ick-cols 6 / check-mobile-tidy 18 / check-touch-320 17 / check-view-title 14 / check-nav-url 11。
+
+文档
+- docs/优化建议.md §331：三件事的真因、改法、验证、坑（只改行高不改列数）、教训（拼 CSS 先数括号）。
+- docs/操作手册.md 补「榜单卡片等高、三栏、文章页布局入口」。
+
+版本
+- worker.js 的 ASSET_V、sw.js 的 CACHE、操作手册的 SW 示例统一到 v356。

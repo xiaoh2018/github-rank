@@ -384,62 +384,77 @@ html[data-theme="ink"] .navcard .hitmark,html[data-theme="ink"] .navjump .hitmar
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 @media (min-width:1440px){
   .wrap{max-width:1360px}
-  /* 卡片各自取自然高度：强行等高会让没标签的卡片中间空一大块 */
-  #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
-  #list .item>div:nth-child(2){display:flex;flex-direction:column;min-width:0}
   }
+  /* 卡片统一高度：格子里拉伸 + 行高一致，避免「一张高一张矮」 */
+  #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:stretch;grid-auto-rows:1fr}
+  #list .item>div:nth-child(2){display:flex;flex-direction:column;min-width:0}
+  #list .item{height:100%}
+  #list .item .desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #list .item .tags{min-height:24px}
+  #list .item .meta{margin-top:auto}
   /* 榜单布局模式（site.json 的 layout.mode，写在 body[data-layout] 上）：auto 沿用上面的规则 */
   body[data-layout="single"] #list{display:flex;flex-direction:column;gap:var(--gap)}
+  body[data-layout="single"] #list .item{height:auto}
   @media (min-width:900px){
-  body[data-layout="double"] #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+  body[data-layout="double"] #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:stretch;grid-auto-rows:1fr}
   }
   /* 三列：默认就给三栏，窄屏逐级退两栏、单栏 */
-  body[data-layout="triple"] #list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start}
-  body[data-layout="triple"] #list .item,
-/* 视图密度三档（只影响这台设备） */
-.dens{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
-.dens-b{border:0;border-radius:0;padding:0 10px;min-height:34px;background:var(--card);color:var(--muted);font-size:12.5px}
-.dens-b[aria-pressed="true"]{background:var(--accent);color:var(--accent-on,#fff);font-weight:600}
-#list[data-dens="compact"] .item{padding:8px 12px}
-#list[data-dens="compact"] .item .desc{display:none}
-#list[data-dens="compact"] .item .tags{display:none}
-#list[data-dens="compact"] .item .meta{margin-top:2px;font-size:12px}
-#list[data-dens="compact"] .item .act{display:none}
-#list[data-dens="card"] .item{padding:16px 18px;border-radius:16px}
-#list[data-dens="card"] .item .desc{-webkit-line-clamp:3}
-@media (max-width:760px){.dens{width:100%}.dens-b{flex:1 1 0;min-height:40px}}
-  body[data-layout="double"] #list .item{height:auto!important}
+  body[data-layout="triple"] #list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:stretch;grid-auto-rows:1fr}
   @media (max-width:1279px){
   body[data-layout="triple"] #list{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:899px){
   body[data-layout="triple"] #list{grid-template-columns:minmax(0,1fr)}
   }
+  /* 视图密度三档（只影响这台设备） */
+  .dens{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+  .dens-b{border:0;border-radius:0;padding:0 10px;min-height:34px;background:var(--card);color:var(--muted);font-size:12.5px}
+  .dens-b[aria-pressed="true"]{background:var(--accent);color:var(--accent-on,#fff);font-weight:600}
+  #list[data-dens="compact"] .item{padding:8px 12px;height:auto}
+  #list[data-dens="compact"] .item .desc{display:none}
+  #list[data-dens="compact"] .item .tags{display:none}
+  #list[data-dens="compact"] .item .meta{margin-top:2px;font-size:12px}
+  #list[data-dens="compact"] .item .act{display:none}
+  #list[data-dens="card"] .item{padding:16px 18px;border-radius:16px}
+  #list[data-dens="card"] .item .desc{-webkit-line-clamp:3}
+  @media (max-width:760px){.dens{width:100%}.dens-b{flex:1 1 0;min-height:40px}}
   /* 侧栏放到榜单下方（site.json 的 layout.side=below）：整行铺开，卡片自动并排 */
   body[data-side="below"] .layout{grid-template-columns:minmax(0,1fr)}
   body[data-side="below"] .insights{position:static;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gap);margin-top:var(--gap)}
   body[data-side="below"] .insights>.dist{margin-top:0}
   /* 开发者 / 组织榜列数（layout.users）：只作用于用户视图的条目（列表会带 .users-view） */
-  body[data-users="double"] #list.users-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+  body[data-users="double"] #list.users-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:stretch;grid-auto-rows:1fr}
+  body[data-users="triple"] #list.users-view{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:stretch;grid-auto-rows:1fr}
   body[data-users="single"] #list.users-view{display:flex;flex-direction:column;gap:var(--gap)}
-  @media (max-width:899px){
-  body[data-users="double"] #list.users-view{grid-template-columns:minmax(0,1fr)}
+  body[data-users="single"] #list.users-view .item{height:auto}
+  @media (max-width:1279px){
+  body[data-users="triple"] #list.users-view{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
+  @media (max-width:899px){
+  body[data-users="double"] #list.users-view,
+  body[data-users="triple"] #list.users-view{grid-template-columns:minmax(0,1fr)}
+  }
+  /* 单列时不要拉满高度：1fr 行高在窄屏会把每张卡拉到整屏 */
+  @media (max-width:899px){
+  #list, #list.users-view{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  #list .item, #list.users-view .item{height:auto}
+  }
+  /* 入场动画：统一走 cardIn；悬停位移用 translate 属性（transform 被 fill:both 钉死） */
   @media (prefers-reduced-motion:no-preference){
   .item{animation:rise .35s ease both}
   @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes cardIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-#list .item{animation:cardIn .18s ease-out both}
-#list .item:nth-child(1){animation-delay:0s}
-#list .item:nth-child(2){animation-delay:.02s}
-#list .item:nth-child(3){animation-delay:.04s}
-#list .item:nth-child(4){animation-delay:.06s}
-@media (prefers-reduced-motion:reduce){#list .item{animation:none}}
-/* 手机端：导航卡片的网址行提到 12px（11px 在 320 下过小，且这条必须写在 .navcard .host 之后才生效） */
-@media (max-width:760px){.navcard .host{font-size:12px}}
-/* 手机端收尾：分页器换行成两排（320/390 不再横向溢出 3px）、可点目标 ≥32px */
-@media (max-width:760px){
-  /* 分页器：320 下改成两行网格（上一页｜页码｜下一页 一行，跳到 N 页 独占一行） */
+  #list .item{animation:cardIn .18s ease-out both}
+  #list .item:nth-child(1){animation-delay:0s}
+  #list .item:nth-child(2){animation-delay:.02s}
+  #list .item:nth-child(3){animation-delay:.04s}
+  #list .item:nth-child(4){animation-delay:.06s}
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){#list .item{animation:none}}
+  /* 手机端：导航卡片的网址行提到 12px（11px 在 320 下过小，且这条必须写在 .navcard .host 之后才生效） */
+  @media (max-width:760px){.navcard .host{font-size:12px}}
+  /* 手机端收尾：分页器换行成两排（320/390 不再横向溢出 3px）、可点目标 ≥32px */
+  @media (max-width:760px){
   #pager{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:10px}
   #pager #prev{grid-area:1 / 1}
   #pager #pageInfo{grid-area:1 / 2;justify-self:center}
@@ -447,17 +462,16 @@ html[data-theme="ink"] .navcard .hitmark,html[data-theme="ink"] .navjump .hitmar
   #pager .pjump{grid-area:2 / 1 / 3 / 4;justify-self:center;justify-content:center;margin:0}
   .artcard .read,.linkbtn,.artmore{min-height:32px;display:inline-flex;align-items:center}
   .artcard h3 a{display:block;padding:3px 0}
-}
-/* 打印 / 存 PDF：只留榜单主体，去掉交互与广告 */
-@media print{
+  }
+  /* 打印 / 存 PDF：只留榜单主体，去掉交互与广告 */
+  @media print{
   header,.controls,.toolrow,#pager,.ad-ticker,.adslot,#articles,.friends,.insights,.fab,#status{display:none!important}
   body{background:#fff;color:#111}
   .wrap,.layout{display:block;max-width:none;padding:0 20px;grid-template-columns:1fr}
   #list{display:block}
-  #list .item{break-inside:avoid;box-shadow:none;border:0;border-bottom:1px solid #ddd;border-radius:0;padding:10px 0}
+  #list .item{break-inside:avoid;box-shadow:none;border:0;border-bottom:1px solid #ddd;border-radius:0;padding:10px 0;height:auto}
   a[href^="http"]:after{content:" (" attr(href) ")";font-size:11px;color:#555;word-break:break-all}
-}
-}
+  }
 @media (max-width:600px){
   h1{font-size:21px}
   /* 窄屏：分段控件按内容自适应（放不下就自己横滑），下拉/输入框平分一行，避免整页被撑宽 */
@@ -1816,7 +1830,7 @@ function artvUrlSync(){
       var l=layout&&typeof layout==='object'?layout:{};
       var m=l.mode==='single'||l.mode==='double'||l.mode==='triple'?l.mode:'auto';
       var side=l.side==='below'?'below':'right';
-      var users=l.users==='single'||l.users==='double'?l.users:'auto';
+      var users=l.users==='single'||l.users==='double'||l.users==='triple'?l.users:'auto';
       document.body.setAttribute('data-layout',m);
       document.body.setAttribute('data-side',side);
       document.body.setAttribute('data-users',users);

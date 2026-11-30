@@ -1913,7 +1913,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v355';
+const ASSET_V = 'v356';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -5815,13 +5815,17 @@ tr:hover td{background:#fcfbf8}
       </div>
       <div class="intro">文章用来沉淀长内容：会被搜索引擎收录，也会被 AI 搜索引用。正文支持 Markdown（标题、列表、代码块、链接、图片），写作时右侧实时预览。保存即发布，刷新文章页即可看到。</div>
       <div class="card">
-        <div class="card-head"><b>文章卡片列数</b><span class="msg">首页「最新文章」和文章页都按这个列数</span></div>
+        <div class="card-head"><b>文章页布局</b><span class="msg">列数 + 侧栏位置</span></div>
         <div class="hint">手机上一律单列，不受这里影响。选「自动」时列数由页面宽度决定：首页较宽（三列起步），文章页带目录栏、会更少一些，所以同一档在两页的列数可能不同。</div>
         <div class="choice-grid">
           <label class="choice"><input type="radio" name="article-cols" value="auto"><span class="choice-t">自动<b>随屏幕宽度</b></span></label>
           <label class="choice"><input type="radio" name="article-cols" value="single"><span class="choice-t">单列<b>一行一篇</b></span></label>
           <label class="choice"><input type="radio" name="article-cols" value="double"><span class="choice-t">双列<b>桌面推荐</b></span></label>
           <label class="choice"><input type="radio" name="article-cols" value="triple"><span class="choice-t">三列<b>1280px 以上三栏</b></span></label>
+        </div>
+        <div class="toolbar" style="margin-top:14px">
+          <button type="button" class="ghost" id="artLayoutJump">改文章页侧栏 →</button>
+          <span class="hint">侧栏位置和「榜单布局」共用一处设置（右 / 左 / 不要侧栏）</span>
         </div>
       </div>
       <div class="card">
@@ -7408,6 +7412,7 @@ function saveMsgFor(btn) {
     }, '放弃改动');
   }
   $('artNew').addEventListener('click', function () { openArt(null); });
+  if ($('artLayoutJump')) $('artLayoutJump').addEventListener('click', function () { go('layout'); });
   document.addEventListener('keydown', function (e) {
     var d = $('artDlg');
     if (e.key !== 'Escape' || !d || !d.open) return;
