@@ -787,13 +787,33 @@ async function serveSite(env, entry, pathname, absUrl) {
     return text('还没配置 REPO_OWNER / REPO_NAME 变量，请按部署说明添加', 503);
   }
   // 带版本号：ASSET_V 一变，raw 的缓存键就变，不会把旧字节写进新版本的成品缓存
-  const raw =
-    'https://raw.githubusercontent.com/' + repoOf(env).owner + '/' + repoOf(env).name + '/' + branch(env) + '/' + entry[0] +
+  const siteOwner = repoOf(env).owner;
+  const siteName = repoOf(env).name;
+  const siteBranch = branch(env);
+  const rawUrl =
+    'https://raw.githubusercontent.com/' + siteOwner + '/' + siteName + '/' + siteBranch + '/' + entry[0] +
     '?v=' + encodeURIComponent(ASSET_V);
-  const r = await fetch(raw, { cf: { cacheTtl: RAW_TTL, cacheEverything: true } });
-  if (!r.ok) {
-      return text('读取站点文件失败：' + r.status + '（请确认仓库是公开的，且文件已经推送到 ' + branch(env) + ' 分支）', 502);
+  // raw.githubusercontent.com 会整段抽风（2026-11-30 撞到一次：/faq 随机 502）：
+  // 先原样重试一次，再退到 jsDelivr 同一分支的文件；都失败才报错。
+  const sources = [
+    { url: rawUrl, ttl: RAW_TTL },
+    { url: rawUrl, ttl: 0 },
+    { url: 'https://cdn.jsdelivr.net/gh/' + siteOwner + '/' + siteName + '@' + siteBranch + '/' + entry[0], ttl: 600 },
+  ];
+  let r = null;
+  let lastErr = '';
+  for (let i = 0; i < sources.length; i++) {
+    try {
+      const rr = await fetch(sources[i].url, { cf: { cacheTtl: sources[i].ttl, cacheEverything: true } });
+      if (rr.ok) { r = rr; break; }
+      lastErr = String(rr.status);
+    } catch (e) {
+      lastErr = (e && e.message) || 'fetch failed';
     }
+  }
+  if (!r) {
+    return text('读取站点文件失败：' + lastErr + '（请确认仓库是公开的，且文件已经推送到 ' + siteBranch + ' 分支）', 502);
+  }
     if (entry[0] === 'faq.html') {
       let html = versionAssets(await r.text());
       try {

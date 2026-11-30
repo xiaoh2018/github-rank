@@ -559,7 +559,7 @@ push('文章删除用「精确恢复」撤销（不整包覆盖）', admHtml.inc
 push('导航页搜索能写进地址（可分享的筛选视图）', home.includes('navSyncUrl') && home.includes("u.searchParams.set('q'"), '');
 push('切视图时不丢导航页关键词', home.includes("v2==='nav'&&keepQ"), '');
 push('两个阅读器共用字号存档与 --rfont', home.includes("RF_KEY='ghrank-reader-font'") && home.includes('var(--rfont'), '');
-push('文章弹窗有上一篇/下一篇', home.includes('id="adlNav"') && home.includes('上一篇：'), '');
+push('文章页有上一篇/下一篇', home.includes('id="adlNav"') && home.includes('adl-nb') && home.includes('上一篇'), '');
 const siteJson = await (await fetch(base + '/api/site?cb=' + Date.now())).json();
 const adKeys = Object.keys((siteJson && siteJson.site && siteJson.site.ad) || {}).sort().join(',');
 push('ad 只剩白名单键（enabled,html,slots,ticker）', adKeys === 'enabled,html,slots,ticker', adKeys);
