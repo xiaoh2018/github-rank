@@ -1,15 +1,18 @@
-v351：导航和文章链接能真开新窗口，正文按 VuePress 排版
+v352：三页共用一套设计 token（间距/描边/焦点环），星标条改成渐隐强调
 
-- 导航胶囊 button → a（href="/"、/?page=nav、/?page=articles、/?page=faq），
-  点击只在普通左键时拦截；Ctrl/Cmd/Shift/Alt 点、中键、右键都交回浏览器。
-- 文章底部上下篇 button → a（/?page=articles&post=…），没货时降级成
-  span.is-off[aria-disabled]；[data-artpost] 委托点击同样放行修饰键。
-- 文章卡片 href 仍是静态页 /articles/<slug>.html，新窗口和爬虫都能直接读。
-- 正文按 VuePress 口径：var(--rfont) 16~18px、行高 1.75、列宽 720px、
-  h2 24px 带下划线、代码块深底、表格横向滚动 + 斑马纹、引用左竖线。
-- 修两处 UI 毛病：短文不再显示「满格」阅读进度条（一条满宽强调色横杠看着
-  像分割线）；.adl-body 的 font-size 改回 var(--rfont)，A+/A- 真的能调了。
-- 新门禁 scripts/check-new-window.mjs（26 项）：链接形态、修饰键不被吞、
-  静态 href、上下篇 a/span、排版数值、390 不溢出。
-- 文档：优化建议 §325、操作手册「新窗口打开与正文排版」。
-- 版本号 v351（worker.js ASSET_V / sw.js CACHE / 手册示例）。
+- 三页（index / faq / articles）第一处 :root 之后插入同一段 11 键 token：
+  --space-1..6、--row-pad-y/--row-pad-x/--card-gap、--hairline、--focus-ring。
+  取值等于改之前的实际计算值，所以几何零变化，量尺寸的老门禁一条没红。
+- 卡片/列表/页头/侧栏描边改吃 token：.item 的 padding/gap/border、
+  #list 的 gap、header 的下边框、.item:focus-within 的焦点环、.dist 的描边；
+  faq.html 8 处、articles.html 2 处 1px 实线一并换掉。
+- 星标条从「横贯卡片的一条实线」改成「一小段渐隐强调」：2px、轨道透明、
+  max-width:72%、渐变到透明；标签胶囊竖向节奏统一。
+- 卡片悬停抬 1px 用 translate 而不是 transform：入场动画 cardIn 带 fill:both，
+  会一直按住 transform，写 transform 的 hover 永远不生效。
+- 新门禁 scripts/check-design-tokens.mjs（16 项）：三页 token 键齐且取值一致、
+  hairline 用量下限、.item 不再写死 padding、悬停位移只在 no-preference、
+  reduce 下兜底；浏览器量 padding/列间距/描边/悬停/过渡/焦点环 + 390 不溢出。
+- 文档：优化建议 §327（含「先统一写法再调数值」「过渡中途读数会骗人」
+  「PowerShell here-string 会被 @media 截断」三个坑）、操作手册补一节。
+- 版本号 v352。

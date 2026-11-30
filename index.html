@@ -78,6 +78,11 @@ window.__wantFaq = (function () {
 </script>
 <style>
 :root{
+  /* 版式 token：四个页面共用一套；改间距/描边/焦点环只改这一块 */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;
+  --row-pad-y:14px;--row-pad-x:16px;--card-gap:12px;
+  --hairline:1px solid var(--border);
+  --focus-ring:0 0 0 3px var(--chip);
   --bg:#faf7f0;--card:#ffffff;--text:#1c2230;--muted:#6b7280;
   --border:#e5e0d4;--accent:#b07d10;--accent-ink:#8a6008;--accent-text:#8a6008;--gold:#f0b429;--silver:#9aa4b2;--bronze:#b0764a;
   --chip:#f1ecdf;--danger:#c2402f;--bar-track:#eee8da;
@@ -93,7 +98,7 @@ html[data-theme="dark"]{
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:32px 16px 56px}
-header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px 18px;padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:2px}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px 18px;padding-bottom:20px;border-bottom:var(--hairline);margin-bottom:2px}
 .brand{grid-column:1;grid-row:1;min-width:0}
 .mainnav{grid-column:2;grid-row:1;justify-self:center}
 .head-actions{grid-column:3;grid-row:1;justify-self:end}
@@ -174,10 +179,10 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--gold);outl
 #status.error{color:var(--danger)}
   #status .status-act{margin-left:6px;padding:0 2px;border:0;background:none;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
   #status .status-act:focus-visible{outline:2px solid var(--accent-ink,var(--accent));outline-offset:2px;border-radius:4px}
-#list{list-style:none;padding:0;margin:var(--gap) 0 0;display:flex;flex-direction:column;gap:var(--gap);scroll-margin-top:76px}
-.item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;box-shadow:var(--shadow);transition:border-color .15s}
+#list{list-style:none;padding:0;margin:var(--gap) 0 0;display:flex;flex-direction:column;gap:var(--card-gap);scroll-margin-top:76px}
+.item{background:var(--card);border:var(--hairline);border-radius:var(--radius);padding:var(--row-pad-y) var(--row-pad-x);display:grid;grid-template-columns:44px 1fr auto;gap:var(--card-gap);box-shadow:var(--shadow);transition:border-color .15s}
 .item:hover{border-color:var(--gold)}
-.item:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px var(--chip),var(--shadow)}
+.item:focus-within{border-color:var(--gold);box-shadow:var(--focus-ring),var(--shadow)}
 .item.faved{border-color:var(--gold);background:linear-gradient(0deg,rgba(240,180,41,.06),rgba(240,180,41,.06)),var(--card)}
 .rank{font-family:Consolas,"JetBrains Mono",ui-monospace,monospace;font-size:15px;font-weight:700;color:var(--muted);text-align:center;padding-top:4px}
 .rank-top{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:#10141f;font-size:14px}
@@ -190,11 +195,11 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--gold);outl
 .meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;font-family:Consolas,ui-monospace,"PingFang SC",monospace}
 .meta .stars{color:var(--accent);font-weight:500}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tag{background:var(--chip);border-radius:999px;padding:1px 10px;font-size:12px;color:var(--muted)}
+.tag{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:12px;line-height:1.5;color:var(--muted)}
 .tag.more{background:transparent;border:1px dashed var(--border);cursor:help}
 .lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
-.starbar{height:3px;border-radius:2px;background:var(--bar-track);margin-top:10px;overflow:hidden}
-.starbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd977);border-radius:2px}
+.starbar{height:2px;border-radius:999px;background:transparent;margin-top:9px;max-width:72%;overflow:hidden}
+.starbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),rgba(255,217,119,0));border-radius:999px;opacity:.85}
 .fav{align-self:flex-start;background:none;border:0;font-size:20px;cursor:pointer;color:var(--muted);padding:2px 4px;line-height:1;transition:transform .15s,color .15s}
 .fav:hover{transform:scale(1.2)}
 .fav.on{color:var(--gold)}
@@ -240,7 +245,7 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--gold);outl
 @keyframes shine{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}}
 /* 语言分布 */
-.dist{margin-top:var(--gap);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--pad);box-shadow:var(--shadow)}
+.dist{margin-top:var(--gap);background:var(--card);border:var(--hairline);border-radius:var(--radius);padding:var(--pad);box-shadow:var(--shadow)}
 .dist-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;margin-top:20px;align-items:start}
 .main{min-width:0}
@@ -740,6 +745,13 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
     #settings .guide{border-top:1px dashed var(--border);padding-top:6px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+/* 卡片悬停微抬：只在允许动效时生效；用 translate 而不是 transform ——
+   入场动画 cardIn 带 fill:both，会一直把 transform 钉在 none 上，抢掉 hover 的位移 */
+@media (prefers-reduced-motion:no-preference){
+  #list .item{transition:border-color .15s ease,box-shadow .15s ease,translate .15s ease}
+  #list .item:hover{translate:0 -1px}
+  #list .item:active{translate:0 0}
 }
 </style>
 <style>
