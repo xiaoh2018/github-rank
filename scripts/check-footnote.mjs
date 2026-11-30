@@ -7,7 +7,7 @@ const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const OUT = process.env.SHOT_DIR || 'docs/shots';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function session(width, height, mobile) {
+async function openOnce(width, height, mobile) {
   const port = 9200 + Math.floor(Math.random() * 300);
   const udd = path.join(os.tmpdir(), 'cr-fn-' + width + '-' + Date.now());
   const child = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=' + port, '--user-data-dir=' + udd, '--window-size=' + width + ',' + height, 'about:blank'], { stdio: 'ignore' });
@@ -21,7 +21,7 @@ async function session(width, height, mobile) {
     } catch {}
     if (!url) await sleep(300);
   }
-  if (!url) throw new Error('no cdp');
+  if (!url) { try { child.kill(); } catch {} throw new Error('no cdp:' + port); }
   const ws = new WebSocket(url);
   let id = 0;
   const waiting = new Map();
@@ -41,6 +41,15 @@ async function session(width, height, mobile) {
     fs.writeFileSync(path.join(OUT, file), Buffer.from(r.result.data, 'base64'));
   };
   return { send, evalJs, shot, close: () => { ws.close(); child.kill(); } };
+}
+
+// Chrome 偶尔在随机端口上起不来（并发跑门禁时 18s 内没暴露 page），换个端口重试，别让门禁红在这一步
+async function session(width, height, mobile) {
+  let last;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { return await openOnce(width, height, mobile); } catch (e) { last = e; await sleep(600); }
+  }
+  throw last;
 }
 
 const rows = [];
