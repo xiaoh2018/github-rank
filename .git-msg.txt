@@ -1,18 +1,18 @@
-﻿v362：文章列表行距再压一档，日期并到标题那一行的右端
+v363：页头加一枚版本号，线上是哪一版一眼能看出来
 
-文章列表
-- 宽屏一行一条：`.acard` 改两列网格（`minmax(0,1fr) auto`），标题左、分类/日期贴右端
-- `padding` 9px → 7px 2px，标题 `line-height` 1.5 → 1.45；行高从 ~90px 掉到 ~33px
-- 日期 `<span>` 加 `class="adate"`：`opacity:.82` + `font-variant-numeric:tabular-nums`
-- `.hitline`（搜索命中片段）加 `grid-column:1/-1`，横跨整行
-- `@media (max-width:760px)` 退回单列、`.ameta` 回 `grid-column:1` 并补 `margin-top:3px`
+页面
+- index.html / articles.html / faq.html 的页头小字里各加一个 <span class="sitever" id="siteVer">v363</span>
+- 不是链接：11px 灰字、细边框、等宽数字（换版时宽度不跳），就是让人核对版本用
+- 样式 .sitever 三页都有，颜色走 var(--muted)，不抢标题
 
-门禁
-- 文章相关 18 条全绿（162.4s）；全量 231 条在本轮跑
-- `check-version-field` 7 项通过（`ASSET_V` = v362）
+版本号一致性
+- scripts/bump-version.mjs 发版时同时改 worker.js 的 ASSET_V、sw.js 的 CACHE 和三页徽标
+- worker.js 的 versionAssets() 在服务端再按 ASSET_V 覆盖一遍徽标，防止某次忘了跑脚本
+- 新增门禁 scripts/check-version-badge.mjs：三页都有徽标、版本等于 ASSET_V、不是超链接、样式在，
+  并真的请求 / 、/articles 、/faq 三个地址确认响应体里输出的就是当前版本
 
 文档
-- `docs/优化建议.md` §337：把「第二行」搬到「第一行的右端」，含三个坑（日期没有 class、窄屏忘了回落 `grid-column`、整卡点击区）
-- `docs/操作手册.md`：文章列表行距与日期怎么调
+- docs/优化建议.md §338：让「我到底在看哪一版」不再靠猜
+- docs/操作手册.md：页头版本徽标怎么用、用户说「还是老样子」时先看哪个号
 
-版本号 v362
+版本号 v363

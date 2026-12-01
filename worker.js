@@ -777,6 +777,8 @@ async function injectVerifyMeta(env, html) {
 // 给页面里的 js 引用统一加 ?v=ASSET_V：否则 /js/*.js 会按路径缓存 24 小时，
 // 改完前端脚本要等一天才生效（articles.html 里曾写死 ?v=9，等于永久不更新）
 function versionAssets(html) {
+  // 页头那行小字（版本徽标）也跟着 ASSET_V 走，线上看到的永远是自己这份构建的版本号
+  html = html.replace(/(<span class="sitever"[^>]*>)v[\w.-]+(<\/span>)/g, "$1" + ASSET_V + "$2");
   return html.replace(/(["'])(\/?js\/[\w.-]+\.js)(\?v=[^"']*)?(["'])/g, function (m, q1, p1, v, q2) {
     return q1 + p1 + '?v=' + ASSET_V + q2;
   });
@@ -1913,7 +1915,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v362';
+const ASSET_V = 'v363';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };

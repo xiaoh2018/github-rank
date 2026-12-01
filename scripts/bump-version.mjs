@@ -21,6 +21,18 @@ for (const [file, re, to] of files) {
 }
 console.log('version -> ' + v);
 
+// 三个页面的版本徽标（页头那行小字，不是链接）
+for (const page of ['index.html', 'articles.html', 'faq.html']) {
+  const t = fs.readFileSync(page, 'utf8');
+  const badge = /(<span class="sitever"[^>]*>)v\d+(<\/span>)/;
+  if (!badge.test(t)) {
+    console.error('找不到版本徽标：' + page);
+    process.exit(1);
+  }
+  fs.writeFileSync(page, t.replace(badge, '$1' + v + '$2'), 'utf8');
+}
+console.log('页面版本徽标 -> ' + v);
+
 // 文档里举例的 SW 版本号也要跟着走，否则 check-docs 会在下一次发版时红
 const docRe = /例如 `ghrank-shell-v\d+`/;
 try {
