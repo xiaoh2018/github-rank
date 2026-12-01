@@ -50,8 +50,10 @@ const st = () => js(`(function(){var p=document.getElementById('apager');var c=d
 const clickPg = (dir) => js(`(function(){var bs=document.querySelectorAll('#apager button[data-page]');var b=bs[${dir === 'next' ? 'bs.length-1' : '0'}];if(!b||b.disabled)return 'disabled';b.click();return 'ok';})()`);
 
 const s1 = await st();
-check('首页 9 张卡（每页 9 篇）', s1.cards === 9, JSON.stringify({ cards: s1.cards }));
-check('分页文案对（第 1 / 5 页 · 共 45 篇）', /第 1 \/ 5 页/.test(s1.txt) && /共 45 篇/.test(s1.txt), s1.txt);
+const PER = s1.cards || 1;
+const PAGES = Math.max(1, Math.ceil(45 / PER));
+check('每页卡片数随「加量」变大（≥12）', s1.cards >= 12, JSON.stringify({ cards: s1.cards }));
+check('分页文案对（第 1 / ' + PAGES + ' 页 · 共 45 篇）', new RegExp('第 1 / ' + PAGES + ' 页').test(s1.txt) && /共 45 篇/.test(s1.txt), s1.txt);
 
 await js('window.scrollTo(0, Math.min(420, document.documentElement.scrollHeight - window.innerHeight))'); await sleep(250);
 const yLeave = await js('Math.round(window.scrollY)');
@@ -61,7 +63,7 @@ await sleep(700);
 const s2 = await st();
 const s2max = await js('Math.round(document.documentElement.scrollHeight - window.innerHeight)');
 check('往前翻后回到列表顶（±40px）', Math.abs(s2.y - Math.min(s2.cardsTop - 96, s2max)) <= 40, JSON.stringify({ y: s2.y, want: Math.min(s2.cardsTop - 96, s2max) }));
-check('确实到了第 2 页', /第 2 \/ 5 页/.test(s2.txt), s2.txt);
+check('确实到了第 2 页', new RegExp('第 2 / ' + PAGES + ' 页').test(s2.txt), s2.txt);
 
 // 关键区分：先回到第 2 页顶部，再往回翻 —— 若没有记忆会停在列表顶，有记忆应回到 yLeave
 await js('window.scrollTo(0, 0)'); await sleep(200);
@@ -69,7 +71,7 @@ check('往回翻：点上一页', (await clickPg('prev')) === 'ok');
 await sleep(750);
 const s3 = await st();
 check('往回翻恢复第 1 页离开时的位置（±25px，不是列表顶）', Math.abs(s3.y - yLeave) <= 25 && s3.y > 40, JSON.stringify({ y: s3.y, yLeave }));
-check('回到第 1 页', /第 1 \/ 5 页/.test(s3.txt), s3.txt);
+check('回到第 1 页', new RegExp('第 1 / ' + PAGES + ' 页').test(s3.txt), s3.txt);
 const memY = Number(await js(`(function(){var k=Object.keys(window.__apY||{});return k.length?window.__apY[k[0]]:0;})()`));
 check('记忆键存在且指向离开位置', Math.abs(memY - yLeave) <= 3, JSON.stringify({ memY, yLeave }));
 

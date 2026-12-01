@@ -1,23 +1,25 @@
-v359：文章列表改成真正的列表（去掉卡片装饰）
+v361：文章列表只留标题，加量到每页 24 条，置顶能一键
 
-用户的反馈很直接：「我是要的那种紧凑列表式的风格，不是一块一块的卡片式。」
-v357 把文章列表压到 92px，但保留了边框、圆角、卡片底色——只要这四件套还在，它在视觉上就还是盒子。
+文章页
+- 列表行去掉摘要与「约 N 分钟」：静态页 cardHtml() 与内嵌页 artCardEl() 两处都删；阅读时长只在正文页顶部保留
+- 搜索时仍然给「命中片段」：新增 hitOf()，只有搜索命中正文/摘要才插一行 .hitline（带高亮与来源），默认不铺摘要
+- 顺手删掉内嵌卡里重复的 pin-badge（置顶标记只留一个 pinchip）
+- 每页 9 条 -> 24 条（articles.html 的 PER）
 
-这次换的是形状语言：
+置顶
+- worker.js 批量接口在 category / draft / publish / remove 之外新增 pin / unpin
+- 后台文章列表每行加「置顶 / 取消置顶」按钮（data-artpin），点一下就地生效并重渲染
+- 前台列表与站内文章页继续把置顶排最前并显示小标
 
-- articles.html 的 .acard：border:0（只留 border-bottom 当分隔线）、border-radius:0、background:none、
-  box-shadow:none、padding 9px 2px；标题 15px 单行、摘要 12.5px 单行、信息行 12px，一条 87–90px。
-- 双列/三列仍是 grid，但 gap:0 26px、每个格子也只有一条底部分隔线 —— 是「两列列表」，不是「两排卡片」。
-- 默认列数从 double 改成 single（data/site.json 的 article.cols 与 articles.html 的兜底值一起改），
-  老配置不会再把首页顶回双列卡片。
-- 连带修两处被行高写死的逻辑：列表位置记忆的阈值 100px -> 20px（紧凑列表 9 条只有 97px 可滚，
-  原来永远不记录）；check-cards-focus 改读 borderBottomColor（只有下边框的行，borderTopColor 恒为
-  currentColor，怎么加 :focus-within 都不变）；check-artpager-memory 的落点与记忆值改为对
-  「最大可滚距离」取 min、允许 ±3px。
+门禁
+- 新增 scripts/check-article-pin.mjs（18 项）：接口认 pin/unpin、落库写 pinned、前后台按钮与标记、造一篇 2020 年的临时文章验证置顶后置顶、最后清理
+- check-article-cards / check-card-render：把「阅读时长两处一致」「有正文就显示约 N 分钟」改成「列表不再显示时长」
+- check-search-highlight：标题命中时列表没有摘要段落了，断言改成「不补摘要」，并补 null 安全与历史残留清理
+- check-articles-pager / check-artpager-memory / check-pager-narrow：不再写死每页 9 条，从首屏卡片数反推 PER；造数据改成一次 replace（逐篇 add 会撞限流）
+- check-worker：分页条断言从写死 `var PER = 9;` 改成按正则读 PER
 
-文档：docs/优化建议.md 加 §334（为什么「紧凑」要换形状语言而不是调数值）；docs/操作手册.md 加
-「文章列表：列表式而不是卡片式」。
+文档
+- docs/优化建议.md §336、docs/操作手册.md「文章列表：只留标题、置顶一键」
 
-截图：docs/shots/articles-list-1440.png、articles-list-390.png。
-
-版本号：ASSET_V 与 sw.js CACHE 同步到 v359。
+版本
+- ASSET_V / sw.js CACHE / 手册示例 -> v361

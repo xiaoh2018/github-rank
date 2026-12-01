@@ -157,7 +157,7 @@ console.log('== 5. 文章页 canonical ==');
 r = await hit('/articles');
 const art = await r.text();
 ok(art.includes('rel="canonical" href="https://github.661026.xyz/articles"'), 'articles canonical = github.661026.xyz/articles');
-ok(art.includes('id="apager"') && art.includes('var PER = 9;'), '文章列表有分页条（每页 9 篇）');
+ok(art.includes('id="apager"') && /var PER = \d+;/.test(art), '文章列表有分页条（PER 从源码读，不写死条数）');
 ok(art.includes('.apager{display:none!important}'), '打印样式里隐藏分页条');
 
 console.log('== 6. 后台保存后静态文件立刻换新（warmEdge）==');

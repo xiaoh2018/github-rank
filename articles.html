@@ -544,7 +544,7 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
 
   // 广告：与首页同一套配置（site.ad.slots）
   var AD_EVERY = 2;
-  var PER = 9;
+  var PER = 24;
   // 翻页位置记忆：只记内存，键里含全部筛选维度
   var apY = {};
   function apKey(n) { return [state.cat, state.q.trim(), state.sort, n].join('|'); }
@@ -686,10 +686,13 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
     return out + esc(src.slice(at));
   }
 
-  function descOf(a) {
+  // 列表默认只显示标题；只有在搜索命中正文/摘要时，才插一行命中片段（带高亮），
+  // 让人看见「为什么这篇被搜出来」，但不把摘要铺成正文。
+  function hitOf(a) {
+    if (!state.q) return '';
     var ex = excerptOf(a, state.q);
-    if (ex) return '<p class="hitline"><span class="hitsrc">' + esc(ex.from) + '命中</span>' + markText(ex.text, state.q) + '</p>';
-    return a.summary ? '<p>' + esc(a.summary) + '</p>' : '';
+    if (!ex) return '';
+    return '<p class="hitline"><span class="hitsrc">' + esc(ex.from) + '命中</span>' + markText(ex.text, state.q) + '</p>';
   }
 
   function cardHtml(a) {
@@ -699,11 +702,10 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
     return '<article class="acard" data-id="' + esc(a.id) + '">' + cover +
       '<h3>' + (a.pinned ? '<span class="pinchip">置顶</span>' : '') +
         '<a class="stretch" href="' + esc(artPath(a)) + '">' + esc(a.title || '(无标题)') + '</a></h3>' +
-      descOf(a) +
+      hitOf(a) +
       '<div class="ameta">' +
         (catLabel(a) ? '<span class="tag">' + esc(catLabel(a)) + '</span>' : '') +
         '<span>' + esc(String(a.date || '').slice(0, 10)) + '</span>' +
-        (readMins(a) ? '<span>约 ' + readMins(a) + ' 分钟</span>' : '') +
         (a.locked && a.hasLock !== false ? '<span>🔒 需要密码</span>' : '') +
       '</div></article>';
   }

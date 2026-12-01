@@ -97,7 +97,7 @@ const clean = (s) => norm(s).replace('🔒', '').trim();
 
   ok('两处都不再出现「旧数据未加密」这种站务黑话', !JSON.stringify(spa).includes('未加密') && !JSON.stringify(st).includes('未加密'), JSON.stringify(st.map((c) => c.texts)));
   ok('静态页卡片已去掉多余标签（分类最多一个）', st.every((c) => c.texts.filter((t) => t && !/\d{4}-/.test(t) && !t.includes('分钟') && !t.includes('密码')).length <= 1), JSON.stringify(st.map((c) => c.texts)));
-  ok('SPA 卡片有正文的篇目显示「约 N 分钟」', spa.some((c) => /^约 \d+ 分钟$/.test(norm(c.mins))), JSON.stringify(spa.map((c) => c.mins)));
+  ok('SPA 列表卡不再显示阅读时长（只要标题与一行元信息）', !spa.some((c) => /约 \d+ 分钟/.test(String(c.mins || ''))), JSON.stringify(spa.map((c) => c.mins)));
 
   // —— 切「分类显示英文」，两边都要跟着变 ——
   const pw = 'dev';

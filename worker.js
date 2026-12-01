@@ -1913,7 +1913,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v360';
+const ASSET_V = 'v361';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -4320,7 +4320,7 @@ async function handleArticles(request, env) {
     if (ids.length > 200) return json({ ok: false, error: '一次最多批量处理 200 篇' }, 400);
     const set = new Set(ids);
     const stalePaths = [];
-    const op = body.op === 'category' ? 'category' : (body.op === 'draft' ? 'draft' : (body.op === 'publish' ? 'publish' : 'remove'));
+    const op = body.op === 'category' ? 'category' : (body.op === 'draft' ? 'draft' : (body.op === 'publish' ? 'publish' : (body.op === 'pin' ? 'pin' : (body.op === 'unpin' ? 'unpin' : 'remove'))));
     const hasCat = typeof body.category === 'string';
     const cat = hasCat ? body.category.trim().slice(0, 24) : '';
     if (op === 'category' && !hasCat) return json({ ok: false, error: '改分类要带 category 字段（要清空就传空字符串）' }, 400);
@@ -4333,6 +4333,8 @@ async function handleArticles(request, env) {
         if (op === 'remove') { stalePaths.push(artPathOf(a)); removed += 1; continue; }
         if (op === 'draft') { if (a.draft === true) { next.push(a); continue; } a.draft = true; changed += 1; next.push(a); continue; }
         if (op === 'publish') { if (a.draft !== true) { next.push(a); continue; } delete a.draft; changed += 1; }
+        if (op === 'pin') { if (a.pinned === true) { next.push(a); continue; } a.pinned = true; changed += 1; next.push(a); continue; }
+        if (op === 'unpin') { if (a.pinned !== true) { next.push(a); continue; } delete a.pinned; changed += 1; next.push(a); continue; }
         a.category = cat;
         changed += 1;
         if (!cat) { next.push(a); continue; }
@@ -4351,7 +4353,7 @@ async function handleArticles(request, env) {
       }
       next.push(a);
     }
-    const msg = 'chore: 批量' + (op === 'remove' ? '删除 ' + removed + ' 篇' : (op === 'draft' ? '把 ' + changed + ' 篇转为草稿' : (op === 'publish' ? '发布 ' + changed + ' 篇' : (cat ? '把 ' + changed + ' 篇改成分类「' + cat + '」' : '把 ' + changed + ' 篇清空分类'))));
+    const msg = 'chore: 批量' + (op === 'remove' ? '删除 ' + removed + ' 篇' : (op === 'draft' ? '把 ' + changed + ' 篇转为草稿' : (op === 'publish' ? '发布 ' + changed + ' 篇' : (op === 'pin' ? '把 ' + changed + ' 篇置顶' : (op === 'unpin' ? '取消 ' + changed + ' 篇置顶' : (cat ? '把 ' + changed + ' 篇改成分类「' + cat + '」' : '把 ' + changed + ' 篇清空分类'))))));
     const w = await writeArticles(env, next, cur.sha, msg);
     if (!w.ok) return json({ ok: false, error: w.error }, 500);
     await purgeEdge(['/articles', '/articles.html', '/data/articles.json', '/sitemap.xml'].concat(stalePaths).concat(next.map(artPathOf)));
@@ -7249,6 +7251,7 @@ function saveMsgFor(btn) {
         '</td><td><button type="button" class="ghost small" data-artedit="' + esc(a.id) + '">编辑</button> ' +
         '<button type="button" class="ghost small" data-artview="' + esc(a.id) + '">预览</button> ' +
         '<a class="ghost small" href="/articles/' + esc(a.slug || a.id) + '.html" target="_blank" rel="noopener">打开</a> ' +
+        '<button type="button" class="ghost small" data-artpin="' + esc(a.id) + '" title="' + (a.pinned ? '取消置顶：回到按日期排' : '置顶：排在列表最前面') + '">' + (a.pinned ? '取消置顶' : '置顶') + '</button> ' +
         '<button type="button" class="ghost small" data-artdraft="' + esc(a.id) + '" title="' + (a.draft ? '发布后前台立刻可见' : '转成草稿后前台与 sitemap 都不再出现') + '">' + (a.draft ? '发布' : '转草稿') + '</button> ' +
         '<button type="button" class="danger small" data-artdel="' + esc(a.id) + '">删除</button></td></tr>';
     }).join('');
@@ -7730,6 +7733,7 @@ function saveMsgFor(btn) {
     var dl = t.getAttribute && t.getAttribute('data-artdel');
     var vw = t.getAttribute && t.getAttribute('data-artview');
     var dr = t.getAttribute && t.getAttribute('data-artdraft');
+    var pn = t.getAttribute && t.getAttribute('data-artpin');
     if (ed != null) {
       var a = state.articles.filter(function (x) { return String(x.id) === ed; })[0];
       if (a) openArt(a);
@@ -7746,6 +7750,17 @@ function saveMsgFor(btn) {
           state.articles = r.articles;
           renderArticles();
           paintDelMsg('#pane-articles [data-save="article"]', '《' + artDT + '》' + (toDraft ? '已转为草稿（前台与 sitemap 都不再出现）' : '已发布（前台立刻可见）'));
+        });
+      }
+    } else if (pn != null) {
+      var artP = state.articles.filter(function (x) { return String(x.id) === pn; })[0];
+      if (artP) {
+        var toPin = artP.pinned !== true;
+        api('/api/articles', { method: 'POST', body: { password: pw, action: 'bulk', op: toPin ? 'pin' : 'unpin', ids: [pn] } }).then(function (r) {
+          if (!r.ok) { paintDelMsg('#pane-articles [data-save="article"]', r.error || '操作失败', false); return; }
+          state.articles = r.articles;
+          renderArticles();
+          paintDelMsg('#pane-articles [data-save="article"]', '「' + (artP.title || '这篇') + '」' + (toPin ? '已置顶' : '已取消置顶'), true);
         });
       }
     } else if (dl != null) {

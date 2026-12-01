@@ -10,28 +10,28 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rows = [];
 const push = (name, ok, extra) => rows.push({ name, ok: !!ok, extra: extra === undefined ? '' : String(extra) });
 
-// 1. 造数据：让文章总数 > PER(9)
-// 注意：/api/articles 的 add 返回的是整张列表（不是单篇），要按标题回查 id
-for (let i = 0; i < 8; i++) {
-  await fetch(BASE + '/api/articles', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      password: PW,
-      action: 'add',
-      article: {
-        title: '__门禁分页__' + i,
-        summary: '分页门禁用',
-        body: '分页门禁用正文 ' + i,
-        category: 'note',
-        date: '2026-01-' + String(10 + i).padStart(2, '0'),
-      },
-    }),
-  });
-}
-const afterAdd = await (await fetch(BASE + '/api/articles')).json();
-const created = (afterAdd.articles || []).filter((a) => String(a.title || '').indexOf('__门禁分页__') === 0).map((a) => a.id);
-push('造出 8 篇测试文章', created.length === 8, created.length);
+// 1. 造数据：让文章总数 > PER（撑出第 2 页）
+// 一次 replace 造数据：逐篇 add 每次都写一次仓库，30 篇会撞限流（实测只成功 22 篇）
+const snap = await (await fetch(BASE + '/api/articles')).json();
+const snapList = Array.isArray(snap) ? snap : (snap.articles || []);
+const cleanList = snapList.filter((x) => String(x.title || '').indexOf('__门禁分页__') !== 0);
+const SEED = 30;
+const seedAt = Date.now();
+const seed = Array.from({ length: SEED }, (_, i) => ({
+  id: 'seed' + seedAt + String(i).padStart(2, '0'),
+  title: '__门禁分页__' + i,
+  summary: '分页门禁用',
+  body: '分页门禁用正文 ' + String(i),
+  category: 'note',
+  date: '2026-01-' + String(10 + (i % 19)).padStart(2, '0'),
+}));
+const seeded = await (await fetch(BASE + '/api/articles', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ password: PW, action: 'replace', articles: cleanList.concat(seed) }),
+})).json();
+const created = (seeded && seeded.articles ? seeded.articles : []).filter((a) => String(a.title || '').indexOf('__门禁分页__') === 0).map((a) => String(a.id));
+push('一次造出 30 篇测试文章（撑出第 2 页）', created.length === SEED, created.length + ' ' + JSON.stringify(seeded).slice(0, 80));
 
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const port = 9600 + Math.floor(Math.random() * 60);
@@ -122,16 +122,13 @@ try {
   child.kill();
 }
 
-// 清理
-if (created.length) {
-  const r = await fetch(BASE + '/api/articles', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ password: PW, action: 'bulk', ids: created, op: 'remove' }),
-  });
-  const j = await r.json();
-  push('清理测试文章', !!(j && j.ok), j && j.removed);
-}
+// 清理：直接 replace 回造数据前的列表（比 bulk remove 少一次写入，也不会漏）
+const back = await (await fetch(BASE + '/api/articles', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ password: PW, action: 'replace', articles: cleanList }),
+})).json();
+push('清理测试文章（恢复到造数据前的列表）', !!(back && back.ok), back && (back.error || 'ok'));
 const left = await (await fetch(BASE + '/api/articles')).text();
 push('库里无测试文章残留', left.indexOf('__门禁分页__') < 0, '');
 

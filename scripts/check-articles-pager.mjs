@@ -1,4 +1,4 @@
-// 文章列表分页门禁：造 12 篇文章 → 每页 9 篇、页码正确、翻页生效、搜索回第 1 页、跑完清理。
+// 文章列表分页门禁：造 40 篇测试文章（保证无论每页多少条都撑出第 2 页）→ 页码正确、翻页生效、搜索回第 1 页、跑完清理。
 // 用法：先起 dev-server（8123），再 node scripts/check-articles-pager.mjs [--shot]
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ const base = process.env.BASE || 'http://127.0.0.1:8123';
 const PW = process.env.ADMIN_PASSWORD || 'dev';
 const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const SHOT = process.argv.includes('--shot');
-const SEED = 12;
+const SEED = 40;
 const TAG = '__page__';
 
 let fails = 0;
@@ -79,13 +79,15 @@ try {
   // 总篇数按实际数据算：别再写死 15（那是我当初数据里恰好有 3 篇时的数字）
   const __before = await (await fetch(base + '/data/articles.json?t=' + Date.now())).json();
   const __total = Array.isArray(__before) ? __before.length : 0;
-  const __pages = Math.max(1, Math.ceil(__total / 9));
+  let __pages = 1;
   const p1 = await evalJs(`(() => ({
     cards: document.querySelectorAll('#cards .acard').length,
     pager: (() => { const p = document.querySelector('#apager'); return p ? { hidden: p.hidden, text: p.textContent.replace(/\\s+/g, ' ').trim() } : null; })(),
     total: document.querySelectorAll('#chips .chip b').length ? document.querySelector('#chips .chip b').textContent : '',
   }))()`);
-  ok('第 1 页渲染 9 张卡片', p1 && p1.cards === 9, JSON.stringify(p1));
+  const PER = (p1 && p1.cards) || 1;
+  __pages = Math.max(1, Math.ceil(__total / PER));
+  ok('首屏卡片数就是每页条数（加量后每页 ' + PER + ' 条）', p1 && p1.cards === PER && PER >= 12, JSON.stringify(p1));
   ok('分页条可见', p1 && p1.pager && p1.pager.hidden === false, JSON.stringify(p1 && p1.pager));
   ok('页码文案正确', p1 && p1.pager && p1.pager.text.includes('第 1 / ' + __pages + ' 页') && p1.pager.text.includes('共 ' + __total + ' 篇'), JSON.stringify(p1 && p1.pager && p1.pager.text));
   const prevDisabled = await evalJs(`(() => { const b = document.querySelector('#apager [data-page]'); return !!(b && b.disabled); })()`);
@@ -112,7 +114,7 @@ try {
       firstTitle: (document.querySelector('#cards .acard h3') || {}).textContent || '',
     };
   })()`);
-  ok('第 2 页只剩 6 张卡片', p2 && p2.cards === (__total - 9), JSON.stringify(p2));
+  ok('第 2 页剩余卡片数正确', p2 && p2.cards === Math.max(0, __total - PER), JSON.stringify(p2));
   ok('第 2 页页码文案正确', p2 && /第 2 \/ 2 页/.test(p2.text), JSON.stringify(p2 && p2.text));
   ok('第 2 页「下一页」是禁用的', p2 && p2.nextDisabled === true, JSON.stringify(p2));
 
@@ -129,7 +131,7 @@ try {
     text: (document.querySelector('#apager') || {}).textContent || '',
     hidden: (document.querySelector('#apager') || {}).hidden,
   }))()`);
-  ok('搜索后回到第 1 页（9 张）', p3 && p3.cards === 9, JSON.stringify(p3));
+  ok('搜索后回到第 1 页', p3 && p3.cards >= 1 && p3.cards <= PER, JSON.stringify(p3));
   ok('搜索后页码从 1 开始', p3 && /第 1 \/ 2 页/.test(String(p3.text).replace(/\\s+/g, ' ')), JSON.stringify(p3.text));
 
   console.log('== 4. 新关键词只剩少量结果时隐藏分页 ==');

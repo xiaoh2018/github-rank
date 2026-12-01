@@ -93,8 +93,8 @@ push('每张卡都有日期 + 恰好 1 条链接 + 装饰性「阅读全文」',
 push('分类徽标与数据一致（有分类才显示，无分类不编造）',
   cards.every((c) => c.cat === c.expect.hasCat),
   JSON.stringify(cards.map((c) => ({ t: c.title, chip: c.cat, hasCat: c.expect.hasCat }))));
-push('「约 N 分钟」与正文一致（有正文才显示）',
-  cards.every((c) => (c.expect.hasBody ? /^约 \d+ 分钟$/.test(c.mins) : c.mins === '')),
+push('列表不再显示「约 N 分钟」（时长只在正文页顶部）',
+  cards.every((c) => c.mins === ''),
   JSON.stringify(cards.map((c) => ({ t: c.title, mins: c.mins, hasBody: c.expect.hasBody }))));
 push('分钟胶囊有等宽样式（artcard-min 生效）',
   cards.filter((c) => c.mins).every((c) => /Consolas|mono/i.test(c.minsFont)),

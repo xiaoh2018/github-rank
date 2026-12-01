@@ -1552,9 +1552,6 @@ function artvUrlSync(){
       if(it.pinned){ var pin=document.createElement('span'); pin.className='pinchip'; pin.textContent='置顶'; top.appendChild(pin); }
       var date=str(it.date);
       if(date){ var tm=document.createElement('time'); tm.setAttribute('datetime',date); tm.textContent=date.slice(0,10); top.appendChild(tm); }
-      var mins=artMins(it);
-      if(mins){ var mn=document.createElement('span'); mn.className='artcard-min'; mn.textContent='约 '+mins+' 分钟'; top.appendChild(mn); }
-      if(it.pinned){ var pin=document.createElement('span'); pin.className='pin-badge'; pin.textContent='置顶'; top.appendChild(pin); }
       card.appendChild(top);
       var h=document.createElement('h3');
       var a=document.createElement('a');
@@ -1563,8 +1560,6 @@ function artvUrlSync(){
       a.textContent=str(it.title);
       h.appendChild(a);
       card.appendChild(h);
-      var sum=str(it.summary);
-      if(sum){ var p=document.createElement('p'); p.className='artcard-sum'; p.textContent=sum; card.appendChild(p); }
       var foot=document.createElement('div');
       foot.className='artcard-foot';
       var read=document.createElement('span');

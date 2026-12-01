@@ -43,6 +43,15 @@ const ev = async (expression) => {
 
 let createdId = '';
 try {
+  // 清历史残留：上次中断留下的同标题文章会让「只命中 1 篇」失败
+  try {
+    const old = (await listArts()).filter((a) => String(a.title || '') === TITLE);
+    for (const a of old) {
+      if (String(a.id) === String(createdId)) continue;
+      await api('/api/articles', { password: PW, action: 'remove', id: String(a.id) });
+    }
+    if (old.length) console.log('  清掉历史残留 ' + old.length + ' 篇');
+  } catch (e) {}
   console.log('== 0. 造一篇正文含独有词的文章 ==');
   const add = await api('/api/articles', {
     password: PW,
@@ -74,7 +83,7 @@ try {
       const mk=one&&one.querySelector('mark.hitmark');
       const src=one&&one.querySelector('.hitsrc');
       const st=mk?getComputedStyle(mk):null;
-      r({ n:cards.length, hasLine:!!(one&&one.querySelector('.hitline')), mark:mk?mk.textContent:'', src:src?src.textContent:'', bg:st?st.backgroundColor:'', p:one?one.querySelector('p').textContent:'' });
+      r({ n:cards.length, hasLine:!!(one&&one.querySelector('.hitline')), mark:mk?mk.textContent:'', src:src?src.textContent:'', bg:st?st.backgroundColor:'', p:(one&&one.querySelector('p'))?one.querySelector('p').textContent:'' });
     },600));
   })()`);
   ok('只命中 1 篇', body1 && body1.n === 1, body1 && body1.n);
@@ -102,12 +111,12 @@ try {
     const s=document.getElementById('search'); s.value='命中词文章'; s.dispatchEvent(new Event('input',{bubbles:true}));
     return new Promise(r=>setTimeout(()=>{
       const one=document.querySelector('#cards .acard');
-      r({ n:document.querySelectorAll('#cards .acard').length, hasLine:!!(one&&one.querySelector('.hitline')), text:one?one.querySelector('p').textContent:'' });
+      r({ n:document.querySelectorAll('#cards .acard').length, hasLine:!!(one&&one.querySelector('.hitline')), text:(one&&one.querySelector('p'))?one.querySelector('p').textContent:'' });
     },600));
   })()`);
   ok('只命中标题仍是 1 篇', body3 && body3.n === 1, body3 && body3.n);
   ok('标题命中时不换成片段', body3 && body3.hasLine === false, JSON.stringify(body3).slice(0, 160));
-  ok('摘要原文还在', body3 && /这是摘要/.test(body3.text || ''), body3 && body3.text);
+  ok('标题命中时不补摘要（列表只留标题，不铺摘要段落）', !body3.text || body3.text === '', JSON.stringify(body3).slice(0, 120));
 
   console.log('== 4. 清空搜索恢复 ==');
   const body4 = await ev(`(() => {
