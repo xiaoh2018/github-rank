@@ -1,25 +1,18 @@
-v361：文章列表只留标题，加量到每页 24 条，置顶能一键
+﻿v362：文章列表行距再压一档，日期并到标题那一行的右端
 
-文章页
-- 列表行去掉摘要与「约 N 分钟」：静态页 cardHtml() 与内嵌页 artCardEl() 两处都删；阅读时长只在正文页顶部保留
-- 搜索时仍然给「命中片段」：新增 hitOf()，只有搜索命中正文/摘要才插一行 .hitline（带高亮与来源），默认不铺摘要
-- 顺手删掉内嵌卡里重复的 pin-badge（置顶标记只留一个 pinchip）
-- 每页 9 条 -> 24 条（articles.html 的 PER）
-
-置顶
-- worker.js 批量接口在 category / draft / publish / remove 之外新增 pin / unpin
-- 后台文章列表每行加「置顶 / 取消置顶」按钮（data-artpin），点一下就地生效并重渲染
-- 前台列表与站内文章页继续把置顶排最前并显示小标
+文章列表
+- 宽屏一行一条：`.acard` 改两列网格（`minmax(0,1fr) auto`），标题左、分类/日期贴右端
+- `padding` 9px → 7px 2px，标题 `line-height` 1.5 → 1.45；行高从 ~90px 掉到 ~33px
+- 日期 `<span>` 加 `class="adate"`：`opacity:.82` + `font-variant-numeric:tabular-nums`
+- `.hitline`（搜索命中片段）加 `grid-column:1/-1`，横跨整行
+- `@media (max-width:760px)` 退回单列、`.ameta` 回 `grid-column:1` 并补 `margin-top:3px`
 
 门禁
-- 新增 scripts/check-article-pin.mjs（18 项）：接口认 pin/unpin、落库写 pinned、前后台按钮与标记、造一篇 2020 年的临时文章验证置顶后置顶、最后清理
-- check-article-cards / check-card-render：把「阅读时长两处一致」「有正文就显示约 N 分钟」改成「列表不再显示时长」
-- check-search-highlight：标题命中时列表没有摘要段落了，断言改成「不补摘要」，并补 null 安全与历史残留清理
-- check-articles-pager / check-artpager-memory / check-pager-narrow：不再写死每页 9 条，从首屏卡片数反推 PER；造数据改成一次 replace（逐篇 add 会撞限流）
-- check-worker：分页条断言从写死 `var PER = 9;` 改成按正则读 PER
+- 文章相关 18 条全绿（162.4s）；全量 231 条在本轮跑
+- `check-version-field` 7 项通过（`ASSET_V` = v362）
 
 文档
-- docs/优化建议.md §336、docs/操作手册.md「文章列表：只留标题、置顶一键」
+- `docs/优化建议.md` §337：把「第二行」搬到「第一行的右端」，含三个坑（日期没有 class、窄屏忘了回落 `grid-column`、整卡点击区）
+- `docs/操作手册.md`：文章列表行距与日期怎么调
 
-版本
-- ASSET_V / sw.js CACHE / 手册示例 -> v361
+版本号 v362

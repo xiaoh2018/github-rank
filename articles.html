@@ -105,17 +105,23 @@ html[data-artcols="auto"] .cards{display:grid;grid-template-columns:repeat(auto-
   .apager button{padding:10px 16px;min-height:44px;min-width:96px}
   .apager button:disabled{opacity:.45;cursor:not-allowed}
 }
-.acard{position:relative;display:block;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:9px 2px;box-shadow:none;cursor:pointer;text-decoration:none;color:inherit;transition:background .12s,border-color .12s}
+.acard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:baseline;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:7px 2px;box-shadow:none;cursor:pointer;text-decoration:none;color:inherit;transition:background .12s,border-color .12s}
 .acard:hover{background:var(--chip);border-bottom-color:var(--accent);text-decoration:none}
 .acard:focus-visible{outline:2px solid var(--accent);outline-offset:0}
 .acard:focus-within{border-color:var(--accent);background:var(--chip)}
 @media (prefers-reduced-motion:reduce){.acard{transition:none}}
 .acard .acover{display:none;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 12px;background:var(--chip)}
-.acard h3{margin:0;font-size:15px;line-height:1.5;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.acard h3{margin:0;font-size:15px;line-height:1.45;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .acard p{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .acard h3 a{color:inherit;text-decoration:none}
 .acard h3 a::after{content:'';position:absolute;inset:0;z-index:1}
-.ameta{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;margin-top:4px;font-size:12px;color:var(--muted)}
+.ameta{grid-column:2;display:flex;gap:3px 8px;flex-wrap:nowrap;align-items:center;justify-content:flex-end;margin-top:0;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.ameta>span{white-space:nowrap}
+.ameta .adate{opacity:.82;font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  .acard{grid-template-columns:minmax(0,1fr);column-gap:0}
+  .acard .ameta{grid-column:1;justify-content:flex-start;margin-top:3px;font-size:11.5px}
+}
 html[data-artcols="double"] .acard,html[data-artcols="triple"] .acard{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:9px 2px;background:none}
 html[data-artcols="double"] .acard:hover,html[data-artcols="triple"] .acard:hover{background:var(--chip);border-bottom-color:var(--accent)}
 html[data-artcols="double"] .acard:focus-within,html[data-artcols="triple"] .acard:focus-within{background:var(--chip);border-bottom-color:var(--accent)}
@@ -216,7 +222,7 @@ html[data-artcols="double"] .acard h3,html[data-artcols="triple"] .acard h3{font
 @media (max-width:600px){.reader h1,.reader h2{font-size:23px;line-height:1.45;letter-spacing:-.2px}.rmeta{gap:8px;font-size:12px;padding-bottom:12px;margin-bottom:16px}}
 .rmeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);padding-bottom:14px;border-bottom:var(--hairline);margin-bottom:20px}
 .toc{margin:4px 0 18px;padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--chip)}
-.hitline{margin:8px 0 10px}
+.hitline{grid-column:1/-1;margin:6px 0 8px}
 .hitsrc{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:6px;background:var(--chip);color:var(--muted);font-size:12px}
 mark.hitmark{background:rgba(212,160,23,.30);color:inherit;padding:0 1px;border-radius:3px}
 html[data-theme="ink"] mark.hitmark{background:rgba(240,200,120,.35);color:inherit}
@@ -705,7 +711,7 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
       hitOf(a) +
       '<div class="ameta">' +
         (catLabel(a) ? '<span class="tag">' + esc(catLabel(a)) + '</span>' : '') +
-        '<span>' + esc(String(a.date || '').slice(0, 10)) + '</span>' +
+        '<span class="adate">' + esc(String(a.date || '').slice(0, 10)) + '</span>' +
         (a.locked && a.hasLock !== false ? '<span>🔒 需要密码</span>' : '') +
       '</div></article>';
   }
