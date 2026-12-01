@@ -1,23 +1,10 @@
-v364：首页「文章」视图也改成列表，和 /articles 保持一致
+﻿v364.1：本地文章数据对齐线上，门禁不再写死旧文章关键词
 
-问题
-- /?page=articles 是首页内的 SPA 视图（artCardEl() 产出 .artcard 卡片：封面、分类、阅读全文 →）
-- /articles 是独立页（articles.html 的 .acard 列表行）
-- v362 只改了后者，于是同一份构建（页头都是 v363）两处风格完全不同
+线上 /api/articles 只有 1 篇（站长 11-30 在后台发布的那篇，标题就是一个 🔰，
+正文是「设计出图 AI 提效工作台」）。仓库 data/articles.json 里还留着 11-25 的两篇旧文，
+本地与线上因此对不上——这篇把本地对齐线上，顺带修两处连带：
 
-改法（都在 index.html 末尾，限定单列模式）
-- html[data-artcols="single"] .artgrid{display:flex;flex-direction:column;align-items:stretch}
-- 同上 .artcard 变两列网格：标题左、分类与日期贴右，padding 7px 2px，只留 border-bottom
-- 隐藏 .artcard-cover / .artcard-sum / .artcard-foot（封面、摘要、「阅读全文」）
-- 双列/三列仍保留卡片（与 /articles 的规则一致）；≤760px 退回两行
-- 保留 .artcard 结构与类名：14 条门禁在读 h3 / time / foot
-
-验证
-- 文章相关 14 条门禁全绿（artcols、article-cards、artview、cover、cards-focus、pinned-badge、mobile-tidy、design-tokens、front-labels、toc、search-highlight、empty-states、anchor-text、sgroup-390）
-- 全量 232 条在本轮跑
-
-文档
-- docs/优化建议.md §339：一个功能两套模板，「改完」的定义是两条路径都看一遍
-- docs/操作手册.md：文章视图有两处（/?page=articles 与 /articles）
-
-版本号 v364
+- data/articles.json：从仓库 main 分支取回当前真实内容（1 篇）。
+- data/site.json：去掉后台保存时写进来的空 seo.indexCronTokenHash。
+- scripts/check-artview.mjs：「搜索生效」不再写死关键词「目录」（那篇已经被换掉），
+  改成从第一张卡的标题里取关键词，数据换了也不会红。

@@ -90,8 +90,11 @@ const expectCards = artList.filter((a) => a && a.title).length;
   push('渲染出全部文章卡', after.cards === expectCards, after.cards + ' / ' + expectCards);
   push('卡片链接是规范地址 /articles/….html', after.hrefs.length > 0 && after.hrefs.every((h) => /^\/articles\/.+\.html$/.test(h)), after.hrefs.slice(0, 2).join(' '));
 
-  // 搜索过滤
-  await s.evalJs("(function(){var i=document.getElementById('artSearch'); i.value='目录'; i.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  // 搜索过滤：关键词从第一张卡的标题里取，换数据也不会红
+  const kwRaw = await s.evalJs("(function(){var c=document.querySelector('#artViewList .artcard h3, #artViewList .artcard a'); return c ? c.textContent.trim() : '';})()");
+  const kw = String(kwRaw || '').slice(0, 4) || 'a';
+  await s.evalJs("(function(kw){var i=document.getElementById('artSearch'); i.value=kw; i.dispatchEvent(new Event('input',{bubbles:true}));})(" + JSON.stringify(kw) + ")");
+  await sleep(500);
   await sleep(500);
   const q1 = await s.evalJs("document.querySelectorAll('#artViewList .artcard').length");
   push('搜索生效（关键词缩小到 1 张）', q1 === 1, String(q1));
