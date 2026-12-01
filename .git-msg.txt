@@ -1,18 +1,23 @@
-v363：页头加一枚版本号，线上是哪一版一眼能看出来
+v364：首页「文章」视图也改成列表，和 /articles 保持一致
 
-页面
-- index.html / articles.html / faq.html 的页头小字里各加一个 <span class="sitever" id="siteVer">v363</span>
-- 不是链接：11px 灰字、细边框、等宽数字（换版时宽度不跳），就是让人核对版本用
-- 样式 .sitever 三页都有，颜色走 var(--muted)，不抢标题
+问题
+- /?page=articles 是首页内的 SPA 视图（artCardEl() 产出 .artcard 卡片：封面、分类、阅读全文 →）
+- /articles 是独立页（articles.html 的 .acard 列表行）
+- v362 只改了后者，于是同一份构建（页头都是 v363）两处风格完全不同
 
-版本号一致性
-- scripts/bump-version.mjs 发版时同时改 worker.js 的 ASSET_V、sw.js 的 CACHE 和三页徽标
-- worker.js 的 versionAssets() 在服务端再按 ASSET_V 覆盖一遍徽标，防止某次忘了跑脚本
-- 新增门禁 scripts/check-version-badge.mjs：三页都有徽标、版本等于 ASSET_V、不是超链接、样式在，
-  并真的请求 / 、/articles 、/faq 三个地址确认响应体里输出的就是当前版本
+改法（都在 index.html 末尾，限定单列模式）
+- html[data-artcols="single"] .artgrid{display:flex;flex-direction:column;align-items:stretch}
+- 同上 .artcard 变两列网格：标题左、分类与日期贴右，padding 7px 2px，只留 border-bottom
+- 隐藏 .artcard-cover / .artcard-sum / .artcard-foot（封面、摘要、「阅读全文」）
+- 双列/三列仍保留卡片（与 /articles 的规则一致）；≤760px 退回两行
+- 保留 .artcard 结构与类名：14 条门禁在读 h3 / time / foot
+
+验证
+- 文章相关 14 条门禁全绿（artcols、article-cards、artview、cover、cards-focus、pinned-badge、mobile-tidy、design-tokens、front-labels、toc、search-highlight、empty-states、anchor-text、sgroup-390）
+- 全量 232 条在本轮跑
 
 文档
-- docs/优化建议.md §338：让「我到底在看哪一版」不再靠猜
-- docs/操作手册.md：页头版本徽标怎么用、用户说「还是老样子」时先看哪个号
+- docs/优化建议.md §339：一个功能两套模板，「改完」的定义是两条路径都看一遍
+- docs/操作手册.md：文章视图有两处（/?page=articles 与 /articles）
 
-版本号 v363
+版本号 v364

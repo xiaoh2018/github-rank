@@ -851,7 +851,7 @@ window.__imeBind = function (el, fn) {
         <svg class="star-dot" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
         <h1><a href="/" id="brandHome">GitHub 热门项目排行榜</a></h1>
       </div>
-      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v363</span></p>
+      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v364</span></p>
     </div>
     <nav class="mainnav" id="mainNav" aria-label="主导航">
       <a class="mnav is-on" id="tabRank" data-view="rank" href="/" aria-selected="true" aria-current="page">榜单</a>
@@ -2323,6 +2323,19 @@ getJSON('/data/site.json').then(function(site){
 .adl-nb.is-next{align-items:flex-end;text-align:right}
 .adl-nb.is-off{opacity:.55;pointer-events:none}
 @media (max-width:640px){.adl-head{padding:10px 14px 8px;gap:6px 10px}.adl-ttl h2{font-size:19px}.adl-back{padding:0 10px;font-size:12.5px}.adl-body{padding:14px 14px 72px;font-size:var(--rfont,16.5px)}.adl-nav{padding:12px 14px 18px;flex-direction:column}}
+/* 单列模式：文章卡也走「列表行」——和 /articles 页同一套观感（标题左、分类日期右、无封面无边框） */
+html[data-artcols="single"] .artgrid{display:flex;flex-direction:column;gap:0;align-items:stretch;border-top:1px solid var(--border)}
+html[data-artcols="single"] .artcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:baseline;gap:0;padding:7px 2px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;box-shadow:none;transform:none}
+html[data-artcols="single"] .artcard:hover{background:var(--chip);border-bottom-color:var(--accent);box-shadow:none;transform:none}
+html[data-artcols="single"] .artcard:focus-within{background:var(--chip);border-color:transparent;border-bottom-color:var(--accent);box-shadow:none}
+html[data-artcols="single"] .artcard-cover{display:none}
+html[data-artcols="single"] .artcard-top{grid-column:2;grid-row:1;justify-content:flex-end;margin:0;white-space:nowrap;font-size:11.5px}
+html[data-artcols="single"] .artcard h3{grid-column:1;grid-row:1;font-size:15px;line-height:1.45}
+html[data-artcols="single"] .artcard-sum,html[data-artcols="single"] .artcard-foot{display:none}
+@media (max-width:760px){
+  html[data-artcols="single"] .artcard{grid-template-columns:minmax(0,1fr)}
+  html[data-artcols="single"] .artcard-top{grid-column:1;grid-row:2;justify-content:flex-start;margin-top:3px;font-size:12px}
+}
 </style>
 <script>
 (function(){
