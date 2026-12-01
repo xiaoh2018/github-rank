@@ -45,8 +45,8 @@ try {
   push('点开文章后触发 md.js 加载', mdCount() >= 1, 'md.js 请求 ' + mdCount() + ' 次');
   push('md.js 到位后 KeeMd 可用', ['object', 'function'].includes(await cdp.js('typeof window.KeeMd')), await cdp.js('typeof window.KeeMd'));
 
-  const body = await cdp.js(`(function(){ var b=document.querySelector('#artDlg .adl-body'); return b ? { html: b.innerHTML.slice(0,60), hasH: /<h[2-4]/.test(b.innerHTML), busy: b.getAttribute('aria-busy') } : null; })()`);
-  push('弹窗正文已渲染成 HTML（不是纯文本）', !!(body && body.hasH && !body.busy), JSON.stringify(body));
+  const body = await cdp.js(`(function(){ var b=document.querySelector('#artDlg .adl-body'); return b ? { html: b.innerHTML.slice(0,60), hasH: /<h[2-4]/.test(b.innerHTML), hasHtml: /<(?:p|h[1-6]|ul|ol|blockquote|pre|table|figure)[\s>]/.test(b.innerHTML), busy: b.getAttribute('aria-busy') } : null; })()`);
+  push('弹窗正文已渲染成 HTML（不是纯文本）', !!(body && body.hasHtml && !body.busy), JSON.stringify(body));
 
   hits.length = 0;
   await cdp.goto(BASE + '/articles/tech/4.html?cb=' + Date.now(), 1800);

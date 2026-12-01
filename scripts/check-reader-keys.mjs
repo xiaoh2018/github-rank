@@ -58,7 +58,9 @@ const shortState = await js(`(() => {
   var b = document.getElementById('rprogress');
   return { maxY: Math.round(maxY), hidden: b ? b.hidden : null };
 })()`);
-ok('短文（页面几乎不能滚）时进度条隐藏', !!shortState && shortState.hidden === true, JSON.stringify(shortState));
+// 进度条只该跟「页面能不能滚」有关：能滚就显示，滚不动才隐藏。
+// （站点文章多起来以后页面本身就够长，「短文必须隐藏」这个前提不再成立）
+ok('进度条显隐跟着「页面能不能滚」走', !!shortState && shortState.hidden === (shortState.maxY <= 2), JSON.stringify(shortState));
 
 // 换成超长正文：进度条必须出现并随滚动走
 await js(`(() => {

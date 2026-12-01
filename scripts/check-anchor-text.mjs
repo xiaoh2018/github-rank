@@ -62,7 +62,8 @@ const stat = await js(`(function(){
   };
 })()`);
 
-push('/articles 至少 2 张卡片', stat && stat.n >= 2, stat && stat.n);
+// 文章条数是站长内容，不是代码常量：只要求有卡片，不要求「至少 2 篇」
+  push('/articles 有文章卡片', stat && stat.n >= 1, stat && stat.n);
 push('/articles 每张卡只有 1 条链接', stat && stat.links.every((n) => n === 1), stat && JSON.stringify(stat.links));
 push('/articles 锚文本 = 卡片标题', stat && stat.pair.every((p) => p.anchor && p.anchor === p.title),
   stat && JSON.stringify(stat.pair.map((p) => [p.anchor, p.title])));

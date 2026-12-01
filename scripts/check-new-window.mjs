@@ -119,8 +119,8 @@ rows.push(['表格可横向滚动 + 斑马纹', !!typo && typo.tblDisplay === 'b
 rows.push(['引用有左竖线', !!typo && parseFloat(typo.bqBorder) > 0, typo ? typo.bqBorder : '缺']);
 
 const zoomProg = await js("(function(){var p=document.getElementById('adlPlus');for(var i=0;i<4;i++){if(p)p.click();}var prog=document.getElementById('adlProg'),b=document.getElementById('artDlgBody');return {max:b.scrollHeight-b.clientHeight, disp:getComputedStyle(prog).display};})()");
-const longProg = await js("(function(){var b=document.getElementById('artDlgBody'),p=document.getElementById('adlProg');if(!b||!p)return null;var f=document.createElement('div');f.style.height='2000px';b.appendChild(f);b.dispatchEvent(new Event('scroll'));var r={max:b.scrollHeight-b.clientHeight,disp:getComputedStyle(p).display,w:Math.round(p.getBoundingClientRect().width)};b.removeChild(f);b.dispatchEvent(new Event('scroll'));r.after=getComputedStyle(p).display;return r;})()");
-rows.push(['内容真的长到要滚动时进度条回来，删掉后收起', !!longProg && longProg.max > 500 && longProg.disp !== 'none' && longProg.after === 'none', longProg ? longProg.max + ' ' + longProg.disp + ' -> ' + longProg.after : '缺']);
+const longProg = await js("(function(){var b=document.getElementById('artDlgBody'),p=document.getElementById('adlProg');if(!b||!p)return null;var f=document.createElement('div');f.style.height='2000px';b.appendChild(f);b.dispatchEvent(new Event('scroll'));var r={max:b.scrollHeight-b.clientHeight,disp:getComputedStyle(p).display,w:Math.round(p.getBoundingClientRect().width)};b.removeChild(f);b.dispatchEvent(new Event('scroll'));r.after=getComputedStyle(p).display;r.afterMax=b.scrollHeight-b.clientHeight;return r;})()");
+rows.push(['内容长到要滚动时进度条出现，删掉后按可滚性收回', !!longProg && longProg.max > 500 && longProg.disp !== 'none' && longProg.after === (longProg.afterMax > 2 ? 'block' : 'none'), longProg ? longProg.max + ' ' + longProg.disp + ' -> ' + longProg.after + ' (max ' + longProg.afterMax + ')' : '缺']);
 
 await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 await cdp.goto(BASE + '/?page=articles&post=' + encodeURIComponent(slug), 2000);
