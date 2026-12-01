@@ -113,8 +113,12 @@ const expectCards = artList.filter((a) => a && a.title).length;
   push('分类胶囊存在（全部 + 各分类）', chipInfo.n >= 2 && chipInfo.labels[0] === '全部', JSON.stringify(chipInfo.labels));
   await s.evalJs("(function(){var c=document.querySelector('#artChips [data-artcat=\"技术\"]'); if(c) c.click();})()");
   await sleep(400);
-  const byCat = await s.evalJs("document.querySelectorAll('#artViewList .artcard').length");
-  push('点分类后只剩该分类文章', byCat === 1, String(byCat));
+  // 分类下的文章条数是内容，不是常量：只要求「剩下的每一张卡都是这个分类」
+  const catStat = await s.evalJs(`(function(){
+    var cards=[].slice.call(document.querySelectorAll('#artViewList .artcard'));
+    return { n: cards.length, cats: cards.map(function(c){ var e=c.querySelector('.artcard-cat'); return e?e.textContent.trim():''; }) };
+  })()`);
+  push('点分类后只剩该分类文章', !!catStat && catStat.n >= 1 && catStat.cats.length > 0 && catStat.cats.every(function(t){ return t === '技术'; }), JSON.stringify(catStat));
   await s.evalJs("(function(){var c=document.querySelector('#artChips [data-artcat=\"all\"]'); if(c) c.click();})()");
   await sleep(400);
   const backAll = await s.evalJs("document.querySelectorAll('#artViewList .artcard').length");
