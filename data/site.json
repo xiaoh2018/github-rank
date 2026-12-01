@@ -85,7 +85,7 @@
   "article": {
     "unlockHint": "",
     "catEn": false,
-    "cols": "double",
+    "cols": "single",
     "categories": [
       {
         "key": "tech",
@@ -131,8 +131,7 @@
     "description": "GitHub 热门项目排行榜，按近 7 天、近 30 天、近 1 年，以及 GitHub 全站总榜（星标前 500）查看热门开源仓库，并提供今日增量、语言分布、热门开发者与组织榜。数据每 3 小时更新。",
     "keywords": "GitHub 排行榜,GitHub 热门项目,GitHub Trending,开源项目,星标排行,热门开发者,GitHub 组织,语言分布",
     "ogImage": "https://github.661026.xyz/og-image.png",
-    "siteUrl": "https://github.661026.xyz",
-    "indexCronTokenHash": ""
+    "siteUrl": "https://github.661026.xyz"
   },
   "geo": {
     "summary": "GitHub 热门项目排行榜是纯静态的 GitHub 开源仓库排行榜：数据来自 GitHub 公开的 Search API，由 GitHub Actions 每 3 小时抓取一次写入静态文件，页面直接读静态数据。按近 7 天、近 30 天、近 1 年三个创建时间窗，以及「总榜」（全站星标前 500，深翻 10 页）四个范围，可按星标、今日增量、活跃度、Fork、最近更新排序；还能按语言和分类筛选，并查看语言分布、热门开发者与组织。",
