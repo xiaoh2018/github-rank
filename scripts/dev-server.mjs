@@ -13,6 +13,12 @@ const root = path.resolve(process.cwd());
 const port = Number(process.argv[2] || 8123);
 const PASSWORD = 'dev';
 
+// 本地预览服务要扛得住「某个请求里抛了个没人接的 promise」：
+// 2026-12-01 全量门禁跑到 check-link-undo 时 dev-server 直接消失，后面 40 多条门禁全成了 ECONNREFUSED，
+// 排查成本比「记一条日志继续跑」高得多。这里只记录，不退出。
+process.on('unhandledRejection', (e) => { console.error('[dev-server] unhandledRejection:', (e && e.stack) || e); });
+process.on('uncaughtException', (e) => { console.error('[dev-server] uncaughtException:', (e && e.stack) || e); });
+
 const copy = path.join(os.tmpdir(), 'ghrank-dev-' + Date.now() + '.mjs');
 fs.writeFileSync(copy, fs.readFileSync(path.join(root, 'worker.js'), 'utf8'));
 

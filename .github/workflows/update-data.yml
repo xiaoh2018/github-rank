@@ -25,6 +25,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Check data contract
+        run: node scripts/check-data-contract.mjs
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"

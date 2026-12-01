@@ -1,9 +1,23 @@
-v357：抽屉能点开了、文章列表变紧凑
+v359：文章列表改成真正的列表（去掉卡片装饰）
 
-- 修 bug：静态榜单数据里 created/updated/pushed 是 unix 秒、没有 url，而抽屉渲染写的是 (r.created || '').slice(0,10) 与 drawerTitle.href = r.url —— 线上点开项目就是一条 TypeError，抽屉永远停在「加载详情…」，顶部链接变成字符串 "undefined"。新增 normalizeRepo 适配层（补 url、秒→ISO 时间），applyRepos 统一过一遍；活跃度与「最近更新」排序改用 tsMs；抽屉标题、README、分享卡片、CSV 一律走 repoUrl。
-- 新增门禁 scripts/check-drawer.mjs（23 项）：真点开第一张卡，断言抽屉打开、不停在「加载详情…」、正文 ≥60 字、标题是 owner/repo、链接是 GitHub 地址、创建时间是 YYYY-MM-DD、有活跃度、README 渲染、无 JS 异常、Esc 能关、390 不溢出；另有 6 条静态断言（适配层在、旧写法不许回来）防回归。过去 227 个门禁没有一条碰过抽屉。
-- 文章列表改成紧凑版：single/auto 是密排行（细分割线、无封面、标题一行、摘要一行、meta 12px），double/triple 是紧凑卡（11px 内边距 + hairline 边框、标题两行），宽度 ≤760px 一律单列并拉伸对齐（否则卡片会按内容缩成半宽）。
-- 文档：docs/优化建议.md 追加 §332（真因、改法、坑：门禁要按用户路径覆盖交互；PowerShell 里拼正则把 \d 吃成 d）；docs/操作手册.md 追加「项目详情抽屉与文章列表：点开必须真能看」。
-- 版本号 ASSET_V / sw.js CACHE / 手册示例同步到 v357。
+用户的反馈很直接：「我是要的那种紧凑列表式的风格，不是一块一块的卡片式。」
+v357 把文章列表压到 92px，但保留了边框、圆角、卡片底色——只要这四件套还在，它在视觉上就还是盒子。
 
-- 连带修了 4 条「跟旧卡高绑死」的门禁：check-artpager-memory 的落点用 min(cardsTop-96, 最大可滚) 比较；check-totop 的「页面够长」阈值从可滚 420px 降到 120px、滚动用到底部，并把返回顶部按钮的显示阈值在 articles/faq 两个页面上从 420px 降到 240px（紧凑列表整页可能滚不到 420）；check-cover 的封面在列表里是隐藏的，改成「隐藏时看 aspect-ratio 声明、显示时量尺寸」；check-cards-focus 的 :focus-within 描边给双/三列卡补了更高优先级规则（原来被 html[data-artcols] .acard 的 border 覆盖）。
+这次换的是形状语言：
+
+- articles.html 的 .acard：border:0（只留 border-bottom 当分隔线）、border-radius:0、background:none、
+  box-shadow:none、padding 9px 2px；标题 15px 单行、摘要 12.5px 单行、信息行 12px，一条 87–90px。
+- 双列/三列仍是 grid，但 gap:0 26px、每个格子也只有一条底部分隔线 —— 是「两列列表」，不是「两排卡片」。
+- 默认列数从 double 改成 single（data/site.json 的 article.cols 与 articles.html 的兜底值一起改），
+  老配置不会再把首页顶回双列卡片。
+- 连带修两处被行高写死的逻辑：列表位置记忆的阈值 100px -> 20px（紧凑列表 9 条只有 97px 可滚，
+  原来永远不记录）；check-cards-focus 改读 borderBottomColor（只有下边框的行，borderTopColor 恒为
+  currentColor，怎么加 :focus-within 都不变）；check-artpager-memory 的落点与记忆值改为对
+  「最大可滚距离」取 min、允许 ±3px。
+
+文档：docs/优化建议.md 加 §334（为什么「紧凑」要换形状语言而不是调数值）；docs/操作手册.md 加
+「文章列表：列表式而不是卡片式」。
+
+截图：docs/shots/articles-list-1440.png、articles-list-390.png。
+
+版本号：ASSET_V 与 sw.js CACHE 同步到 v359。

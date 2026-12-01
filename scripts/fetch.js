@@ -97,17 +97,27 @@ async function ghSearch(kind, q, params) {
 
   for (let attempt = 0; ; attempt++) {
     await throttle();
-    const res = await fetch(url, { headers });
-    if (res.ok) return res.json();
+    let res = null;
+    let netErr = '';
+    try {
+      res = await fetch(url, { headers });
+    } catch (e) {
+      netErr = e && e.message ? e.message : String(e);
+    }
+    if (res && res.ok) return res.json();
 
-    if ((res.status === 403 || res.status === 429) && attempt < MAX_RETRY) {
-      const wait = retryWaitMs(res);
-      console.log(`  HTTP ${res.status} 被限速，等待 ${Math.ceil(wait / 1000)}s 后重试（第 ${attempt + 1}/${MAX_RETRY} 次）`);
+    const status = res ? res.status : 0;
+    const limited = status === 403 || status === 429;
+    // 429/403 是限速，5xx 与网络错误是上游抖动：都重试，但等待策略不同
+    if ((limited || status === 0 || status >= 500) && attempt < MAX_RETRY) {
+      const wait = limited ? retryWaitMs(res) : Math.min(15000, 1500 * Math.pow(2, attempt));
+      const why = limited ? '被限速' : status === 0 ? '网络错误' : '上游抖动';
+      console.log(`  ${status ? 'HTTP ' + status : why} ${why}，等待 ${Math.ceil(wait / 1000)}s 后重试（第 ${attempt + 1}/${MAX_RETRY} 次）${netErr ? '：' + netErr.slice(0, 80) : ''}`);
       await sleep(wait);
       continue;
     }
-    const body = await res.text().catch(() => '');
-    throw new Error(`${kind} 请求失败 HTTP ${res.status}（查询：${q}）：${body.slice(0, 200)}`);
+    const body = res ? await res.text().catch(() => '') : netErr;
+    throw new Error(`${kind} 请求失败 HTTP ${status || '网络'}（查询：${q}）：${String(body).slice(0, 200)}`);
   }
 }
 

@@ -63,7 +63,12 @@ const SNAP = `(() => {
 async function openRange(pattern) {
   await ev('(async () => { if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); for (const r of rs) await r.unregister(); } })()').catch(() => {});
   await send('Page.navigate', { url: BASE + '/?rf=' + Date.now() + Math.random() });
-  await sleep(2200);
+  // 并发跑套件时 2.2 秒可能还没加载完首页数据：先等到首屏有卡片（或错误卡）再点切换
+  for (let t = 0; t < 40; t++) {
+    const s0 = JSON.parse(await ev(SNAP));
+    if (s0.cards > 0 || s0.err) break;
+    await sleep(300);
+  }
   if (pattern) { paused = 0; await send('Fetch.enable', { patterns: [{ urlPattern: pattern, requestStage: 'Request' }] }); }
   await ev(`(function(){ const b=[...document.querySelectorAll('[data-range]')].find(x=>x.dataset.range==='total'); b && b.click(); return 1; })()`);
   let last = null;

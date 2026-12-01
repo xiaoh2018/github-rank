@@ -46,13 +46,13 @@ try {
   const acardCount = await ev("document.querySelectorAll('.acard').length");
   pass('/articles 有文章卡', acardCount > 0, 'n=' + acardCount);
 
-  const baseBorder = await ev("getComputedStyle(document.querySelector('.acard')).borderTopColor");
+  const baseBorder = await ev("getComputedStyle(document.querySelector('.acard')).borderBottomColor");
   await ev("(function(){var a=document.querySelector('.acard a');if(a)a.focus();return !!a})()");
   await sleep(320);
   const focusInfo = await ev(`(function(){
     var c = document.querySelector('.acard');
     var a = c ? c.querySelector('a') : null;
-    return { link: !!a, active: !!(a && document.activeElement === a), border: c ? getComputedStyle(c).borderTopColor : null };
+    return { link: !!a, active: !!(a && document.activeElement === a), border: c ? getComputedStyle(c).borderBottomColor : null };
   })()`);
   pass('卡片内链接可获得焦点', !!(focusInfo && focusInfo.link && focusInfo.active), JSON.stringify(focusInfo));
   pass(':focus-within 会换描边色', !!focusInfo && focusInfo.border !== baseBorder, baseBorder + ' -> ' + (focusInfo && focusInfo.border));
