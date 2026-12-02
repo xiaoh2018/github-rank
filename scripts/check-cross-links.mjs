@@ -9,14 +9,20 @@ const check = (name, ok, detail) => {
   console.log((ok ? 'OK   ' : 'FAIL ') + name + (detail === undefined ? '' : '  [' + JSON.stringify(detail) + ']'));
 };
 
-const [artsRaw, reposRaw, navRaw] = await Promise.all([
+// 生产 Worker 不提供 repos-week.json；页面真实数据源是 repos-week.js 上的
+// window.__GHRANK_RANGES__.week。本地开发服务兼容同一契约。
+const [artsRaw, reposOrder, navRaw] = await Promise.all([
   fetch(BASE + '/data/articles.json?t=' + Date.now()).then((r) => r.json()),
-  fetch(BASE + '/data/repos-week.json?t=' + Date.now()).then((r) => r.json()),
+  fetch(BASE + '/data/repos-week.js?t=' + Date.now()).then((r) => r.text()),
   fetch(BASE + '/data/nav.json?t=' + Date.now()).then((r) => r.json()),
 ]);
+const reposWindow = {};
+new Function('window', reposOrder)(reposWindow);
+const reposRaw = reposWindow.__GHRANK_RANGES__ && reposWindow.__GHRANK_RANGES__.week;
 const arts = (Array.isArray(artsRaw) ? artsRaw : []).filter((a) => a && a.title && a.draft !== true);
 const repos = Array.isArray(reposRaw && reposRaw.repos) ? reposRaw.repos : [];
-const navItems = ((navRaw && navRaw.groups) || []).flatMap((group) => group.items || []);
+const navGroups = (navRaw && navRaw.groups) || [];
+const navItems = navGroups.flatMap((group) => group.items || []);
 const article = arts.find((a) => (a.tags || []).includes('AI')) || arts[0];
 if (!article) throw new Error('没有公开文章，无法检查跨模块关联');
 
@@ -26,14 +32,28 @@ const TERMS = {
 };
 const norm = (value) => TERMS[String(value || '').trim().toLowerCase()] || String(value || '').trim().toLowerCase();
 const terms = (values) => [...new Set((values || []).map(norm).filter(Boolean))];
+// 页面从标签精确取词，不允许把一句长标题当成标签再切片。
 const articleTerms = terms(article.tags);
 const taggedRepos = repos.filter((repo) =>
   terms(repo.topics).some((term) => articleTerms.includes(term))
 );
-const taggedNav = navItems.filter((item) => {
-  const fields = [item.name, item.desc].concat(item.tags || [], item.aliases || [], item.useCases || []);
-  return fields.some((value) => articleTerms.includes(norm(value)));
-});
+// 导航入口由页面把文章标签映射成合法标签后，再精确查导航 tags；
+// 文章正文或描述里的偶然同词不算关联，避免生成假入口。
+function navTagFor(term) {
+  const labels = [];
+  navGroups.forEach((group) => (group.items || []).forEach((item) => {
+    (item.tags || []).forEach((tag) => {
+      const low = String(tag || '').trim().toLowerCase();
+      if (low.includes(term) && !labels.includes(low)) labels.push(low);
+    });
+  }));
+  return labels.sort((a, b) => a.length - b.length)[0] || '';
+}
+const taggedNav = articleTerms.map((term) => {
+  const tag = navTagFor(term);
+  if (!tag) return null;
+  return navItems.find((item) => (item.tags || []).some((value) => String(value).trim().toLowerCase() === tag));
+}).filter(Boolean);
 if (!taggedRepos.length) throw new Error('文章标签与榜单 topic 没有真实交集');
 if (!taggedNav.length) throw new Error('文章标签与导航字段没有真实交集');
 
@@ -41,7 +61,8 @@ const cdp = await openCdp({ width: 1440, height: 1000 });
 const js = (expr) => cdp.js(expr);
 
 async function goto(url, readyExpr, timeout = 12000) {
-  await cdp.send('Page.navigate', { url: BASE + url + (url.includes('?') ? '&' : '?') + 't=' + Date.now() });
+  // 静态文章 HTML 也受边缘缓存影响；带版本串强制回源，避免线上验收读到旧成品页。
+  await cdp.send('Page.navigate', { url: BASE + url + (url.includes('?') ? '&' : '?') + 'v=369&t=' + Date.now() });
   for (let elapsed = 0; elapsed < timeout; elapsed += 200) {
     if (await js(readyExpr)) return;
     await wait(200);
@@ -52,7 +73,8 @@ async function goto(url, readyExpr, timeout = 12000) {
 try {
   await cdp.init();
 
-  await goto('/articles/' + article.slug + '.html', "!document.querySelector('#reader').hidden");
+  const relatedReady = "document.querySelectorAll('#rBody [data-related-topic],#rBody [data-related-nav]').length > 0";
+  await goto('/articles/' + article.slug + '.html', relatedReady);
   const articleLinks = await js(`(function(){
     var topics=[].slice.call(document.querySelectorAll('#rBody [data-related-topic]')).map(function(a){
       return {text:a.textContent,href:a.getAttribute('href'),topic:a.getAttribute('data-related-topic')};
@@ -91,7 +113,7 @@ try {
     topicRows.every(row => row.topics.some(value => String(value).toLowerCase() === topic.toLowerCase())),
     { actual: topicResult, rows: topicRows });
 
-  await goto('/articles/' + article.slug + '.html', "!document.querySelector('#reader').hidden");
+  await goto('/articles/' + article.slug + '.html', relatedReady);
   const navTerm = articleLinks.navs[0] && articleLinks.navs[0].term;
   if (!navTerm) throw new Error('没有可点击的导航入口');
   await goto('/?page=nav&task=' + encodeURIComponent(navTerm), "document.querySelectorAll('#navBody .navcard').length > 0");
@@ -138,7 +160,7 @@ try {
 
   for (const width of [1440, 390]) {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: width === 1440 ? 1000 : 844, deviceScaleFactor: 1, mobile: width < 500 });
-    await goto('/articles/' + article.slug + '.html', "!document.querySelector('#reader').hidden");
+    await goto('/articles/' + article.slug + '.html', relatedReady);
     const layout = await js(`(function(){
       var root=document.documentElement;
       var reader=document.getElementById('reader');

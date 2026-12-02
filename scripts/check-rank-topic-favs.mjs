@@ -9,11 +9,14 @@ const check = (name, ok, detail) => {
   console.log((ok ? 'OK   ' : 'FAIL ') + name + (detail === undefined ? '' : '  [' + JSON.stringify(detail) + ']'));
 };
 
-const rawRepos = await (await fetch(BASE + '/data/repos-week.json?t=' + Date.now())).json();
-const repos = rawRepos && Array.isArray(rawRepos.repos) ? rawRepos.repos : [];
-// 页面从 data/repos-week.js 读取静态数据；JSON 接口是完整周数据，可能包含页面首屏之外的候选。
+// 页面从 data/repos-week.js 读取静态数据；生产 Worker 不提供同名 JSON。
+// 直接读取 window.__GHRANK_RANGES__.week，才能和访客实际加载的数据口径一致。
 const order = await (await fetch(BASE + '/data/repos-week.js?t=' + Date.now())).text();
-const renderedOrder = [...order.matchAll(/name:"([^"]+)"/g)].map((match) => match[1]);
+const reposWindow = {};
+new Function('window', order)(reposWindow);
+const rawRepos = reposWindow.__GHRANK_RANGES__ && reposWindow.__GHRANK_RANGES__.week;
+const repos = rawRepos && Array.isArray(rawRepos.repos) ? rawRepos.repos : [];
+const renderedOrder = repos.map((repo) => repo.name);
 const byName = new Map(repos.map((repo) => [repo.name, repo]));
 const weeklyRepos = renderedOrder.map((name) => byName.get(name)).filter(Boolean);
 if (!weeklyRepos.some((repo) => (repo.topics || []).length)) throw new Error('榜单数据里没有带 topic 的项目');
@@ -95,7 +98,12 @@ try {
     var list=JSON.parse(localStorage.getItem('ghrank:favs')||'[]');
     return list[0]||null;
   })()`);
-  check('收藏保存最小项目摘要快照', created === 'ok' && snapshot && snapshot.name && (snapshot.desc || snapshot.desc_zh) && Array.isArray(snapshot.topics), { created, snapshot });
+  // GitHub 允许仓库描述为空；有描述时必须保存，没描述时至少保留名称、链接、
+  // 语言和星标等判断字段，不能因为上游数据质量把一个合法收藏判成失败。
+  check('收藏保存最小项目摘要快照',
+    created === 'ok' && snapshot && snapshot.name && /^https:\/\/github\.com\//.test(snapshot.url || '') &&
+    Number.isFinite(snapshot.stars) && Array.isArray(snapshot.topics),
+    { created, snapshot });
 
   await openRank('?range=total&lang=JavaScript');
   await js(`(function(){

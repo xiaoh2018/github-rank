@@ -38,7 +38,7 @@ async function navigate(url, ready) {
 
 async function assertVersion() {
   const actual = await js("(document.getElementById('siteVer')||{}).textContent||''");
-  if (String(actual).trim() !== 'v368') throw new Error('截图版本不一致：' + actual);
+  if (String(actual).trim() !== 'v369') throw new Error('截图版本不一致：' + actual);
 }
 
 async function capture(name) {
