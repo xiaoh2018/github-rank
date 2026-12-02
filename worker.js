@@ -1952,7 +1952,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v379';
+const ASSET_V = 'v380';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -5481,6 +5481,116 @@ tr:hover td{background:#fcfaf5}
 #linkBody td:nth-child(2){width:36%}
 #linkBody td:nth-child(3){width:24%}
 #linkBody td:nth-child(4){width:22%;white-space:nowrap}
+
+/* Admin UI v5: quiet light workspace; panel behavior and markup stay unchanged. */
+:root{
+  --bg:#f7f8f7;--card:#fff;--line:#dde2e0;--text:#20272d;--fg:#20272d;--muted:#66736f;
+  --side:#fff;--brand:#287a70;--accent:#287a70;--accent-soft:#e7f2ef;--chip:#eff4f2;--accent-on:#fff;
+  --ok:#2f7d5b;--warn:#a8661a;--bad:#b42332;--radius:8px;--radius-sm:6px
+}
+body{background:var(--bg);background-image:none;color:var(--text)}
+.app{grid-template-columns:224px minmax(0,1fr)}
+.side{background:#fff;background-image:none;border-right:1px solid var(--line);box-shadow:none}
+.brand{color:var(--text);letter-spacing:0}
+.brand small{color:var(--muted);letter-spacing:0;text-transform:none}
+.side .brandlink{color:inherit}
+.navgroup{color:#84918d;letter-spacing:0;text-transform:none}
+.nav{color:#47534f;border:1px solid transparent;border-radius:7px;background:transparent;background-image:none;box-shadow:none;font-weight:550}
+.nav:hover{color:#205f57;background:#f0f6f4}
+.nav[aria-current="true"]{color:#205f57;background:#e7f2ef;border-color:#d2e7e1;box-shadow:none}
+.nav-badge{background:#eff4f2;color:#287a70;box-shadow:none}
+.nav[aria-current="true"] .nav-badge{background:#d7eae4;color:#205f57}
+.main{padding:26px 32px 60px;background:transparent}
+.bar{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.bar h1{font-size:24px;line-height:1.3;font-weight:700;letter-spacing:0;color:var(--text)}
+.bar .sub{margin-top:4px;color:var(--muted);font-size:13px;line-height:1.6}
+.pane{max-width:1220px}
+.intro{color:#334155;background:#eef5f8;background-image:none;border:1px solid #dbe8ed;border-left:3px solid #6b9aaa;border-radius:8px;box-shadow:none;font-size:13px}
+.card{color:var(--text);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:none;padding:16px 18px;margin-bottom:14px}
+.card h2{color:var(--text);font-size:16px;line-height:1.45;letter-spacing:0}
+.card-head b{font-size:15px;letter-spacing:0}
+.card .desc,.hint,.msg,.bar .sub{color:var(--muted)}
+label{color:#47534f;font-size:13px;letter-spacing:0}
+input,textarea,select{color:var(--text);background:#fff;background-image:none;border:1px solid #c9d2cf;border-radius:7px;box-shadow:none}
+input:hover,textarea:hover,select:hover{border-color:#91a09b;background:#fff}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(40,122,112,.14)}
+button{min-height:36px;padding:7px 13px;color:#fff;background:var(--brand);background-image:none;border:1px solid var(--brand);border-radius:7px;box-shadow:none;font-weight:600;letter-spacing:0}
+button:hover{background:#21695f;border-color:#21695f;filter:none}
+button.ghost{color:#33413d;background:#fff;background-image:none;border:1px solid #c9d2cf;box-shadow:none}
+button.ghost:hover{color:#205f57;background:#f0f6f4;border-color:#b4d2ca}
+button.danger{color:#b42332;background:#fff;background-image:none;border:1px solid #f0c9ce;box-shadow:none}
+button.danger:hover{color:#991b1b;background:#fff5f5;border-color:#e7aeb5}
+button.small{padding:5px 10px;border-radius:6px}
+button:disabled{filter:none;box-shadow:none}
+.actions{border-color:var(--line)}
+.toggle input{accent-color:var(--brand)}
+table{border-color:var(--line);border-radius:7px}
+th{color:#47534f;background:#f1f4f2;border-bottom:1px solid var(--line);font-size:12px;font-weight:650;letter-spacing:0;text-transform:none}
+td{color:var(--text);border-bottom:1px solid #edf0ee}
+tr:hover td{background:#f8faf9}
+.stats .stat,.stat{border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.stats .stat:nth-child(3n+1){background:#f4f6f5;border-color:#e5e9e7}
+.stats .stat:nth-child(3n+2){background:#eef5f7;border-color:#dce9ed}
+.stats .stat:nth-child(3n){background:#edf6f2;border-color:#d5e9e1}
+.stat b{color:#66736f;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.stat span{color:#20272d;font-size:16px;font-variant-numeric:tabular-nums}
+.kv{border-color:#edf0ee}
+.kv b{color:#33413d}
+.choice{background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:none}
+.choice:has(input:checked){background:#edf6f2;border-color:#b8d5cd;box-shadow:0 0 0 2px rgba(40,122,112,.08)}
+.status-item{background:#fff;border:1px solid var(--line);border-radius:7px}
+.status-list .status-item{background:#fff;background-image:none;border-color:var(--line);box-shadow:none}
+.tr-box{background:#f7f9f8;border-color:var(--line);border-radius:7px;color:#33413d}
+.tr-box.tr-bad{background:#fff5f5;border-color:#fecdd3;color:#9f1239}
+.lockrow{background:#f7f9f8;border-color:#c9d2cf;border-radius:7px}
+.raw pre{background:#f7f9f8;border-color:var(--line);border-radius:7px}
+.code.slot-id,.card-head .slot-id{color:#47534f;background:#f1f4f2;border-color:var(--line)}
+.segtabs{border-color:var(--line)}
+.segtabs button{border-radius:7px}
+.segtabs button.is-on{background:#e7f2ef;color:#205f57;border-color:#d2e7e1}
+.main :is(button,.btn,.ghost,.choice):focus-visible,.main input:focus-visible,.main textarea:focus-visible,.main select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.side .nav:focus-visible{outline:2px solid var(--accent);outline-offset:1px;box-shadow:none}
+.side-extra{border-color:var(--line)}
+.side-extra a{color:#66736f}
+.side-extra a:hover{color:#205f57;background:#f0f6f4}
+#sideEnd:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#errBar{background:#fff5f5;color:#b42332;border-bottom-color:#fecdd3}
+::-webkit-scrollbar-thumb{background:#c9d2cf;border-color:transparent}
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .main{padding:20px 18px 52px}
+  .side{border-right:0}
+  .side{scrollbar-width:none;-ms-overflow-style:none}
+  .side::-webkit-scrollbar{display:none}
+}
+@media(min-width:761px) and (max-width:900px){
+  .side{position:sticky;top:0;z-index:80;height:58px;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;padding:6px 42px 6px 4px;border-bottom:1px solid var(--line)}
+  .side .brandlink,.side .navgroup,.side-extra{display:none}
+  .side .nav{width:auto;flex:none;white-space:nowrap;border-radius:0;padding:14px 14px;min-height:48px;margin:0 2px}
+  .side::after{content:'›';position:absolute;right:0;top:0;z-index:81;display:flex;align-items:center;justify-content:center;width:40px;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 42%);color:var(--accent);font-size:22px;line-height:1;pointer-events:none}
+  #sideEnd{display:block;position:absolute;right:2px;top:4px;z-index:82;width:36px;height:50px;padding:0;border:1px solid #b8d5cd;border-radius:7px;background:rgba(255,255,255,.9);color:transparent;font-size:0;cursor:pointer}
+}
+@media(max-width:760px){
+  .main{padding:16px 12px 44px}
+  .main .card{padding:14px 12px;border-radius:8px}
+  .main .bar h1{font-size:20px}
+  .main .bar .sub{font-size:12.5px}
+  .side{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .side::after{background:linear-gradient(90deg,rgba(255,255,255,0),#fff 42%);color:var(--accent)}
+  #sideEnd{border-color:#b8d5cd;background:rgba(255,255,255,.88)}
+  #sideEnd:focus-visible{outline-color:var(--accent)}
+  .side .nav{color:#47534f}
+  .side .nav:hover{background:#f0f6f4;color:#205f57}
+  .side .nav[aria-current="true"]{background:#e7f2ef;color:#205f57;border-color:#d2e7e1}
+  .side .nav:focus-visible{outline-color:var(--accent)}
+  .main .stat{background:#fff}
+  .main .stats .stat:nth-child(3n+1){background:#f4f6f5}
+  .main .stats .stat:nth-child(3n+2){background:#eef5f7}
+  .main .stats .stat:nth-child(3n){background:#edf6f2}
+  #app input:not([type=checkbox]):not([type=radio]),#app select,#app textarea{font-size:16px}
+  #app .row-actions button,#app .actions button{min-height:44px}
+}
+@media(max-width:380px){.main{padding-left:10px;padding-right:10px}}
 
 </style>
 </head>

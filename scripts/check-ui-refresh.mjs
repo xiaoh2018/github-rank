@@ -392,9 +392,11 @@ try {
     const cardCs = card ? getComputedStyle(card) : null;
     const btnCs = primary ? getComputedStyle(primary) : null;
     const sideCs = side ? getComputedStyle(side) : null;
+    const bodyCs = getComputedStyle(document.body);
     const jump = document.getElementById('sideEnd');
     return {
       appDisplay: app ? getComputedStyle(app).display : '',
+      bodyBg: bodyCs.backgroundColor,
       sideBg: sideCs ? sideCs.backgroundColor : '',
       cardBg: cardCs ? cardCs.backgroundColor : '',
       cardRadius: cardCs ? cardCs.borderRadius : '',
@@ -407,9 +409,9 @@ try {
     };
   })()`);
   ok('后台：桌面使用侧栏 + 内容工作区', admin.appDisplay === 'grid', admin.appDisplay);
-  ok('后台：深色侧栏与前台纸白工作区形成统一层级', admin.sideBg !== admin.cardBg, admin.sideBg + ' / ' + admin.cardBg);
-  ok('后台：卡片圆角与间距收敛到统一组件尺度', admin.cardRadius === '10px' && admin.cardPadding !== '0px', admin.cardRadius + ' / ' + admin.cardPadding);
-  ok('后台：主按钮使用前台金棕强调色', admin.accent !== '' && admin.primaryBg !== '' && admin.primaryBg !== 'rgb(255, 255, 255)', JSON.stringify(admin));
+  ok('后台：浅色画布、侧栏和卡片层级清楚', admin.bodyBg === 'rgb(247, 248, 247)' && admin.sideBg === 'rgb(255, 255, 255)' && admin.cardBg === 'rgb(255, 255, 255)', JSON.stringify(admin));
+  ok('后台：卡片圆角与间距符合统一组件尺度', admin.cardRadius === '8px' && admin.cardPadding === '16px 18px', admin.cardRadius + ' / ' + admin.cardPadding);
+  ok('后台：主按钮使用青绿色强调色', admin.accent === '#287a70' && admin.primaryBg === 'rgb(40, 122, 112)', JSON.stringify(admin));
   ok('后台：桌面不显示移动端跳末尾控件', admin.jumpDisplay === 'none', admin.jumpDisplay);
   ok('后台：桌面无横向溢出', !admin.overflow, String(admin.overflow));
 

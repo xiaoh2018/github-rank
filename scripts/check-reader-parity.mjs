@@ -79,16 +79,20 @@ const tocFirst = await ev(`(function(){
            ok:as.length>=3 && !!h && as[0].getAttribute('href')==='#'+h.id };
 })()`);
 push('目录有 ≥3 条且第一条对应当前正文首个小标题', tocFirst && tocFirst.ok, JSON.stringify(tocFirst));
-push('目录默认收起、点一下展开', await ev(`(function(){
+const tocToggle = await ev(`(function(){
   var t=document.getElementById('adlToc'), b=document.getElementById('adlTocBtn');
-  var hidden=t.hidden; b.click();
-  return hidden===true && t.hidden===false && b.getAttribute('aria-expanded')==='true';
-})()`));
+  var wrap=document.getElementById('adlTocWrap');
+  var before={open:wrap.open,aria:b.getAttribute('aria-expanded')};
+  b.click();
+  return {before:before,after:{open:wrap.open,aria:b.getAttribute('aria-expanded')}};
+})()`);
+push('目录默认收起、点一下展开', tocToggle && tocToggle.before.open===false && tocToggle.before.aria==='false' &&
+  tocToggle.after.open===true && tocToggle.after.aria==='true', JSON.stringify(tocToggle));
 await ev(`(function(){
   var a=document.querySelectorAll('#adlToc a')[1]; if(a) a.click(); return 1;
 })()`);
 await sleep(200);
-const sc = await ev(`document.getElementById('artDlgBody').scrollTop`);
+const sc = await ev(`document.getElementById('adlScroll').scrollTop`);
 push('点目录条目会让正文滚到该小节', sc > 10, 'scrollTop=' + sc);
 const copyRes = await ev(`(function(){
   var out=null;

@@ -1012,7 +1012,7 @@ else if (landscapeHideQuery.addListener) landscapeHideQuery.addListener(syncLand
         <svg class="star-dot" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
         <h1><a href="/" id="brandHome">GitHub 热门项目排行榜</a></h1>
       </div>
-      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v379</span></p>
+      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v380</span></p>
     </div>
     <nav class="mainnav" id="mainNav" aria-label="主导航">
       <a class="mnav is-on" id="tabRank" data-view="rank" href="/" aria-selected="true" aria-current="page">榜单</a>
@@ -3126,6 +3126,58 @@ html[data-artcols="single"] .artcard-foot{grid-column:1 / -1;grid-row:4;margin-t
   html[data-artcols="single"] .artcard-sum{grid-row:3}
   html[data-artcols="single"] .artcard-tags{grid-row:4;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
   html[data-artcols="single"] .artcard-foot{grid-row:5}
+}
+/* 首页文章视图与 /articles 索引使用同一套标题-摘要卡片层级。 */
+.artview .artgrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  border:0;
+}
+html[data-artcols="single"] .artview .artgrid{grid-template-columns:minmax(0,1fr)}
+html[data-artcols="double"] .artview .artgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-artcols="triple"] .artview .artgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.artview .artcard,
+html[data-artcols="single"] .artview .artcard{
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:start;
+  align-items:start;
+  gap:7px;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--card);
+  box-shadow:none;
+  transform:none;
+}
+.artview .artcard:hover,
+.artview .artcard:focus-within,
+html[data-artcols="single"] .artview .artcard:hover,
+html[data-artcols="single"] .artview .artcard:focus-within{
+  border-color:var(--accent);
+  background:var(--card);
+  box-shadow:none;
+  transform:none;
+}
+.artview .artcard-cover{display:none}
+.artview .artcard-top{grid-column:1;grid-row:1;justify-content:flex-start;margin:0;font-size:12px}
+.artview .artcard h3{grid-column:1;grid-row:2;font-size:16px;line-height:1.45;letter-spacing:0}
+.artview .artcard-sum{grid-column:1;grid-row:3;margin:0;font-size:13.5px;line-height:1.65}
+.artview .artcard-tags{grid-column:1;grid-row:4;margin-top:0}
+.artview .artcard-foot{grid-column:1;grid-row:5;margin-top:0;font-size:12px}
+.artview .artcard-foot .read{display:none}
+@media(max-width:1100px){
+  html[data-artcols="triple"] .artview .artgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .artview .artgrid,
+  html[data-artcols="double"] .artview .artgrid,
+  html[data-artcols="triple"] .artview .artgrid,
+  html[data-artcols="auto"] .artview .artgrid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .artview .artcard,
+  html[data-artcols="single"] .artview .artcard{padding:13px}
 }
 </style>
 <script>

@@ -43,7 +43,7 @@ const RN_NAV_STUB = Array.from({ length: 4 }, (_, i) => ({
   title: '翻页测试第 ' + (i + 1) + ' 篇',
   date: '2026-11-0' + (9 - i),
   summary: '为了测阅读器翻页准备的假文章。',
-  body: '正文。'.repeat(60),
+  body: '## 阅读章节一\n\n正文内容。'.repeat(12) + '\n\n## 阅读章节二\n\n继续阅读。',
   category: '技术',
   tags: ['测试'],
 }));
@@ -113,7 +113,6 @@ try {
   ok('标题换成了第二篇', s2 && s2.title === base0.cards[1], s2 && s2.title + ' ≠ ' + base0.cards[1]);
   ok('地址栏换成第二篇的路径', s2 && /\/articles\/.+\.html$/.test(s2.href), s2 && s2.href);
   ok('第二篇两个方向都有链接', s2 && s2.hasNewer === true && s2.hasOlder === true);
-
   console.log('== 3. 点「上一篇」回到最新 ==');
   await evalJs(`document.querySelector('#rNav a[data-dir="newer"]').click()`);
   await sleep(800);

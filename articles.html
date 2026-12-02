@@ -583,6 +583,83 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
   .blistwrap.is-reading .rmeta{gap:8px;font-size:12px}
   .blistwrap.is-reading .reader-aside{margin-top:14px;padding-top:10px;border-top:1px solid var(--border)}
 }
+/* 独立文章页阅读态只保留与返回动作同组的主题入口。 */
+body.is-reading .wrap{padding-top:12px}
+body.is-reading .wrap>header{display:none}
+body.is-reading .reader-backbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+body.is-reading #btnTheme{display:none}
+body.is-reading #readerTheme{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;font-size:0}
+body.is-reading #readerTheme::before{content:"◐";font:600 18px/1 -apple-system,"Segoe UI",sans-serif}
+body.is-reading #rback{display:inline-flex;align-items:center;min-height:40px;margin:0}
+body.is-reading .blistwrap.is-reading .toc li{list-style:none}
+body.is-reading .blistwrap.is-reading .toc a.is-cur{padding-left:8px;border-left:2px solid var(--accent)}
+body.is-reading .blistwrap.is-reading .toc a.is-cur::before{content:none}
+@media(max-width:640px){
+  body.is-reading .wrap{padding-top:8px}
+  body.is-reading .reader-backbar{margin-bottom:8px}
+}
+/* 文章索引：标题与摘要组成轻量阅读卡片，详情阅读样式保持独立。 */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  border:0;
+  align-items:stretch;
+}
+html[data-artcols="single"] .cards{grid-template-columns:minmax(0,1fr)}
+html[data-artcols="double"] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-artcols="triple"] .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-artcols="auto"] .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.acard,
+html[data-artcols="double"] .acard,
+html[data-artcols="triple"] .acard{
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:start;
+  align-items:start;
+  gap:7px;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--card);
+  box-shadow:none;
+}
+.acard:hover,
+.acard:focus-within{
+  border-color:var(--accent);
+  background:var(--card);
+}
+.acard h3{font-size:16px;line-height:1.45}
+.acard p{font-size:13.5px;line-height:1.65}
+.acard .ameta{
+  grid-column:1;
+  justify-content:flex-start;
+  max-width:none;
+  margin:0;
+  font-size:12px;
+}
+.acard .asum{max-width:68ch}
+.cards .empty,.cards .loaderr{grid-column:1/-1}
+@media(max-width:1100px){
+  html[data-artcols="triple"] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-artcols="auto"] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .cards,
+  html[data-artcols="double"] .cards,
+  html[data-artcols="triple"] .cards,
+  html[data-artcols="auto"] .cards{grid-template-columns:minmax(0,1fr);gap:8px}
+  .acard,
+  html[data-artcols="double"] .acard,
+  html[data-artcols="triple"] .acard{padding:13px}
+  .acard h3{font-size:16px}
+  .acard p{font-size:14px}
+  .acard .ameta{grid-column:1;justify-content:flex-start;margin:0}
+}
 </style>
 </head>
 <body>
@@ -603,13 +680,13 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
     </nav>
     <div class="head-actions">
       <a class="btn" href="/">← 回榜单</a>
-      <button class="btn" id="btnTheme" type="button">切换主题</button>
+      <button class="btn" id="btnTheme" type="button" aria-label="切换配色主题" title="切换配色主题"><span>切换主题</span></button>
     </div>
   </header>
 
   <div class="bhero" id="hero">
     <h1>文章</h1>
-    <p>站长写的一些记录，按时间倒序，最新的在最前面。<span class="sitever" id="siteVer" title="线上构建版本">v379</span></p>
+    <p>站长写的一些记录，按时间倒序，最新的在最前面。<span class="sitever" id="siteVer" title="线上构建版本">v380</span></p>
     <button type="button" class="btn resume-card" id="resumeCard" hidden>继续上次阅读</button>
   </div>
 
@@ -644,7 +721,10 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
   <article class="reader" id="reader" hidden>
     <div class="reader-layout">
       <div class="reader-main">
-        <button class="rback" id="rback" type="button">← 返回文章列表</button>
+        <div class="reader-backbar">
+          <button class="rback" id="rback" type="button">← 返回文章列表</button>
+          <button class="btn" id="readerTheme" type="button" aria-label="切换配色主题" title="切换配色主题"></button>
+        </div>
         <h2 id="rTitle"></h2>
         <p class="radeck" id="rDeck" hidden></p>
         <div class="rmeta" id="rMeta"></div>
@@ -741,13 +821,14 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
     if (THEMES.indexOf(t) < 0) t = 'paper';
     document.documentElement.setAttribute('data-theme', t);
     if (remember !== false) { try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
-    var btn = $('btnTheme');
-    if (btn) {
+    var buttons = [$('btnTheme'), $('readerTheme')];
     var short = { paper: '暖纸白', ink: '冷暗', stripe: '亮白', notion: '柔灰' }[t] || '暖纸白';
-    btn.textContent = '主题 · ' + short;
-    btn.title = '切换配色主题（当前：' + (THEME_LABEL[t] || '暖纸白') + '）';
-    btn.setAttribute('aria-label', '切换配色主题，当前 ' + (THEME_LABEL[t] || '暖纸白'));
-  }
+    buttons.forEach(function (btn) {
+      if (!btn) return;
+      btn.textContent = '主题 · ' + short;
+      btn.title = '切换配色主题（当前：' + (THEME_LABEL[t] || '暖纸白') + '）';
+      btn.setAttribute('aria-label', '切换配色主题，当前 ' + (THEME_LABEL[t] || '暖纸白'));
+    });
   }
   function initTheme() {
     var st = (state.site && state.site.theme) || { name: 'paper', allowUser: true };
@@ -759,10 +840,12 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
     applyTheme(allowed && THEMES.indexOf(saved) >= 0 ? saved : (st.name || 'paper'), allowed);
   }
   initTheme();
-  $('btnTheme').addEventListener('click', function () {
+  function toggleTheme() {
     var cur = document.documentElement.getAttribute('data-theme') || 'paper';
     applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
-  });
+  }
+  $('btnTheme').addEventListener('click', toggleTheme);
+  $('readerTheme').addEventListener('click', toggleTheme);
   // 分类显示名：后台分类表里 name → key 的映射（开关打开时显示英文 key）
   function catDisplay(name) {
     var n = String(name || '');
@@ -1402,7 +1485,8 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
           var id = 'sec-' + (i + 1);
           h.id = id;
           var depth = Number(String(h.tagName).slice(1));
-          return '<li class="lv' + (depth >= 5 ? 3 : depth) + '"><a href="#' + id + '">' + esc(h.textContent) + '</a></li>';
+          var label = h.textContent.replace(/^\s*\d+\uFE0F?\u20E3\s*/, '');
+          return '<li class="lv' + (depth >= 5 ? 3 : depth) + '"><a href="#' + id + '">' + esc(label) + '</a></li>';
         }).join('');
         toc.hidden = false;
         if (!toc.dataset.touched) {
@@ -1675,6 +1759,7 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
     }
     $('listWrap').classList.add('is-reading');
     $('blog').classList.add('is-reading');
+    document.body.classList.add('is-reading');
     $('hero').hidden = true;
     $('adAPTop').hidden = true;
     $('reader').hidden = false;
@@ -1824,6 +1909,7 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
     if (pbar) { pbar.hidden = true; pbar.style.width = '0%'; }
     $('listWrap').classList.remove('is-reading');
     $('blog').classList.remove('is-reading');
+    document.body.classList.remove('is-reading');
     $('hero').hidden = false;
     document.title = '文章 · GitHub 热门项目排行榜';
     renderAds(state.site);

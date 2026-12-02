@@ -133,6 +133,15 @@ const metrics = `(function(){
       linkListStyle: linkRow ? getComputedStyle(linkRow).listStyleType : '',
       quoteMargin: quote ? getComputedStyle(quote).marginTop : '',
       tocListStyle: tocList ? getComputedStyle(tocList).listStyleType : '',
+      tocMarkers: tocList ? Array.from(tocList.querySelectorAll('li')).map(function (li) { return getComputedStyle(li).listStyleType; }) : [],
+      tocCurrentBefore: (tocList && tocList.querySelector('a.is-cur')) ? getComputedStyle(tocList.querySelector('a.is-cur'), '::before').content : '',
+      tocHeadingEcho: (function(){
+        if (!tocList) return false;
+        var numbered = Array.from(body.querySelectorAll('h2,h3,h4,h5,h6')).find(function(h){return /^\s*\d+\uFE0F?\u20E3/.test(h.textContent);});
+        if (!numbered) return true;
+        var link = tocList.querySelector('a[href="#' + numbered.id + '"]');
+        return !!link && link.textContent.trim() === numbered.textContent.replace(/^\s*\d+\uFE0F?\u20E3\s*/, '').trim();
+      })(),
       introNoteCount: introNotes ? introNotes.querySelectorAll('blockquote').length : 0,
       introNoteText: introNotes ? introNotes.textContent : '',
       introNoteOpen: !!(introNotes && introNotes.open)
@@ -228,6 +237,21 @@ const metrics = `(function(){
 
   await send('Page.navigate', { url: BASE + '/articles/tech/1.html?probe=' + Date.now() });
   const staticReady = await waitFor("document.querySelector('.blistwrap.is-reading .abody') && document.querySelector('.blistwrap.is-reading .abody').textContent.trim().length>20");
+  const staticLayout = await evaluate(`(function(){
+    var main=document.querySelector('.blistwrap.is-reading .reader-main');
+    var aside=document.querySelector('.blistwrap.is-reading .reader-aside');
+    var layout=document.querySelector('.blistwrap.is-reading .reader-layout');
+    function rect(el){if(!el)return null;var r=el.getBoundingClientRect();return{x:Math.round(r.x),w:Math.round(r.width),right:Math.round(r.right)};}
+    return {
+      main:rect(main),aside:rect(aside),
+      columns:layout?getComputedStyle(layout).gridTemplateColumns:'',
+      scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth
+    };
+  })()`);
+  check('独立文章详情正文主栏实测 660px', staticReady && staticLayout && staticLayout.main && Math.abs(staticLayout.main.w - 660) <= 1, staticLayout && staticLayout.main);
+  check('独立文章详情辅助目录栏实测 238px', staticReady && staticLayout && staticLayout.aside && Math.abs(staticLayout.aside.w - 238) <= 1, staticLayout && staticLayout.aside);
+  check('桌面详情目录栏位于正文右侧且页面不溢出', staticReady && staticLayout && staticLayout.main && staticLayout.aside &&
+    staticLayout.aside.x >= staticLayout.main.right && staticLayout.scrollWidth <= staticLayout.clientWidth + 1, staticLayout);
   const staticType = await evaluate(`(function(){
     var body=document.querySelector('.blistwrap.is-reading .abody');
     if(!body) return null;
@@ -251,6 +275,14 @@ const metrics = `(function(){
       linkListStyle:(body.querySelector('ul>li:has(>a:only-child)')?getComputedStyle(body.querySelector('ul>li:has(>a:only-child)')).listStyleType:''),
       quoteMargin:quote?getComputedStyle(quote).marginTop:'',
       tocListStyle:(document.querySelector('.reader-aside .toc ol')?getComputedStyle(document.querySelector('.reader-aside .toc ol')).listStyleType:''),
+      tocMarkers:(function(){var ol=document.querySelector('.reader-aside .toc ol');return ol?Array.from(ol.querySelectorAll('li')).map(function(li){return getComputedStyle(li).listStyleType;}):[];})(),
+      tocCurrentBefore:(function(){var a=document.querySelector('.reader-aside .toc a.is-cur');return a?getComputedStyle(a,'::before').content:'';})(),
+      tocHeadingEcho:(function(){
+        var numbered=Array.from(body.querySelectorAll('h2,h3,h4,h5,h6')).find(function(h){return /^\s*\d+\uFE0F?\u20E3/.test(h.textContent);});
+        if(!numbered)return true;
+        var link=document.querySelector('.reader-aside .toc a[href="#'+numbered.id+'"]');
+        return !!link&&link.textContent.trim()===numbered.textContent.replace(/^\s*\d+\uFE0F?\u20E3\s*/,'').trim();
+      })(),
       introNoteCount:(document.getElementById('adlAuthorNotes')?document.getElementById('adlAuthorNotes').querySelectorAll('blockquote').length:0),
       introNoteOpen:!!(document.getElementById('adlAuthorNotes')&&document.getElementById('adlAuthorNotes').open),
       introNoteText:(document.getElementById('adlAuthorNotes')?document.getElementById('adlAuthorNotes').textContent:''),
@@ -265,10 +297,85 @@ const metrics = `(function(){
   check('独立文章页引用不再显示竖线块', staticReady && staticType && staticType.quoteBorder === '0px' && staticType.quotePadding === '0px', staticType);
   check('独立文章页开头提示以较轻字号呈现', staticReady && staticType && Number.parseFloat(staticType.quoteFont) < 16, staticType);
   check('独立文章页无横向溢出', staticReady && staticType && staticType.scrollWidth <= staticType.clientWidth + 1, staticType && [staticType.scrollWidth, staticType.clientWidth]);
+  const staticHeader = await evaluate(`(function(){
+    var nav=document.querySelector('.wrap>header .mainnav');
+    var brand=document.querySelector('.wrap>header .brand');
+    var returnHome=document.querySelector('.wrap>header .head-actions>a');
+    var theme=document.getElementById('btnTheme');
+  var readerTheme=document.getElementById('readerTheme');
+    var back=document.getElementById('rback');
+    function visible(el){return !!el&&getComputedStyle(el).display!=='none'&&el.getBoundingClientRect().width>0;}
+  var tr=readerTheme&&readerTheme.getBoundingClientRect();
+  var br=back&&back.getBoundingClientRect();
+  var header=document.querySelector('.wrap>header');
+    return {
+      reading:document.body.classList.contains('is-reading'),
+      nav:visible(nav),brand:visible(brand),returnHome:visible(returnHome),
+    header:header?getComputedStyle(header).display:'',
+    theme:visible(readerTheme),themeSize:tr?{w:Math.round(tr.width),h:Math.round(tr.height)}:null,
+    back:visible(back),backRect:br?{x:Math.round(br.x),y:Math.round(br.y),right:Math.round(br.right),h:Math.round(br.height)}:null,
+    themeRect:tr?{x:Math.round(tr.x),y:Math.round(tr.y),right:Math.round(tr.right),h:Math.round(tr.height)}:null,
+    themeLabel:readerTheme?readerTheme.getAttribute('aria-label'):'',
+    themeValue:document.documentElement.getAttribute('data-theme')
+    };
+  })()`);
+  check('独立阅读态收起重复品牌/主导航/回榜入口及空头部', staticReady && staticHeader && staticHeader.reading && staticHeader.header === 'none' && !staticHeader.nav && !staticHeader.brand && !staticHeader.returnHome, staticHeader);
+  check('独立阅读态将返回与主题入口并置且触控区达标', staticReady && staticHeader && staticHeader.back && staticHeader.theme && staticHeader.themeSize && staticHeader.themeSize.w >= 40 && staticHeader.themeSize.h >= 40 && staticHeader.backRect.h >= 40 && staticHeader.backRect.y === staticHeader.themeRect.y && staticHeader.backRect.right < staticHeader.themeRect.x, staticHeader);
+  check('独立阅读态主题入口具有当前状态的无障碍名称', staticReady && staticHeader && staticHeader.themeLabel.includes('当前') && staticHeader.themeValue, staticHeader);
+  await evaluate("document.getElementById('readerTheme').click()");
+  const themeChanged = await evaluate("({theme:document.documentElement.getAttribute('data-theme'),label:document.getElementById('readerTheme').getAttribute('aria-label'),listLabel:document.getElementById('btnTheme').getAttribute('aria-label')})");
+  check('阅读态切换主题后列表入口同步状态', themeChanged && themeChanged.theme !== staticHeader.themeValue && themeChanged.label === themeChanged.listLabel, themeChanged);
+  check('独立目录 marker 与当前箭头均不重复', staticReady && staticType && staticType.tocMarkers.length > 0 && staticType.tocMarkers.every(function(x){return x==='none';}) && staticType.tocCurrentBefore === 'none' && staticType.tocHeadingEcho, staticType && {
+    markers:staticType.tocMarkers,currentBefore:staticType.tocCurrentBefore,headingEcho:staticType.tocHeadingEcho
+  });
+
+  await send('Page.navigate', { url: BASE + '/articles?probe=' + Date.now() });
+  const listReady = await waitFor("document.querySelector('.blistwrap') && !document.querySelector('.blistwrap').classList.contains('is-reading')");
+  const listHeader = await evaluate(`(function(){
+    return {
+      reading:document.body.classList.contains('is-reading'),
+      brand:getComputedStyle(document.querySelector('.wrap>header .brand')).display,
+      nav:getComputedStyle(document.querySelector('.wrap>header .mainnav')).display,
+      returnHome:getComputedStyle(document.querySelector('.wrap>header .head-actions>a')).display
+    };
+  })()`);
+  check('返回文章列表后完整站点导航恢复', listReady && !listHeader.reading && listHeader.brand !== 'none' && listHeader.nav !== 'none' && listHeader.returnHome !== 'none', listHeader);
 
   await send('Emulation.setDeviceMetricsOverride', {
     width: 390, height: 844, deviceScaleFactor: 2, mobile: true
   });
+  await send('Page.navigate', { url: BASE + '/articles/tech/1.html?probe=' + Date.now() });
+  const staticMobileReady = await waitFor("document.body.classList.contains('is-reading') && document.querySelector('.blistwrap.is-reading .abody')");
+  const staticMobile = await evaluate(`(function(){
+    var header=document.querySelector('.wrap>header');
+    var nav=document.querySelector('.wrap>header .mainnav');
+    var theme=document.getElementById('readerTheme');
+    var back=document.getElementById('rback');
+    var main=document.querySelector('.blistwrap.is-reading .reader-main');
+    var aside=document.querySelector('.blistwrap.is-reading .reader-aside');
+    var body=document.querySelector('.blistwrap.is-reading .abody');
+    var toc=document.getElementById('rToc');
+    var t=theme&&theme.getBoundingClientRect(), b=back&&back.getBoundingClientRect();
+    var m=main&&main.getBoundingClientRect(), a=aside&&aside.getBoundingClientRect(), c=body&&body.getBoundingClientRect();
+    return {
+      reading:document.body.classList.contains('is-reading'),
+      headerDisplay:header?getComputedStyle(header).display:'',
+      nav:getComputedStyle(nav).display,
+      navWidth:nav?Math.round(nav.getBoundingClientRect().width):0,
+      theme:t?{w:Math.round(t.width),h:Math.round(t.height)}:null,
+      back:b?{w:Math.round(b.width),h:Math.round(b.height)}:null,
+      main:m?{y:Math.round(m.y),bottom:Math.round(m.bottom)}:null,
+      aside:a?{y:Math.round(a.y),bottom:Math.round(a.bottom)}:null,
+      body:c?{y:Math.round(c.y),bottom:Math.round(c.bottom)}:null,
+      tocOpen:!!(toc&&toc.open),
+      sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth
+    };
+  })()`);
+  check('390 独立阅读页头部精简且返回/主题可触达', staticMobileReady && staticMobile && staticMobile.reading && staticMobile.headerDisplay === 'none' && staticMobile.navWidth === 0 && staticMobile.theme && staticMobile.theme.w >= 40 && staticMobile.theme.h >= 40 && staticMobile.back && staticMobile.back.w > 0 && staticMobile.back.h >= 40, staticMobile);
+  check('390 独立阅读页正文在目录之前且目录默认收起', staticMobileReady && staticMobile && staticMobile.body && staticMobile.aside &&
+    staticMobile.body.bottom <= staticMobile.aside.y + 1 && staticMobile.tocOpen === false, staticMobile);
+  check('390 独立阅读页无横向溢出', staticMobileReady && staticMobile && staticMobile.sw <= staticMobile.cw + 1, staticMobile);
+
   await send('Page.navigate', { url: BASE + ARTICLE + '&probe=' + Date.now() });
   const mobileReady = await waitFor(
     "document.getElementById('artDlg') && document.getElementById('artDlg').open && document.getElementById('artDlgBody').textContent.trim().length>20"

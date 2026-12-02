@@ -5,7 +5,7 @@ import path from 'node:path';
 import { openCdp } from './lib/cdp.mjs';
 
 const BASE = (process.env.PROBE_BASE || 'http://127.0.0.1:8137').replace(/\/+$/, '');
-const OUT = path.resolve('output/playwright/current');
+const OUT = path.resolve(process.env.SCREENSHOT_DIR || 'output/playwright/current');
 const PASSWORD = process.env.ADMIN_PW || 'dev';
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -72,6 +72,8 @@ try {
   await viewport(cdp, 1440, 1000);
   await goto(cdp, '/?page=articles', "document.querySelectorAll('#artViewList .artcard').length > 0");
   await shot(cdp, 'articles-1440');
+  await goto(cdp, '/articles', "document.querySelectorAll('.cards .acard').length > 0");
+  await shot(cdp, 'article-index-1440');
 
   await goto(cdp, '/articles/tech/1.html', "document.querySelector('#rTitle')?.textContent.length > 0");
   await shot(cdp, 'article-detail-1440');
@@ -83,6 +85,8 @@ try {
   await shot(cdp, 'faq-1440');
 
   await viewport(cdp, 390, 844);
+  await goto(cdp, '/articles', "document.querySelectorAll('.cards .acard').length > 0");
+  await shot(cdp, 'article-index-390');
   await goto(cdp, '/articles/tech/1.html', "document.querySelector('#rTitle')?.textContent.length > 0");
   await shot(cdp, 'article-detail-390');
   await goto(cdp, '/faq', "document.querySelectorAll('#list details.qa').length > 2");
@@ -91,6 +95,11 @@ try {
   await goto(cdp, '/admin', "document.querySelector('.app') && !document.querySelector('.app').hidden");
   await sleep(1000);
   await shot(cdp, 'admin-390');
+
+  await viewport(cdp, 800, 1000);
+  await goto(cdp, '/admin', "document.querySelector('.app') && !document.querySelector('.app').hidden");
+  await sleep(1000);
+  await shot(cdp, 'admin-800');
 
   await viewport(cdp, 1440, 1000);
   await goto(cdp, '/admin', "document.querySelector('.app') && !document.querySelector('.app').hidden");
