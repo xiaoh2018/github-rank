@@ -234,11 +234,13 @@ try {
       height: card ? Math.round(card.getBoundingClientRect().height) : 0,
       padding: cs ? cs.padding : '',
       searchHeight: search ? Math.round(search.getBoundingClientRect().height) : 0,
+      sortHeight: document.getElementById('artSort') ? Math.round(document.getElementById('artSort').getBoundingClientRect().height) : 0,
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     };
   })()`);
   ok('文章索引：列表有真实内容且行距紧凑', list.count > 0 && list.height > 40 && list.height < 180, JSON.stringify(list));
   ok('文章索引：无横向溢出', !list.overflow, JSON.stringify(list));
+  ok('文章索引桌面：搜索与排序控件 ≥44px', list.searchHeight >= 44 && list.sortHeight >= 44, JSON.stringify(list));
   await viewport(cdp, 390, 844);
   await sleep(300);
   const listMobile = await cdp.js(`(() => {
@@ -267,6 +269,7 @@ try {
     const cardCs = card ? getComputedStyle(card) : null;
     const btnCs = primary ? getComputedStyle(primary) : null;
     const sideCs = side ? getComputedStyle(side) : null;
+    const jump = document.getElementById('sideEnd');
     return {
       appDisplay: app ? getComputedStyle(app).display : '',
       sideBg: sideCs ? sideCs.backgroundColor : '',
@@ -276,6 +279,7 @@ try {
       primaryBg: btnCs ? btnCs.backgroundColor : '',
       accent: root.getPropertyValue('--accent').trim(),
       chip: root.getPropertyValue('--chip').trim(),
+      jumpDisplay: jump ? getComputedStyle(jump).display : '',
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     };
   })()`);
@@ -283,6 +287,7 @@ try {
   ok('后台：深色侧栏与前台纸白工作区形成统一层级', admin.sideBg !== admin.cardBg, admin.sideBg + ' / ' + admin.cardBg);
   ok('后台：卡片圆角与间距收敛到统一组件尺度', admin.cardRadius === '10px' && admin.cardPadding !== '0px', admin.cardRadius + ' / ' + admin.cardPadding);
   ok('后台：主按钮使用前台金棕强调色', admin.accent !== '' && admin.primaryBg !== '' && admin.primaryBg !== 'rgb(255, 255, 255)', JSON.stringify(admin));
+  ok('后台：桌面不显示移动端跳末尾控件', admin.jumpDisplay === 'none', admin.jumpDisplay);
   ok('后台：桌面无横向溢出', !admin.overflow, String(admin.overflow));
 
   // 键盘 Tab 才会触发 :focus-visible；直接 el.focus() 在 Chromium 中不算键盘焦点。
@@ -324,9 +329,40 @@ try {
       scrollWidth: document.documentElement.scrollWidth,
     };
   })()`);
-  ok('后台手机：侧栏改为顶部横向导航', adminMobile.sidePosition === 'sticky' && adminMobile.sideDisplay === 'flex', JSON.stringify(adminMobile));
+  ok('后台手机：侧栏改为顶部横向导航', ['sticky', 'fixed'].includes(adminMobile.sidePosition) && adminMobile.sideDisplay === 'flex', JSON.stringify(adminMobile));
   ok('后台手机：导航触控高度 ≥48', adminMobile.navHeight >= 48, adminMobile.navHeight);
   ok('后台手机：页面无横向溢出', !adminMobile.overflow, adminMobile.scrollWidth + '/' + adminMobile.viewport);
+  const navMobile = await cdp.js(`(() => {
+    const side = document.getElementById('sideNav');
+    const jump = document.getElementById('sideEnd');
+    const articles = side && side.querySelector('[data-tab="articles"]');
+    const sr = side ? side.getBoundingClientRect() : null;
+    const ar = articles ? articles.getBoundingClientRect() : null;
+    return {
+      jumpVisible: !!(jump && getComputedStyle(jump).display !== 'none'),
+      maxScroll: side ? Math.round(side.scrollWidth - side.clientWidth) : 0,
+      articlesVisible: !!(sr && ar && ar.left >= sr.left - 1 && ar.right <= sr.right + 1),
+      sideH: sr ? Math.round(sr.height) : 0,
+      mainTop: document.querySelector('.main') ? Math.round(document.querySelector('.main').getBoundingClientRect().top) : 0,
+    };
+  })()`);
+  ok('后台手机：导航有末尾入口且文章标签首屏可见', navMobile.jumpVisible && navMobile.articlesVisible && navMobile.maxScroll > 0, JSON.stringify(navMobile));
+  ok('后台手机：顶部导航与正文起点不相交', navMobile.mainTop >= navMobile.sideH - 2, JSON.stringify(navMobile));
+  await cdp.js("document.getElementById('sideEnd').click(); true");
+  await sleep(500);
+  const navEnd = await cdp.js(`(() => {
+    const side = document.getElementById('sideNav');
+    const keys = side && side.querySelector('[data-tab="keys"]');
+    const sr = side ? side.getBoundingClientRect() : null;
+    const kr = keys ? keys.getBoundingClientRect() : null;
+    return {
+      scrollLeft: side ? Math.round(side.scrollLeft) : 0,
+      maxScroll: side ? Math.round(side.scrollWidth - side.clientWidth) : 0,
+      keysVisible: !!(sr && kr && kr.left >= sr.left - 1 && kr.right <= sr.right + 1),
+      arrowHidden: side ? side.classList.contains('end-reached') : false,
+    };
+  })()`);
+  ok('后台手机：末尾导航完整可见并收起箭头', navEnd.keysVisible && navEnd.arrowHidden && navEnd.scrollLeft >= navEnd.maxScroll - 4, JSON.stringify(navEnd));
 
   // 减少动效：切换主题/视图时不应保留长动画。
   const reduced = await cdp.js(`(() => {

@@ -1952,7 +1952,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v371';
+const ASSET_V = 'v372';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -5120,7 +5120,7 @@ dialog{border-radius:20px;box-shadow:0 30px 80px rgba(2,6,23,.35)}
     justify-content:center!important;
     white-space:nowrap!important;
     box-sizing:border-box;
-    font-size:11.5px!important;
+    font-size:12px!important;
     line-height:1!important;
     box-shadow:none!important;
   }
@@ -5146,7 +5146,7 @@ dialog{border-radius:20px;box-shadow:0 30px 80px rgba(2,6,23,.35)}
     justify-content:center!important;
     white-space:nowrap!important;
     box-sizing:border-box;
-    font-size:12px!important;
+    font-size:13px!important;
     line-height:1!important;
     box-shadow:none!important;
   }
@@ -5284,6 +5284,9 @@ tr:hover td{background:#fcfaf5}
 .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .table-scroll>table{min-width:620px}
 .card>.sub,.card>.desc,.card-head .desc{max-width:78ch}
+.pane .card-head{margin-bottom:12px}
+.pane .toolbar{margin-bottom:12px}
+.pane .card>.hint:last-child{margin-bottom:0}
 .nav .nav-badge{font-variant-numeric:tabular-nums}
 .main :is(button,.btn,.ghost,.choice):focus-visible,
 .main input:focus-visible,.main textarea:focus-visible,.main select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -5292,6 +5295,7 @@ tr:hover td{background:#fcfaf5}
 .side-extra{margin-top:auto;padding:14px 12px 18px;border-top:1px solid rgba(255,255,255,.08)}
 .side-extra a{display:block;color:#cfc9bd;font-size:13px;padding:8px 12px;border-radius:9px;text-decoration:none}
 .side-extra a:hover{background:rgba(255,255,255,.08);color:#fff}
+#sideEnd{display:none}
 .side .brandlink{display:block;text-decoration:none;color:inherit}
 #qaList .qa-row{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
 #qaList .qa-row.bad{border-color:#f3c9a1;background:#fffaf3}
@@ -5331,7 +5335,11 @@ tr:hover td{background:#fcfaf5}
   #cmdk .ck-item{min-height:44px;padding:11px 12px;font-size:14px}
   #cmdk .ck-box{max-height:calc(100dvh - 32px)}
   .app{grid-template-columns:1fr}
-  .side{position:sticky;top:0;height:auto;display:flex;overflow-x:auto;padding:0;border-right:0;border-bottom:1px solid #2b3545;background:var(--side);background-image:none}
+  .side{position:sticky;top:0;z-index:80;height:58px;display:flex;overflow-x:auto;padding:6px 42px 6px 4px;border-right:0;border-bottom:1px solid #2b3545;background:var(--side);background-image:none;box-shadow:0 8px 20px rgba(15,23,42,.14)}
+  .side::after{content:'›';position:absolute;right:0;top:0;z-index:81;display:flex;align-items:center;justify-content:center;width:40px;height:100%;background:linear-gradient(90deg,rgba(21,29,42,0),var(--side) 42%);color:#e2bd66;font-size:22px;line-height:1;pointer-events:none}
+  .side.end-reached::after{opacity:0}
+  #sideEnd{display:block;position:absolute;right:2px;top:4px;z-index:82;width:36px;height:50px;padding:0;border:1px solid rgba(226,189,102,.45);border-radius:8px;background:transparent;color:transparent;font-size:0;cursor:pointer}
+  #sideEnd:focus-visible{outline:2px solid #e2bd66;outline-offset:-3px}
   .side .brandlink{display:none}
   .side .navgroup{display:flex;align-items:center;gap:2px;padding:0 4px}
   .side .navgroup::before{display:none}
@@ -5436,6 +5444,7 @@ tr:hover td{background:#fcfaf5}
   .side.x-start.x-end{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px);mask-image:linear-gradient(90deg,transparent 0,#000 24px)}
   .side .nav{scroll-snap-align:start}
   .toolbar{gap:8px}
+  .toolbar input[type=text],.toolbar input[type=search],.toolbar select{min-height:44px;font-size:16px}
   .toolbar input[type=text],.toolbar input[type=search]{flex:1 1 100%;max-width:none}
   .toolbar select,.toolbar .btn,.toolbar button{flex:1 1 auto;max-width:none;min-width:0}
   .toolbar .note,.toolbar .msg{flex:1 1 100%;margin-left:0}
@@ -5454,7 +5463,7 @@ tr:hover td{background:#fcfaf5}
   .side .navgroup{display:none}
   .side .nav{margin:0 2px}
   /* 横向条只该占一行：原来是 227px 高，把首屏吃掉三分之一 */
-  .side{max-height:58px;align-items:center;padding:6px 4px}
+  .side{max-height:58px;align-items:center}
   #app .side .nav{align-self:center;height:auto;min-height:48px;padding:14px 14px}
   #navAdmin table{min-width:560px}
   .main{padding:16px 14px 44px}
@@ -5489,7 +5498,8 @@ tr:hover td{background:#fcfaf5}
 
 <div id="errBar" hidden></div>
 <div class="app" id="app" hidden>
-  <aside class="side">
+  <aside class="side" id="sideNav">
+    <button type='button' id='sideEnd' aria-label='滚动到导航末尾'>跳到导航末尾</button>
     <a class="brandlink" href="/" target="_blank" rel="noopener"><div class="brand">网站管理后台<small>仅管理员可见</small></div></a>
     <div class="navgroup">常用</div>
     <button type="button" class="nav" data-tab="overview">概览</button>
@@ -6317,6 +6327,7 @@ tr:hover td{background:#fcfaf5}
     if (curNav && curNav.scrollIntoView) curNav.scrollIntoView({ block: 'nearest', inline: 'center' });
     history.replaceState(null, '', '#' + tab);
     window.scrollTo(0, 0);
+    if (window.__paintSide) setTimeout(window.__paintSide, 40);
   }
   document.querySelectorAll('.nav').forEach(function (b) {
     b.addEventListener('click', function () { go(b.getAttribute('data-tab')); });
@@ -10162,15 +10173,22 @@ window.__subRender = function (r) {
       if (e.key === 'Escape' && ckOpen) closeCmdk();
     });
     if ($('cmdkFab')) $('cmdkFab').addEventListener('click', openCmdk);
-  /* 手机上侧栏是横向滚动条：x-start / x-end 控制两端渐隐，提示「还能划」 */
+  /* 手机上侧栏是横向滚动条：x-start / x-end 控制两端渐隐，右侧按钮可直达末尾 */
   (function () {
     var side = document.querySelector('.side');
     if (!side) return;
+    var jump = $('sideEnd');
     function paintSide() {
       var max = side.scrollWidth - side.clientWidth;
       side.classList.toggle('x-start', side.scrollLeft > 4);
       side.classList.toggle('x-end', max <= 4 || side.scrollLeft >= max - 4);
+      side.classList.toggle('end-reached', max <= 4 || side.scrollLeft >= max - 4);
+      if (jump) jump.setAttribute('aria-label', max <= 4 || side.scrollLeft >= max - 4 ? '当前已是导航末尾' : '滚动到导航末尾');
     }
+    if (jump) jump.addEventListener('click', function () {
+      side.scrollTo({ left: side.scrollWidth, behavior: 'smooth' });
+      setTimeout(paintSide, 260);
+    });
     side.addEventListener('scroll', paintSide, { passive: true });
     window.addEventListener('resize', paintSide);
     window.addEventListener('load', paintSide);

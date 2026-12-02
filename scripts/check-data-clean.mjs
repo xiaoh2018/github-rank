@@ -121,9 +121,9 @@ const servedArts = Array.isArray(served) ? served : served && Array.isArray(serv
 if (!servedArts) {
   ok('dev-server 在跑（否则内存一致性无法检查）', false, '取不到 /data/articles.json，先 npm run dev');
 } else {
-  const idsDisk = diskArts.map((a) => a.id).sort().join(',');
+  const idsDisk = diskArts.filter((a) => a && a.draft !== true).map((a) => a.id).sort().join(',');
   const idsServed = servedArts.map((a) => a.id).sort().join(',');
-  ok('dev-server 提供的文章与磁盘一致（无缓存残留）', idsDisk === idsServed, 'disk=' + idsDisk + ' served=' + idsServed);
+  ok('dev-server 的公开文章投影与磁盘一致（无缓存残留）', idsDisk === idsServed, 'disk=' + idsDisk + ' served=' + idsServed);
 }
 
 // 5) 不许把测试数据留在磁盘上

@@ -65,7 +65,7 @@ const M = `(function(){
     cardRight: Math.round(card.getBoundingClientRect().right),
     docSW: document.documentElement.scrollWidth,
     docCW: document.documentElement.clientWidth,
-    acts: acts.map(function(b){ var r=b.getBoundingClientRect(); return { t: b.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), rect: { x:r.x, y:r.y, right:r.right, bottom:r.bottom } }; })
+    acts: acts.map(function(b){ var r=b.getBoundingClientRect(); return { t: b.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), font: parseFloat(getComputedStyle(b).fontSize), rect: { x:r.x, y:r.y, right:r.right, bottom:r.bottom } }; })
     , tdDims: tds.map(function(td, i){ var r=td.getBoundingClientRect(); return { i: i, w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), scrollW: td.scrollWidth, scrollH: td.scrollHeight, text: td.textContent.trim().slice(0, 48) }; })
     , artCat: (function(){var x=tr.querySelector('[data-artcat]');if(!x)return null;var r=x.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),top:Math.round(r.top),display:getComputedStyle(x).display};})()
   };
@@ -88,6 +88,7 @@ const M = `(function(){
   ok('[390] 整页不溢出', m.docSW <= m.docCW + 1, JSON.stringify({ sw: m.docSW, cw: m.docCW }));
   ok('[390] 操作按钮齐全（编辑/预览/删除）', ['编辑', '预览', '删除'].every((t) => m.acts.some((a) => a.t === t)), JSON.stringify(m.acts.map((a) => a.t)));
   ok('[390] 操作按钮高度 ≥40（好点）', m.acts.every((a) => a.h >= 40), JSON.stringify(m.acts.map((a) => a.h)));
+  ok('[390] 操作按钮字号 ≥13px', m.acts.every((a) => a.font >= 13), JSON.stringify(m.acts.map((a) => a.font)));
   // 三个按钮在一行；widths 断言确认没有退化成单列。只有更多按钮时才应出现第二行。
   // 同一个网格行内的按钮可能因不同元素基线相差几像素，按行聚簇而不是比较精确 top。
   var actRows = (m.acts || []).reduce(function (rows, a) {
@@ -111,6 +112,7 @@ const M = `(function(){
     'rowH=' + d.rowH + ' cells=' + JSON.stringify(d.tdDims.map((x) => ({ w: x.w, h: x.h, text: x.text }))));
   ok('[1440] 操作按钮齐全（编辑/预览/删除）', ['编辑', '预览', '删除'].every((t) => d.acts.some((a) => a.t === t)), JSON.stringify(d.acts.map((a) => a.t)));
   ok('[1440] 桌面按钮不高（≤40）', d.acts.every((a) => a.h <= 40), JSON.stringify(d.acts.map((a) => a.h)));
+  ok('[1440] 桌面按钮字号 ≥12px', d.acts.every((a) => a.font >= 12), JSON.stringify(d.acts.map((a) => a.font)));
 
   // —— 1294 常见桌面宽度：固定表头 + 操作列 3×2
   await send('Emulation.setDeviceMetricsOverride', { width: 1294, height: 1000, deviceScaleFactor: 1, mobile: false });
