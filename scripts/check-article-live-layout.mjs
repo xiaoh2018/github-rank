@@ -120,6 +120,8 @@ const metrics = `(function(){
       h6: h6 ? getComputedStyle(h6).fontSize : '',
       quoteBorder: quote ? getComputedStyle(quote).borderLeftWidth : '',
       quotePadding: quote ? getComputedStyle(quote).paddingLeft : '',
+      quoteFont: quote ? getComputedStyle(quote).fontSize : '',
+      h5Border: h5 ? getComputedStyle(h5).borderTopWidth : '',
       h2Border: body && body.querySelector('h2') ? getComputedStyle(body.querySelector('h2')).borderBottomWidth : 'n/a',
       linkRowBorder: linkRow ? getComputedStyle(linkRow).borderBottomWidth : '',
       linkParaBorder: linkPara ? getComputedStyle(linkPara).borderBottomWidth : ''
@@ -174,7 +176,7 @@ const metrics = `(function(){
   check('桌面双栏并排', desktop.main && desktop.aside && desktop.aside.x >= desktop.main.x + desktop.main.w, {
     main: desktop.main, aside: desktop.aside
   });
-  check('桌面目录默认收起', desktop.tocOpen === false && desktop.tocBtn === 'false', {
+  check('桌面目录默认展开且状态同步', desktop.tocOpen === true && desktop.tocBtn === 'true', {
     open: desktop.tocOpen, aria: desktop.tocBtn
   });
   check('桌面不重复显示文章信息卡', desktop.infoExists === false, desktop.infoExists);
@@ -187,10 +189,19 @@ const metrics = `(function(){
   check('相关阅读已渲染', desktop.relatedVisible && /相关阅读/.test(desktop.relatedText), desktop.relatedText);
   check('相关阅读异步内容加载完成', desktopRelatedReady && desktop.relatedReady === '1', desktop.relatedReady);
   check('正文首行不重复显示文章标题', desktop.titleEchoes === 0, desktop.titleEchoes);
-  check('正文标题层级与独立链接行有明确样式', desktop.bodyType.h3 === '22px' && desktop.bodyType.h5 === '17px' && desktop.bodyType.h6 === '15px' && (desktop.bodyType.h2Border === 'n/a' || desktop.bodyType.h2Border === '0px') && desktop.bodyType.linkRowBorder === '1px' && desktop.bodyType.linkParaBorder === '1px', desktop.bodyType);
+  check('正文章节标题突出、链接列表不再表格化', desktop.bodyType.h3 === '22px' && desktop.bodyType.h5 === '20px' && desktop.bodyType.h6 === '16px' && desktop.bodyType.h5Border === '1px' && (desktop.bodyType.h2Border === 'n/a' || desktop.bodyType.h2Border === '0px') && desktop.bodyType.linkRowBorder === '0px' && desktop.bodyType.linkParaBorder === '0px', desktop.bodyType);
   check('首页阅读器引用不再显示竖线块', desktop.bodyType.quoteBorder === '0px' && desktop.bodyType.quotePadding === '0px', desktop.bodyType);
+  check('正文开头提示以较轻字号呈现', Number.parseFloat(desktop.bodyType.quoteFont) < 16, desktop.bodyType);
   check('继续浏览含上一篇/下一篇', desktop.navVisible, desktop.nav);
   check('桌面无横向溢出', desktop.docSW <= desktop.docCW + 1, [desktop.docSW, desktop.docCW]);
+  await evaluate("document.getElementById('adlTocBtn').click()");
+  await sleep(100);
+  const desktopTocClosed = await evaluate("({open:document.getElementById('adlTocWrap').open,aria:document.getElementById('adlTocBtn').getAttribute('aria-expanded')})");
+  check('桌面目录可收起且 aria 状态同步', desktopTocClosed.open === false && desktopTocClosed.aria === 'false', desktopTocClosed);
+  await evaluate("document.getElementById('adlTocBtn').click()");
+  await sleep(100);
+  const desktopTocOpened = await evaluate("({open:document.getElementById('adlTocWrap').open,aria:document.getElementById('adlTocBtn').getAttribute('aria-expanded')})");
+  check('桌面目录可重新展开且 aria 状态同步', desktopTocOpened.open === true && desktopTocOpened.aria === 'true', desktopTocOpened);
 
   await send('Page.navigate', { url: BASE + '/articles/tech/1.html?probe=' + Date.now() });
   const staticReady = await waitFor("document.querySelector('.blistwrap.is-reading .abody') && document.querySelector('.blistwrap.is-reading .abody').textContent.trim().length>20");
@@ -211,14 +222,17 @@ const metrics = `(function(){
       h6:h6?getComputedStyle(h6).fontSize:'',
       quoteBorder:quote?getComputedStyle(quote).borderLeftWidth:'',
       quotePadding:quote?getComputedStyle(quote).paddingLeft:'',
+      quoteFont:quote?getComputedStyle(quote).fontSize:'',
+      h5Border:h5?getComputedStyle(h5).borderTopWidth:'',
       linkRowBorder:linkRow?getComputedStyle(linkRow).borderBottomWidth:'',
       linkParaBorder:linkPara?getComputedStyle(linkPara).borderBottomWidth:'',
       scrollWidth:document.documentElement.scrollWidth,
       clientWidth:document.documentElement.clientWidth
     };
   })()`);
-  check('独立文章页使用相同的紧凑标题与链接行样式', staticReady && staticType && staticType.h3 === '22px' && staticType.h5 === '17px' && staticType.h6 === '15px' && staticType.linkRowBorder === '1px' && staticType.linkParaBorder === '1px', staticType);
+  check('独立文章页使用相同的章节层级与清爽链接样式', staticReady && staticType && staticType.h3 === '22px' && staticType.h5 === '20px' && staticType.h6 === '16px' && staticType.h5Border === '1px' && staticType.linkRowBorder === '0px' && staticType.linkParaBorder === '0px', staticType);
   check('独立文章页引用不再显示竖线块', staticReady && staticType && staticType.quoteBorder === '0px' && staticType.quotePadding === '0px', staticType);
+  check('独立文章页开头提示以较轻字号呈现', staticReady && staticType && Number.parseFloat(staticType.quoteFont) < 16, staticType);
   check('独立文章页无横向溢出', staticReady && staticType && staticType.scrollWidth <= staticType.clientWidth + 1, staticType && [staticType.scrollWidth, staticType.clientWidth]);
 
   await send('Emulation.setDeviceMetricsOverride', {
@@ -243,6 +257,14 @@ const metrics = `(function(){
   check('390 目录默认收起', mobile.tocOpen === false && mobile.tocBtn === 'false', {
     open: mobile.tocOpen, aria: mobile.tocBtn
   });
+  await evaluate("document.getElementById('adlTocBtn').click()");
+  await sleep(100);
+  const mobileTocOpened = await evaluate("({open:document.getElementById('adlTocWrap').open,aria:document.getElementById('adlTocBtn').getAttribute('aria-expanded')})");
+  check('390 目录可展开且 aria 状态同步', mobileTocOpened.open === true && mobileTocOpened.aria === 'true', mobileTocOpened);
+  await evaluate("document.getElementById('adlTocBtn').click()");
+  await sleep(100);
+  const mobileTocClosed = await evaluate("({open:document.getElementById('adlTocWrap').open,aria:document.getElementById('adlTocBtn').getAttribute('aria-expanded')})");
+  check('390 目录可收起且 aria 状态同步', mobileTocClosed.open === false && mobileTocClosed.aria === 'false', mobileTocClosed);
   check('390 不重复显示文章信息卡', mobile.infoExists === false, mobile.infoExists);
   check('390 目录在相关阅读之前', mobile.toc && mobile.related && mobile.toc.y < mobile.related.y, {
     toc: mobile.toc, related: mobile.related
