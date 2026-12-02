@@ -8239,5 +8239,7 @@
  "A local-first family portal and 1920x1080 kitchen wall dashboard you can run anywhere and shape with AI.": "一个以本地为先的家庭门户和 1920x1080 厨房墙面仪表板，您可以在任何地方运行并使用人工智能进行定制。",
  "Self-hosted sandboxes for agent RL on Slurm clusters: rootless gVisor, no Docker, no root, driven by the unmodified Daytona Python SDK.": "用于 Slurm 集群上代理 RL 的自托管沙盒：无根 gVisor，无 Docker，无根，由未修改的 Daytona Python SDK 驱动。",
  "Run Apple-silicon macOS on your PC: desktops and laptops. NVIDIA graphics, AMD and Intel experimental, installs over Ethernet or Wi-Fi. Stambha 0.6.2 is out: one download for every GPU.": "在您的 PC 上运行 Apple 芯片版 macOS：台式机和笔记本电脑。NVIDIA 显卡，AMD 和英特尔实验性支持，通过以太网或 Wi-Fi 安装。Stambha 0.6.2 已发布：一次下载，适用于所有 GPU。",
- "SwiftTV — Android TV 原生直播播放器，支持 M3U、XMLTV、遥控换台和局域网管理。": "SwiftTV — Android TV 原生直播播放器，支持 M3U、XMLTV、遥控换台和局域网管理。"
+ "SwiftTV — Android TV 原生直播播放器，支持 M3U、XMLTV、遥控换台和局域网管理。": "SwiftTV — Android TV 原生直播播放器，支持 M3U、XMLTV、遥控换台和局域网管理。",
+ "去你妈的限速，百度网盘不限速下载！": "去你妈的限速，百度网盘不限速下载！",
+ "Ely Office: offline-first desktop apps in Rust and GPUI": "Ely Office：使用Rust和GPUI开发的离线优先桌面应用程序"
 }
