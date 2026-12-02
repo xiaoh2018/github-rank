@@ -542,7 +542,21 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
 .blistwrap.is-reading .toc ol{padding:8px 0 0 20px}
 .blistwrap.is-reading .reader-aside{gap:0}
 .blistwrap.is-reading .abody{max-width:none;color:var(--text);font-size:16px;line-height:1.82}
-.blistwrap.is-reading .abody blockquote{padding:2px 0 2px 14px;border-left:2px solid var(--border);border-radius:0;background:transparent;color:var(--muted)}
+.blistwrap.is-reading .abody p{margin:.62em 0}
+.blistwrap.is-reading .abody h1,.blistwrap.is-reading .abody h2,.blistwrap.is-reading .abody h3,.blistwrap.is-reading .abody h4,.blistwrap.is-reading .abody h5,.blistwrap.is-reading .abody h6{line-height:1.42;margin:1.3em 0 .48em}
+.blistwrap.is-reading .abody h3{font-size:22px}
+.blistwrap.is-reading .abody h4{font-size:19px}
+.blistwrap.is-reading .abody h5{font-size:17px}
+.blistwrap.is-reading .abody h6{font-size:15px}
+.blistwrap.is-reading .abody ul,.blistwrap.is-reading .abody ol{margin:.45em 0 1.1em;padding-left:1.35em}
+.blistwrap.is-reading .abody li{margin:.2em 0;overflow-wrap:anywhere}
+.blistwrap.is-reading .abody p:has(>a:only-child){margin:.22em 0;padding:.48em .62em;border-bottom:1px solid var(--border)}
+.blistwrap.is-reading .abody p:has(>a:only-child)>a{display:block;color:var(--text);line-height:1.55;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:.16em}
+.blistwrap.is-reading .abody p:has(>a:only-child)>a:hover{color:var(--accent);text-decoration-color:currentColor}
+.blistwrap.is-reading .abody ul>li:has(>a:only-child){list-style:none;margin:.22em 0 .22em -1.35em;padding:.48em .62em;border-bottom:1px solid var(--border)}
+.blistwrap.is-reading .abody ul>li:has(>a:only-child)>a{display:block;color:var(--text);line-height:1.55;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:.16em}
+.blistwrap.is-reading .abody ul>li:has(>a:only-child)>a:hover{color:var(--accent);text-decoration-color:currentColor}
+.blistwrap.is-reading .abody blockquote{margin:.8em 0;padding:2px 0 2px 12px;border-left:2px solid var(--border);border-radius:0;background:transparent;color:var(--muted)}
 .blistwrap.is-reading .related{margin-top:26px}
 .blistwrap.is-reading .artlinks{margin-top:18px;padding-top:14px}
 .blistwrap.is-reading .artlinks a{border-radius:5px;background:transparent}
@@ -584,7 +598,7 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
 
   <div class="bhero" id="hero">
     <h1>文章</h1>
-    <p>站长写的一些记录，按时间倒序，最新的在最前面。<span class="sitever" id="siteVer" title="线上构建版本">v375</span></p>
+    <p>站长写的一些记录，按时间倒序，最新的在最前面。<span class="sitever" id="siteVer" title="线上构建版本">v376</span></p>
     <button type="button" class="btn resume-card" id="resumeCard" hidden>继续上次阅读</button>
   </div>
 

@@ -93,6 +93,14 @@ const metrics = `(function(){
   var doc = document.querySelector('.adl-doc');
   var body = document.getElementById('artDlgBody');
   var title = document.querySelector('.adl-ttl h2');
+  var h3 = body && document.createElement('h3');
+  var h5 = body && body.querySelector('h5');
+  var h6 = body && body.querySelector('h6');
+  var linkRow = body && body.querySelector('ul>li:has(>a:only-child)');
+  var linkPara = body && body.querySelector('p:has(>a:only-child)');
+  if(h3) body.appendChild(h3);
+  var h3Size = h3 ? getComputedStyle(h3).fontSize : '';
+  if(h3) h3.remove();
   var toc = document.getElementById('adlTocWrap');
   var info = document.querySelector('.adl-info');
   var related = document.getElementById('artDlgRelated');
@@ -105,6 +113,14 @@ const metrics = `(function(){
     aside: rect(aside),
     doc: rect(doc),
     body: rect(body),
+    bodyType: {
+      h3: h3Size,
+      h5: h5 ? getComputedStyle(h5).fontSize : '',
+      h6: h6 ? getComputedStyle(h6).fontSize : '',
+      h2Border: body && body.querySelector('h2') ? getComputedStyle(body.querySelector('h2')).borderBottomWidth : 'n/a',
+      linkRowBorder: linkRow ? getComputedStyle(linkRow).borderBottomWidth : '',
+      linkParaBorder: linkPara ? getComputedStyle(linkPara).borderBottomWidth : ''
+    },
     titleEchoes: body && title ? Array.from(body.querySelectorAll('p,h1,h2,h3,h4,h5,h6')).filter(function(el){
       return !el.hidden && el.textContent.trim() === title.textContent.trim();
     }).length : 0,
@@ -168,8 +184,34 @@ const metrics = `(function(){
   check('相关阅读已渲染', desktop.relatedVisible && /相关阅读/.test(desktop.relatedText), desktop.relatedText);
   check('相关阅读异步内容加载完成', desktopRelatedReady && desktop.relatedReady === '1', desktop.relatedReady);
   check('正文首行不重复显示文章标题', desktop.titleEchoes === 0, desktop.titleEchoes);
+  check('正文标题层级与独立链接行有明确样式', desktop.bodyType.h3 === '22px' && desktop.bodyType.h5 === '17px' && desktop.bodyType.h6 === '15px' && (desktop.bodyType.h2Border === 'n/a' || desktop.bodyType.h2Border === '0px') && desktop.bodyType.linkRowBorder === '1px' && desktop.bodyType.linkParaBorder === '1px', desktop.bodyType);
   check('继续浏览含上一篇/下一篇', desktop.navVisible, desktop.nav);
   check('桌面无横向溢出', desktop.docSW <= desktop.docCW + 1, [desktop.docSW, desktop.docCW]);
+
+  await send('Page.navigate', { url: BASE + '/articles/tech/1.html?probe=' + Date.now() });
+  const staticReady = await waitFor("document.querySelector('.blistwrap.is-reading .abody') && document.querySelector('.blistwrap.is-reading .abody').textContent.trim().length>20");
+  const staticType = await evaluate(`(function(){
+    var body=document.querySelector('.blistwrap.is-reading .abody');
+    if(!body) return null;
+    var h3=document.createElement('h3');
+    body.appendChild(h3);
+    var h3Size=getComputedStyle(h3).fontSize;
+    h3.remove();
+    var h5=body.querySelector('h5'), h6=body.querySelector('h6');
+    var linkRow=body.querySelector('ul>li:has(>a:only-child)');
+    var linkPara=body.querySelector('p:has(>a:only-child)');
+    return {
+      h3:h3Size,
+      h5:h5?getComputedStyle(h5).fontSize:'',
+      h6:h6?getComputedStyle(h6).fontSize:'',
+      linkRowBorder:linkRow?getComputedStyle(linkRow).borderBottomWidth:'',
+      linkParaBorder:linkPara?getComputedStyle(linkPara).borderBottomWidth:'',
+      scrollWidth:document.documentElement.scrollWidth,
+      clientWidth:document.documentElement.clientWidth
+    };
+  })()`);
+  check('独立文章页使用相同的紧凑标题与链接行样式', staticReady && staticType && staticType.h3 === '22px' && staticType.h5 === '17px' && staticType.h6 === '15px' && staticType.linkRowBorder === '1px' && staticType.linkParaBorder === '1px', staticType);
+  check('独立文章页无横向溢出', staticReady && staticType && staticType.scrollWidth <= staticType.clientWidth + 1, staticType && [staticType.scrollWidth, staticType.clientWidth]);
 
   await send('Emulation.setDeviceMetricsOverride', {
     width: 390, height: 844, deviceScaleFactor: 2, mobile: true
