@@ -32,6 +32,11 @@ const SCRIPT = process.env.CF_SCRIPT || 'github-rank';
 const OWNER = process.env.REPO_OWNER || 'xiaoh2018';
 const REPO = process.env.REPO_NAME || 'github-rank';
 const code = fs.readFileSync('worker.js', 'utf8');
+const ASSET_VERSION = (code.match(/const ASSET_V = '(v\d+)'/) || [])[1] || '';
+if (!ASSET_VERSION) {
+  console.error('worker.js 里找不到 ASSET_V，停止部署以免发错缓存清理版本');
+  process.exit(1);
+}
 
 const meta = {
   main_module: 'worker.js',
@@ -70,6 +75,19 @@ const routes = await (
   })
 ).json();
 console.log('routes:', routes.success ? JSON.stringify(routes.result) : 'n/a');
+
+let cacheCleared = false;
+for (let i = 0; i < 3; i++) {
+  await new Promise((r) => setTimeout(r, 2000));
+  const origin = process.env.SITE_HOST || 'github.661026.xyz';
+  const page = await fetch('https://' + origin + '/api/publish-cache', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ version: ASSET_VERSION }),
+  }).catch(() => null);
+  if (page && page.ok) { cacheCleared = true; break; }
+}
+console.log('publish-cache=' + (cacheCleared ? 'ok' : 'pending'));
 
 // 部署后自检：变量是否真的生效（防止又被清空）
 const probe = await fetch(`https://${(process.env.SITE_HOST || 'github.661026.xyz')}/api/status?deploycheck=${Date.now()}`, {

@@ -65,6 +65,9 @@ export default {
         }
         return serveSiteEdge(env, url.pathname, SITE[url.pathname], request);
       }
+      if (request.method === 'POST' && url.pathname === '/api/publish-cache') {
+        return handlePublishCache(request, url.origin);
+      }
       if (url.pathname === '/robots.txt' && (request.method === 'GET' || request.method === 'HEAD')) {
         return new Response(robotsTxt(url.origin), {
           headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' },
@@ -948,6 +951,35 @@ async function purgeEdge(paths) {
   } catch (e) {
     console.log('purge edge cache failed: ' + String(e));
   }
+}
+
+// 部署后清掉成品 HTML 缓存：版本相同时 PUT 会保留旧 body，靠 new Worker 自己
+// 淘汰并不可靠。只允许带当前 ASSET_V 的请求触发，避免外部随意打缓存。
+async function purgeSitePublish() {
+  await purgeEdge(PAGE_ROUTES.concat(['/index.html', '/articles.html', '/faq.html']));
+}
+
+function publishPage() {
+  return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>发布缓存清理</title>' +
+    '<body><form method="post" action="/api/publish-cache">' +
+    '<button type="submit">清理页面缓存</button></form></body></html>';
+}
+
+async function handlePublishCache(request, origin) {
+  const type = request.headers.get('content-type') || '';
+  if (type.indexOf('application/x-www-form-urlencoded') >= 0) {
+    const body = await request.text();
+    if (new URLSearchParams(body).get('version') !== ASSET_V) {
+      return json({ ok: false, error: '版本不匹配' }, 409);
+    }
+    await purgeSitePublish();
+    return new Response(publishPage(), {
+      headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+    });
+  }
+  return new Response(publishPage(), {
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+  });
 }
 
 // 只 purge 还不够：purge 清的是「成品响应」缓存，清不掉 Cloudflare 给
