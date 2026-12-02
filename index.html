@@ -1012,7 +1012,7 @@ else if (landscapeHideQuery.addListener) landscapeHideQuery.addListener(syncLand
         <svg class="star-dot" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
         <h1><a href="/" id="brandHome">GitHub 热门项目排行榜</a></h1>
       </div>
-      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v374</span></p>
+      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v375</span></p>
     </div>
     <nav class="mainnav" id="mainNav" aria-label="主导航">
       <a class="mnav is-on" id="tabRank" data-view="rank" href="/" aria-selected="true" aria-current="page">榜单</a>
@@ -3255,6 +3255,18 @@ window.addEventListener("resize", adlProgPaint);
     return mdLoading;
   }
   function md(raw){ if(window.KeeMd && typeof window.KeeMd.render==='function'){ try{ return window.KeeMd.render(String(raw||'')); }catch(e){} } return '<p>'+esc(raw).replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>'; }
+  function renderArticleBody(a){
+    bodyEl.innerHTML=md(a&&a.body);
+    var title=String(a&&a.title||'').trim();
+    var first=bodyEl.firstElementChild;
+    if(title&&first&&/^(P|H[1-6])$/.test(first.tagName)&&first.textContent.trim()===title) first.hidden=true;
+  }
+  function renderArticleText(a){
+    var text=String(a&&a.body||''), title=String(a&&a.title||'').trim();
+    var lines=text.split(/\r?\n/);
+    if(title&&lines[0]&&lines[0].trim()===title) lines.shift();
+    bodyEl.textContent=lines.join('\n').replace(/^\s+/, '');
+  }
   function mins(a){ var b=String(a.body||''); if(!b) return 0; var cjk=(b.match(/[\u4e00-\u9fa5]/g)||[]).length; var w=b.replace(/[\u4e00-\u9fa5]/g,' ').split(/\s+/).filter(Boolean).length; return Math.max(1,Math.round(cjk/400+w/200)); }
   function norm(j){
     var arr=Array.isArray(j)?j:((j&&j.articles)||[]);
@@ -3354,11 +3366,11 @@ window.addEventListener("resize", adlProgPaint);
       bodyEl.setAttribute('aria-busy','true');
       ensureMd().then(function(){
         bodyEl.removeAttribute('aria-busy');
-        bodyEl.innerHTML=md(a.body);
+        renderArticleBody(a);
         tocBuild(); navPaint(); relatedPaint(a); adlProgPaint();
       }).catch(function(){
         bodyEl.removeAttribute('aria-busy');
-        bodyEl.textContent=String(a.body);
+        renderArticleText(a);
         tocBuild(); navPaint(); relatedPaint(a); adlProgPaint();
       });
     }
@@ -3449,7 +3461,7 @@ adlProgPaint();
       .then(function(r){ return r.json().then(function(j){ return {s:r.status,j:j}; }); })
       .then(function(x){
         goEl.disabled=false;
-        if(x.j && x.j.ok){ cur.body=x.j.body||''; bodyEl.hidden=false; lockEl.hidden=true; ensureMd().then(function(){ bodyEl.innerHTML=md(cur.body); tocBuild(); navPaint(); relatedPaint(cur); adlProgPaint(); }).catch(function(){ bodyEl.textContent=String(cur.body); tocBuild(); navPaint(); relatedPaint(cur); adlProgPaint(); }); }
+        if(x.j && x.j.ok){ cur.body=x.j.body||''; bodyEl.hidden=false; lockEl.hidden=true; ensureMd().then(function(){ renderArticleBody(cur); tocBuild(); navPaint(); relatedPaint(cur); adlProgPaint(); }).catch(function(){ renderArticleText(cur); tocBuild(); navPaint(); relatedPaint(cur); adlProgPaint(); }); }
         else { errEl.hidden=false; errEl.textContent=(x.j&&x.j.error)||('解锁失败（'+x.s+'）'); }
       })
       .catch(function(){ goEl.disabled=false; errEl.hidden=false; errEl.textContent='网络不通，稍后再试'; });

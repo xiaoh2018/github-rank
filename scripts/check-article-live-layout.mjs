@@ -92,6 +92,7 @@ const metrics = `(function(){
   var aside = document.querySelector('.adl-aside');
   var doc = document.querySelector('.adl-doc');
   var body = document.getElementById('artDlgBody');
+  var title = document.querySelector('.adl-ttl h2');
   var toc = document.getElementById('adlTocWrap');
   var info = document.querySelector('.adl-info');
   var related = document.getElementById('artDlgRelated');
@@ -104,9 +105,13 @@ const metrics = `(function(){
     aside: rect(aside),
     doc: rect(doc),
     body: rect(body),
+    titleEchoes: body && title ? Array.from(body.querySelectorAll('p,h1,h2,h3,h4,h5,h6')).filter(function(el){
+      return !el.hidden && el.textContent.trim() === title.textContent.trim();
+    }).length : 0,
     toc: rect(toc),
     related: rect(related),
     relatedVisible: !!(related && !related.hidden),
+    relatedReady: related ? related.getAttribute('data-related-ready') : null,
     relatedText: related ? related.innerText : '',
     nav: rect(nav),
     navVisible: !!(nav && !nav.hidden),
@@ -138,6 +143,10 @@ const metrics = `(function(){
   const desktopReady = await waitFor(
     "document.getElementById('artDlg') && document.getElementById('artDlg').open && document.getElementById('artDlgBody').textContent.trim().length>20"
   );
+  const desktopRelatedReady = await waitFor(
+    "document.getElementById('artDlgRelated') && document.getElementById('artDlgRelated').getAttribute('data-related-ready') === '1'",
+    15000
+  );
   await sleep(1000);
   const desktop = await evaluate(metrics);
   check('桌面真实深链打开', desktopReady && desktop.open, desktop);
@@ -157,6 +166,8 @@ const metrics = `(function(){
     scrolls: desktop.scrolls, bodyOverflow: desktop.bodyOverflow
   });
   check('相关阅读已渲染', desktop.relatedVisible && /相关阅读/.test(desktop.relatedText), desktop.relatedText);
+  check('相关阅读异步内容加载完成', desktopRelatedReady && desktop.relatedReady === '1', desktop.relatedReady);
+  check('正文首行不重复显示文章标题', desktop.titleEchoes === 0, desktop.titleEchoes);
   check('继续浏览含上一篇/下一篇', desktop.navVisible, desktop.nav);
   check('桌面无横向溢出', desktop.docSW <= desktop.docCW + 1, [desktop.docSW, desktop.docCW]);
 
@@ -164,12 +175,18 @@ const metrics = `(function(){
     width: 390, height: 844, deviceScaleFactor: 2, mobile: true
   });
   await send('Page.navigate', { url: BASE + ARTICLE + '&probe=' + Date.now() });
-  await waitFor(
+  const mobileReady = await waitFor(
     "document.getElementById('artDlg') && document.getElementById('artDlg').open && document.getElementById('artDlgBody').textContent.trim().length>20"
+  );
+  const mobileRelatedReady = await waitFor(
+    "document.getElementById('artDlgRelated') && document.getElementById('artDlgRelated').getAttribute('data-related-ready') === '1'",
+    15000
   );
   await sleep(800);
   const mobile = await evaluate(metrics);
-  check('390 真实深链打开', mobile.open);
+  check('390 真实深链打开', mobileReady && mobile.open);
+  check('390 相关阅读异步内容加载完成', mobileRelatedReady && mobile.relatedReady === '1', mobile.relatedReady);
+  check('390 正文首行不重复显示文章标题', mobile.titleEchoes === 0, mobile.titleEchoes);
   check('390 正文优先于目录', mobile.body && mobile.toc && mobile.body.bottom <= mobile.toc.y + 1, {
     body: mobile.body, toc: mobile.toc
   });
@@ -189,13 +206,19 @@ const metrics = `(function(){
     width: 320, height: 700, deviceScaleFactor: 2, mobile: true
   });
   await send('Page.navigate', { url: BASE + ARTICLE + '&probe=' + Date.now() });
-  await waitFor("document.getElementById('artDlg') && document.getElementById('artDlg').open");
+  const smallReady = await waitFor("document.getElementById('artDlg') && document.getElementById('artDlg').open");
+  const smallRelatedReady = await waitFor(
+    "document.getElementById('artDlgRelated') && document.getElementById('artDlgRelated').getAttribute('data-related-ready') === '1'",
+    15000
+  );
   await sleep(800);
   const small = await evaluate(metrics);
   check('320 正文优先且目录收起', small.body && small.toc && small.body.bottom <= small.toc.y + 1 && !small.tocOpen, {
     body: small.body, toc: small.toc, open: small.tocOpen
   });
   check('320 不重复显示文章信息卡', small.infoExists === false, small.infoExists);
+  check('320 相关阅读异步内容加载完成', smallReady && smallRelatedReady && small.relatedReady === '1', small.relatedReady);
+  check('320 正文首行不重复显示文章标题', small.titleEchoes === 0, small.titleEchoes);
   check('320 无横向溢出', small.docSW <= small.docCW + 1, [small.docSW, small.docCW]);
 
   for (const row of rows) {
