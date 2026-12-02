@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const BASE = 'http://127.0.0.1:8123';
+const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
 const PORT = 9940 + Math.floor(Math.random() * 50);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'at-'));
 const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
@@ -33,6 +33,9 @@ async function login() {
   await waitFor("document.getElementById('pane-articles') && getComputedStyle(document.getElementById('pane-articles')).display !== 'none'");
   await waitFor("document.querySelectorAll('#artTbody tr td').length>4");
   await waitFor("(function(){var t=document.querySelector('#artTbody tr');return t && t.getBoundingClientRect().height>40;})()");
+  await e("(function(){var s=document.getElementById('artSearch');if(s){s.value='';s.dispatchEvent(new Event('input',{bubbles:true}));}var c=document.getElementById('artCatFilter');if(c){c.value='';c.dispatchEvent(new Event('change',{bubbles:true}));}var d=document.getElementById('artDraftFilter');if(d){d.value='';d.dispatchEvent(new Event('change',{bubbles:true}));}return true;})()");
+  await sleep(250);
+  await e("(function(){var b=document.querySelector('#artPager [data-artpage=\"prev\"]');if(b&&!b.disabled)b.click();return true;})()");
   await sleep(700);
 }
 
@@ -41,7 +44,7 @@ const M = `(function(){
   if (!rows.length) return { rowCount: 0 };
   var tr = rows[0];
   var tds = Array.from(tr.children);
-  var acts = Array.from((tds[4] || document.createElement('td')).querySelectorAll('button'));
+  var acts = Array.from((tds[4] || document.createElement('td')).querySelectorAll('button,a'));
   var card = document.querySelector('#artTbody').closest('.card');
   var thead = document.querySelector('#pane-articles table thead');
   return {
@@ -53,11 +56,17 @@ const M = `(function(){
   catH: (function(){var x=tr.querySelector('[data-artcat]');return x?Math.round(x.getBoundingClientRect().height):0;})() ,
     clamp: tds[3] ? getComputedStyle(tds[3]).webkitLineClamp : 'missing',
     summaryW: tds[3] ? Math.round(tds[3].getBoundingClientRect().width) : 0,
+    tableW: Math.round(document.querySelector('#pane-articles table').getBoundingClientRect().width),
+    tableLayout: getComputedStyle(document.querySelector('#pane-articles table')).tableLayout,
+    colWidths: tds.map(function(td){ return Math.round(td.getBoundingClientRect().width); }),
+    thWidths: Array.from(document.querySelectorAll('#pane-articles table:has(#artTbody) thead th')).map(function(th){ return Math.round(th.getBoundingClientRect().width); }),
     cardW: Math.round(card.getBoundingClientRect().width),
     cardScroll: card.scrollWidth,
     docSW: document.documentElement.scrollWidth,
     docCW: document.documentElement.clientWidth,
     acts: acts.map(function(b){ var r=b.getBoundingClientRect(); return { t: b.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top) }; })
+    , tdDims: tds.map(function(td, i){ var r=td.getBoundingClientRect(); return { i: i, w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), scrollW: td.scrollWidth, scrollH: td.scrollHeight, text: td.textContent.trim().slice(0, 48) }; })
+    , artCat: (function(){var x=tr.querySelector('[data-artcat]');if(!x)return null;var r=x.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),top:Math.round(r.top),display:getComputedStyle(x).display};})()
   };
 })()`;
 
@@ -70,7 +79,7 @@ const M = `(function(){
   const m = await e(M);
   ok('[390] 每行变成卡片（display:grid）', m.trDisplay === 'grid', m.trDisplay);
   ok('[390] 表头隐藏', m.theadDisplay === 'none', m.theadDisplay);
-  ok('[390] 行高不再被摘要撑到 600+（行内分类下拉占一行）', m.rowH > 90 && m.rowH <= 260, 'rowH=' + m.rowH);
+  ok('[390] 行高保持紧凑（含封面、摘要与两行操作）', m.rowH > 90 && m.rowH <= 340, 'rowH=' + m.rowH);
   ok('[390] 行内分类下拉是触摸尺寸（34–46）', m.catH >= 34 && m.catH <= 46, 'catH=' + m.catH);
   ok('[390] 摘要占满整行且最多两行', m.clamp === '2' && m.summaryW >= m.cardW - 80, JSON.stringify({ clamp: m.clamp, summaryW: m.summaryW, cardW: m.cardW }));
   ok('[390] 标题字号加大到 15px', m.titleSize === '15px', m.titleSize);
@@ -78,7 +87,17 @@ const M = `(function(){
   ok('[390] 整页不溢出', m.docSW <= m.docCW + 1, JSON.stringify({ sw: m.docSW, cw: m.docCW }));
   ok('[390] 操作按钮齐全（编辑/预览/删除）', ['编辑', '预览', '删除'].every((t) => m.acts.some((a) => a.t === t)), JSON.stringify(m.acts.map((a) => a.t)));
   ok('[390] 操作按钮高度 ≥40（好点）', m.acts.every((a) => a.h >= 40), JSON.stringify(m.acts.map((a) => a.h)));
-  ok('[390] 操作按钮同一行', new Set(m.acts.map((a) => a.top)).size === 1, JSON.stringify(m.acts.map((a) => a.top)));
+  // 三个按钮在一行；widths 断言确认没有退化成单列。只有更多按钮时才应出现第二行。
+  // 同一个网格行内的按钮可能因不同元素基线相差几像素，按行聚簇而不是比较精确 top。
+  var actRows = (m.acts || []).reduce(function (rows, a) {
+    var row = rows.find(function (r) { return Math.abs(r.top - a.top) <= 8; });
+    if (!row) { row = { top: a.top, n: 0 }; rows.push(row); }
+    row.n++;
+    return rows;
+  }, []);
+  ok('[390] 操作按钮排成紧凑三列', m.acts.length === 6 &&
+    actRows.length === 2 && actRows.every((r) => r.n === 3) &&
+    m.acts.every((a) => a.w >= 60), JSON.stringify({ rows: actRows, acts: m.acts.map((a) => ({ top: a.top, w: a.w })) }));
 
   // —— 1440 桌面：保持表格
   await send('Emulation.clearDeviceMetricsOverride');
@@ -87,7 +106,8 @@ const M = `(function(){
   const d = await e(M);
   ok('[1440] 仍是表格行（display:table-row）', d.trDisplay === 'table-row', d.trDisplay);
   ok('[1440] 表头可见', d.theadDisplay === 'table-header-group' || d.theadDisplay === 'table-row-group' || d.theadDisplay !== 'none', d.theadDisplay);
-  ok('[1440] 行高正常（≤120）', d.rowH <= 120, 'rowH=' + d.rowH);
+  ok('[1440] 行高正常（≤120）', d.rowH <= 120,
+    'rowH=' + d.rowH + ' cells=' + JSON.stringify(d.tdDims.map((x) => ({ w: x.w, h: x.h, text: x.text }))));
   ok('[1440] 操作按钮齐全（编辑/预览/删除）', ['编辑', '预览', '删除'].every((t) => d.acts.some((a) => a.t === t)), JSON.stringify(d.acts.map((a) => a.t)));
   ok('[1440] 桌面按钮不高（≤40）', d.acts.every((a) => a.h <= 40), JSON.stringify(d.acts.map((a) => a.h)));
 

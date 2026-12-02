@@ -78,6 +78,7 @@ const state = async () => evalJs(`(() => {
     hasNewer: !!newer, hasOlder: !!older,
     limPrev: limPrev ? limPrev.textContent : '',
     limNext: limNext ? limNext.textContent : '',
+    limBoth: (nav.querySelector && nav.querySelector('.rlim[data-lim="both"]') || {}).textContent || '',
     hitPrev: !!(limPrev && limPrev.classList.contains('is-hit')),
     hitNext: !!(limNext && limNext.classList.contains('is-hit')),
     href: location.pathname,
@@ -158,7 +159,7 @@ try {
 
   console.log('== 6. 深链直达最后一篇 ==');
   // 桩数据只活在浏览器里，服务端没有这些文章；深链必须用仓库里真实存在的最后一篇。
-  const realArts = await (await fetch(base + '/data/articles.json')).json();
+  const realArts = (await (await fetch(base + '/data/articles.json')).json()).filter((a) => a && a.draft !== true);
   const sorted = realArts.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   const lastReal = sorted[sorted.length - 1];
   const deepPath = '/articles/' + String(lastReal.slug || lastReal.id).split('/').map(encodeURIComponent).join('/') + '.html';
@@ -167,7 +168,9 @@ try {
   await sleep(1800);
   const s6 = await state();
   ok('深链能直接打开这篇', s6 && s6.readerOpen === true && s6.title === lastReal.title, s6 && s6.title + ' vs ' + lastReal.title);
-  ok('深链打开时边界提示正确', s6 && s6.hasOlder === false && /已经是最后一篇/.test(s6.limNext), s6 && s6.limNext);
+  ok('深链打开时边界提示正确', s6 && s6.hasOlder === false &&
+    (sorted.length === 1 ? /只有这一篇/.test(s6.limBoth) : /已经是最后一篇/.test(s6.limNext)),
+    s6 && JSON.stringify({ count: sorted.length, limBoth: s6.limBoth, limNext: s6.limNext }));
 } finally {
   try { ws.close(); } catch {}
   try { child.kill(); } catch {}

@@ -6,7 +6,7 @@
 import { openCdp, runner } from './lib/cdp.mjs';
 
 const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
-const REMOTE = !!process.env.PROBE_BASE;
+const REMOTE = !/^https?:\/\/(127\.0\.0\.1|localhost)(?::\d+)?(?:[/]|$)/.test(BASE);
 const PASSWORD = process.env.ADMIN_PASSWORD || 'dev';
 const TABS = ['overview', 'layout', 'articles', 'qa', 'seo', 'links', 'nav', 'ad', 'contact', 'beian', 'theme', 'submit', 'keys', 'translate'];
 

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const BASE = 'http://127.0.0.1:8123';
+const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rows = [];
 const push = (n, ok, extra) => rows.push({ n, ok: !!ok, extra: extra === undefined ? '' : String(extra) });

@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const url = process.env.URL || 'http://127.0.0.1:8123/articles';
+const base = (process.env.PROBE_BASE || process.env.URL || 'http://127.0.0.1:8123').replace(/\/+$/, '');
+const url = base + '/articles';
 const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const port = 9500 + Math.floor(Math.random() * 300);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'cr-rel-'));
@@ -40,11 +41,18 @@ await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, de
 await send('Page.navigate', { url });
 await sleep(2600);
 
-const cardCount = await evalJs(`document.querySelectorAll('#cards .acard').length`);
-ok('文章列表有卡片', cardCount > 0, 'cards=' + cardCount);
-if (!cardCount) { try { await send('Browser.close'); } catch {} child.kill(); process.exit(1); }
+const articles = await (await fetch(base + '/data/articles.json', { cache: 'no-store' })).json();
+const publicArticles = articles.filter((a) => a && a.draft !== true && String(a.title || '').trim() && a.slug);
+ok('公开文章数据可读取', publicArticles.length >= 1, 'public=' + publicArticles.length);
+if (!publicArticles.length) {
+  try { await send('Browser.close'); } catch {}
+  child.kill();
+  process.exit(1);
+}
 
-await evalJs(`(() => { const c = document.querySelector('#cards .acard'); c.click(); return 1; })()`);
+await send('Page.navigate', { url: base + '/articles/' + publicArticles[0].slug + '.html' });
+await sleep(2600);
+ok('文章详情阅读器已打开', await evalJs("!!document.querySelector('#reader') && !document.querySelector('#reader').hidden"), '');
 await sleep(1500);
 
 const info = await evalJs(`(() => {
@@ -61,7 +69,11 @@ const info = await evalJs(`(() => {
   };
 })()`);
 
-ok('阅读器里有「相关阅读」', !!info.found, JSON.stringify(info).slice(0, 120));
+if (publicArticles.length > 1) {
+  ok('阅读器里有「相关阅读」', !!info.found, JSON.stringify(info).slice(0, 120));
+} else {
+  ok('只有一篇公开文章时不显示空的相关阅读', !info.found, JSON.stringify(info).slice(0, 120));
+}
 if (info.found) {
   ok('标题是相关阅读', info.h2.trim() === '相关阅读', info.h2);
   ok('条数 1~3', info.n >= 1 && info.n <= 3, 'n=' + info.n);
@@ -70,12 +82,14 @@ if (info.found) {
 }
 
 // 关闭再开另一篇，确认仍能渲染（防 state 残留）
-await evalJs(`(() => { const b = document.querySelector('#rback'); if (b) b.click(); return 1; })()`);
-await sleep(700);
-await evalJs(`(() => { const c = document.querySelectorAll('#cards .acard')[1]; if (c) c.click(); return 1; })()`);
-await sleep(1200);
-const again = await evalJs(`document.querySelectorAll('.related li').length`);
-ok('换一篇仍有相关阅读', again >= 1, 'n=' + again);
+if (publicArticles.length > 1) {
+  await send('Page.navigate', { url: base + '/articles/' + publicArticles[1].slug + '.html' });
+  await sleep(1800);
+  const again = await evalJs(`document.querySelectorAll('.related li').length`);
+  ok('换一篇仍有相关阅读', again >= 1, 'n=' + again);
+} else {
+  ok('单篇边界不会残留相关阅读状态', !info.found, JSON.stringify(info).slice(0, 120));
+}
 
 console.log(fails ? `相关阅读门禁 ${fails} 项失败` : '相关阅读门禁全部通过');
 try { await send('Browser.close'); } catch {}

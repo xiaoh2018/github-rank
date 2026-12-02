@@ -119,7 +119,8 @@ for (const theme of THEMES) {
     await send('Page.navigate', { url: BASE + p });
     await sleep(1300);
     await evaluate('document.documentElement.setAttribute("data-theme","' + theme + '");"ok"');
-    await sleep(120);
+    // 主题初始化可能由页面脚本异步补回；等它落定再采样，避免把切换中的旧色值当失败。
+    await sleep(450);
     results.push({ theme, page: p, ...(await evaluate(AUDIT)) });
   }
 }
