@@ -8234,5 +8234,10 @@
  "Remotely connect Muse to your Windows, Linux, and macOS devices via Tailscale Funnel (public), Tailscale Serve (tailnet-only), or Cloudflare tunnels: per-Muse tokens, scoped permissions and folder trees, safe file search/read/write, and optional Windows sandboxed commands with local approval.": "通过 Tailscale Funnel（公用）、Tailscale Serve（仅限 Tailnet）或 Cloudflare 隧道，将 Muse 远程连接到您的 Windows、Linux 和 macOS 设备：每个 Muse 的令牌、范围权限和文件夹树、安全的文件搜索/读取/写入，以及可选的 Windows 沙盒命令（需要本地批准）。",
  "OpenMono, a monospace family for code and terminals. 90 styles, code ligatures, SIL OFL 1.1.": "OpenMono，一款用于代码和终端的等宽字体系列。90种字形，代码连字，SIL OFL 1.1。",
  "派生自 Minireel/HGhub (Fork) · HGhub 跨平台桌面与移动端社区移植增强版 - 支持 macOS (Apple Silicon/Intel)、Windows (WoA/ARM64)、Linux (x86_64/ARM64) 与 iOS (IPA)": "派生自 Minireel/HGhub (Fork) · HGhub 跨平台桌面与移动端社区移植增强版 - 支持 macOS (Apple Silicon/Intel)、Windows (WoA/ARM64)、Linux (x86_64/ARM64) 与 iOS (IPA)",
- "Mac 上 AI 桌面应用的开机动画（不修改应用本体）· Boot animations for AI desktop apps on macOS": "Mac 上 AI 桌面应用的开机动画（不修改应用本体）· macOS 上 AI 桌面应用的开机动画"
+ "Mac 上 AI 桌面应用的开机动画（不修改应用本体）· Boot animations for AI desktop apps on macOS": "Mac 上 AI 桌面应用的开机动画（不修改应用本体）· macOS 上 AI 桌面应用的开机动画",
+ "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.": "在 Windows 桌面上运行 macOS 应用程序，具有后台运行时和集成的应用程序窗口。",
+ "A local-first family portal and 1920x1080 kitchen wall dashboard you can run anywhere and shape with AI.": "一个以本地为先的家庭门户和 1920x1080 厨房墙面仪表板，您可以在任何地方运行并使用人工智能进行定制。",
+ "Self-hosted sandboxes for agent RL on Slurm clusters: rootless gVisor, no Docker, no root, driven by the unmodified Daytona Python SDK.": "用于 Slurm 集群上代理 RL 的自托管沙盒：无根 gVisor，无 Docker，无根，由未修改的 Daytona Python SDK 驱动。",
+ "Run Apple-silicon macOS on your PC: desktops and laptops. NVIDIA graphics, AMD and Intel experimental, installs over Ethernet or Wi-Fi. Stambha 0.6.2 is out: one download for every GPU.": "在您的 PC 上运行 Apple 芯片版 macOS：台式机和笔记本电脑。NVIDIA 显卡，AMD 和英特尔实验性支持，通过以太网或 Wi-Fi 安装。Stambha 0.6.2 已发布：一次下载，适用于所有 GPU。",
+ "SwiftTV — Android TV 原生直播播放器，支持 M3U、XMLTV、遥控换台和局域网管理。": "SwiftTV — Android TV 原生直播播放器，支持 M3U、XMLTV、遥控换台和局域网管理。"
 }
