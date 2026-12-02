@@ -51,6 +51,7 @@ const state = {
   range: 'week',
   lang: '',
   cat: '',
+  topic: '',
   sort: 'stars',          // stars | trend | activity | forks | updated
   q: '',
   page: 1,
@@ -74,6 +75,7 @@ const SNAP_MAX = 6;                              // 每个查询保留最近 6 �
 const SNAP_GAP = 60 * 60 * 1000;                 // 1 小时内不重复记快照，也不和自己比
 const TOKEN_KEY = 'ghrank:token';
 const FAV_KEY = 'ghrank:favs';
+const LIBRARY_KEY = 'ghrank:library:v4';
 
 function safeParse(s, fb) {
   try { return JSON.parse(s) ?? fb; } catch (e) { return fb; }
@@ -105,13 +107,185 @@ function saveCache(key, repos) {
 }
 
 // ---------- 收藏 ----------
-function getFavs() { return new Set(safeParse(localStorage.getItem(FAV_KEY), [])); }
+function getFavs() {
+  return new Set(favSnapshots().map(x => x.name));
+}
 function toggleFav(name) {
   const f = getFavs();
-  f.has(name) ? f.delete(name) : f.add(name);
-  localStorage.setItem(FAV_KEY, JSON.stringify([...f]));
+  if (f.has(name)) {
+    removeFavRepo(name);
+    f.delete(name);
+  } else {
+    const repo = (state.repos || []).find(r => r.name === name);
+    saveFavRepo(repo || { name });
+    f.add(name);
+  }
   return f.has(name);
 }
+
+function favEntryName(x) {
+  if (typeof x === 'string') return x.trim();
+  if (x && typeof x === 'object') return String(x.name || '').trim();
+  return '';
+}
+
+function favRepoSnapshot(r) {
+  if (!r || !r.name) return null;
+  return {
+    name: r.name,
+    url: repoUrl(r),
+    desc: String(r.desc_zh || r.desc || '').slice(0, 500),
+    desc_zh: String(r.desc_zh || '').slice(0, 500),
+    lang: r.lang || '',
+    stars: Number(r.stars) || 0,
+    forks: Number(r.forks) || 0,
+    license: r.license || '',
+    topics: Array.isArray(r.topics) ? r.topics.slice(0, 5) : [],
+    updated: r.updated || '',
+    savedAt: Date.now(),
+  };
+}
+
+function favSnapshots() {
+  const raw = safeParse(localStorage.getItem(FAV_KEY), []);
+  const list = Array.isArray(raw) ? raw : [];
+  const out = [];
+  const seen = new Set();
+  list.forEach(x => {
+    const name = favEntryName(x);
+    if (!name || seen.has(name)) return;
+    seen.add(name);
+    out.push(typeof x === 'string' ? { name } : Object.assign({}, x, { name }));
+  });
+  return out;
+}
+
+function saveFavSnapshots(list) {
+  const seen = new Set();
+  const clean = [];
+  (list || []).forEach(x => {
+    const name = favEntryName(x);
+    if (!name || seen.has(name)) return;
+    seen.add(name);
+    clean.push(typeof x === 'string' ? { name } : Object.assign({}, x, { name }));
+  });
+  localStorage.setItem(FAV_KEY, JSON.stringify(clean));
+  return clean;
+}
+
+function favSnapshotOf(name) {
+  return favSnapshots().find(x => x.name === name) || null;
+}
+
+function saveFavRepo(r) {
+  const entry = favRepoSnapshot(r);
+  if (!entry) return false;
+  const list = favSnapshots();
+  const idx = list.findIndex(x => x.name === entry.name);
+  if (idx >= 0) list[idx] = Object.assign({}, list[idx], entry);
+  else list.unshift(entry);
+  saveFavSnapshots(list);
+  return true;
+}
+
+function removeFavRepo(name) {
+  saveFavSnapshots(favSnapshots().filter(x => x.name !== name));
+}
+
+// ---------- 统一本地资料库 ----------
+// 收藏继续读写 ghrank:favs，保证旧页面和旧备份可用；文章与导航回访统一存一份，
+// 这样导出不必让用户分别备份三类数据，单个模块也不会覆盖另一个模块的键。
+function defaultLibrary() {
+  return { v: 4, t: Date.now(), articles: [], reading: {}, navigation: { tools: [], recent: [] } };
+}
+function readLibrary() {
+  const raw = safeParse(localStorage.getItem(LIBRARY_KEY), null);
+  const base = defaultLibrary();
+  if (!raw || typeof raw !== 'object') return base;
+  return {
+    v: 4,
+    t: Number(raw.t) || Date.now(),
+    articles: Array.isArray(raw.articles) ? raw.articles : [],
+    reading: raw.reading && typeof raw.reading === 'object' ? raw.reading : {},
+    navigation: {
+      tools: Array.isArray(raw.navigation && raw.navigation.tools) ? raw.navigation.tools : [],
+      recent: Array.isArray(raw.navigation && raw.navigation.recent) ? raw.navigation.recent : [],
+    },
+  };
+}
+function writeLibrary(next) {
+  const data = Object.assign(defaultLibrary(), next || {});
+  data.v = 4;
+  data.t = Date.now();
+  try { localStorage.setItem(LIBRARY_KEY, JSON.stringify(data)); return data; }
+  catch (e) { return readLibrary(); }
+}
+function clearArticleReading() {
+  const lib = readLibrary();
+  lib.reading = {};
+  writeLibrary(lib);
+  try { window.dispatchEvent(new CustomEvent('ghrank-library-change')); } catch (e) {}
+}
+function readLocal(key, fallback) {
+  try { return safeParse(localStorage.getItem(key), fallback); } catch (e) { return fallback; }
+}
+function writeLocal(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+}
+
+// 导航收藏/最近使用：文章静态页与首页共用同一套资料库键。
+function navRead() {
+  const lib = readLibrary();
+  return {
+    favs: readLocal('ghrank:nav-favs', []).filter(x => typeof x === 'string').slice(0, 24),
+    recent: lib.navigation.recent.filter(x => typeof x === 'string').slice(0, 12),
+  };
+}
+function navWriteFavs(list) {
+  writeLocal('ghrank:nav-favs', [...new Set(list.filter(x => typeof x === 'string'))].slice(0, 24));
+}
+function navWriteRecent(list) {
+  const clean = [...new Set(list.filter(x => typeof x === 'string'))].slice(0, 12);
+  const lib = readLibrary();
+  lib.navigation.recent = clean;
+  writeLibrary(lib);
+}
+
+// 文章稍后阅读 / 阅读进度 / 已读状态。
+function articleKey(a) {
+  return String((a && (a.slug || a.id)) || '').replace(/^\/+/, '');
+}
+function articleReadState(a) {
+  const key = articleKey(a);
+  const lib = readLibrary();
+  const item = key ? lib.reading[key] : null;
+  return item && typeof item === 'object' ? item : { progress: 0, read: false };
+}
+function articleSaveLater(a, later) {
+  const key = articleKey(a);
+  if (!key) return;
+  const lib = readLibrary();
+  const list = lib.articles.filter(x => x && x.key !== key);
+  if (later) {
+    list.unshift({
+      key, id: String(a.id || ''), slug: String(a.slug || ''), title: String(a.title || '').slice(0, 200),
+      savedAt: Date.now(), date: String(a.date || '').slice(0, 20), category: String(a.category || ''),
+    });
+  }
+  lib.articles = list;
+  writeLibrary(lib);
+}
+function articleMostRecent() {
+  const lib = readLibrary();
+  const articles = lib.articles.map(x => ({ state: 'later', at: Number(x.savedAt) || 0, key: x.key, title: x.title }));
+  Object.keys(lib.reading).forEach(key => {
+    const r = lib.reading[key] || {};
+    articles.push({ state: r.read ? 'read' : 'reading', at: Number(r.lastReadAt) || 0, key, title: r.title || '' });
+  });
+  return articles.filter(x => x.key).sort((a, b) => b.at - a.at)[0] || null;
+}
+window.__ghrankLibrary = { key: LIBRARY_KEY, read: readLibrary, write: writeLibrary, navRead, clearReading: clearArticleReading };
+window.__ghrankArticle = { key: articleKey, state: articleReadState, later: articleSaveLater, recent: articleMostRecent };
 
 // ---------- Token ----------
 const getToken = () => localStorage.getItem(TOKEN_KEY) || '';
@@ -596,8 +770,11 @@ function renderItem(r, rank, maxStars, trend) {
     const tags = el('div', 'tags');
     const shown = tagList.slice(0, 3);
     shown.forEach(tp => {
-      const one = el('span', 'tag', tp);
-      one.title = tp;
+      const one = el('button', 'tag', tp);
+      one.type = 'button';
+      one.title = '只看主题「' + tp + '」';
+      one.setAttribute('data-topic', tp);
+      one.setAttribute('aria-label', '筛选主题「' + tp + '」');
       tags.append(one);
     });
     if ((r.tcount || r.topics.length) > shown.length) {
@@ -697,6 +874,7 @@ function renderItem(r, rank, maxStars, trend) {
   fav.setAttribute('aria-pressed', String(!!faved));
   fav.onclick = () => {
     const on = toggleFav(r.name);
+    if (on) saveFavRepo(r);
     fav.textContent = on ? '★' : '☆';
     fav.classList.toggle('on', on);
     fav.setAttribute('aria-pressed', String(on));
@@ -869,6 +1047,11 @@ let drawerTarget = '';
 
 async function openDrawer(r) {
   drawerTarget = r.name;
+  const stored = favSnapshotOf(r.name);
+  if (stored && getFavs().has(r.name)) {
+    r = Object.assign({}, stored, r);
+    if (!r.url) r.url = repoUrl(r);
+  }
   const d = $('drawer'), bd = $('drawerBack');
   d.hidden = false; bd.hidden = false;
   requestAnimationFrame(() => { d.classList.add('open'); bd.classList.add('show'); });
@@ -887,6 +1070,13 @@ async function openDrawer(r) {
 
   const view = { full, rel, contribs, readme, zh: false, zhPartial: false, zhPending: false };
   renderDrawerBody(r, view);
+  // 直开榜单时首页文章索引可能还没加载；详情先出现，随后补上真实相关文章，不阻塞 README。
+  if (typeof window.__ghrankEnsureArticleLinks === 'function') {
+    Promise.resolve(window.__ghrankEnsureArticleLinks()).then(() => {
+      if (drawerTarget !== r.name) return;
+      renderDrawerBody(r, view);
+    }).catch(() => {});
+  }
 
   // 中文 README 单独请求，到了再替换 README 部分，不再让它拖住整个抽屉
   if (readme && getLang() === 'zh') {
@@ -986,6 +1176,21 @@ function renderDrawerBody(r, v) {
   meta.append(el('span', null, '创建于 ' + (isoDay(r.created) || '未知')));
   meta.append(el('span', 'act', '活跃 ' + activityScore(r)));
   rows.push(meta);
+  const topicList = Array.isArray(r.topics) ? r.topics : [];
+  if (topicList.length) {
+    const tags = el('div', 'tags drawer-tags');
+    topicList.forEach(tp => {
+      const btn = el('button', 'tag', tp);
+      btn.type = 'button';
+      btn.setAttribute('data-topic', tp);
+      btn.setAttribute('aria-label', '只看主题「' + tp + '」');
+      btn.title = '只看主题「' + tp + '」';
+      tags.append(btn);
+    });
+    rows.push(tags);
+  }
+  const related = relatedArticlesForRepo(r);
+  if (related.length) rows.push(relatedArticlesBlock(related));
   if (v.full) {
     rows.push(el('p', 'note', '最近提交 ' + timeAgo(v.full.pushed_at) + ' · Watch ' + fmt(v.full.subscribers_count || 0)));
   } else {
@@ -1022,7 +1227,94 @@ function renderDrawerBody(r, v) {
   }
 
   rows.push(readmeBlock(r, v));
+  rows.push(favDrawerRow(r));
   $('drawerBody').replaceChildren(...rows);
+}
+
+// 首页文章数据与项目 topic 使用同一张有限术语表，只在真实交集时生成入口。
+const ARTICLE_LINK_TERMS = {
+  'ai': 'ai', '人工智能': 'ai',
+  '设计': 'design',
+  '图片': 'image', '图像': 'image',
+  '工作流': 'workflow',
+  '自动化': 'automation',
+  '效率': 'productivity'
+};
+
+function articleLinkTerm(value) {
+  const key = String(value == null ? '' : value).trim().toLowerCase();
+  return ARTICLE_LINK_TERMS[key] || key;
+}
+
+function articleLinkTerms(values) {
+  return [...new Set((Array.isArray(values) ? values : [])
+    .map(articleLinkTerm)
+    .filter(Boolean))];
+}
+
+function publicArticleList() {
+  const list = Array.isArray(window.__ghrankArticles) ? window.__ghrankArticles : [];
+  return list.filter(a => a && a.title && a.draft !== true);
+}
+
+function articlePath(a) {
+  if (a && a.slug) {
+    return '/articles/' + String(a.slug).split('/').map(encodeURIComponent).join('/') + '.html';
+  }
+  return '/articles#' + encodeURIComponent(String((a && a.id) || ''));
+}
+
+function relatedArticlesForRepo(repo) {
+  const mine = articleLinkTerms(repo && repo.topics);
+  if (!mine.length) return [];
+  return publicArticleList()
+    .map(article => ({
+      article,
+      shared: articleLinkTerms(article.tags).filter(term => mine.includes(term)),
+    }))
+    .filter(hit => hit.shared.length)
+    .sort((a, b) => b.shared.length - a.shared.length ||
+      String(b.article.date || '').localeCompare(String(a.article.date || '')))
+    .slice(0, 3);
+}
+
+function relatedArticlesBlock(hits) {
+  const block = el('section', 'drawer-related');
+  block.setAttribute('aria-labelledby', 'drawerRelatedTitle');
+  const title = el('h4', null, '相关文章');
+  title.id = 'drawerRelatedTitle';
+  block.append(title);
+  const note = el('p', 'note', '按项目 topic 与文章标签的真实交集匹配。');
+  block.append(note);
+  const list = el('div', 'drawer-related-links');
+  hits.forEach(hit => {
+    const a = el('a', null, hit.article.title || '(无标题)');
+    a.href = articlePath(hit.article);
+    a.setAttribute('data-related-article', String(hit.article.slug || hit.article.id || ''));
+    a.append(el('span', null, '共同标签：' + hit.shared.join(' / ')));
+    list.append(a);
+  });
+  block.append(list);
+  return block;
+}
+
+function favDrawerRow(r) {
+  const row = el('div', 'drawer-fav-row');
+  const fav = getFavs().has(r.name);
+  const btn = el('button', 'btn' + (fav ? ' on' : ''), fav ? '★ 已收藏' : '☆ 收藏项目');
+  btn.type = 'button';
+  btn.setAttribute('aria-pressed', String(fav));
+  btn.onclick = () => {
+    const on = toggleFav(r.name);
+    if (on) saveFavRepo(r);
+    btn.textContent = on ? '★ 已收藏' : '☆ 收藏项目';
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', String(on));
+    favStatPaint();
+    render();
+  };
+  row.append(btn);
+  return row;
 }
 
 
@@ -1214,8 +1506,19 @@ let legacyRange = false; // 从旧链接 #week/... 进来时，地址里明确�
     if (state.range !== 'week' || legacyRange) sp.set('range', state.range);
   if (state.lang) sp.set('lang', state.lang);
   if (state.cat) sp.set('cat', state.cat);
+  if (state.topic) sp.set('topic', state.topic);
   if (state.sort !== 'stars') sp.set('sort', state.sort);
   if (state.view !== 'repos') sp.set('view', state.view);
+  // 文章视图的筛选状态由首页脚本统一维护；榜单脚本不能在这里覆盖 q/cat/tag/sort。
+  const currentPageMark = new URLSearchParams(location.search).get('page') || (/\/nav\/?$/.test(location.pathname) ? 'nav' : null);
+  if (currentPageMark === 'articles') {
+    ['page', 'post', 'q', 'cat', 'tag', 'sort'].forEach((k) => {
+      const v = new URLSearchParams(location.search).get(k);
+      if (v) sp.set(k, v);
+    });
+    history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp.toString() : ''));
+    return;
+  }
   // page=nav / page=articles / page=faq 是「哪个视图」的地址标记（不是榜单的 view 参数），同步地址时必须原样保留，
   // 否则刷新/分享会掉回榜单
   const pageMark = new URLSearchParams(location.search).get('page') || (/\/nav\/?$/.test(location.pathname) ? 'nav' : null);
@@ -1226,11 +1529,15 @@ let legacyRange = false; // 从旧链接 #week/... 进来时，地址里明确�
   // ?q= 是导航页的搜索关键词（可分享的筛选视图），同步地址时也要原样保留
   const navQMark = new URLSearchParams(location.search).get('q');
   if (pageMark === 'nav' && navQMark) sp.set('q', navQMark);
+  // 导航深链的 task 是文章到站内任务的入口；初始化同步时不能把它当未知参数删掉。
+  const navTaskMark = new URLSearchParams(location.search).get('task');
+  if (pageMark === 'nav' && navTaskMark) sp.set('task', navTaskMark);
   // 榜单视图的搜索词也写进地址（可分享 / 刷新不丢）；导航页有自己的 q，别串过去
   if (!pageMark && state.view === 'repos' && (state.q || '').trim()) sp.set('q', (state.q || '').trim());
-  // ?aq / ?acat / ?asort 是文章视图的筛选关键词/分类/排序（可分享的筛选视图），同步地址时原样保留
+  // 文章视图的 q / cat / tag / sort 是筛选状态；旧 aq / acat / asort 地址继续兼容。
   const sp0 = new URLSearchParams(location.search);
   if (pageMark === 'articles') {
+    ['q', 'cat', 'tag', 'sort'].forEach((k) => { const v = sp0.get(k); if (v) sp.set(k, v); });
     ['aq', 'acat', 'asort'].forEach((k) => { const v = sp0.get(k); if (v) sp.set(k, v); });
   }
   const qs = sp.toString();
@@ -1253,10 +1560,13 @@ function readHash() {
   if (RANGES[sp.get('range')]) state.range = sp.get('range');
   state.lang = sp.get('lang') || '';
   state.cat = CATS.some(c => c.id === sp.get('cat')) ? sp.get('cat') : '';
+  state.topic = String(sp.get('topic') || '').trim();
   if (SORTS.includes(sp.get('sort'))) state.sort = sp.get('sort');
   if (VIEWS.includes(sp.get('view'))) state.view = sp.get('view');
   // 榜单搜索词（?page=nav 那种整页标记下的 q 归导航页，不要串到榜单）
   if (sp.get('q') && !sp.get('page')) state.q = sp.get('q');
+  // page=articles 的筛选是首页自己的状态；不能套用榜单的 sort/cat 白名单。
+  if (sp.get('page') === 'articles') return;
 }
 
 // ---------- 数据：筛选 + 排序 ----------
@@ -1403,11 +1713,25 @@ function densSet(v) {
 
 function visibleRepos() {
   const tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const favs = getFavs();
   let list = state.repos.filter(r => !tokens.length || searchMatch(r, tokens));
   const cat = CATS.find(c => c.id === state.cat);
   if (cat) list = list.filter(r => matchCat(r, cat));
-  if (state.favOnly) list = list.filter(r => favs.has(r.name));
+  if (state.topic) {
+    const wanted = state.topic.toLowerCase();
+    list = list.filter(r => (r.topics || []).some(t => String(t).toLowerCase() === wanted));
+  }
+  if (state.favOnly) {
+    const known = new Map(state.repos.map(r => [r.name, r]));
+    const saved = favSnapshots()
+      .map(x => known.get(x.name) || x)
+      .filter(x => x && x.name);
+    const seen = new Set();
+    list = list.concat(saved.filter(x => {
+      if (seen.has(x.name)) return false;
+      seen.add(x.name);
+      return true;
+    }));
+  }
   const blockedNames = getBlocked();
   if (blockedNames.length) list = list.filter(r => blockedNames.indexOf(r.name) < 0);
   list = [...list];
@@ -1420,6 +1744,39 @@ function visibleRepos() {
   else if (state.sort === 'trend') list.sort((a, b) => dStars(b) - dStars(a));
   else if (state.sort === 'activity') list.sort((a, b) => activityScore(b) - activityScore(a));
   return list;
+}
+
+function paintTopic() {
+  const bar = $('topicBar');
+  if (!bar) return;
+  const on = !!state.topic && state.view === 'repos';
+  bar.hidden = !on;
+  bar.classList.toggle('on', on);
+  if ($('topicName')) $('topicName').textContent = state.topic || '';
+}
+
+function pickTopic(topic) {
+  const next = String(topic || '').trim();
+  if (!next) return;
+  if (state.view !== 'repos') {
+    state.view = 'repos';
+    document.querySelectorAll('#views .btn').forEach(x => {
+      const on = x.dataset.view === 'repos';
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+    toggleRepoOnly();
+  }
+  state.topic = next;
+  if (/(?:^|&)page=articles(?:&|$)/.test(location.search)) {
+    const tab = document.getElementById('tabRank');
+    if (tab) tab.click();
+  }
+  state.page = 1;
+  syncHash();
+  render();
+  paintTopic();
+  goList();
 }
 
 // ---------- 渲染 ----------
@@ -1528,6 +1885,7 @@ function renderRepos() {
     const conds = [];
     if (state.q) conds.push('关键词「' + state.q + '」');
     if (state.cat) { const c = (typeof CATS !== 'undefined' ? CATS.find((x) => x.id === state.cat) : null); conds.push('分类「' + ((c && (c.label || c.name)) || state.cat) + '」'); }
+    if (state.topic) conds.push('主题「' + state.topic + '」');
     if (state.lang) conds.push('语言「' + state.lang + '」');
     if (state.range && state.range !== 'week') {
       const RN = { week: '近 7 天', month: '近 30 天', year: '近 1 年', total: '总榜' };
@@ -1547,7 +1905,7 @@ function renderRepos() {
       wrap.append(bAll);
     }
     if (state.q) {
-      const b1 = el('button', 'btn ghost', '只清关键词');
+    const b1 = el('button', 'btn ghost', '只清关键词');
       b1.onclick = () => {
         state.q = ''; state.page = 1;
         if ($('q')) $('q').value = '';
@@ -1556,10 +1914,21 @@ function renderRepos() {
       };
       wrap.append(b1);
     }
+    if (state.topic) {
+      const bTopic = el('button', 'btn ghost', '只清主题');
+      bTopic.type = 'button';
+      bTopic.onclick = () => {
+        state.topic = '';
+        state.page = 1;
+        syncHash();
+        render();
+      };
+      wrap.append(bTopic);
+    }
     if (conds.length) {
       const btn = el('button', 'btn', '清空全部筛选');
       btn.onclick = () => {
-        state.q = ''; state.cat = ''; state.lang = ''; state.page = 1;
+        state.q = ''; state.cat = ''; state.lang = ''; state.topic = ''; state.page = 1;
         if ($('q')) $('q').value = '';
         if ($('lang')) $('lang').value = '';
         markCat();
@@ -1579,6 +1948,7 @@ function renderRepos() {
   renderDist(list);
   renderAuthors(list);
   renderChanges(state.repos, state.trend, state.dropped);
+  paintTopic();
 
   if (!list.length) setStatus(state.repos.length ? '' : '该条件下暂无项目。');
   else if (state.sort === 'trend' && !state.hasBase) {
@@ -1637,18 +2007,22 @@ function renderFavs() {
   favCursor = -1;
   list.classList.remove("users-view");
   list.classList.add("favs-view");
-  const names = [...getFavs()];
+  const names = favSnapshots().map(x => x.name);
   const known = new Map(state.repos.map(r => [r.name, r]));
   const nodes = names.map(function (name) {
-    const r = known.get(name);
+    const snap = favSnapshotOf(name) || {};
+    const r = known.get(name) || snap;
     const li = el("li", "item fav-item");
     li.tabIndex = -1;
     li.dataset.favname = name;
     const a = el("a", "name", name);
-    a.href = "https://github.com/" + name;
+    a.href = r.url || ("https://github.com/" + name);
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    const meta = el("p", "desc", r ? ("★" + fmt(r.stars) + " · " + (r.lang || "未知语言") + (r.desc ? " · " + r.desc : "")) : "不在当前这次拉到的榜单里（可能属于别的范围或语言）");
+    const detail = r && (r.stars || r.lang || r.desc)
+      ? ("★" + fmt(Number(r.stars) || 0) + " · " + (r.lang || "语言未记录") + (r.desc ? " · " + r.desc : ""))
+      : "这条是旧版收藏，只有项目名；打开一次项目或重新收藏后，会补上摘要。";
+    const meta = el("p", "desc", detail);
     const rm = el("button", "mini", "取消收藏");
     rm.type = "button";
     rm.setAttribute("aria-label", "取消收藏「" + name + "」");
@@ -1762,6 +2136,7 @@ function toggleRepoOnly() {
   const isRepo = state.view === 'repos';
   document.querySelectorAll('.repo-only').forEach(e => { e.hidden = !isRepo; });
   ['stats', 'dist', 'authors', 'changes', 'pager'].forEach(id => { if (!isRepo) $(id).hidden = true; });
+  paintTopic();
 }
 
 function paintFresh() {
@@ -1790,7 +2165,7 @@ function render() {
   paintBlockBar();
   paintChurn();
   densApply();
-  if (state.view === 'favs') renderFavs();
+    if (state.view === 'favs') renderFavs();
   else if (state.view === 'repos') renderRepos(); else renderUsers();
   updateSourceNote();
   paintFresh();
@@ -2011,16 +2386,33 @@ function favStatPaint() {
   if (!box) return;
   const n = getFavs().size;
   const at = Number(localStorage.getItem(FAV_EXPORTED_AT) || 0);
-  if (!n) { box.textContent = '还没有收藏。点卡片上的 ☆ 收藏；收藏只保存在这台设备的浏览器里。'; return; }
+  if (!n) { box.textContent = '还没有收藏。点卡片上的 ☆ 收藏；会同时保存项目摘要，收藏只保存在这台设备的浏览器里。'; return; }
   const stamp = at ? new Date(at).toLocaleString() : '';
   if (!at) { box.textContent = '本地有 ' + n + ' 个收藏，还没备份过：换浏览器或清缓存就没了，建议点「导出备份」存一份。'; return; }
   if (favsUnsaved()) { box.textContent = '本地有 ' + n + ' 个收藏；上次备份是 ' + stamp + '，之后还有改动，可以再导出一份。'; return; }
   box.textContent = '本地有 ' + n + ' 个收藏，已备份（' + stamp + '）。';
 }
-function favSnapshot() { return JSON.stringify([...getFavs()].sort()); }
+function favSnapshot() {
+  const list = favSnapshots().sort((a, b) => a.name.localeCompare(b.name)).map(x => ({
+    name: x.name, url: x.url || '', desc: x.desc || '', desc_zh: x.desc_zh || '',
+    lang: x.lang || '', stars: Number(x.stars) || 0, forks: Number(x.forks) || 0,
+    license: x.license || '', updated: x.updated || '', savedAt: Number(x.savedAt) || 0,
+    topics: Array.isArray(x.topics) ? x.topics : [],
+  }));
+  return JSON.stringify(list);
+}
 function favsUnsaved() {
   if (!getFavs().size) return false;
   return localStorage.getItem(FAV_EXPORTED_KEY) !== favSnapshot();
+}
+function libraryHasSavedData() {
+  const lib = window.GhrankLibrary ? window.GhrankLibrary.read() : readLibrary();
+  return !!(
+    getFavs().size ||
+    (lib.articles && lib.articles.length) ||
+    Object.keys(lib.reading || {}).length ||
+    (lib.navigation && ((lib.navigation.tools || []).length || (lib.navigation.recent || []).length))
+  );
 }
 
 // ---------- 收藏导出 / 导入（JSON 文件，换浏览器或换电脑时带过去） ----------
@@ -2033,12 +2425,19 @@ function backupPayload() {
   if (l === 'zh' || l === 'en') prefs.lang = l;
   const f = parseInt(localStorage.getItem('ghrank-reader-font'), 10);
   if (f >= 12 && f <= 32) prefs.font = f;
-  return { app: 'github-rank', type: 'backup', v: 2, t: Date.now(), favs: [...getFavs()], blocked: getBlocked(), prefs };
+  const library = window.GhrankLibrary ? window.GhrankLibrary.read() : readLibrary();
+  library.navigation.tools = (readLocal('ghrank:nav-favs', []) || []).filter(x => typeof x === 'string');
+  library.navigation.recent = (library.navigation.recent || []).filter(x => typeof x === 'string').slice(0, 12);
+  return {
+    app: 'github-rank', type: 'backup', v: 4, t: Date.now(),
+    favs: favSnapshots(), blocked: getBlocked(), prefs, library,
+  };
 }
+window.__backupPayload = backupPayload;
 
 function exportFavs() {
   const favs = [...getFavs()];
-  if (!favs.length) { setStatus('还没有收藏的项目。', true); return; }
+  if (!favs.length && !libraryHasSavedData()) { setStatus('还没有可导出的本地资料。', true); return; }
   const data = JSON.stringify(backupPayload(), null, 2);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
@@ -2058,17 +2457,24 @@ function mergeFavs(list, fileName, opts) {
     setStatus('「' + name + '」不是收藏备份：找不到 favs 数组（导出时生成的是 {type:"favs", favs:[…]}）。', true);
     return { ok: false, added: 0, total: getFavs().size, inFile: 0, already: 0, dupInFile: 0, invalid: 0 };
   }
-  const raw = list.filter(x => typeof x === 'string' && x.trim());
   const isRepo = x => /^[\w.-]+\/[\w.-]+$/.test(x);
-  const valid = raw.filter(isRepo);
-  const invalid = raw.filter(x => !isRepo(x));
-  const names = [...new Set(valid)];
+  const valid = list.filter(x => isRepo(favEntryName(x)));
+  const invalid = list.filter(x => !isRepo(favEntryName(x)));
+  const names = [...new Set(valid.map(favEntryName))];
   const dupInFile = valid.length - names.length;
   const f = getFavs();
   const already = names.filter(n => f.has(n)).length;
   const before = f.size;
-  names.forEach(n => f.add(n));
-  localStorage.setItem(FAV_KEY, JSON.stringify([...f]));
+  const current = favSnapshots();
+  valid.forEach(x => {
+    const name = favEntryName(x);
+    const idx = current.findIndex(y => y.name === name);
+    const normalized = typeof x === 'string' ? { name } : Object.assign({}, x, { name });
+    if (idx >= 0) current[idx] = Object.assign({}, current[idx], normalized);
+    else current.push(normalized);
+    f.add(name);
+  });
+  saveFavSnapshots(current);
   render();
   favStatPaint();
   const added = f.size - before;
@@ -2089,16 +2495,20 @@ function mergeFavs(list, fileName, opts) {
   return { ok: true, added, total: f.size, inFile: names.length, already, dupInFile, invalid: invalid.length };
 }
 window.__favMerge = mergeFavs;
+window.__favSnapshots = favSnapshots;
+window.__favSave = saveFavRepo;
+window.__favPickTopic = pickTopic;
 
 // 统一入口：v2 备份（收藏 + 屏蔽 + 偏好）、老收藏文件（type:favs）、纯数组都接受
 function mergeBackupFile(obj, fileName) {
   const name = fileName || '备份文件';
-  let list = null, blocked = null, prefs = null;
+  let list = null, blocked = null, prefs = null, library = null;
   if (Array.isArray(obj)) list = obj;
   else if (obj && obj.type === 'backup') {
     list = Array.isArray(obj.favs) ? obj.favs : [];
     blocked = Array.isArray(obj.blocked) ? obj.blocked : null;
     prefs = obj.prefs && typeof obj.prefs === 'object' ? obj.prefs : null;
+    library = obj.library && typeof obj.library === 'object' ? obj.library : null;
   } else if (obj && obj.type === 'favs' && Array.isArray(obj.favs)) list = obj.favs;
   if (!list) {
     setStatus('「' + name + '」不是备份文件：找不到 favs 数组（导出的是 {type:"backup", v:2, favs:[…], blocked:[…], prefs:{…}}）。', true);
@@ -2130,6 +2540,30 @@ function mergeBackupFile(obj, fileName) {
       applied.push('阅读字号（刷新后生效）');
     }
   }
+  let libApplied = '';
+  if (library) {
+    const cur = window.GhrankLibrary ? window.GhrankLibrary.read() : readLibrary();
+    const later = Array.isArray(library.articles) ? library.articles : [];
+    const reading = library.reading && typeof library.reading === 'object' ? library.reading : {};
+    const navTools = Array.isArray(library.navigation && library.navigation.tools) ? library.navigation.tools : [];
+    const recent = Array.isArray(library.navigation && library.navigation.recent) ? library.navigation.recent : [];
+    const known = new Set(cur.articles.map(x => x && x.key));
+    later.forEach(x => {
+      if (!x || !x.key || known.has(x.key)) return;
+      cur.articles.push(x);
+      known.add(x.key);
+    });
+    Object.keys(reading).forEach(key => {
+      if (!key) return;
+      const src = reading[key] || {};
+      cur.reading[key] = Object.assign({}, cur.reading[key] || {}, src);
+    });
+    cur.navigation.tools = [...new Set((cur.navigation.tools || []).concat(navTools.filter(x => typeof x === 'string')))].slice(0, 24);
+    cur.navigation.recent = [...new Set(recent.filter(x => typeof x === 'string').concat(cur.navigation.recent || []))].slice(0, 12);
+    if (window.GhrankLibrary) window.GhrankLibrary.write(cur); else writeLibrary(cur);
+    navWriteFavs(cur.navigation.tools);
+    libApplied = '文章与导航本地资料';
+  }
   const parts = [];
   if (r.added) parts.push('新增 ' + r.added + ' 个收藏');
   if (r.already) parts.push('已收藏过 ' + r.already + ' 个');
@@ -2137,8 +2571,9 @@ function mergeBackupFile(obj, fileName) {
   if (r.invalid) parts.push('格式不对 ' + r.invalid + ' 条');
   if (blkAdded) parts.push('新增 ' + blkAdded + ' 个屏蔽');
   if (applied.length) parts.push('偏好恢复：' + applied.join('、'));
-  if (!r.added && !r.already && !blkAdded && !applied.length) parts.push('文件里没有可用的内容');
-  setStatus('已导入「' + name + '」：' + parts.join(' · ') + '；当前共 ' + getFavs().size + ' 个收藏。', !r.added && !r.already && !blkAdded);
+  if (libApplied) parts.push(libApplied);
+  if (!r.added && !r.already && !blkAdded && !applied.length && !libApplied) parts.push('文件里没有可用的内容');
+  setStatus('已导入「' + name + '」：' + parts.join(' · ') + '；当前共 ' + getFavs().size + ' 个收藏。', !r.added && !r.already && !blkAdded && !applied.length && !libApplied);
   return r;
 }
 window.__backupMerge = mergeBackupFile;
@@ -2217,7 +2652,30 @@ document.querySelectorAll('#ranges .btn').forEach(b => {
 });
 $('lang').onchange = e => { state.lang = e.target.value; state.page = 1; syncHash(); load(); };
 $('sort').onchange = e => { state.sort = e.target.value; state.page = 1; syncHash(); render(); goList(); };
-$('pageSize').onchange = e => { state.pageSize = +e.target.value; state.page = 1; render(); goList(); };
+$('pageSize').onchange = e => { state.pageSize = +e.target.value; state.page = 1; syncHash(); render(); goList(); };
+if ($('topicClear')) $('topicClear').onclick = () => {
+  state.topic = '';
+  state.page = 1;
+  syncHash();
+  render();
+};
+document.addEventListener('click', (e) => {
+  const btn = e.target && e.target.closest ? e.target.closest('[data-topic]') : null;
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const topic = btn.getAttribute('data-topic');
+  if (state.topic === topic) {
+    state.topic = '';
+    state.page = 1;
+    syncHash();
+    render();
+    if (!$('drawer').hidden) closeDrawer();
+    return;
+  }
+  pickTopic(topic);
+  if (!$('drawer').hidden) closeDrawer();
+});
 // 中文输入法：拼音还在输入框里（没上屏）时不要触发过滤
 function imeBind(el, fn) {
   if (!el) return;
@@ -2350,7 +2808,7 @@ function clearFavs() {
   const n = getFavs().size;
   if (!n) { setStatus('本地本来就没有收藏。', true); return; }
   if (!window.confirm('要清空本地 ' + n + ' 个收藏吗？清完 60 秒内还能点「撤销清空」拿回来（也可以先「导出备份」存一份）。')) return;
-  favUndoSnap = [...getFavs()];
+  favUndoSnap = favSnapshots();
   localStorage.removeItem(FAV_KEY);
   localStorage.removeItem(FAV_EXPORTED_KEY);
   localStorage.removeItem(FAV_EXPORTED_AT);
@@ -2366,7 +2824,7 @@ function favUndoDo() {
   const list = favUndoSnap;
   favUndoSnap = null;
   clearTimeout(favUndoTimer);
-  localStorage.setItem(FAV_KEY, JSON.stringify(list));
+  saveFavSnapshots(list);
   render();
   favStatPaint();
   favUndoPaint();
@@ -2384,6 +2842,9 @@ $('btnFavImport').onclick = importFavs;
 // ---- 本地数据一览（设置面板）----
 const LD_NAMES = {
   'ghrank:favs': '收藏的项目',
+  'ghrank:library:v4': '文章与导航资料库',
+  'ghrank:nav-favs': '常用导航站点',
+  'ghrank:nav-recent': '最近使用的导航站点',
   'ghrank:blocked': '屏蔽的项目',
   'ghrank:token': 'GitHub Token',
   'ghrank:dens': '列表密度',
@@ -2450,6 +2911,25 @@ if ($('localBox')) {
   });
 }
 if ($('localClear')) $('localClear').addEventListener('click', localClearAll);
+if ($('readingClear')) $('readingClear').addEventListener('click', function () {
+  const lib = window.GhrankLibrary ? window.GhrankLibrary.read() : readLibrary();
+  const readingCount = Object.keys(lib.reading || {}).length;
+  const laterCount = Array.isArray(lib.articles) ? lib.articles.length : 0;
+  if (!readingCount) {
+    const msg = $('readingMsg');
+    if (msg) msg.textContent = '没有阅读进度可清；稍后阅读保留 ' + laterCount + ' 篇。';
+    return;
+  }
+  if (!window.confirm('要清空 ' + readingCount + ' 篇的阅读位置和已读状态吗？稍后阅读会保留。')) return;
+  if (window.GhrankLibrary && window.GhrankLibrary.clearProgress) {
+    window.GhrankLibrary.clearProgress();
+  } else {
+    clearArticleReading();
+  }
+  localPaint();
+  const msg = $('readingMsg');
+  if (msg) msg.textContent = '已清空 ' + readingCount + ' 篇阅读进度；稍后阅读仍保留 ' + laterCount + ' 篇。';
+});
 if ($('btnSettings')) $('btnSettings').addEventListener('click', function () { setTimeout(localPaint, 0); });
 if ($('btnSettings')) $('btnSettings').addEventListener('click', function () { setTimeout(blkPaint, 0); });
 if ($('blkBox')) $('blkBox').addEventListener('click', function (ev) {
@@ -2485,7 +2965,9 @@ if (document.getElementById('btnFavFilter')) document.getElementById('btnFavFilt
 $('lang').value = state.lang;
 if ($('q') && state.q) $('q').value = state.q;   // ?q= 分享/刷新时把关键词填回搜索框
 $('sort').value = state.sort;
+if ($('pageSize')) $('pageSize').value = String(state.pageSize);
 markCat();
+paintTopic();
 toggleRepoOnly();
 syncHash();
 load();

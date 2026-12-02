@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const BASE = 'http://127.0.0.1:8123';
+const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
 const PORT = 9600 + Math.floor(Math.random() * 90);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'rs2-'));
 const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
@@ -67,11 +67,11 @@ async function loadList(w = 390, h = 700) {
   ok('浏览器后退也能收起阅读器', (await hidden()) === true);
   ok('后退后地址是 /articles', (await url()) === '/articles', await url());
 
-  // 深链：直接打开文章地址
-  await send('Page.navigate', { url: BASE + '/articles/tech/4.html' });
+  // 深链：直接打开当前公开文章地址（草稿不参与公开阅读流程）
+  await send('Page.navigate', { url: BASE + '/articles/tech/1.html' });
   await waitFor("!document.querySelector('#reader').hidden && document.querySelector('#rTitle').textContent.length > 0");
   ok('深链直接进阅读器', (await hidden()) === false);
-  ok('深链标题正确', (await e("document.querySelector('#rTitle').textContent")).indexOf('目录高亮') >= 0, await e("document.querySelector('#rTitle').textContent"));
+  ok('深链标题正确', (await e("document.querySelector('#rTitle').textContent")).indexOf('设计出图 AI 提效工作台') >= 0, await e("document.querySelector('#rTitle').textContent"));
   const hist0 = await e('history.length');
   await e("document.querySelector('#rback').click()");
   await sleep(500);

@@ -48,7 +48,13 @@ let mobile = false;
 
 const arts = JSON.parse(fs.readFileSync('data/articles.json', 'utf8'));
 const artList = Array.isArray(arts) ? arts : (arts.articles || []);
-const expectCards = artList.filter((a) => a && a.title).length;
+const publicArts = artList.filter((a) => a && a.title && a.draft !== true);
+const expectCards = publicArts.length;
+const firstPublic = publicArts[0] || {};
+const firstPublicTitle = String(firstPublic.title || '').trim();
+const firstPublicTag = Array.isArray(firstPublic.tags) && firstPublic.tags.length
+  ? String(firstPublic.tags[0])
+  : '';
 
 // ---------- 1) 桌面：点 tab 页内切换，不整页跳转 ----------
 {
@@ -89,10 +95,15 @@ const expectCards = artList.filter((a) => a && a.title).length;
   push('文章视图里榜单工具栏与统计卡不显示', chrome.rb && chrome.rb.d === 'none' && chrome.st && chrome.st.d === 'none', JSON.stringify(chrome));
   push('渲染出全部文章卡', after.cards === expectCards, after.cards + ' / ' + expectCards);
   push('卡片链接是规范地址 /articles/….html', after.hrefs.length > 0 && after.hrefs.every((h) => /^\/articles\/.+\.html$/.test(h)), after.hrefs.slice(0, 2).join(' '));
+  push('公开文章卡有摘要、标签与阅读时长', await s.evalJs(`(function(){
+    var cards=[].slice.call(document.querySelectorAll('#artViewList .artcard'));
+    return cards.length>0 && cards.every(function(c){
+      return !!c.querySelector('.artcard-sum') && !!c.querySelector('.artcard-tag') && !!c.querySelector('.artcard-min');
+    });
+  })()`), '');
 
   // 搜索过滤：关键词从第一张卡的标题里取，换数据也不会红
-  const kwRaw = await s.evalJs("(function(){var c=document.querySelector('#artViewList .artcard h3, #artViewList .artcard a'); return c ? c.textContent.trim() : '';})()");
-  const kw = String(kwRaw || '').slice(0, 4) || 'a';
+  const kw = firstPublicTitle.slice(0, 4) || 'a';
   await s.evalJs("(function(kw){var i=document.getElementById('artSearch'); i.value=kw; i.dispatchEvent(new Event('input',{bubbles:true}));})(" + JSON.stringify(kw) + ")");
   await sleep(500);
   await sleep(500);
@@ -124,6 +135,22 @@ const expectCards = artList.filter((a) => a && a.title).length;
   const backAll = await s.evalJs("document.querySelectorAll('#artViewList .artcard').length");
   push('点「全部」恢复', backAll === expectCards, String(backAll));
 
+  if (firstPublicTag) {
+    await s.evalJs("(function(){var b=[].slice.call(document.querySelectorAll('#artTagChips [data-arttag]')); var c=b.find(function(x){return x.getAttribute('data-arttag')===" + JSON.stringify(firstPublicTag) + ";}); if(c) c.click();})()");
+    await sleep(400);
+    const tagState = await s.evalJs(`(function(){
+      var cards=[].slice.call(document.querySelectorAll('#artViewList .artcard'));
+      return {
+        url: location.search,
+        on: (document.querySelector('#artTagChips .chip.is-on')||{}).textContent||'',
+        cards: cards.length,
+        tags: cards.map(function(c){return [].slice.call(c.querySelectorAll('.artcard-tag')).map(function(x){return x.textContent.trim();});})
+      };
+    })()`);
+    push('标签筛选写进 URL', /(?:^|[?&])tag=/.test(tagState.url), tagState.url);
+    push('标签筛选后只剩带该标签的文章', tagState.cards >= 1 && tagState.tags.every(function(list){ return list.indexOf(firstPublicTag) >= 0; }), JSON.stringify(tagState));
+  }
+
   // 排序下拉
   await s.evalJs("(function(){var s=document.getElementById('artSort'); s.value='old'; s.dispatchEvent(new Event('change',{bubbles:true}));})()");
   await sleep(400);
@@ -131,6 +158,8 @@ const expectCards = artList.filter((a) => a && a.title).length;
   push('切换排序不丢卡片', sorted === expectCards, String(sorted));
 
   // 回到榜单再点「全部文章 →」也能进文章视图
+  await s.evalJs("(function(){var c=document.querySelector('#artTagChips [data-arttag=\"all\"]'); if(c) c.click();})()");
+  await sleep(300);
   await s.evalJs("document.getElementById('tabRank').click();");
   await sleep(600);
   await s.evalJs("window.__noReload2=1; document.getElementById('artMore').click();");

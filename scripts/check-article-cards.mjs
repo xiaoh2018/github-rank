@@ -49,6 +49,8 @@ const SPA_READ = `(function(){
       cat:(c.querySelector('.artcard-cat')||{}).textContent||'',
       date:(c.querySelector('time')||{}).textContent||'',
       mins:(c.querySelector('.artcard-min')||{}).textContent||'',
+      summary:(c.querySelector('.artcard-sum')||{}).textContent||'',
+      tags:Array.from(c.querySelectorAll('.artcard-tag')).map(function(x){ return x.textContent.trim(); }),
       lock:(c.querySelector('.lock')||{}).textContent||''
     });
   });
@@ -59,7 +61,12 @@ const STATIC_READ = `(function(){
   var out=[];
   document.querySelectorAll('#cards .acard').forEach(function(c){
     var texts=[]; c.querySelectorAll('.ameta span').forEach(function(s){ texts.push(s.textContent.trim()); });
-    out.push({ title:(c.querySelector('h3')||{}).textContent||'', texts:texts });
+    out.push({
+      title:(c.querySelector('h3')||{}).textContent||'',
+      summary:(c.querySelector('.asum')||{}).textContent||'',
+      tags:Array.from(c.querySelectorAll('.atag')).map(function(x){ return x.textContent.trim(); }),
+      texts:texts
+    });
   });
   return out;
 })()`;
@@ -91,13 +98,21 @@ const clean = (s) => norm(s).replace('🔒', '').trim();
     ok(label + ' 日期两处一致', !!c.date && texts.includes(norm(c.date)), 'tab=' + c.date + ' static=' + JSON.stringify(texts));
     const minsOk = c.mins ? texts.includes(norm(c.mins)) : !texts.some((t) => t.includes('分钟'));
     ok(label + ' 阅读时长两处一致', minsOk, 'tab=' + c.mins + ' static=' + JSON.stringify(texts));
+    ok(label + ' 两处都展示摘要', !!norm(c.summary) && norm(c.summary) === norm(s.summary), 'tab=' + c.summary + ' static=' + s.summary);
+    ok(label + ' 两处都展示标签', c.tags.length > 0 && JSON.stringify(c.tags) === JSON.stringify(s.tags), 'tab=' + JSON.stringify(c.tags) + ' static=' + JSON.stringify(s.tags));
     const lockOk = c.lock ? texts.includes('🔒 需要密码') : !texts.some((t) => t.includes('密码'));
     ok(label + ' 加密标记两处一致', lockOk, 'tab=' + c.lock + ' static=' + JSON.stringify(texts));
   }
 
   ok('两处都不再出现「旧数据未加密」这种站务黑话', !JSON.stringify(spa).includes('未加密') && !JSON.stringify(st).includes('未加密'), JSON.stringify(st.map((c) => c.texts)));
   ok('静态页卡片已去掉多余标签（分类最多一个）', st.every((c) => c.texts.filter((t) => t && !/\d{4}-/.test(t) && !t.includes('分钟') && !t.includes('密码')).length <= 1), JSON.stringify(st.map((c) => c.texts)));
-  ok('SPA 列表卡不再显示阅读时长（只要标题与一行元信息）', !spa.some((c) => /约 \d+ 分钟/.test(String(c.mins || ''))), JSON.stringify(spa.map((c) => c.mins)));
+  ok('SPA 列表卡展示阅读时长', spa.every((c) => /^约 \d+ 分钟$/.test(String(c.mins || '').trim())), JSON.stringify(spa.map((c) => c.mins)));
+  ok('公开文章卡都有摘要和标签', spa.every((c) => norm(c.summary) && c.tags.length > 0), JSON.stringify(spa.map((c) => ({ title: c.title, summary: c.summary, tags: c.tags }))));
+  ok('公开文章正文不暴露来源平台内部令牌', await evalJs(`(function(){
+    return (window.__ghrankArticles||[]).filter(function(a){return a.draft!==true;}).every(function(a){
+      return !/WikiToken|ObjToken|ObjType/.test(String(a.body||''));
+    });
+  })()`));
 
   // —— 切「分类显示英文」，两边都要跟着变 ——
   const pw = 'dev';

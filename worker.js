@@ -18,6 +18,7 @@ const SITE = {
   '/index.html': ['index.html', 'text/html; charset=utf-8'],
   '/nav': ['index.html', 'text/html; charset=utf-8'],
   '/js/bundle.js': ['js/bundle.js', 'application/javascript; charset=utf-8'],
+  '/js/library.js': ['js/library.js', 'application/javascript; charset=utf-8'],
   '/js/md.js': ['js/md.js', 'application/javascript; charset=utf-8'],
   '/data/repos.js': ['data/repos.js', 'application/javascript; charset=utf-8'],
   // 按时间范围拆分的数据文件：页面只下载当前 range，首屏数据量从约 400KB 降到约 100KB
@@ -1915,7 +1916,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v365';
+const ASSET_V = 'v368';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -1945,6 +1946,9 @@ function normalizeNav(raw) {
           url: url,
           desc: String(it.desc || '').trim().slice(0, 200),
           icon: String(it.icon || '').trim().slice(0, 300),
+          tags: listOfText(it.tags, 8),
+          aliases: listOfText(it.aliases, 8),
+          useCases: listOfText(it.useCases, 6),
         };
       })
       .filter(Boolean);
@@ -1957,6 +1961,22 @@ function normalizeNav(raw) {
   });
   out.updatedAt = typeof src.updatedAt === 'string' ? src.updatedAt : '';
   return out;
+}
+
+// 后台表单和旧数据都可能是「逗号分隔字符串」或数组，写回时统一成去重数组。
+function listOfText(value, max) {
+  const list = Array.isArray(value)
+    ? value
+    : String(value == null ? '' : value).split(/[,，;；\n]/);
+  const seen = new Set();
+  return list
+    .map((x) => String(x || '').trim())
+    .filter((x) => {
+      if (!x || seen.has(x)) return false;
+      seen.add(x);
+      return true;
+    })
+    .slice(0, max);
 }
 
 async function readNav(env) {
@@ -4652,6 +4672,10 @@ td>.empty-card{margin:0}
     .ic-none{display:inline-flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:12px}
     .nav-table input{width:100%;font-size:12.5px;padding:6px 8px}
     .nav-table td{overflow:hidden;text-overflow:ellipsis}
+  .nav-meta{margin-top:6px;font-size:11.5px;color:var(--muted)}
+  .nav-meta summary{cursor:pointer;font-weight:600;line-height:1.8}
+  .nav-meta label{display:block;margin-top:5px;font-size:11px;font-weight:600}
+  .nav-meta input{margin-top:2px}
     @media (max-width:900px){
       .nav-table{table-layout:auto}
       .nav-table thead th{width:auto}
@@ -5569,7 +5593,7 @@ tr:hover td{background:#fcfbf8}
     <section class="pane" id="pane-nav" hidden>
       <div class="bar"><div><h1>导航页</h1><div class="sub">前台顶部「导航」标签里的分类与站点卡片</div></div>
         <div class="row-actions"><button type="button" class="ghost" id="navImport">批量导入</button><button type="button" id="navAddGroup">＋ 分类</button></div></div>
-      <div class="intro">分类 + 站点，前台按卡片排（每个分类一块）。填了网址可以点「自动获取」把标题、描述、图标抓回来；抓不到就手填。最多 20 个分类、400 个站点，保存后前台立刻生效。</div>
+      <div class="intro">分类 + 站点，前台按卡片排（每个分类一块）。填了网址可以点「自动获取」把标题、描述、图标抓回来；抓不到就手填。标签、别名和用途会参与前台任务搜索，例如「图片压缩」「兼容性排查」。最多 20 个分类、400 个站点，保存后前台立刻生效。</div>
       <div class="card nav-toolbar">
         <input type="search" id="navFilter" aria-label="筛选常用站点" placeholder="筛选站点：名称 / 网址 / 描述">
         <span class="nav-stat" id="navStat">—</span>
@@ -5584,7 +5608,7 @@ tr:hover td{background:#fcfbf8}
 
     <dialog id="navImpDlg">
       <h2>批量导入站点</h2>
-      <p class="desc">每行一个，格式：<code>名称 | 网址 | 描述 | 图标(可空)</code>，也支持 Tab 分隔。会导入到<b>第一个分类</b>，导入完记得点保存。</p>
+      <p class="desc">每行一个，格式：<code>名称 | 网址 | 描述 | 图标(可空) | 标签 | 别名 | 用途</code>，后三列用逗号分隔，也支持 Tab。会导入到<b>第一个分类</b>，导入完记得点保存。</p>
       <textarea class="code" id="navImpText" rows="10" placeholder="GitHub | https://github.com | 全球最大代码托管平台&#10;MDN | https://developer.mozilla.org | Web 开发文档"></textarea>
       <div class="row" style="margin-top:8px;align-items:center">
         <input type="file" id="navImpFile" accept=".txt,.csv,text/plain,text/csv" aria-label="选择要导入的 txt 或 csv 文件" style="max-width:330px">
@@ -6724,7 +6748,7 @@ tr:hover td{background:#fcfbf8}
     });
   }
   function collect(sec) {
-    if (sec === 'nav') return navState || { groups: [] };
+    if (sec === 'nav') return readNavForm();
     if (sec === 'qa') return readQaForm();
     if (sec === 'theme') {
       var pickedTheme = 'paper';
@@ -8278,8 +8302,18 @@ function saveMsgFor(btn) {
     navValidate();
   });
 
+  function navKeywords(value) {
+    return String(value == null ? '' : value)
+      .split(new RegExp('[,，;；\\n]'))
+      .map(function (x) { return String(x || '').trim(); })
+      .filter(Boolean);
+  }
+  var navListFromText = navKeywords;
   function navRowHtml(gi, ii, it) {
     var icon = (it && it.icon) ? navEsc(it.icon) : '';
+    function joined(v) {
+      return (Array.isArray(v) ? v : navListFromText(v)).join(', ');
+    }
     var prev = icon
       ? '<img class="ic-prev" src="' + icon + '" alt="" onerror="this.remove()">'
       : '<span class="ic-prev ic-none">—</span>';
@@ -8287,7 +8321,12 @@ function saveMsgFor(btn) {
       '<td class="cell-name"><div class="nm">' + prev +
       '<input type="text" data-f="name" value="' + navEsc(it.name || '') + '" placeholder="名称"><span class="nav-err" hidden></span></div></td>' +
       '<td><input type="url" data-f="url" value="' + navEsc(it.url || '') + '" placeholder="https://…"></td>' +
-      '<td><input type="text" data-f="desc" value="' + navEsc(it.desc || '') + '" placeholder="一句话描述"></td>' +
+      '<td><input type="text" data-f="desc" value="' + navEsc(it.desc || '') + '" placeholder="一句话描述">' +
+      '<details class="nav-meta"><summary>搜索信息：标签 / 别名 / 用途</summary>' +
+      '<label>标签<input type="text" data-f="tags" value="' + navEsc(joined(it.tags)) + '" placeholder="图片压缩, 在线工具"></label>' +
+      '<label>别名<input type="text" data-f="aliases" value="' + navEsc(joined(it.aliases)) + '" placeholder="Tiny PNG, 熊猫压缩"></label>' +
+      '<label>用途<input type="text" data-f="useCases" value="' + navEsc(joined(it.useCases)) + '" placeholder="图片压缩, 优化分享图"></label>' +
+      '</details></td>' +
       '<td><input type="url" data-f="icon" value="' + icon + '" placeholder="图标 URL（可不填）"></td>' +
       '<td class="cell-act"><div class="row-actions">' +
       (it.url
@@ -8298,6 +8337,30 @@ function saveMsgFor(btn) {
       '<button type="button" class="ghost small" data-ifetch="1">自动获取</button>' +
       '<button type="button" class="ghost small danger" data-idel="1">删除</button></div></td>' +
       '</tr>';
+  }
+  function readNavForm() {
+    var next = JSON.parse(JSON.stringify(navState || { groups: [] }));
+    Array.prototype.forEach.call(document.querySelectorAll('#navAdmin .nav-g'), function (card, gi) {
+      if (!next.groups[gi]) return;
+      var name = card.querySelector('[data-gf="name"]');
+      var desc = card.querySelector('[data-gf="desc"]');
+      if (name) next.groups[gi].name = name.value;
+      if (desc) next.groups[gi].desc = desc.value;
+      Array.prototype.forEach.call(card.querySelectorAll('tbody tr[data-g]'), function (tr) {
+        var itemIndex = parseInt(tr.getAttribute('data-i'), 10);
+        var item = next.groups[gi].items[itemIndex];
+        if (!item) return;
+        ['name', 'url', 'desc', 'icon'].forEach(function (field) {
+          var input = tr.querySelector('[data-f="' + field + '"]');
+          if (input) item[field] = input.value;
+        });
+        ['tags', 'aliases', 'useCases'].forEach(function (field) {
+          var input = tr.querySelector('[data-f="' + field + '"]');
+          if (input) item[field] = navListFromText(input.value);
+        });
+      });
+    });
+    return next;
   }
   function renderNavAdmin() {
     var box = $('navAdmin');
@@ -8339,10 +8402,10 @@ function saveMsgFor(btn) {
         '<button type="button" class="ghost small" data-gadd="' + gi + '">＋ 站点</button>' +
         '<button type="button" class="ghost small danger" data-gdel="' + gi + '">删分类</button></div></div>' +
         (shown.length
-          ? '<table class="nav-table"><thead><tr><th style="width:170px">名称</th><th style="width:205px">网址</th><th style="width:190px">描述</th><th style="width:105px">图标</th><th style="width:278px">操作</th></tr></thead><tbody>' + rows + '</tbody></table>'
+          ? '<table class="nav-table"><thead><tr><th style="width:170px">名称</th><th style="width:205px">网址</th><th style="width:330px">描述与搜索信息</th><th style="width:105px">图标</th><th style="width:278px">操作</th></tr></thead><tbody>' + rows + '</tbody></table>'
           : (q
             ? '<div class="empty-card" role="status"><b>这个分类里没有匹配的站点</b><p>换个关键词，或清空筛选看这个分类的全部 ' + items.length + ' 个站点。</p><button type="button" class="btn ghost" data-navfreset="1">清空筛选</button></div>'
-            : '<div class="empty-card" role="status"><b>这个分类还没有站点</b><p>加站点时填「名称 | 网址 | 描述 | 图标」，图标可留空，前台会自动取站名首字母。</p><button type="button" class="btn" data-gadd="' + gi + '">＋ 站点</button></div>')) +
+            : '<div class="empty-card" role="status"><b>这个分类还没有站点</b><p>加站点时至少填名称和网址；标签、别名、用途可在每行的「搜索信息」里补。</p><button type="button" class="btn" data-gadd="' + gi + '">＋ 站点</button></div>')) +
         '</div>';
     }).join('');
   }
@@ -8363,7 +8426,18 @@ function saveMsgFor(btn) {
       var parts = t.split(/\\s*\\|\\s*|\\t+/);
       var name = (parts[0] || '').trim();
       var url = (parts[1] || '').trim();
-      var row = { line: i + 1, name: name, url: url, desc: (parts[2] || '').trim(), icon: (parts[3] || '').trim(), state: 'ok', reason: '' };
+      var row = {
+        line: i + 1,
+        name: name,
+        url: url,
+        desc: (parts[2] || '').trim(),
+        icon: (parts[3] || '').trim(),
+        tags: (parts[4] || '').trim(),
+        aliases: (parts[5] || '').trim(),
+        useCases: (parts[6] || '').trim(),
+        state: 'ok',
+        reason: '',
+      };
       if (!url) { row.state = 'bad'; row.reason = '这一行没有网址（第二列）'; rows.push(row); return; }
       if (!/^https?:\\/\\//i.test(url)) { row.state = 'bad'; row.reason = '只收 http(s) 地址，现在是「' + url.slice(0, 24) + '」'; rows.push(row); return; }
       if (/[\\s"']/.test(url)) { row.state = 'bad'; row.reason = '网址里有空格或引号'; rows.push(row); return; }
@@ -8414,7 +8488,15 @@ function saveMsgFor(btn) {
     var g = navState.groups[0];
     g.items = g.items || [];
     p.rows.forEach(function (r) {
-      if (r.state === 'ok') g.items.push({ name: r.name, url: r.url, desc: r.desc, icon: r.icon });
+      if (r.state === 'ok') g.items.push({
+        name: r.name,
+        url: r.url,
+        desc: r.desc,
+        icon: r.icon,
+        tags: navListFromText(r.tags),
+        aliases: navListFromText(r.aliases),
+        useCases: navListFromText(r.useCases),
+      });
     });
     renderNavAdmin();
     var skip = p.dup + p.bad;
@@ -8474,7 +8556,8 @@ function saveMsgFor(btn) {
     navState.groups.push({ id: 'g' + (navState.groups.length + 1), name: '新分类', desc: '', items: [] });
     renderNavAdmin();
   });
-  $('navAdmin').addEventListener('input', function (e) {
+  // 表单渲染在 #navAdmin 内；保存按钮在面板底部，输入监听必须覆盖整个面板。
+  $('pane-nav').addEventListener('input', function (e) {
     var el = e.target;
     if (!el || !el.getAttribute) return;
     var gf = el.getAttribute('data-gf');
@@ -8489,7 +8572,11 @@ function saveMsgFor(btn) {
     if (!tr) return;
     var g = parseInt(tr.getAttribute('data-g'), 10);
     var i = parseInt(tr.getAttribute('data-i'), 10);
-    if (navState.groups[g] && navState.groups[g].items[i]) navState.groups[g].items[i][f] = el.value;
+    if (navState.groups[g] && navState.groups[g].items[i]) {
+      navState.groups[g].items[i][f] = (f === 'tags' || f === 'aliases' || f === 'useCases')
+        ? navListFromText(el.value)
+        : el.value;
+    }
   });
   $('navAdmin').addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('button') : null;
@@ -8500,7 +8587,7 @@ function saveMsgFor(btn) {
       if (!navState.groups[gi]) return;
       navState.groups[gi].items = navState.groups[gi].items || [];
       if (navState.groups[gi].items.length >= 60) { toast('一个分类最多 60 个站点', false); return; }
-      navState.groups[gi].items.push({ name: '', url: '', desc: '', icon: '' });
+      navState.groups[gi].items.push({ name: '', url: '', desc: '', icon: '', tags: [], aliases: [], useCases: [] });
       renderNavAdmin();
       return;
     }

@@ -57,7 +57,7 @@ try {
   push('点「收藏」后视图选中', state1.pressed === 'true', state1.pressed);
   push('列出 2 个收藏', state1.n === 2, state1.n);
   push('收藏项链到 GitHub 且带星数', state1.href === 'https://github.com/' + firstName && /★\d/.test(state1.firstText), state1.href + ' | ' + state1.firstText.slice(0, 60));
-  push('不在当前榜单的收藏也显示（并说明原因）', /不在当前这次拉到的榜单里/.test(state1.secondText), state1.secondText.slice(0, 60));
+  push('不在当前榜单的收藏也显示（并说明原因）', /旧版收藏，只有项目名/.test(state1.secondText), state1.secondText.slice(0, 60));
 
   await cdp.js(`(function(){
     var items=[].slice.call(document.querySelectorAll('#list .item'));

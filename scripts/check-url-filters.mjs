@@ -9,6 +9,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ok = 0, bad = 0;
 function pass(name, cond, extra) { if (cond) { ok++; console.log('  PASS  ' + name); } else { bad++; console.log('  FAIL  ' + name + (extra ? '  [' + extra + ']' : '')); } }
 
+const rawHomeArticles = JSON.parse(fs.readFileSync('data/articles.json', 'utf8'));
+const publicHomeArticles = (Array.isArray(rawHomeArticles) ? rawHomeArticles : (rawHomeArticles.articles || []))
+  .filter((a) => a && a.title && a.draft !== true);
+const expectedHomeTag = String(publicHomeArticles[0] && publicHomeArticles[0].tags && publicHomeArticles[0].tags[0] || '');
+
 const port = 10000 + Math.floor(Math.random() * 90);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'cr-urlf-'));
 const child = spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=' + port, '--user-data-dir=' + prof, 'about:blank'], { stdio: 'ignore' });
@@ -77,6 +82,67 @@ try {
   await sleep(1200);
   const back = await evalJs('({ s: location.search, sort: (document.getElementById("sort") || {}).value })');
   pass('后退能回退筛选状态', clean(back.s).indexOf('sort=title') < 0 && back.sort !== 'title', JSON.stringify(back));
+
+  // ---------- 首页文章 tab：标签、多关键词与 URL 回填 ----------
+  await send('Page.navigate', { url: base + '/?page=articles' });
+  await sleep(2400);
+  const homeTag = await evalJs(`(function(){
+    var b=document.querySelector('#artTagChips [data-arttag="' + ${JSON.stringify(expectedHomeTag)} + '"]');
+    if(!b) return null;
+    var label=b.getAttribute('data-arttag');
+    b.click();
+    return label;
+  })()`);
+  await sleep(500);
+  const homeTagState = await evalJs(`(function(){
+    return {
+      s:location.search,
+      on:document.querySelector('#artTagChips .chip.is-on') ? document.querySelector('#artTagChips .chip.is-on').getAttribute('data-arttag') : '',
+      tags:[].slice.call(document.querySelectorAll('#artViewList .artcard')).map(function(c){
+        return [].slice.call(c.querySelectorAll('.artcard-tag')).map(function(x){return x.getAttribute('data-arttag');});
+      })
+    };
+  })()`);
+  pass('首页文章标签筛选写进 URL', !!homeTag && clean(homeTagState.s).indexOf('tag=') >= 0 && clean(homeTagState.s).indexOf(expectedHomeTag) >= 0, JSON.stringify(homeTagState));
+  const normalizedHomeTag = String(homeTag || '').replace(/\d+$/, '');
+  const homeTagLooksSelected = !!homeTag && homeTagState.on === expectedHomeTag;
+  pass('首页文章标签筛选结果正确', homeTagLooksSelected && homeTagState.tags.length === 1 && homeTagState.tags[0].includes(expectedHomeTag), JSON.stringify({ raw: homeTag, expected: expectedHomeTag, tags: homeTagState.tags, on: homeTagState.on }));
+
+  const multiNeedles = await evalJs(`(function(){
+    var a=document.querySelector('#artViewList .artcard');
+    if(!a) return '';
+    var title=((a.querySelector('h3')||{}).textContent||'').trim();
+    var summary=((a.querySelector('.artcard-sum')||{}).textContent||'').trim();
+    var words=((title+' '+summary).match(/[\\u4e00-\\u9fa5]{2}|[A-Za-z]{3,}/g)||[]);
+    var unique=words.filter(function(w,i){return words.indexOf(w)===i;});
+    return unique.length>=2 ? unique.slice(0,2).join(' ') : unique.join(' ');
+  })()`);
+  await send('Page.navigate', { url: base + '/?page=articles&tag=' + encodeURIComponent(expectedHomeTag) + '&aq=' + encodeURIComponent(multiNeedles) });
+  await sleep(2400);
+  const homeUrl = await evalJs(`(function(){
+    var cards=[].slice.call(document.querySelectorAll('#artViewList .artcard'));
+    return {
+      q:(document.getElementById('artSearch')||{}).value,
+      tag:document.querySelector('#artTagChips .chip.is-on') ? document.querySelector('#artTagChips .chip.is-on').getAttribute('data-arttag') : '',
+      hasSearchParam:/(?:^|&)q=/.test(location.search),
+      hasTagParam:/(?:^|&)tag=/.test(location.search),
+      cards:cards.length,
+      marks:document.querySelectorAll('#artViewList .artcard mark').length
+    };
+  })()`);
+  pass('首页文章从 URL 还原标签和旧关键词参数', homeUrl.q === multiNeedles && homeUrl.tag === expectedHomeTag && homeUrl.hasTagParam, JSON.stringify(homeUrl));
+  pass('首页文章多关键词 AND 搜索有结果', homeUrl.cards >= 1, JSON.stringify(homeUrl));
+  const canonicalHome = await evalJs(`(function(){
+    var q=new URL(location.href).searchParams.get('q')||new URL(location.href).searchParams.get('aq')||'';
+    var t=new URL(location.href).searchParams.get('tag')||'';
+    var title=((document.querySelector('#artViewList .artcard h3')||{}).textContent||'').trim();
+    var summary=((document.querySelector('#artViewList .artcard .artcard-sum')||{}).textContent||'').trim();
+    var low=(title+' '+summary).toLowerCase();
+    var tokens=q.toLowerCase().split(/\\s+/).filter(Boolean);
+    return { q:q, tag:t, title:title, summary:summary, marks:document.querySelectorAll('#artViewList .artcard mark').length,
+             both:tokens.length>=2 && tokens.every(function(x){return low.indexOf(x)>=0;}) };
+  })()`);
+  pass('首页文章能把两个关键词直接还原为同一列表', canonicalHome.both, JSON.stringify(canonicalHome));
 
   // ---------- /faq ----------
   await send('Page.navigate', { url: base + '/faq' });

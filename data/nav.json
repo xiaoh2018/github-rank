@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-25T23:29:05.229Z",
+  "updatedAt": "2026-12-01T18:33:12.503Z",
   "groups": [
     {
       "id": "dev",
@@ -10,37 +10,122 @@
           "name": "GitHub",
           "url": "https://github.com",
           "desc": "全球最大的代码托管平台，找项目、看源码、提 PR 都在这",
-          "icon": "https://github.githubassets.com/favicons/favicon.svg"
+          "icon": "https://github.githubassets.com/favicons/favicon.svg",
+          "tags": [
+            "代码托管",
+            "开源项目",
+            "Git"
+          ],
+          "aliases": [
+            "GH",
+            "GitHub"
+          ],
+          "useCases": [
+            "找开源项目",
+            "查看源码",
+            "提交 PR"
+          ]
         },
         {
           "name": "MDN Web Docs",
           "url": "https://developer.mozilla.org/zh-CN/",
           "desc": "HTML / CSS / JavaScript 最权威的参考手册，中文版齐全",
-          "icon": "https://developer.mozilla.org/favicon.ico"
+          "icon": "https://developer.mozilla.org/favicon.ico",
+          "tags": [
+            "Web 文档",
+            "HTML",
+            "CSS",
+            "JavaScript"
+          ],
+          "aliases": [
+            "MDN",
+            "Mozilla 文档"
+          ],
+          "useCases": [
+            "查前端 API",
+            "浏览器兼容说明",
+            "Web 标准"
+          ]
         },
         {
           "name": "Can I use",
           "url": "https://caniuse.com",
           "desc": "查某个前端特性在各大浏览器里的兼容性，做兼容前先看这里",
-          "icon": "https://caniuse.com/favicon.ico"
+          "icon": "https://caniuse.com/favicon.ico",
+          "tags": [
+            "兼容性",
+            "浏览器",
+            "Web 前端"
+          ],
+          "aliases": [
+            "caniuse",
+            "CanIUse"
+          ],
+          "useCases": [
+            "兼容性排查",
+            "查浏览器支持",
+            "前端选型"
+          ]
         },
         {
           "name": "Cloudflare Workers 文档",
           "url": "https://developers.cloudflare.com/workers/",
           "desc": "本站后端跑在 Workers 上，路由、缓存、KV、AI 绑定的官方说明",
-          "icon": "https://developers.cloudflare.com/favicon.ico"
+          "icon": "https://developers.cloudflare.com/favicon.ico",
+          "tags": [
+            "Cloudflare",
+            "Workers",
+            "Serverless"
+          ],
+          "aliases": [
+            "CF Workers",
+            "Cloudflare 文档"
+          ],
+          "useCases": [
+            "部署边缘函数",
+            "配置 KV 缓存",
+            "查运行时 API"
+          ]
         },
         {
           "name": "正则表达式测试",
           "url": "https://regex101.com",
           "desc": "实时高亮正则匹配结果，支持多种方言，写正则不用靠猜",
-          "icon": "https://regex101.com/favicon.ico"
+          "icon": "https://regex101.com/favicon.ico",
+          "tags": [
+            "正则",
+            "调试",
+            "文本处理"
+          ],
+          "aliases": [
+            "Regex101",
+            "regex"
+          ],
+          "useCases": [
+            "测试正则表达式",
+            "排查匹配错误",
+            "生成正则"
+          ]
         },
         {
           "name": "JSON 格式化",
           "url": "https://jsonhero.io",
           "desc": "把一坨 JSON 变成可点开的结构树，查接口返回很方便",
-          "icon": "https://jsonhero.io/favicon.ico"
+          "icon": "https://jsonhero.io/favicon.ico",
+          "tags": [
+            "JSON",
+            "格式化",
+            "接口调试"
+          ],
+          "aliases": [
+            "JSON Hero",
+            "JSON 查看器"
+          ],
+          "useCases": [
+            "格式化 JSON",
+            "查看接口返回",
+            "检查数据结构"
+          ]
         }
       ]
     },
@@ -53,37 +138,124 @@
           "name": "ChatGPT",
           "url": "https://chatgpt.com",
           "desc": "通用对话模型，写文案、解释代码、翻译都能用",
-          "icon": ""
+          "icon": "",
+          "tags": [
+            "AI 对话",
+            "写作",
+            "翻译",
+            "代码解释"
+          ],
+          "aliases": [
+            "GPT",
+            "OpenAI"
+          ],
+          "useCases": [
+            "写文案",
+            "解释代码",
+            "AI 出图提示词",
+            "头像生成",
+            "图片生成"
+          ]
         },
         {
           "name": "Claude",
           "url": "https://claude.ai",
           "desc": "长文本理解强，读整份文档、改大段代码比较稳",
-          "icon": "https://claude.ai/favicon.ico"
+          "icon": "https://claude.ai/favicon.ico",
+          "tags": [
+            "AI 对话",
+            "长文本",
+            "代码"
+          ],
+          "aliases": [
+            "Anthropic Claude"
+          ],
+          "useCases": [
+            "读长文档",
+            "改大段代码",
+            "整理资料"
+          ]
         },
         {
           "name": "DeepSeek",
           "url": "https://chat.deepseek.com",
           "desc": "国产模型，中文和代码都不错，响应快",
-          "icon": "https://chat.deepseek.com/favicon.ico"
+          "icon": "https://chat.deepseek.com/favicon.ico",
+          "tags": [
+            "AI 对话",
+            "中文",
+            "代码"
+          ],
+          "aliases": [
+            "深度求索",
+            "DS"
+          ],
+          "useCases": [
+            "中文问答",
+            "写代码",
+            "推理分析"
+          ]
         },
         {
           "name": "豆包",
           "url": "https://www.doubao.com",
           "desc": "字节的对话助手，日常问答、写作、读文档",
-          "icon": "https://www.doubao.com/favicon.ico"
+          "icon": "https://www.doubao.com/favicon.ico",
+          "tags": [
+            "AI 对话",
+            "写作",
+            "文档"
+          ],
+          "aliases": [
+            "Doubao",
+            "豆包 AI"
+          ],
+          "useCases": [
+            "日常问答",
+            "写作",
+            "读文档"
+          ]
         },
         {
           "name": "通义千问",
           "url": "https://tongyi.aliyun.com/qianwen/",
           "desc": "阿里的对话模型，支持长文档和联网检索",
-          "icon": "https://tongyi.aliyun.com/favicon.ico"
+          "icon": "https://tongyi.aliyun.com/favicon.ico",
+          "tags": [
+            "AI 对话",
+            "长文档",
+            "联网检索"
+          ],
+          "aliases": [
+            "Qwen",
+            "千问",
+            "通义"
+          ],
+          "useCases": [
+            "长文档分析",
+            "联网检索",
+            "中文问答"
+          ]
         },
         {
           "name": "Hugging Face",
           "url": "https://huggingface.co",
           "desc": "开源模型与数据集的集散地，找模型、试 demo 都在这",
-          "icon": "https://huggingface.co/favicon.ico"
+          "icon": "https://huggingface.co/favicon.ico",
+          "tags": [
+            "开源模型",
+            "数据集",
+            "AI 社区"
+          ],
+          "aliases": [
+            "HF",
+            "HuggingFace"
+          ],
+          "useCases": [
+            "找开源模型",
+            "试模型 demo",
+            "下载数据集"
+          ]
         }
       ]
     },
@@ -96,25 +268,79 @@
           "name": "Iconfont",
           "url": "https://www.iconfont.cn",
           "desc": "阿里矢量图标库，中文搜索好用，可批量下载 SVG",
-          "icon": "https://www.iconfont.cn/favicon.ico"
+          "icon": "https://www.iconfont.cn/favicon.ico",
+          "tags": [
+            "图标",
+            "SVG",
+            "设计素材"
+          ],
+          "aliases": [
+            "阿里图标库",
+            "iconfont"
+          ],
+          "useCases": [
+            "找图标",
+            "下载 SVG",
+            "统一图标风格"
+          ]
         },
         {
           "name": "Lucide Icons",
           "url": "https://lucide.dev",
           "desc": "开源线性图标集，风格统一，直接复制 SVG 就能用",
-          "icon": "https://lucide.dev/favicon.ico"
+          "icon": "https://lucide.dev/favicon.ico",
+          "tags": [
+            "图标",
+            "SVG",
+            "开源"
+          ],
+          "aliases": [
+            "Lucide"
+          ],
+          "useCases": [
+            "复制图标 SVG",
+            "找线性图标",
+            "前端图标"
+          ]
         },
         {
           "name": "Coolors",
           "url": "https://coolors.co",
           "desc": "按空格换一套配色，快速试主题色",
-          "icon": "https://coolors.co/favicon.ico"
+          "icon": "https://coolors.co/favicon.ico",
+          "tags": [
+            "配色",
+            "色板",
+            "设计"
+          ],
+          "aliases": [
+            "Coolors 配色"
+          ],
+          "useCases": [
+            "生成配色方案",
+            "试主题色",
+            "找色板"
+          ]
         },
         {
           "name": "Google Fonts",
           "url": "https://fonts.google.com",
           "desc": "免费可商用字体，支持中文子集与按需加载",
-          "icon": "https://fonts.google.com/favicon.ico"
+          "icon": "https://fonts.google.com/favicon.ico",
+          "tags": [
+            "字体",
+            "Google",
+            "设计素材"
+          ],
+          "aliases": [
+            "Google 字体",
+            "Fonts"
+          ],
+          "useCases": [
+            "找免费字体",
+            "网页字体",
+            "字体搭配"
+          ]
         }
       ]
     },
@@ -127,19 +353,62 @@
           "name": "freeCodeCamp",
           "url": "https://www.freecodecamp.org/chinese/",
           "desc": "从零到能写项目的免费课程，带交互练习",
-          "icon": "https://www.freecodecamp.org/favicon.ico"
+          "icon": "https://www.freecodecamp.org/favicon.ico",
+          "tags": [
+            "编程课程",
+            "免费",
+            "交互练习"
+          ],
+          "aliases": [
+            "FCC",
+            "freeCodeCamp 中文"
+          ],
+          "useCases": [
+            "学编程",
+            "做交互练习",
+            "从零写项目"
+          ]
         },
         {
           "name": "廖雪峰的教程",
           "url": "https://liaoxuefeng.com",
           "desc": "中文技术教程，Python / JavaScript / Git 都讲得清楚",
-          "icon": "https://liaoxuefeng.com/favicon.ico"
+          "icon": "https://liaoxuefeng.com/favicon.ico",
+          "tags": [
+            "中文教程",
+            "Python",
+            "JavaScript",
+            "Git"
+          ],
+          "aliases": [
+            "廖雪峰",
+            "Liao Xuefeng"
+          ],
+          "useCases": [
+            "学 Python",
+            "学 Git",
+            "查中文教程"
+          ]
         },
         {
           "name": "菜鸟教程",
           "url": "https://www.runoob.com",
           "desc": "查语法最快的地方，示例短、能直接跑",
-          "icon": "https://www.runoob.com/favicon.ico"
+          "icon": "https://www.runoob.com/favicon.ico",
+          "tags": [
+            "语法参考",
+            "中文教程",
+            "示例"
+          ],
+          "aliases": [
+            "Runoob",
+            "菜鸟"
+          ],
+          "useCases": [
+            "查语法",
+            "找短示例",
+            "入门学习"
+          ]
         }
       ]
     },
@@ -152,25 +421,80 @@
           "name": "Squoosh",
           "url": "https://squoosh.app",
           "desc": "浏览器里压图，WebP / AVIF 一键对比体积",
-          "icon": "https://squoosh.app/favicon.ico"
+          "icon": "https://squoosh.app/favicon.ico",
+          "tags": [
+            "图片压缩",
+            "WebP",
+            "AVIF"
+          ],
+          "aliases": [
+            "Squoosh 压图"
+          ],
+          "useCases": [
+            "图片压缩",
+            "转换 WebP",
+            "对比图片体积"
+          ]
         },
         {
           "name": "TinyPNG",
           "url": "https://tinypng.com",
           "desc": "PNG / JPG 无损压缩，做分享图前先过一遍",
-          "icon": "https://tinypng.com/favicon.ico"
+          "icon": "https://tinypng.com/favicon.ico",
+          "tags": [
+            "图片压缩",
+            "PNG",
+            "JPG"
+          ],
+          "aliases": [
+            "Tiny PNG",
+            "熊猫压缩"
+          ],
+          "useCases": [
+            "压缩 PNG",
+            "压缩 JPG",
+            "优化分享图"
+          ]
         },
         {
           "name": "Carbon",
           "url": "https://carbon.now.sh",
           "desc": "把代码片段生成好看的图片，写文章配图用",
-          "icon": "https://carbon.now.sh/favicon.ico"
+          "icon": "https://carbon.now.sh/favicon.ico",
+          "tags": [
+            "代码截图",
+            "配图",
+            "写作"
+          ],
+          "aliases": [
+            "Carbon 代码图"
+          ],
+          "useCases": [
+            "生成代码截图",
+            "制作文章配图",
+            "分享代码片段"
+          ]
         },
         {
           "name": "it-tools",
           "url": "https://it-tools.tech",
           "desc": "一堆小工具的合集：时间戳、Base64、哈希、UUID",
-          "icon": "https://it-tools.tech/favicon.ico"
+          "icon": "https://it-tools.tech/favicon.ico",
+          "tags": [
+            "在线工具",
+            "时间戳",
+            "Base64",
+            "哈希"
+          ],
+          "aliases": [
+            "IT Tools",
+            "it-tools"
+          ],
+          "useCases": [
+            "时间戳转换",
+            "Base64 编解码",
+            "生成 UUID"
+          ]
         }
       ]
     }

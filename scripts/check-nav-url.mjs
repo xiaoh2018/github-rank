@@ -14,7 +14,7 @@ if (REMOTE) {
   const ver = (/bundle\.js\?v=([A-Za-z0-9._-]+)/.exec(homeHtml) || [])[1] || '';
   const bundle = await (await fetch(BASE + '/js/bundle.js' + (ver ? '?v=' + ver : ''))).text();
   push('导航搜索会把关键词写进地址（可分享）', home.includes('navSyncUrl') && home.includes("u.searchParams.set('q'"), '');
-  push('切换视图时不丢 q（setView 保留）', home.includes("v2==='nav'&&keepQ"), '');
+  push('切换视图时不丢 q（setView 保留）', home.includes("v2==='nav'&&keepQ") || home.includes("else if(v2==='nav')") && home.includes('navQFromUrl()'), '');
   push('syncHash 保留导航页的 q', bundle.includes("pageMark === 'nav' && navQMark"), '');
   const bad0 = rows.filter((x) => !x.ok);
   console.log('\n' + (bad0.length ? 'FAILED ' + bad0.length : 'ALL OK (' + rows.length + ')') + '  @' + BASE + ' (REMOTE)');

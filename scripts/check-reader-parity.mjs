@@ -7,7 +7,18 @@ import path from 'node:path';
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
 const W = Number(process.env.PROBE_W || 390), H = Number(process.env.PROBE_H || 844);
-const SLUG = 'tech/4';
+const DATA_FILE = process.env.PROBE_ARTICLES || 'data/articles.json';
+const rawArticles = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+const articleList = Array.isArray(rawArticles) ? rawArticles : (rawArticles.articles || []);
+const publicArticles = articleList.filter((a) => a && a.title && a.draft !== true);
+const targetArticle = publicArticles[0] || {};
+const SLUG = String(targetArticle.slug || '');
+const TITLE = String(targetArticle.title || '');
+const STATIC_PATH = '/articles/' + SLUG + '.html';
+if (!SLUG) {
+  console.error('没有公开文章可测');
+  process.exit(1);
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const port = 9200 + Math.floor(Math.random() * 200);
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ghr-parity-'));
@@ -47,7 +58,7 @@ await ev(`(function(){
 })()`);
 await sleep(1400);
 
-push('弹窗打开且标题正确', (await ev(`!!(document.getElementById('artDlg')||{}).open && /目录高亮/.test((document.getElementById('artDlgT')||{}).textContent||'')`)));
+push('弹窗打开且标题正确', (await ev(`!!(document.getElementById('artDlg')||{}).open && document.getElementById('artDlgT').textContent===${JSON.stringify(TITLE)}`)));
 push('工具条可见：目录 / 字号 / 复制链接',
   await ev(`(function(){
     var b=document.getElementById('adlTocBtn'), f=document.getElementById('adlPlus'), c=document.getElementById('adlCopy');
@@ -61,10 +72,13 @@ await sleep(120);
 const f2 = await ev(`getComputedStyle(document.getElementById('artDlgBody')).fontSize`);
 push('点两次 A＋ 正文变 20px', f2 === '20px', f2);
 push('字号写进 localStorage（与静态页共用 key）', (await ev(`localStorage.getItem('ghrank-reader-font')`)) === '20');
-push('目录有 ≥3 条且第一条是正文首个小标题', await ev(`(function(){
+const tocFirst = await ev(`(function(){
   var as=[...document.querySelectorAll('#adlToc a')];
-  return as.length>=3 && /背景/.test(as[0].textContent||'');
-})()`), await ev(`document.querySelectorAll('#adlToc a').length`));
+  var h=document.querySelector('#artDlgBody h2,#artDlgBody h3,#artDlgBody h4,#artDlgBody h5,#artDlgBody h6');
+  return { n:as.length, href:as[0]&&as[0].getAttribute('href'), id:h&&h.id,
+           ok:as.length>=3 && !!h && as[0].getAttribute('href')==='#'+h.id };
+})()`);
+push('目录有 ≥3 条且第一条对应当前正文首个小标题', tocFirst && tocFirst.ok, JSON.stringify(tocFirst));
 push('目录默认收起、点一下展开', await ev(`(function(){
   var t=document.getElementById('adlToc'), b=document.getElementById('adlTocBtn');
   var hidden=t.hidden; b.click();
@@ -88,20 +102,28 @@ const copyRes = await ev(`(function(){
 let copyOk = false;
 try {
   const o = JSON.parse(copyRes);
-  copyOk = /\/articles\/tech\/4\.html$/.test(String(o.url || '')) && o.tipShown === true;
+  copyOk = String(o.url || '').endsWith(STATIC_PATH) && o.tipShown === true;
 } catch (e) {}
 push('复制链接给出的是静态页规范地址 + 提示已复制', copyOk, copyRes);
-push('上下篇两个按钮都在', (await ev(`document.querySelectorAll('#adlNav .adl-nb').length`)) === 2, await ev(`[...document.querySelectorAll('#adlNav .adl-nb')].map(b=>b.textContent).join('|')`));
-push('← 能翻到上一篇（标题变化）', await ev(`(function(){
+const navBefore = await ev(`(function(){
   var b=[...document.querySelectorAll('#adlNav .adl-nb')];
-  var before=document.getElementById('artDlgT').textContent;
-  var target=b.find(x=>!x.disabled && /上一篇/.test(x.textContent));
-  if(!target) return 'no-prev';
-  target.click();
-  return new Promise(function(res){ setTimeout(function(){
-    res(document.getElementById('artDlgT').textContent!==before);
-  },600); });
-})()`));
+  return { n:b.length, text:b.map(function(x){return x.textContent.trim();}) };
+})()`);
+if (publicArticles.length > 1) {
+  push('上下篇两个入口都在', navBefore.n === 2, JSON.stringify(navBefore));
+  push('← 能翻到上一篇（标题变化）', await ev(`(function(){
+    var b=[...document.querySelectorAll('#adlNav .adl-nb')];
+    var before=document.getElementById('artDlgT').textContent;
+    var target=b.find(x=>!x.disabled && /上一篇/.test(x.textContent));
+    if(!target) return 'no-prev';
+    target.click();
+    return new Promise(function(res){ setTimeout(function(){
+      res(document.getElementById('artDlgT').textContent!==before);
+    },600); });
+  })()`));
+} else {
+  push('单篇公开文章时显示上下篇的禁用状态', navBefore.n === 2 && navBefore.text.every((x) => /已经是第一篇|已经是最后一篇/.test(x)), JSON.stringify(navBefore));
+}
 push('弹窗不横向溢出', await ev(`(function(){var d=document.getElementById('artDlg');return d.scrollWidth<=d.clientWidth+1;})()`),
   await ev(`(function(){var d=document.getElementById('artDlg');return d.scrollWidth+'/'+d.clientWidth;})()`));
 
