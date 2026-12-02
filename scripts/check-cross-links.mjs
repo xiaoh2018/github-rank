@@ -128,7 +128,7 @@ try {
   check('文章标签进入真实导航任务搜索', navResult.q === navTerm && navResult.names.length > 0, navResult);
 
   // 精确标签页只应列出任务匹配项；再打开全量导航验证「真实交集才显示延伸阅读」。
-  await goto('/?page=nav', "(function(){var b=document.querySelector('#navBody');return b&&b.getAttribute('data-related-ready')==='1'&&document.querySelectorAll('#navBody .navcard').length>0;})()");
+  await goto('/?page=nav', "(function(){var b=document.querySelector('#navBody');return b&&b.getAttribute('data-related-ready')==='1'&&document.querySelectorAll('#navBody .navread').length>0;})()");
   const navAll = await js(`(function(){
     var cards=[].slice.call(document.querySelectorAll('#navBody .navcard:not(.ad-inline-card)'));
     return {

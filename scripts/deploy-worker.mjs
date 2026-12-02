@@ -77,17 +77,19 @@ const routes = await (
 console.log('routes:', routes.success ? JSON.stringify(routes.result) : 'n/a');
 
 let cacheCleared = false;
-for (let i = 0; i < 3; i++) {
-  await new Promise((r) => setTimeout(r, 2000));
+let cacheStatus = '';
+for (let i = 0; i < 8; i++) {
+  await new Promise((r) => setTimeout(r, 3000));
   const origin = process.env.SITE_HOST || 'github.661026.xyz';
   const page = await fetch('https://' + origin + '/api/publish-cache', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ version: ASSET_VERSION }),
   }).catch(() => null);
+  cacheStatus = page ? String(page.status) : 'network-error';
   if (page && page.ok) { cacheCleared = true; break; }
 }
-console.log('publish-cache=' + (cacheCleared ? 'ok' : 'pending'));
+console.log('publish-cache=' + (cacheCleared ? 'ok' : 'pending') + ' last-status=' + cacheStatus);
 
 // 部署后自检：变量是否真的生效（防止又被清空）
 const probe = await fetch(`https://${(process.env.SITE_HOST || 'github.661026.xyz')}/api/status?deploycheck=${Date.now()}`, {
