@@ -99,14 +99,18 @@ const metrics = `(function(){
   var quote = body && body.querySelector('blockquote');
   var linkRow = body && body.querySelector('ul>li:has(>a:only-child)');
   var linkPara = body && body.querySelector('p:has(>a:only-child)');
+  var labelLi = body && body.querySelector('ul>li:has(>strong):has(+li>a),ul>li:only-child:has(strong)');
   if(h3) body.appendChild(h3);
   var h3Size = h3 ? getComputedStyle(h3).fontSize : '';
   if(h3) h3.remove();
   var toc = document.getElementById('adlTocWrap');
+  var tocList = toc && toc.querySelector('ol');
+  var introNotes = document.getElementById('adlAuthorNotes');
   var info = document.querySelector('.adl-info');
   var related = document.getElementById('artDlgRelated');
   var nav = document.getElementById('adlNav');
   var end = document.querySelector('.adl-end');
+  var contact = document.getElementById('contactFab');
   function rect(el){ if(!el) return null; var r=el.getBoundingClientRect(); return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height),bottom:Math.round(r.bottom)}; }
   return {
     open: !!(dialog && dialog.open),
@@ -124,7 +128,14 @@ const metrics = `(function(){
       h5Border: h5 ? getComputedStyle(h5).borderTopWidth : '',
       h2Border: body && body.querySelector('h2') ? getComputedStyle(body.querySelector('h2')).borderBottomWidth : 'n/a',
       linkRowBorder: linkRow ? getComputedStyle(linkRow).borderBottomWidth : '',
-      linkParaBorder: linkPara ? getComputedStyle(linkPara).borderBottomWidth : ''
+      linkParaBorder: linkPara ? getComputedStyle(linkPara).borderBottomWidth : '',
+      labelListStyle: labelLi ? getComputedStyle(labelLi).listStyleType : '',
+      linkListStyle: linkRow ? getComputedStyle(linkRow).listStyleType : '',
+      quoteMargin: quote ? getComputedStyle(quote).marginTop : '',
+      tocListStyle: tocList ? getComputedStyle(tocList).listStyleType : '',
+      introNoteCount: introNotes ? introNotes.querySelectorAll('blockquote').length : 0,
+      introNoteText: introNotes ? introNotes.textContent : '',
+      introNoteOpen: !!(introNotes && introNotes.open)
     },
     titleEchoes: body && title ? Array.from(body.querySelectorAll('p,h1,h2,h3,h4,h5,h6')).filter(function(el){
       return !el.hidden && el.textContent.trim() === title.textContent.trim();
@@ -136,6 +147,7 @@ const metrics = `(function(){
     relatedText: related ? related.innerText : '',
     nav: rect(nav),
     navVisible: !!(nav && !nav.hidden),
+    contactDisplay: contact ? getComputedStyle(contact).display : '',
     end: rect(end),
     tocOpen: !!(toc && toc.open),
     infoExists: !!info,
@@ -189,7 +201,18 @@ const metrics = `(function(){
   check('相关阅读已渲染', desktop.relatedVisible && /相关阅读/.test(desktop.relatedText), desktop.relatedText);
   check('相关阅读异步内容加载完成', desktopRelatedReady && desktop.relatedReady === '1', desktop.relatedReady);
   check('正文首行不重复显示文章标题', desktop.titleEchoes === 0, desktop.titleEchoes);
-  check('正文章节标题突出、链接列表不再表格化', desktop.bodyType.h3 === '22px' && desktop.bodyType.h5 === '20px' && desktop.bodyType.h6 === '16px' && desktop.bodyType.h5Border === '1px' && (desktop.bodyType.h2Border === 'n/a' || desktop.bodyType.h2Border === '0px') && desktop.bodyType.linkRowBorder === '0px' && desktop.bodyType.linkParaBorder === '0px', desktop.bodyType);
+  check('正文章节标题与列表保持简洁层级', desktop.bodyType.h3 === '22px' && desktop.bodyType.h5 === '20px' && desktop.bodyType.h6 === '16px' && desktop.bodyType.h5Border === '0px' && (desktop.bodyType.h2Border === 'n/a' || desktop.bodyType.h2Border === '0px') && desktop.bodyType.linkRowBorder === '0px' && desktop.bodyType.linkParaBorder === '0px' && desktop.bodyType.labelListStyle === 'none' && desktop.bodyType.linkListStyle === 'none' && desktop.bodyType.tocListStyle === 'none' && Number.parseFloat(desktop.bodyType.quoteMargin) <= 6, desktop.bodyType);
+  check('开篇说明折叠但完整保留原文', desktop.bodyType.introNoteCount === 3 && desktop.bodyType.introNoteOpen === false && /先摸工具/.test(desktop.bodyType.introNoteText), {
+    count: desktop.bodyType.introNoteCount, open: desktop.bodyType.introNoteOpen
+  });
+  await evaluate("document.querySelector('#adlAuthorNotes summary').click()");
+  await sleep(100);
+  const introOpened = await evaluate("document.getElementById('adlAuthorNotes').open");
+  check('开篇说明可展开查看', introOpened === true);
+  await evaluate("document.querySelector('#adlAuthorNotes summary').click()");
+  await sleep(100);
+  const introClosed = await evaluate("document.getElementById('adlAuthorNotes').open");
+  check('开篇说明可重新收起', introClosed === false);
   check('首页阅读器引用不再显示竖线块', desktop.bodyType.quoteBorder === '0px' && desktop.bodyType.quotePadding === '0px', desktop.bodyType);
   check('正文开头提示以较轻字号呈现', Number.parseFloat(desktop.bodyType.quoteFont) < 16, desktop.bodyType);
   check('继续浏览含上一篇/下一篇', desktop.navVisible, desktop.nav);
@@ -224,13 +247,21 @@ const metrics = `(function(){
       quotePadding:quote?getComputedStyle(quote).paddingLeft:'',
       quoteFont:quote?getComputedStyle(quote).fontSize:'',
       h5Border:h5?getComputedStyle(h5).borderTopWidth:'',
+      labelListStyle:(body.querySelector('ul>li:has(>strong):has(+li>a),ul>li:only-child:has(strong)')?getComputedStyle(body.querySelector('ul>li:has(>strong):has(+li>a),ul>li:only-child:has(strong)')).listStyleType:''),
+      linkListStyle:(body.querySelector('ul>li:has(>a:only-child)')?getComputedStyle(body.querySelector('ul>li:has(>a:only-child)')).listStyleType:''),
+      quoteMargin:quote?getComputedStyle(quote).marginTop:'',
+      tocListStyle:(document.querySelector('.reader-aside .toc ol')?getComputedStyle(document.querySelector('.reader-aside .toc ol')).listStyleType:''),
+      introNoteCount:(document.getElementById('adlAuthorNotes')?document.getElementById('adlAuthorNotes').querySelectorAll('blockquote').length:0),
+      introNoteOpen:!!(document.getElementById('adlAuthorNotes')&&document.getElementById('adlAuthorNotes').open),
+      introNoteText:(document.getElementById('adlAuthorNotes')?document.getElementById('adlAuthorNotes').textContent:''),
       linkRowBorder:linkRow?getComputedStyle(linkRow).borderBottomWidth:'',
       linkParaBorder:linkPara?getComputedStyle(linkPara).borderBottomWidth:'',
       scrollWidth:document.documentElement.scrollWidth,
       clientWidth:document.documentElement.clientWidth
     };
   })()`);
-  check('独立文章页使用相同的章节层级与清爽链接样式', staticReady && staticType && staticType.h3 === '22px' && staticType.h5 === '20px' && staticType.h6 === '16px' && staticType.h5Border === '1px' && staticType.linkRowBorder === '0px' && staticType.linkParaBorder === '0px', staticType);
+  check('独立文章页使用相同的章节层级与清爽列表样式', staticReady && staticType && staticType.h3 === '22px' && staticType.h5 === '20px' && staticType.h6 === '16px' && staticType.h5Border === '0px' && staticType.linkRowBorder === '0px' && staticType.linkParaBorder === '0px' && staticType.labelListStyle === 'none' && staticType.linkListStyle === 'none' && staticType.tocListStyle === 'none' && Number.parseFloat(staticType.quoteMargin) <= 6, staticType);
+  check('独立文章页开篇说明折叠且保留原文', staticReady && staticType && staticType.introNoteCount === 3 && staticType.introNoteOpen === false && /先摸工具/.test(staticType.introNoteText), staticType && { count: staticType.introNoteCount, open: staticType.introNoteOpen });
   check('独立文章页引用不再显示竖线块', staticReady && staticType && staticType.quoteBorder === '0px' && staticType.quotePadding === '0px', staticType);
   check('独立文章页开头提示以较轻字号呈现', staticReady && staticType && Number.parseFloat(staticType.quoteFont) < 16, staticType);
   check('独立文章页无横向溢出', staticReady && staticType && staticType.scrollWidth <= staticType.clientWidth + 1, staticType && [staticType.scrollWidth, staticType.clientWidth]);
@@ -257,6 +288,9 @@ const metrics = `(function(){
   check('390 目录默认收起', mobile.tocOpen === false && mobile.tocBtn === 'false', {
     open: mobile.tocOpen, aria: mobile.tocBtn
   });
+  check('390 开篇说明默认收起且正文内容完整', mobile.bodyType.introNoteCount === 3 && mobile.bodyType.introNoteOpen === false && /先摸工具/.test(mobile.bodyType.introNoteText), {
+    count: mobile.bodyType.introNoteCount, open: mobile.bodyType.introNoteOpen
+  });
   await evaluate("document.getElementById('adlTocBtn').click()");
   await sleep(100);
   const mobileTocOpened = await evaluate("({open:document.getElementById('adlTocWrap').open,aria:document.getElementById('adlTocBtn').getAttribute('aria-expanded')})");
@@ -269,10 +303,15 @@ const metrics = `(function(){
   check('390 目录在相关阅读之前', mobile.toc && mobile.related && mobile.toc.y < mobile.related.y, {
     toc: mobile.toc, related: mobile.related
   });
+  check('390 阅读时联系悬浮按钮不遮挡正文', mobile.contactDisplay === 'none', mobile.contactDisplay);
   check('390 相关阅读在继续浏览之前', mobile.related && mobile.end && mobile.related.y < mobile.end.y, {
     related: mobile.related, end: mobile.end
   });
   check('390 无横向溢出', mobile.docSW <= mobile.docCW + 1, [mobile.docSW, mobile.docCW]);
+  await evaluate("document.getElementById('artDlgX').click()");
+  await sleep(180);
+  const mobileAfterClose = await evaluate("({open:document.getElementById('artDlg').open,contact:getComputedStyle(document.getElementById('contactFab')).display})");
+  check('390 关闭文章后恢复联系入口', mobileAfterClose.open === false && mobileAfterClose.contact !== 'none', mobileAfterClose);
 
   await send('Emulation.setDeviceMetricsOverride', {
     width: 320, height: 700, deviceScaleFactor: 2, mobile: true

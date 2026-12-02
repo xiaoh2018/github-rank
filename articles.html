@@ -539,26 +539,35 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
 .blistwrap.is-reading .rmeta button:hover{border-color:var(--accent);color:var(--accent)}
 .blistwrap.is-reading .toc{border:0;border-radius:0;background:transparent}
 .blistwrap.is-reading .toc summary{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
-.blistwrap.is-reading .toc ol{padding:8px 0 0 20px}
+.blistwrap.is-reading .toc ol{padding:8px 0 0;list-style:none}
 .blistwrap.is-reading .reader-aside{gap:0}
 .blistwrap.is-reading .abody{max-width:none;color:var(--text);font-size:16px;line-height:1.82}
 .blistwrap.is-reading .abody p{margin:.62em 0}
 .blistwrap.is-reading .abody h1,.blistwrap.is-reading .abody h2,.blistwrap.is-reading .abody h3,.blistwrap.is-reading .abody h4,.blistwrap.is-reading .abody h5,.blistwrap.is-reading .abody h6{line-height:1.42;margin:1.3em 0 .48em}
 .blistwrap.is-reading .abody h3{font-size:22px}
 .blistwrap.is-reading .abody h4{font-size:19px}
-.blistwrap.is-reading .abody h5{font-size:20px;font-weight:700;margin:1.85em 0 .55em;padding-top:.8em;border-top:1px solid var(--border)}
+.blistwrap.is-reading .abody h5{font-size:20px;font-weight:700;margin:1.55em 0 .45em;padding:0;border:0}
 .blistwrap.is-reading .abody h6{font-size:16px;font-weight:650;margin:1.05em 0 .35em;color:var(--accent-text,var(--accent))}
 .blistwrap.is-reading .abody ul,.blistwrap.is-reading .abody ol{margin:.45em 0 1.1em;padding-left:1.35em}
 .blistwrap.is-reading .abody li{margin:.2em 0;overflow-wrap:anywhere}
-.blistwrap.is-reading .abody ul:has(>li:only-child>strong)>li:only-child{list-style:none;margin:.6em 0 .12em -1.35em;font-weight:650}
+.blistwrap.is-reading .abody ul:has(>li:only-child strong)>li:only-child{list-style:none;margin:.6em 0 .12em -1.35em;font-weight:650}
+.blistwrap.is-reading .abody ul>li:has(>strong):has(+li>a){list-style:none;margin-left:-1.35em;font-weight:650}
 .blistwrap.is-reading .abody p:has(>a:only-child){margin:.22em 0 .3em 1.15em;padding:0}
 .blistwrap.is-reading .abody p:has(>a:only-child)>a{color:var(--text);line-height:1.55;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:.16em}
 .blistwrap.is-reading .abody p:has(>a:only-child)>a:hover{color:var(--accent);text-decoration-color:currentColor}
-.blistwrap.is-reading .abody ul>li:has(>a:only-child){margin:.24em 0;padding:0}
+.blistwrap.is-reading .abody ul>li:has(>a:only-child){list-style:none;margin:.24em 0;padding:0}
 .blistwrap.is-reading .abody ul>li:has(>a:only-child)>a{color:var(--text);line-height:1.55;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:.16em}
 .blistwrap.is-reading .abody ul>li:has(>a:only-child)>a:hover{color:var(--accent);text-decoration-color:currentColor}
-.blistwrap.is-reading .abody blockquote{margin:.5em 0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:.88em;line-height:1.62}
-.blistwrap.is-reading .abody blockquote+blockquote{margin-top:.35em}
+.blistwrap.is-reading .abody blockquote{margin:.32em 0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:.88em;line-height:1.5}
+.blistwrap.is-reading .abody blockquote+blockquote{margin-top:.12em}
+.blistwrap.is-reading .abody .adl-notes{margin:0 0 .85em}
+.blistwrap.is-reading .abody .adl-notes summary{display:flex;align-items:center;gap:8px;min-height:36px;border-bottom:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.blistwrap.is-reading .abody .adl-notes summary::-webkit-details-marker{display:none}
+.blistwrap.is-reading .abody .adl-notes summary::after{content:'⌄';margin-left:auto;color:var(--muted)}
+.blistwrap.is-reading .abody .adl-notes[open] summary::after{content:'⌃'}
+.blistwrap.is-reading .abody .adl-note-count{font-size:12px;font-weight:400}
+.blistwrap.is-reading .abody .adl-notes summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blistwrap.is-reading .abody .adl-notes[open] blockquote:first-of-type{margin-top:.55em}
 .blistwrap.is-reading .related{margin-top:26px}
 .blistwrap.is-reading .artlinks{margin-top:18px;padding-top:14px}
 .blistwrap.is-reading .artlinks a{border-radius:5px;background:transparent}
@@ -600,7 +609,7 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
 
   <div class="bhero" id="hero">
     <h1>文章</h1>
-    <p>站长写的一些记录，按时间倒序，最新的在最前面。<span class="sitever" id="siteVer" title="线上构建版本">v378</span></p>
+    <p>站长写的一些记录，按时间倒序，最新的在最前面。<span class="sitever" id="siteVer" title="线上构建版本">v379</span></p>
     <button type="button" class="btn resume-card" id="resumeCard" hidden>继续上次阅读</button>
   </div>
 
@@ -1358,6 +1367,29 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
       // 不影响后续正文结构、目录锚点和小节导航。
       var lead = body.querySelector('h1,h2,h3,h4,h5,h6,p');
       if (lead && String(lead.textContent || '').trim() === titleText) lead.remove();
+    }
+    var noteStart = body.firstElementChild;
+    while (noteStart && (noteStart.hidden || noteStart.classList.contains('rcover'))) noteStart = noteStart.nextElementSibling;
+    var leadNotes = [];
+    while (noteStart && noteStart.tagName === 'BLOCKQUOTE') {
+      leadNotes.push(noteStart);
+      noteStart = noteStart.nextElementSibling;
+    }
+    if (leadNotes.length >= 3) {
+      var notes = document.createElement('details');
+      notes.className = 'adl-notes';
+      notes.id = 'adlAuthorNotes';
+      var summary = document.createElement('summary');
+      var label = document.createElement('span');
+      var count = document.createElement('span');
+      label.textContent = '开篇说明';
+      count.className = 'adl-note-count';
+      count.textContent = leadNotes.length + ' 条';
+      summary.appendChild(label);
+      summary.appendChild(count);
+      notes.appendChild(summary);
+      body.insertBefore(notes, leadNotes[0]);
+      leadNotes.forEach(function (quote) { notes.appendChild(quote); });
     }
     var hs = body.querySelectorAll('h2:not([hidden]),h3:not([hidden]),h4:not([hidden]),h5:not([hidden]),h6:not([hidden])');
     var toc = $('rToc'), list = $('rTocList');

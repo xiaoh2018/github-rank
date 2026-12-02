@@ -1012,7 +1012,7 @@ else if (landscapeHideQuery.addListener) landscapeHideQuery.addListener(syncLand
         <svg class="star-dot" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
         <h1><a href="/" id="brandHome">GitHub 热门项目排行榜</a></h1>
       </div>
-      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v378</span></p>
+      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v379</span></p>
     </div>
     <nav class="mainnav" id="mainNav" aria-label="主导航">
       <a class="mnav is-on" id="tabRank" data-view="rank" href="/" aria-selected="true" aria-current="page">榜单</a>
@@ -2958,6 +2958,7 @@ getJSON('/data/site.json').then(function(site){
 .artdlg{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);color:var(--text);box-shadow:none;overflow:hidden}
 .artdlg[open]{display:flex;flex-direction:column}
 .artdlg::backdrop{background:transparent}
+@media(max-width:760px){body:has(#artDlg[open]) .contact-fab,body:has(#artDlg[open]) .contact-panel{display:none!important}}
 .adl-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 14px;align-items:start;padding:10px max(18px,calc((100% - 930px)/2)) 9px;border-bottom:1px solid var(--border);background:var(--card);flex:0 0 auto;position:relative;z-index:2}
 .adl-back{grid-column:1;align-self:start;display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .adl-back:hover{color:var(--accent);border-color:var(--accent)}
@@ -2984,8 +2985,8 @@ getJSON('/data/site.json').then(function(site){
 .adl-tocbox summary::-webkit-details-marker{display:none}
 .adl-tocbox summary::after{content:'⌄';color:var(--muted)}
 .adl-tocbox[open] summary::after{content:'⌃'}
-.adl-toc{max-height:min(44vh,390px);overflow:auto;padding:0 10px 10px 23px}
-.adl-toc ol{margin:0;padding:0;font-size:12px;line-height:1.55}
+.adl-toc{max-height:min(44vh,390px);overflow:auto;padding:0 0 10px}
+.adl-toc ol{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.55}
 .adl-toc li{margin:2px 0}
 .adl-toc a{display:block;padding:3px 0;color:var(--muted);text-decoration:none;overflow-wrap:anywhere}
 .adl-toc a:hover,.adl-toc a:focus-visible{color:var(--accent);text-decoration:underline}
@@ -3037,19 +3038,28 @@ getJSON('/data/site.json').then(function(site){
 .adl-body h2{font-size:22px;font-weight:600;padding:0;border:0}
 .adl-body h3{font-size:22px;font-weight:600}
 .adl-body h4{font-size:19px;font-weight:600}
-.adl-body h5{font-size:20px;font-weight:700;margin:1.85em 0 .55em;padding-top:.8em;border-top:1px solid var(--border)}
+.adl-body h5{font-size:20px;font-weight:700;margin:1.55em 0 .45em;padding:0;border:0}
 .adl-body h6{font-size:16px;font-weight:650;margin:1.05em 0 .35em;color:var(--accent-text,var(--accent))}
 .adl-body ul,.adl-body ol{margin:.45em 0 1.1em;padding-left:1.35em}
 .adl-body li{margin:.2em 0;overflow-wrap:anywhere}
-.adl-body ul:has(>li:only-child>strong)>li:only-child{list-style:none;margin:.6em 0 .12em -1.35em;font-weight:650}
+.adl-body ul:has(>li:only-child strong)>li:only-child{list-style:none;margin:.6em 0 .12em -1.35em;font-weight:650}
+.adl-body ul>li:has(>strong):has(+li>a){list-style:none;margin-left:-1.35em;font-weight:650}
 .adl-body p:has(>a:only-child){margin:.22em 0 .3em 1.15em;padding:0}
 .adl-body p:has(>a:only-child)>a{color:var(--text);line-height:1.55;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:.16em}
 .adl-body p:has(>a:only-child)>a:hover{color:var(--accent);text-decoration-color:currentColor}
-.adl-body ul>li:has(>a:only-child){margin:.24em 0;padding:0}
+.adl-body ul>li:has(>a:only-child){list-style:none;margin:.24em 0;padding:0}
 .adl-body ul>li:has(>a:only-child)>a{color:var(--text);line-height:1.55;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:.16em}
 .adl-body ul>li:has(>a:only-child)>a:hover{color:var(--accent);text-decoration-color:currentColor}
-.adl-body blockquote{margin:.5em 0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:.88em;line-height:1.62}
-.adl-body blockquote+blockquote{margin-top:.35em}
+.adl-body blockquote{margin:.32em 0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:.88em;line-height:1.5}
+.adl-body blockquote+blockquote{margin-top:.12em}
+.adl-notes{margin:0 0 .85em}
+.adl-notes summary{display:flex;align-items:center;gap:8px;min-height:36px;border-bottom:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.adl-notes summary::-webkit-details-marker{display:none}
+.adl-notes summary::after{content:'⌄';margin-left:auto;color:var(--muted)}
+.adl-notes[open] summary::after{content:'⌃'}
+.adl-note-count{font-size:12px;font-weight:400}
+.adl-notes summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.adl-notes[open] blockquote:first-of-type{margin-top:.55em}
 .adl-related{width:100%;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--border);background:transparent}
 .adl-related h3{display:block;margin:0 0 9px;font-size:13px;line-height:1.4;color:var(--muted);font-weight:600}
 .adl-related-list{display:grid;gap:3px}
@@ -3095,6 +3105,7 @@ getJSON('/data/site.json').then(function(site){
   .adl-font .rfbtn{width:32px;height:32px;min-width:32px}
   .adl-doc{padding:12px 14px 24px}
   .adl-body{font-size:var(--rfont,16px);line-height:1.78}
+  .adl-notes summary{min-height:44px}
   .adl-related a{min-height:44px}
   .adl-end{margin-top:24px}
 }
@@ -3273,11 +3284,29 @@ window.addEventListener("resize", adlProgPaint);
     return mdLoading;
   }
   function md(raw){ if(window.KeeMd && typeof window.KeeMd.render==='function'){ try{ return window.KeeMd.render(String(raw||'')); }catch(e){} } return '<p>'+esc(raw).replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>'; }
+  function compactLeadNotes(body){
+    var start=body&&body.firstElementChild;
+    while(start&&(start.hidden||start.classList.contains('rcover'))) start=start.nextElementSibling;
+    var quotes=[];
+    while(start&&start.tagName==='BLOCKQUOTE'){ quotes.push(start); start=start.nextElementSibling; }
+    if(quotes.length<3) return;
+    var details=document.createElement('details'), summary=document.createElement('summary');
+    var label=document.createElement('span'), count=document.createElement('span');
+    details.className='adl-notes';
+    details.id='adlAuthorNotes';
+    label.textContent='开篇说明';
+    count.className='adl-note-count';
+    count.textContent=quotes.length+' 条';
+    summary.appendChild(label); summary.appendChild(count); details.appendChild(summary);
+    body.insertBefore(details,quotes[0]);
+    quotes.forEach(function(quote){ details.appendChild(quote); });
+  }
   function renderArticleBody(a){
     bodyEl.innerHTML=md(a&&a.body);
     var title=String(a&&a.title||'').trim();
     var first=bodyEl.firstElementChild;
     if(title&&first&&/^(P|H[1-6])$/.test(first.tagName)&&first.textContent.trim()===title) first.hidden=true;
+    compactLeadNotes(bodyEl);
   }
   function renderArticleText(a){
     var text=String(a&&a.body||''), title=String(a&&a.title||'').trim();
