@@ -252,7 +252,7 @@ html[data-artcols="double"] .acard h3,html[data-artcols="triple"] .acard h3{font
 .related ul{gap:7px}
 .artlinks{margin:22px 0 0;padding:16px 0 0}
 .artlinks .artlinks-hint{max-width:62ch}
-@media (max-width:900px){
+@media (max-width:1023px){
   .reader-layout{grid-template-columns:minmax(0,1fr)}
   /* 让正文区的子节点直接参与单列排序，避免整块正文结束后才出现目录。 */
   .reader-main{display:contents}
@@ -489,6 +489,58 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
   #pgJump{min-width:64px}
 }
 </style>
+<style id="article-ui-refresh">
+:root{
+  --content-control-height:44px;
+  --content-row-gap:12px;
+  --content-copy-size:14px;
+}
+.bhero{padding:24px 0 16px}
+.bhero h1{font-size:28px;letter-spacing:0;line-height:1.3}
+.bhero p{font-size:14px;line-height:1.7}
+.btools{margin:16px 0 10px;gap:10px}
+.btools input[type="search"],.btools select{min-height:44px;border-radius:8px;border-color:var(--border);box-shadow:none}
+.btools input:focus,.btools select:focus{outline:2px solid var(--accent);outline-offset:1px;box-shadow:0 0 0 3px var(--chip)}
+.filter-group{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:8px;margin:0 0 4px;min-width:0}
+.filter-label{padding-top:10px;color:var(--muted);font-size:12.5px;font-weight:650;line-height:1.5}
+.filter-group .chips{min-width:0;margin:0;gap:6px}
+.filter-group .chip{min-height:36px;padding:8px 12px;border-radius:6px}
+.article-count{margin:8px 0 0;padding:10px 0 8px;border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.cards{border-top:0}
+.acard{padding:13px 0;column-gap:16px}
+.acard h3{font-size:16.5px;line-height:1.45;letter-spacing:0}
+.acard p{font-size:14px;line-height:1.62;max-width:76ch}
+.ameta{font-size:12px}
+.reader{padding:26px 28px 32px}
+#rTitle{color:var(--text);font-size:30px;line-height:1.3;letter-spacing:0}
+.radeck{color:var(--muted);font-size:15px}
+.reader-layout{grid-template-columns:minmax(0,660px) 238px;gap:32px}
+.toc a{color:var(--text)}
+.abody{color:var(--text);font-size:16px;line-height:1.82}
+.abody blockquote{color:var(--muted)}
+.abody h1,.abody h2,.abody h3,.abody h4,.abody h5,.abody h6{letter-spacing:0}
+.rmeta{color:var(--muted)}
+@media (max-width:1023px){
+  .reader-layout{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media (max-width:760px){
+  .filter-group{grid-template-columns:40px minmax(0,1fr);gap:6px}
+  .filter-label{padding-top:13px;font-size:12px}
+  .filter-group .chip{min-height:44px;padding:8px 12px}
+  .btools{gap:8px}
+  .acard{padding:13px 0}
+  .acard h3{font-size:16px}
+  .acard p{font-size:14px}
+}
+@media (max-width:600px){
+  .reader{padding:18px 16px 22px}
+  #rTitle{font-size:24px}
+  .radeck{font-size:14px}
+  .reader-layout{grid-template-columns:minmax(0,1fr)}
+  .abody{font-size:16px;line-height:1.78}
+  .rmeta .ghost.mini,.rtools .rfbtn{min-height:44px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#cards">跳到文章列表</a>
@@ -514,7 +566,7 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
 
   <div class="bhero" id="hero">
     <h1>文章</h1>
-    <p>站长写的一些记录，按时间倒序，最新的在最前面。<span class="sitever" id="siteVer" title="线上构建版本">v372</span></p>
+    <p>站长写的一些记录，按时间倒序，最新的在最前面。<span class="sitever" id="siteVer" title="线上构建版本">v373</span></p>
     <button type="button" class="btn resume-card" id="resumeCard" hidden>继续上次阅读</button>
   </div>
 
@@ -530,8 +582,15 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
           <option value="title">标题排序</option>
         </select>
       </div>
-      <div class="chips" id="chips" aria-label="按分类筛选文章"></div>
-      <div class="chips tag-chips" id="tagChips" aria-label="按标签筛选文章"></div>
+      <div class="filter-group">
+        <span class="filter-label">分类</span>
+        <div class="chips" id="chips" aria-label="按分类筛选文章"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">标签</span>
+        <div class="chips tag-chips" id="tagChips" aria-label="按标签筛选文章"></div>
+      </div>
+      <p class="article-count" id="articleCount" role="status" aria-live="polite">正在加载文章…</p>
       <div class="cards" id="cards">
         <div class="sk-card" aria-hidden="true"><i class="sk-line t"></i><i class="sk-line"></i><i class="sk-line w70"></i><i class="sk-line w35"></i></div>
         <div class="sk-card" aria-hidden="true"><i class="sk-line t"></i><i class="sk-line"></i><i class="sk-line w70"></i><i class="sk-line w35"></i></div>
@@ -1092,17 +1151,24 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
     return '网络连不上。可能是断网，也可能是当前网络访问不了这个站点。';
   }
 
+  function setArticleCount(message) {
+    var el = $('articleCount');
+    if (el) el.textContent = message;
+  }
+
   function renderCards() {
     var list = visibleArts();
     var box = $('cards');
     var pager = $('apager');
     if (pager) pager.hidden = true;
     if (state.artsLoading) {
+      setArticleCount('正在读取文章…');
       box.innerHTML = skCards(3);
       return;
     }
     paintResume();
     if (state.artsError) {
+      setArticleCount('文章列表暂不可用');
       box.innerHTML = '<div class="loaderr" role="status">' +
         '<b>文章没读出来</b>' +
         '<p>' + esc(state.artsError) + '</p>' +
@@ -1113,10 +1179,12 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
       return;
     }
     if (!state.arts.length) {
+      setArticleCount('目前还没有文章');
       box.innerHTML = '<div class="empty">还没有文章。站长在后台「文章」里写第一篇。</div>';
       return;
     }
     if (!list.length) {
+      setArticleCount('显示 0 / 共 ' + state.arts.length + ' 篇文章');
       var parts = [];
       if (state.cat !== 'all') parts.push('分类「' + esc(catDisplay(state.cat)) + '」');
       if (state.tag !== 'all') parts.push('标签「' + esc(state.tag) + '」');
@@ -1138,6 +1206,7 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
     if (state.page < 1) state.page = 1;
     var start = (state.page - 1) * PER;
     var pageList = list.slice(start, start + PER);
+    setArticleCount('显示 ' + (start + 1) + ' 至 ' + Math.min(start + PER, list.length) + ' / 共 ' + list.length + ' 篇文章');
     var html = '';
     pageList.forEach(function (a, i) {
       html += cardHtml(a);

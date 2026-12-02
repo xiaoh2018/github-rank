@@ -204,6 +204,57 @@ html[data-theme="notion"]{
   #pgJump{min-width:64px}
 }
 </style>
+<style id="faq-ui-refresh">
+:root{
+  --content-control-height:44px;
+  --content-row-gap:12px;
+  --content-copy-size:14px;
+}
+.hero{max-width:920px;margin:0 auto;padding:24px 0 14px}
+.hero h1{font-size:28px;line-height:1.3;letter-spacing:0}
+.lead{font-size:14px;line-height:1.7}
+.tools,.chips,.qalist{max-width:920px;margin-left:auto;margin-right:auto}
+.tools{gap:10px;margin-top:14px;margin-bottom:8px}
+#q{min-height:44px;border-radius:8px}
+#expandAll{min-height:38px;margin-left:0;border-color:var(--border);border-radius:6px}
+#expandAll[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text,var(--accent))}
+.qa-tools-state{display:inline-flex;align-items:center;min-height:34px;min-width:0;padding:4px 9px;border:1px solid var(--border);border-radius:6px;background:var(--chip);text-align:left}
+.chips{gap:6px;margin-top:8px;margin-bottom:12px}
+.qalist{border-top:1px solid var(--border)}
+.qa{background:transparent;border-bottom:1px solid var(--border)}
+.qa:hover{background:var(--chip)}
+.qa[open]{background:var(--card);border-bottom-color:var(--accent)}
+.qa summary{min-height:54px;padding:12px 14px;font-size:15px;letter-spacing:0}
+.qa summary:hover,.qa[open] summary{background:var(--chip)}
+.qa summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.qa summary .qlink{min-width:38px;min-height:36px;border-radius:6px}
+.qa .ans{color:var(--text);font-size:15px;line-height:1.78;padding-top:14px;padding-bottom:16px}
+.qa .ans p{margin-bottom:10px}
+.qa-answer-tools{margin-top:14px;padding-top:10px}
+.qa-answer-tools button{min-height:34px;border-radius:6px}
+.note{max-width:920px;margin-left:auto;margin-right:auto}
+@media (max-width:760px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .hero,.tools,.chips,.qalist,.note{max-width:none}
+  .hero{padding:22px 0 12px}
+  .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:12px}
+  .tools #q{grid-column:1/-1;width:100%}
+  .tools #count{grid-column:1/-1;min-width:0;font-size:12.5px}
+  .tools .qa-tools-state{grid-column:1;grid-row:3;justify-self:start}
+  .tools #expandAll{grid-column:2;grid-row:3;min-height:44px}
+  .chips{margin:8px 0 10px}
+  .qa summary{min-height:56px;padding:12px 10px;font-size:15px}
+  .qa summary .qlink{min-width:44px;min-height:44px}
+  .qa .ans{padding:12px 12px 15px 42px;font-size:16px}
+  .qa-answer-tools{flex-wrap:wrap}
+  .qa-answer-tools button{min-height:44px;padding:6px 10px}
+  .qa-tools-state{font-size:12px}
+}
+@media (max-width:380px){
+  .tools{column-gap:6px}
+  .qa summary{column-gap:7px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#list">跳到问题列表</a>
@@ -224,7 +275,7 @@ html[data-theme="notion"]{
 
   <section class="hero">
     <h1>常见问答</h1>
-    <p class="lead" id="intro">关于本站的高频问题：数据从哪来、多久更新、怎么被搜到、有问题怎么找站长。<span class="sitever" id="siteVer" title="线上构建版本">v372</span></p>
+    <p class="lead" id="intro">关于本站的高频问题：数据从哪来、多久更新、怎么被搜到、有问题怎么找站长。<span class="sitever" id="siteVer" title="线上构建版本">v373</span></p>
     <div class="tools">
       <input id="q" type="search" aria-label="搜索问答" data-ph-lg="搜索问题或关键词，例如「更新」「收录」「密码」" data-ph-sm="搜问题或关键词…" placeholder="搜索问题或关键词，例如「更新」「收录」「密码」" autocomplete="off">
       <span class="note" id="count" style="margin:0"></span>
@@ -386,8 +437,8 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
   function qaItems() {
     return Array.prototype.slice.call(document.querySelectorAll('#list details.qa'));
   }
-  function qaInitialOpen(batch, index) {
-    return batch === 'allOpen' || (batch === 'default' && index === 0);
+  function qaInitialOpen(batch) {
+    return batch === 'allOpen';
   }
   function paintQaState() {
     var items = qaItems();

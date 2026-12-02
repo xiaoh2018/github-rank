@@ -761,7 +761,7 @@ body[data-page="articles"] #rankBar,body[data-page="articles"] #stats,body[data-
 }
 @media (max-width:760px){.artvbar input,.artvbar select{min-height:44px}}
   body[data-page="faq"] #rankBar,body[data-page="faq"] #stats,body[data-page="faq"] #adHomeTop{display:none}
-  .faqview .qa{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;margin:0;overflow:hidden;transition:background .16s ease}
+  .faqview .qa{border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;margin:0;overflow:hidden;transition:background .16s ease}
   .faqview .qa[open]{background:var(--card)}
   .faqview .qa>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:22px minmax(0,1fr) auto 18px;gap:9px;align-items:center;padding:11px 12px;font-weight:650;font-size:14.5px;line-height:1.55}
   .faqview .qa>summary::-webkit-details-marker{display:none}
@@ -773,7 +773,7 @@ body[data-page="articles"] #rankBar,body[data-page="articles"] #stats,body[data-
   .faqview .qa>summary::after{content:'+';grid-column:4;justify-self:end;color:var(--muted);font-weight:700;font-size:17px;line-height:1}
   .faqview .qa[open]>summary::after{content:'−';color:var(--accent)}
 .faqview .artvlead a,.faqview .ans a{display:inline-block;padding:6px 2px;margin:-6px 0;line-height:1.35}
-  .faqview .qa .ans{padding:0 14px 12px 43px;color:#39404b;font-size:14px;line-height:1.76}
+  .faqview .qa .ans{padding:0 14px 12px 43px;color:var(--text);font-size:14px;line-height:1.76}
   .faqview .qa .ans p{margin:0 0 8px}
   .faqview .qa .ans p:last-child{margin-bottom:0}
   .faqview .qa .ans code{background:var(--chip);border-radius:5px;padding:1px 5px;font-size:12.5px}
@@ -781,7 +781,7 @@ body[data-page="articles"] #rankBar,body[data-page="articles"] #stats,body[data-
   .faqview .qa-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
   .faqview .qa-toolbar .qa-open-state{font-size:12px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
   .faqview .qa-toolbar .chip[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-  .faqview .qa-list{border-top:1px solid var(--line)}
+  .faqview .qa-list{border-top:1px solid var(--border)}
   @media (max-width:600px){
     .faqview .qa>summary{padding:10px;font-size:14px;gap:8px}
     .faqview .qa .qtag{font-size:11.5px;padding:1px 6px}
@@ -946,6 +946,61 @@ else if (landscapeHideQuery.addListener) landscapeHideQuery.addListener(syncLand
   #btnTheme{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .head-actions[data-hbtn="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
+<style id="content-ui-refresh">
+:root{
+  --content-control-height:44px;
+  --content-row-gap:12px;
+  --content-copy-size:14px;
+}
+.artview{width:100%;max-width:1040px;margin:20px auto 0}
+.artvhead{padding-bottom:14px;border-bottom:1px solid var(--border)}
+.artvhead h2{font-size:24px;line-height:1.3;letter-spacing:0;font-weight:700;margin:0 0 5px}
+.artvlead{max-width:68ch;font-size:14px;line-height:1.65}
+.artvbar{margin:14px 0 10px;gap:10px}
+.artvbar input,.artvbar select{border-radius:8px;border-color:var(--border)}
+.artvbar select{min-width:132px}
+.artv-filter{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:8px;margin:0 0 4px;min-width:0}
+.artv-filter-label{padding-top:10px;color:var(--muted);font-size:12.5px;font-weight:650;line-height:1.5}
+.artv-filter .chips{min-width:0;margin:0;gap:6px}
+.artv-filter .chip{min-height:36px;padding:8px 12px}
+.artv-count{margin:8px 0 0;padding:10px 0 8px;border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.artview .artgrid{border-top:0}
+.artview .artcard{padding:13px 2px;row-gap:5px}
+.artview .artcard h3{font-size:16px;line-height:1.45;letter-spacing:0}
+.artview .artcard-sum{font-size:14px;line-height:1.62;max-width:76ch}
+.artview .artcard-top,.artview .artcard-foot{font-size:12px}
+.faqview .qa-list{border-top:1px solid var(--border)}
+.faqview .qa{border-bottom:1px solid var(--border);background:transparent}
+.faqview .qa[open]{background:var(--card)}
+.faqview .qa>summary{min-height:54px;padding:12px 14px;font-size:15px;letter-spacing:0}
+.faqview .qa>summary:hover{background:var(--chip)}
+.faqview .qa[open]>summary{background:var(--chip)}
+.faqview .qa .ans{padding:12px 16px 15px 47px;color:var(--text);font-size:15px;line-height:1.75}
+.faqview .qa .ans p{margin-bottom:10px}
+.faqview .qa .ans code{color:var(--text)}
+.faqview .qa-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:12px 0 6px}
+.faqview .qa-toolbar #faqCount{grid-column:1/-1;margin:0;font-size:12.5px}
+.faqview .qa-toolbar .qa-open-state{display:inline-flex;align-items:center;min-height:34px;margin:0;padding:4px 9px;border:1px solid var(--border);border-radius:6px;background:var(--chip);font-size:12px;font-variant-numeric:tabular-nums}
+.faqview .qa-toolbar #faqExpandAll{grid-column:2;grid-row:2;min-height:38px;border-radius:6px}
+.faqview .qa-toolbar .chip[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text,var(--accent))}
+@media (max-width:600px){
+  .artvhead h2{font-size:22px}
+  .artvlead{font-size:14px}
+  .artv-filter{grid-template-columns:40px minmax(0,1fr);gap:6px}
+  .artv-filter-label{padding-top:13px;font-size:12px}
+  .artv-filter .chip{min-height:44px;padding:8px 12px}
+  .artv-count{margin-top:6px}
+  .artview .artcard{padding:13px 2px}
+  .artview .artcard h3{font-size:16px}
+  .artview .artcard-sum{font-size:14px}
+  .faqview .qa>summary{min-height:56px;padding:12px 10px;font-size:15px;gap:8px}
+  .faqview .qa .ans{padding:10px 12px 14px 40px;font-size:16px}
+  .faqview .qa-toolbar{grid-template-columns:minmax(0,1fr) auto}
+  .faqview .qa-toolbar #faqCount{grid-column:1/-1}
+  .faqview .qa-toolbar .qa-open-state{display:inline-flex;grid-column:1;grid-row:2;justify-self:start}
+  .faqview .qa-toolbar #faqExpandAll{grid-column:2;grid-row:2;min-height:44px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#list">跳到榜单内容</a>
@@ -957,7 +1012,7 @@ else if (landscapeHideQuery.addListener) landscapeHideQuery.addListener(syncLand
         <svg class="star-dot" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
         <h1><a href="/" id="brandHome">GitHub 热门项目排行榜</a></h1>
       </div>
-      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v372</span></p>
+      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v373</span></p>
     </div>
     <nav class="mainnav" id="mainNav" aria-label="主导航">
       <a class="mnav is-on" id="tabRank" data-view="rank" href="/" aria-selected="true" aria-current="page">榜单</a>
@@ -1218,8 +1273,15 @@ else if (landscapeHideQuery.addListener) landscapeHideQuery.addListener(syncLand
         <option value="title">标题排序</option>
       </select>
     </div>
-    <div class="chips" id="artChips" aria-label="按分类筛选"></div>
-    <div class="chips tag-chips" id="artTagChips" aria-label="按标签筛选"></div>
+    <div class="artv-filter">
+      <span class="artv-filter-label">分类</span>
+      <div class="chips" id="artChips" aria-label="按分类筛选"></div>
+    </div>
+    <div class="artv-filter">
+      <span class="artv-filter-label">标签</span>
+      <div class="chips tag-chips" id="artTagChips" aria-label="按标签筛选"></div>
+    </div>
+    <p class="artv-count" id="artViewCount" role="status" aria-live="polite">正在加载文章…</p>
     <div id="artViewList"><div class="empty">正在加载文章…</div></div>
   </section>
   <section class="artview faqview" id="faqView" hidden aria-label="问答">
@@ -1230,7 +1292,10 @@ else if (landscapeHideQuery.addListener) landscapeHideQuery.addListener(syncLand
     <div class="artvbar">
       <input type="search" id="faqSearch" data-ph-lg="搜索问题或答案…" data-ph-sm="搜问题或关键词…" placeholder="搜索问题或答案…" aria-label="搜索问答" autocomplete="off">
     </div>
-    <div class="chips" id="faqChips" aria-label="按标签筛选问答"></div>
+    <div class="artv-filter">
+      <span class="artv-filter-label">主题</span>
+      <div class="chips" id="faqChips" aria-label="按标签筛选问答"></div>
+    </div>
     <div class="qa-toolbar">
       <span class="note" id="faqCount" role="status" aria-live="polite"></span>
       <span class="qa-open-state" id="faqOpenState" aria-live="polite">已展开 0 条</span>
@@ -1856,6 +1921,8 @@ function artvUrlSync(){
         if(!!a.pinned!==!!b.pinned) return a.pinned?-1:1;
         return String(b.date||'').localeCompare(String(a.date||''));
       });
+      var count=document.getElementById('artViewCount');
+      if(count) count.textContent='显示 '+items.length+' / 共 '+artv.list.length+' 篇文章';
       if(!items.length){
         box.innerHTML=artEmptyHtml();
         artvUrlSync();
@@ -1880,6 +1947,8 @@ function artvUrlSync(){
         renderArtView();
       }).catch(function(){
         if(box) box.innerHTML='<div class="empty">文章没读出来，稍后再试。</div>';
+        var count=document.getElementById('artViewCount');
+        if(count) count.textContent='文章列表暂不可用';
       });
     }
 
@@ -1920,9 +1989,7 @@ function artvUrlSync(){
       if(!box) return;
       var items=faqq.items.filter(faqMatch);
       var count=document.getElementById('faqCount');
-      if(count) count.textContent=faqq.q
-        ? '共 '+faqq.items.length+' 条，命中 '+items.length+' 条'
-        : '共 '+faqq.items.length+' 条，当前显示 '+items.length+' 条';
+      if(count) count.textContent='显示 '+items.length+' / 共 '+faqq.items.length+' 条问答';
       if(!items.length){
         box.innerHTML='<div class="empty">没有匹配的问题'+(faqq.q?'，换个关键词试试':'')+'。</div>';
         paintFaqExpandState();
@@ -1932,7 +1999,7 @@ function artvUrlSync(){
       items.forEach(function(it,idx){
         var no=faqq.items.indexOf(it)+1;
         var tags=faqTagsOf(it);
-        var shouldOpen=faqq.batch==='allOpen'||(faqq.batch==='default'&&idx===0);
+        var shouldOpen=faqq.batch==='allOpen';
         html+='<details class="qa" id="q-'+no+'"'+(shouldOpen?' open':'')+'>'+
           '<summary><span class="qmark">Q</span><span class="qtext">'+artvEsc(faqPlain(it.q))+'</span>'+
           (tags.length?'<span class="qtag">'+artvEsc(tags[0])+'</span>':'')+'</summary>'+
@@ -1963,7 +2030,7 @@ function artvUrlSync(){
     function applyFaqMode(batch){
       var items=faqDetailList();
       faqq.batch=batch;
-      items.forEach(function(d,i){d.open=batch==='allOpen'||(batch==='default'&&i===0);});
+      items.forEach(function(d){d.open=batch==='allOpen';});
       paintFaqExpandState();
     }
     function openFaqFromHash(){
@@ -2992,7 +3059,7 @@ getJSON('/data/site.json').then(function(site){
 .adl-nb.is-next{align-items:flex-end;text-align:right}
 .adl-nb.is-off{opacity:.55;pointer-events:none}
 @media (min-width:900px){.adl-tools{grid-column:2/-1;justify-content:flex-end}.adl-ttl h2{font-size:23px}}
-@media (max-width:899px){
+@media (max-width:963px){
   .adl-head{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 14px 8px;gap:6px 10px}
   .adl-ttl h2{font-size:19px}
   .adl-tools{grid-column:1/-1;margin-top:0}

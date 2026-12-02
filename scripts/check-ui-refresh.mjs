@@ -94,6 +94,10 @@ function orderRight(state) {
     state.related.bottom <= state.ending.top + 2);
 }
 
+function hasTwoColumns(template) {
+  return String(template || '').trim().split(/\s+/).length === 2;
+}
+
 const cdp = await openCdp({ width: 1440, height: 960 });
 try {
   await cdp.init();
@@ -110,9 +114,9 @@ try {
     await goto(cdp, path, ready);
     const scope = path === '/faq' ? 'independent' : 'home';
     let state = await cdp.js(FAQ_STATE);
-    ok(scope + '：问答默认首条展开', state.total > 2 && state.open === 1, JSON.stringify(state));
+    ok(scope + '：问答默认全部收起', state.total > 2 && state.open === 0, JSON.stringify(state));
     ok(scope + '：默认状态显示展开全部', state.label === '展开全部' && state.expanded === 'false', state.label + ' / ' + state.expanded);
-    ok(scope + '：展开计数可见且准确', state.status.includes('1 / ' + state.total), state.status);
+    ok(scope + '：默认收起计数准确', state.status.includes('0 / ' + state.total), state.status);
 
     const button = path === '/faq' ? '#expandAll' : '#faqExpandAll';
     await cdp.js(`document.querySelector('${button}').click()`);
@@ -165,24 +169,80 @@ try {
     ok(scope + '：直达链接能展开目标条目', hashOpen.open >= 1, JSON.stringify(hashOpen));
   }
 
-  // 问答在窄屏下保持可操作、不溢出、触控目标足够。
-  await viewport(cdp, 320, 700);
-  await goto(cdp, '/faq', "document.querySelectorAll('#list details.qa').length > 2");
-  const smallFaq = await cdp.js(`(() => {
-    const b = document.getElementById('expandAll');
-    const summary = document.querySelector('#list details.qa summary');
-    const r = b.getBoundingClientRect();
-    const sr = summary.getBoundingClientRect();
-    return {
-      width: Math.round(r.width), height: Math.round(r.height),
-      summaryHeight: Math.round(sr.height),
-      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-      font: parseFloat(getComputedStyle(document.getElementById('q')).fontSize),
-    };
-  })()`);
-  ok('320：问答批量按钮不压缩', smallFaq.width >= 44 && smallFaq.height >= 38, JSON.stringify(smallFaq));
-  ok('320：问答条目标题触控高度 ≥44', smallFaq.summaryHeight >= 44, smallFaq.summaryHeight);
-  ok('320：搜索框字号 ≥16 且页面不横向溢出', smallFaq.font >= 16 && !smallFaq.overflow, JSON.stringify(smallFaq));
+  // 问答两个入口在窄屏下都保持可操作、主题一致且不溢出。
+  for (const [path, scope, selectors, ready] of [
+    ['/faq', '独立页', {
+      button: '#expandAll',
+      status: '#openState',
+      search: '#q',
+      item: '#list details.qa',
+      summary: '#list details.qa summary',
+      answer: '#list details.qa .ans',
+    }, "document.querySelectorAll('#list details.qa').length > 2"],
+    ['/?page=faq', '首页问答', {
+      button: '#faqExpandAll',
+      status: '#faqOpenState',
+      search: '#faqSearch',
+      item: '#faqList details.qa',
+      summary: '#faqList details.qa summary',
+      answer: '#faqList details.qa .ans',
+    }, "document.querySelectorAll('#faqList details.qa').length > 2"],
+  ]) {
+    await viewport(cdp, 320, 700);
+    await goto(cdp, path, ready);
+    const smallFaq = await cdp.js(`(() => {
+      const button = document.querySelector(${JSON.stringify(selectors.button)});
+      const status = document.querySelector(${JSON.stringify(selectors.status)});
+      const search = document.querySelector(${JSON.stringify(selectors.search)});
+      const item = document.querySelector(${JSON.stringify(selectors.item)});
+      const summary = document.querySelector(${JSON.stringify(selectors.summary)});
+      const answer = document.querySelector(${JSON.stringify(selectors.answer)});
+      const probe = document.createElement('span');
+      probe.style.color = 'var(--text)';
+      probe.style.borderBottom = '1px solid var(--border)';
+      document.body.appendChild(probe);
+      const tokenText = getComputedStyle(probe).color;
+      const tokenBorder = getComputedStyle(probe).borderBottomColor;
+      probe.remove();
+      const rect = (el) => el ? el.getBoundingClientRect() : { width: 0, height: 0 };
+      const buttonRect = rect(button);
+      const summaryRect = rect(summary);
+      const statusRect = rect(status);
+      const statusStyle = status ? getComputedStyle(status) : null;
+      const state = ${FAQ_STATE};
+      return {
+        width: Math.round(buttonRect.width),
+        height: Math.round(buttonRect.height),
+        summaryHeight: Math.round(summaryRect.height),
+        statusVisible: !!(status && statusStyle.display !== 'none' && statusStyle.visibility !== 'hidden' &&
+          statusRect.width > 0 && statusRect.height > 0),
+        statusText: status ? status.textContent.trim() : '',
+        statusFits: !!(status && statusRect.left >= 0 && statusRect.right <= document.documentElement.clientWidth + 1),
+        open: state.open,
+        total: state.total,
+        label: state.label,
+        expanded: state.expanded,
+        answerColor: answer ? getComputedStyle(answer).color : '',
+        tokenText,
+        borderColor: item ? getComputedStyle(item).borderBottomColor : '',
+        tokenBorder,
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        font: search ? parseFloat(getComputedStyle(search).fontSize) : 0,
+      };
+    })()`);
+    const prefix = '320：' + scope + '问答';
+    ok(prefix + '默认折叠状态与计数可见', smallFaq.open === 0 &&
+      smallFaq.statusVisible && smallFaq.statusFits &&
+      smallFaq.statusText.includes('0 / ' + smallFaq.total) &&
+      smallFaq.label === '展开全部' && smallFaq.expanded === 'false', JSON.stringify(smallFaq));
+    ok(prefix + '批量按钮保持可触控', smallFaq.width >= 44 && smallFaq.height >= 38, JSON.stringify(smallFaq));
+    ok(prefix + '问题标题触控高度 ≥44', smallFaq.summaryHeight >= 44, smallFaq.summaryHeight);
+    ok(prefix + '答案文字与分隔线使用主题 token',
+      smallFaq.answerColor === smallFaq.tokenText && smallFaq.borderColor === smallFaq.tokenBorder,
+      JSON.stringify(smallFaq));
+    ok(prefix + '搜索框字号 ≥16 且页面不横向溢出',
+      smallFaq.font >= 16 && !smallFaq.overflow, JSON.stringify(smallFaq));
+  }
 
   // 文章：桌面单层阅读，正文不牺牲 65–75 字符宽度。
   await viewport(cdp, 1440, 1000);
@@ -194,6 +254,40 @@ try {
   ok('桌面：目录真实可用并位于正文右侧', desktop.tocVisible && desktop.tocCount >= 1 &&
     desktop.toc.top < desktop.body.bottom && desktop.toc.top < desktop.aside.bottom, JSON.stringify(desktop));
   ok('桌面：没有重复显示文章标题', desktop.visibleTitleDuplicates === 0, desktop.visibleTitleDuplicates);
+
+  for (const width of [1024, 1023]) {
+    await viewport(cdp, width, 900);
+    await goto(cdp, '/articles/tech/1.html', "document.querySelector('#reader') && !document.querySelector('#reader').hidden");
+    const state = await cdp.js(LAYOUT_STATE);
+    ok(width + 'px：静态阅读页双栏断点正确且无溢出',
+      hasTwoColumns(state.layout) === (width >= 1024) && state.scrollWidth <= state.viewport + 1,
+      JSON.stringify(state));
+  }
+  for (const width of [964, 963]) {
+    await viewport(cdp, width, 900);
+    await goto(cdp, '/?page=articles&post=tech%2F1', "document.querySelector('.adl-doc') && document.querySelector('.adl-body')");
+    const state = await cdp.js(`(() => {
+      const doc = document.querySelector('.adl-doc');
+      const body = document.querySelector('.adl-body');
+      const aside = document.querySelector('.adl-tocbox');
+      const docStyle = getComputedStyle(doc);
+      return {
+        display: docStyle.display,
+        columns: docStyle.gridTemplateColumns,
+        body: Math.round(body.getBoundingClientRect().width),
+        aside: Math.round(aside.getBoundingClientRect().width),
+        bodyTop: Math.round(body.getBoundingClientRect().top),
+        asideTop: Math.round(aside.getBoundingClientRect().top),
+        viewport: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+      };
+    })()`);
+    ok(width + 'px：首页 SPA 阅读页双栏断点正确且无溢出',
+      (state.display === 'grid') === (width >= 964) &&
+      (width >= 964 ? hasTwoColumns(state.columns) : state.bodyTop <= state.asideTop) &&
+      state.scrollWidth <= state.viewport + 1,
+      JSON.stringify(state));
+  }
 
   // 手机：正文优先，后续内容按真实阅读路径排列。
   await viewport(cdp, 390, 844);
@@ -241,6 +335,35 @@ try {
   ok('文章索引：列表有真实内容且行距紧凑', list.count > 0 && list.height > 40 && list.height < 180, JSON.stringify(list));
   ok('文章索引：无横向溢出', !list.overflow, JSON.stringify(list));
   ok('文章索引桌面：搜索与排序控件 ≥44px', list.searchHeight >= 44 && list.sortHeight >= 44, JSON.stringify(list));
+  await cdp.js(`(() => {
+    const input = document.getElementById('artSearch');
+    input.value = '__ui_refresh_no_match__';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    return true;
+  })()`);
+  await sleep(250);
+  const filteredCount = await cdp.js(`(() => ({
+    text: document.getElementById('artViewCount')?.textContent.trim() || '',
+    empty: !!document.querySelector('#artViewList .artempty')
+  }))()`);
+  await cdp.js(`(() => {
+    const input = document.getElementById('artSearch');
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    return true;
+  })()`);
+  await sleep(250);
+  const countFilter = await cdp.js(`(() => ({
+    before: '显示 ' + document.querySelectorAll('#artViewList .artcard').length + ' / 共 ' +
+      (document.getElementById('artViewCount').textContent.match(/共 (\\d+)/)?.[1] || '') + ' 篇文章',
+    filtered: ${JSON.stringify(filteredCount.text)},
+    empty: ${JSON.stringify(filteredCount.empty)},
+    cleared: document.getElementById('artViewCount')?.textContent.trim() || ''
+  }))()`);
+  ok('文章索引：搜索命中数、空结果与清空后数量同步',
+    countFilter.filtered.startsWith('显示 0 / 共 ') && countFilter.empty &&
+    countFilter.cleared === countFilter.before && !countFilter.cleared.startsWith('显示 0 /'),
+    JSON.stringify(countFilter));
   await viewport(cdp, 390, 844);
   await sleep(300);
   const listMobile = await cdp.js(`(() => {

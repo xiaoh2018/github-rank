@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import path from 'node:path';
 
 const REPO = 'xiaoh2018/github-rank';
 const API = 'https://api.github.com';
@@ -16,6 +17,7 @@ function token() {
   if (!line) throw new Error('no token');
   return line.slice('password='.length).trim();
 }
+const gitDir = path.resolve(git(['rev-parse', '--git-dir'], { encoding: 'utf8' }).trim());
 const TOKEN = token();
 async function api(method, path, body) {
   const res = await fetch(API + path, {
@@ -52,7 +54,8 @@ const baseTree = remoteCommit.tree.sha;
 // base 选择：优先用 .git/rest-push-last 记的「上次推上去的本地提交」，其次远端 head（若在本地历史里），
 // 否则退回 tip 的父提交。REST 推送会在远端重建提交对象，本地历史里通常找不到远端 head，
 // 所以必须自己记账，否则连攒两个提交再推时会丢掉前一个提交改的文件。
-const LAST_FILE = '.git/rest-push-last';
+// git-dir 在 worktree 中指向 .git/worktrees/<name>，不能写死成工作区的 .git。
+const LAST_FILE = path.join(gitDir, 'rest-push-last');
 const isAncestor = (a, b) => { try { git(['merge-base', '--is-ancestor', a, b]); return true; } catch (e) { return false; } };
 let base = null;
 if (fs.existsSync(LAST_FILE)) {
@@ -69,16 +72,16 @@ for (const line of diff.split('\n')) {
   const parts = line.split('\t');
   const status = parts[0][0];
   if (status === 'D') { entries.push({ path: parts[1], mode: '100644', type: 'blob', sha: null }); console.log('del', parts[1]); continue; }
-  let path = parts[1];
+  let filePath = parts[1];
   if (status === 'R' || status === 'C') {
     entries.push({ path: parts[1], mode: '100644', type: 'blob', sha: null });
-    path = parts[2];
+    filePath = parts[2];
     console.log('del', parts[1]);
   }
-  const buf = git(['show', `${commit}:${path}`], { maxBuffer: 512 * 1024 * 1024 });
+  const buf = git(['show', `${commit}:${filePath}`], { maxBuffer: 512 * 1024 * 1024 });
   const blob = await api('POST', `/repos/${REPO}/git/blobs`, { content: buf.toString('base64'), encoding: 'base64' });
-  entries.push({ path, mode: '100644', type: 'blob', sha: blob.sha });
-  console.log('blob', path, blob.sha.slice(0, 7));
+  entries.push({ path: filePath, mode: '100644', type: 'blob', sha: blob.sha });
+  console.log('blob', filePath, blob.sha.slice(0, 7));
 }
 const tree = await api('POST', `/repos/${REPO}/git/trees`, { base_tree: baseTree, tree: entries });
 console.log('tree', tree.sha.slice(0, 7));
