@@ -188,7 +188,7 @@ html[data-artcols="double"] .acard h3,html[data-artcols="triple"] .acard h3{font
 .blist li a:hover{color:var(--accent);text-decoration:none}
 .blist small{color:var(--muted);flex:none;font-size:12px;font-variant-numeric:tabular-nums}
 /* 阅读视图：正文负责阅读，侧栏负责定位与延伸。 */
-.reader{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 28px 30px;margin-top:18px;max-width:1080px;margin-left:auto;margin-right:auto}
+.reader{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;max-width:none}
 .rback{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-bottom:10px;cursor:pointer;background:none;border:0;padding:4px 0;font-family:inherit}
 .rback:hover{color:var(--accent)}
 #rTitle{font-size:30px;line-height:1.28;letter-spacing:-.025em;margin:0 0 12px;font-weight:700;max-width:22ch;overflow-wrap:anywhere}
@@ -213,15 +213,6 @@ html[data-artcols="double"] .acard h3,html[data-artcols="triple"] .acard h3{font
 .toc a{color:#465163;display:block;padding:3px 0;border-radius:4px}
 .toc a:hover,.toc a.is-cur{color:var(--accent);text-decoration:none}
 .toc .lv3{padding-left:8px}
-.reader-note{border-top:1px solid var(--border);padding-top:13px}
-.reader-note h2{font-size:11px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 7px;font-weight:700}
-.reader-note p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7}
-.reader-note .reader-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.reader-note .atag{background:var(--card)}
-.reader-quicknav{display:grid;gap:6px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-.reader-quicknav a{display:flex;align-items:center;justify-content:space-between;min-height:36px;padding:7px 10px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);font-size:12.5px;line-height:1.45;text-decoration:none}
-.reader-quicknav a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
-.reader-quicknav small{flex:none;color:var(--muted);font-variant-numeric:tabular-nums}
 .abody{min-width:0;max-width:70ch;font-size:var(--rfont,16px);line-height:1.78;color:#293447}
 .abody h2,.abody h3,.abody h4{color:var(--text);scroll-margin-top:88px;line-height:1.4}
 .abody h2{font-size:22px;margin:32px 0 10px;padding-top:5px}
@@ -261,12 +252,10 @@ html[data-artcols="double"] .acard h3,html[data-artcols="triple"] .acard h3{font
   .reader-aside{position:static;order:2;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:4px}
   #rRelated{order:3}
   .reader-end{order:4}
-  .reader-quicknav{display:none}
-  .reader-note{display:block}
   .toc ol{max-height:190px}
 }
 @media (max-width:600px){
-  .reader{padding:18px 16px 22px;border-radius:var(--radius-sm)}
+  .reader{padding:0;border-radius:0}
   #rTitle{font-size:24px;max-width:none}
   .radeck{font-size:13.5px;line-height:1.7;margin-bottom:12px;padding-bottom:12px}
   .reader-layout{gap:8px}
@@ -540,6 +529,35 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
   .abody{font-size:16px;line-height:1.78}
   .rmeta .ghost.mini,.rtools .rfbtn{min-height:44px}
 }
+.blistwrap.is-reading>.filter-group,.blistwrap.is-reading>.article-count{display:none!important}
+.blistwrap.is-reading .reader-layout{max-width:930px;margin:0 auto}
+.blistwrap.is-reading .reader-main{width:660px;max-width:100%}
+.blistwrap.is-reading #rTitle{max-width:none;margin:0 0 10px;font-size:30px;line-height:1.35;font-weight:700;letter-spacing:0}
+.blistwrap.is-reading .radeck{margin:0 0 12px;padding:0;border:0;color:var(--muted);font-size:15px;line-height:1.7}
+.blistwrap.is-reading .rmeta{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--border)}
+.blistwrap.is-reading .rmeta button{appearance:none;min-height:30px;padding:3px 9px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.blistwrap.is-reading .rmeta button:hover{border-color:var(--accent);color:var(--accent)}
+.blistwrap.is-reading .toc{border:0;border-radius:0;background:transparent}
+.blistwrap.is-reading .toc summary{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.blistwrap.is-reading .toc ol{padding:8px 0 0 20px}
+.blistwrap.is-reading .reader-aside{gap:0}
+.blistwrap.is-reading .abody{max-width:none;color:var(--text);font-size:16px;line-height:1.82}
+.blistwrap.is-reading .abody blockquote{padding:2px 0 2px 14px;border-left:2px solid var(--border);border-radius:0;background:transparent;color:var(--muted)}
+.blistwrap.is-reading .related{margin-top:26px}
+.blistwrap.is-reading .artlinks{margin-top:18px;padding-top:14px}
+.blistwrap.is-reading .artlinks a{border-radius:5px;background:transparent}
+@media (max-width:1023px){
+  .blistwrap.is-reading .reader-layout{max-width:660px}
+  .blistwrap.is-reading .reader-main{width:auto}
+}
+@media (max-width:600px){
+  .blistwrap.is-reading .reader{padding:0 0 16px}
+  .blistwrap.is-reading .reader-layout{max-width:none}
+  .blistwrap.is-reading #rTitle{font-size:25px;line-height:1.38}
+  .blistwrap.is-reading .radeck{font-size:14px}
+  .blistwrap.is-reading .rmeta{gap:8px;font-size:12px}
+  .blistwrap.is-reading .reader-aside{margin-top:14px;padding-top:10px;border-top:1px solid var(--border)}
+}
 </style>
 </head>
 <body>
@@ -566,7 +584,7 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
 
   <div class="bhero" id="hero">
     <h1>文章</h1>
-    <p>站长写的一些记录，按时间倒序，最新的在最前面。<span class="sitever" id="siteVer" title="线上构建版本">v373</span></p>
+    <p>站长写的一些记录，按时间倒序，最新的在最前面。<span class="sitever" id="siteVer" title="线上构建版本">v374</span></p>
     <button type="button" class="btn resume-card" id="resumeCard" hidden>继续上次阅读</button>
   </div>
 
@@ -599,24 +617,20 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
       <nav class="apager" id="apager" hidden aria-label="文章分页"></nav>
 
   <article class="reader" id="reader" hidden>
-    <button class="rback" id="rback" type="button">← 返回文章列表</button>
-    <h2 id="rTitle"></h2>
-    <p class="radeck" id="rDeck" hidden></p>
-    <div class="rmeta" id="rMeta"></div>
-    <div class="rtools" id="rTools" hidden>
-      <span class="rfont">字号
-        <button class="rfbtn" id="rfMinus" type="button" aria-label="缩小字号">A−</button>
-        <output id="rfNow" aria-live="polite">17</output>
-        <button class="rfbtn" id="rfPlus" type="button" aria-label="放大字号">A＋</button>
-        <button class="rfbtn" id="rShare" type="button" hidden>分享</button>
-      </span>
-    </div>
     <div class="reader-layout">
       <div class="reader-main">
-        <nav class="reader-quicknav" id="rQuickNav" aria-label="文章快捷入口">
-          <a href="#readerEndTitle">文章结尾与延伸阅读 <small>末尾</small></a>
-          <a href="/articles">全部文章 <small>索引</small></a>
-        </nav>
+        <button class="rback" id="rback" type="button">← 返回文章列表</button>
+        <h2 id="rTitle"></h2>
+        <p class="radeck" id="rDeck" hidden></p>
+        <div class="rmeta" id="rMeta"></div>
+        <div class="rtools" id="rTools" hidden>
+          <span class="rfont">字号
+            <button class="rfbtn" id="rfMinus" type="button" aria-label="缩小字号">A−</button>
+            <output id="rfNow" aria-live="polite">17</output>
+            <button class="rfbtn" id="rfPlus" type="button" aria-label="放大字号">A＋</button>
+            <button class="rfbtn" id="rShare" type="button" hidden>分享</button>
+          </span>
+        </div>
         <div class="abody" id="rBody"></div>
         <div class="adslot" id="adAPAfter" hidden><div class="ad-inner"></div></div>
         <div id="rRelated"></div>
@@ -626,17 +640,11 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
           <div class="rmeta" id="rNav" style="margin-top:12px"></div>
         </section>
       </div>
-      <aside class="reader-aside" aria-label="文章导航与信息">
+      <aside class="reader-aside" aria-label="文章目录">
         <details class="toc" id="rToc">
           <summary>本文目录</summary>
           <ol id="rTocList"></ol>
         </details>
-        <div id="rAsideLinks"></div>
-        <div class="reader-note">
-          <h2>文章信息</h2>
-          <p id="rAsideText"></p>
-          <div class="reader-tags" id="rAsideTags"></div>
-        </div>
       </aside>
     </div>
   </article>
@@ -690,7 +698,7 @@ html[data-theme="ink"] meta,html[data-theme="ink"]{color-scheme:dark}
   <div class="am-foot"><a class="btn primary" id="adModalGo" href="#" target="_blank" rel="noopener noreferrer nofollow" hidden>去看看</a><button class="btn" id="adModalClose" type="button">关闭</button></div>
 </dialog>
 
-<script src="js/library.js"></script>
+<script src="/js/library.js"></script>
 <script src="/js/md.js"></script>
 <script>
 (function () {
@@ -1519,31 +1527,6 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
     return relatedArticlesHtml(a) + relatedLinksHtml(a);
   }
 
-  function readerAsideHtml(a) {
-    var terms = linkTerms(tagsOf(a));
-    var links = [];
-    state.repoTopics = state.repoTopics || {};
-    terms.forEach(function (term) {
-      (state.repoTopics[term] || []).slice(0, 1).forEach(function (topic) {
-        if (!links.some(function (x) { return x.href === '/?topic=' + encodeURIComponent(topic); })) {
-          links.push({ href: '/?topic=' + encodeURIComponent(topic), label: '榜单主题 · ' + topic });
-        }
-      });
-      var navTag = navTagFor(term);
-      if (navTag) {
-        var query = navTag.indexOf(' ') >= 0 ? 'tag:"' + navTag + '"' : 'tag:' + navTag;
-        links.push({ href: '/?page=nav&task=' + encodeURIComponent(query), label: '导航任务 · ' + linkLabel(term) });
-      }
-    });
-    links = links.slice(0, 4);
-    var linkHtml = links.length
-      ? '<div class="reader-note"><h2>相关内容</h2><div class="artlinks-row">' +
-        links.map(function (x) { return '<a href="' + esc(x.href) + '">' + esc(x.label) + '</a>'; }).join('') +
-        '</div></div>'
-      : '';
-    return linkHtml;
-  }
-
   function paintReaderAside(a) {
     var deck = $('rDeck');
     var summary = String((a && a.summary) || '').trim();
@@ -1551,20 +1534,6 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
       deck.textContent = summary && summary !== String(a.title || '').trim() ? summary : '';
       deck.hidden = !deck.textContent;
     }
-    var asideText = $('rAsideText');
-    if (asideText) {
-      asideText.textContent = '发表于 ' + String(a.date || '').slice(0, 10) +
-        (catLabel(a) ? ' · ' + catLabel(a) : '') +
-        (readMins(a) ? ' · 约 ' + readMins(a) + ' 分钟' : '');
-    }
-    var tags = $('rAsideTags');
-    if (tags) {
-      tags.innerHTML = tagsOf(a).map(function (t) {
-        return '<button type="button" class="atag" data-arttag="' + esc(t) + '">' + esc(t) + '</button>';
-      }).join('');
-    }
-    var aside = $('rAsideLinks');
-    if (aside) aside.innerHTML = readerAsideHtml(a);
     var related = $('rRelated');
     if (related) related.innerHTML = relatedHtml(a);
   }

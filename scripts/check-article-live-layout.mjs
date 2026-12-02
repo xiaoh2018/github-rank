@@ -93,6 +93,7 @@ const metrics = `(function(){
   var doc = document.querySelector('.adl-doc');
   var body = document.getElementById('artDlgBody');
   var toc = document.getElementById('adlTocWrap');
+  var info = document.querySelector('.adl-info');
   var related = document.getElementById('artDlgRelated');
   var nav = document.getElementById('adlNav');
   var end = document.querySelector('.adl-end');
@@ -111,6 +112,9 @@ const metrics = `(function(){
     navVisible: !!(nav && !nav.hidden),
     end: rect(end),
     tocOpen: !!(toc && toc.open),
+    infoExists: !!info,
+    tocBorder: toc ? getComputedStyle(toc).borderTopWidth : '',
+    tocShadow: toc ? getComputedStyle(toc).boxShadow : '',
     tocBtn: document.getElementById('adlTocBtn') ? document.getElementById('adlTocBtn').getAttribute('aria-expanded') : '',
     scrolls: document.getElementById('adlScroll') ? getComputedStyle(document.getElementById('adlScroll')).overflowY : '',
     bodyOverflow: body ? getComputedStyle(body).overflowY : '',
@@ -145,6 +149,10 @@ const metrics = `(function(){
   check('桌面目录默认收起', desktop.tocOpen === false && desktop.tocBtn === 'false', {
     open: desktop.tocOpen, aria: desktop.tocBtn
   });
+  check('桌面不重复显示文章信息卡', desktop.infoExists === false, desktop.infoExists);
+  check('桌面目录不使用卡片边框与阴影', desktop.tocBorder === '0px' && desktop.tocShadow === 'none', {
+    border: desktop.tocBorder, shadow: desktop.tocShadow
+  });
   check('阅读只走外层滚动容器', desktop.scrolls === 'auto' && desktop.bodyOverflow === 'visible', {
     scrolls: desktop.scrolls, bodyOverflow: desktop.bodyOverflow
   });
@@ -168,6 +176,7 @@ const metrics = `(function(){
   check('390 目录默认收起', mobile.tocOpen === false && mobile.tocBtn === 'false', {
     open: mobile.tocOpen, aria: mobile.tocBtn
   });
+  check('390 不重复显示文章信息卡', mobile.infoExists === false, mobile.infoExists);
   check('390 目录在相关阅读之前', mobile.toc && mobile.related && mobile.toc.y < mobile.related.y, {
     toc: mobile.toc, related: mobile.related
   });
@@ -186,6 +195,7 @@ const metrics = `(function(){
   check('320 正文优先且目录收起', small.body && small.toc && small.body.bottom <= small.toc.y + 1 && !small.tocOpen, {
     body: small.body, toc: small.toc, open: small.tocOpen
   });
+  check('320 不重复显示文章信息卡', small.infoExists === false, small.infoExists);
   check('320 无横向溢出', small.docSW <= small.docCW + 1, [small.docSW, small.docCW]);
 
   for (const row of rows) {
