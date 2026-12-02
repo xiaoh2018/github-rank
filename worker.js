@@ -802,9 +802,13 @@ async function serveSite(env, entry, pathname, absUrl) {
   // raw.githubusercontent.com 会整段抽风（2026-11-30 撞到一次：/faq 随机 502）：
   // 先原样重试一次，再退到 jsDelivr 同一分支的文件；都失败才报错。
   const sources = [
-    { url: rawUrl, ttl: RAW_TTL },
     { url: rawUrl, ttl: 0 },
-    { url: 'https://cdn.jsdelivr.net/gh/' + siteOwner + '/' + siteName + '@' + siteBranch + '/' + entry[0], ttl: 600 },
+    { url: rawUrl, ttl: 0 },
+    {
+      url: 'https://cdn.jsdelivr.net/gh/' + siteOwner + '/' + siteName + '@' + siteBranch + '/' + entry[0] +
+        '?v=' + encodeURIComponent(ASSET_V),
+      ttl: 0,
+    },
   ];
   let r = null;
   let lastErr = '';
@@ -1948,7 +1952,7 @@ async function injectFaqLd(env, html) {
 
 // 静态资源版本：HTML 里的 /js/*.js 都会被加上 ?v=<这里>，于是能给浏览器一年 immutable；
 // 改了前端就把它 +1（不然用户浏览器会抱着一周的旧 bundle，界面上去点了没反应）
-const ASSET_V = 'v370';
+const ASSET_V = 'v371';
 
 function emptyNav() {
   return { updatedAt: '', groups: [] };
@@ -5012,7 +5016,7 @@ dialog{border-radius:20px;box-shadow:0 30px 80px rgba(2,6,23,.35)}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:#c9d6e8;border-radius:8px;border:2px solid transparent;background-clip:content-box}
 ::-webkit-scrollbar-track{background:transparent}
-#artTbody td:last-child{white-space:nowrap}
+#artTbody td:last-child{white-space:normal}
   /* 手机端：文章表格变卡片（摘要不再被挤成 44px 竖条） */
   @media (max-width:760px){
     #pane-articles table thead{display:none}
@@ -5024,18 +5028,17 @@ dialog{border-radius:20px;box-shadow:0 30px 80px rgba(2,6,23,.35)}
     #pane-articles #artTbody td:nth-child(3){grid-column:1 / -1;grid-row:2;font-size:15px;font-weight:600;line-height:1.5}
     #artTbody td:nth-child(4){grid-column:1 / -1;grid-row:3;font-size:12.5px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     #pane-articles table{min-width:0;width:100%;table-layout:auto}
-    #artTbody td:last-child{white-space:normal}
-    #artTbody td:nth-child(5){grid-column:1 / -1;grid-row:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:44px;gap:6px;margin-top:8px;text-align:left}
-    #artTbody td:nth-child(5)>*{min-width:0;min-height:44px;height:auto;margin:0;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box}
+    #pane-articles #artTbody td:nth-child(5){grid-column:1 / -1;grid-row:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:44px;gap:6px;margin-top:8px;text-align:left}
+    #pane-articles #artTbody td:nth-child(5)>*{min-width:0;min-height:44px;height:auto;margin:0;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box}
   }
 .faq-row{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 64px;align-items:start}
 .faq-row textarea{min-height:96px;line-height:1.65}
 .faq-row>button{align-self:center;min-height:36px;padding:6px 12px}
 #faqList .faq-row+.faq-row{margin-top:12px;padding-top:12px;border-top:1px dashed #eef2f9}
-#artTbody td:last-child button{display:inline-block;vertical-align:middle;margin:2px 4px 2px 0}
+#pane-articles #artTbody td:nth-child(5) button{display:inline-flex;vertical-align:middle;margin:0}
 .artpager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px}
 .artpager .msg{color:#64748b;font-size:13px}
-#artTbody td:last-child button:last-child{margin-right:0}
+#pane-articles #artTbody td:nth-child(5) button:last-child{margin-right:0}
 #artTbody td{vertical-align:middle}
 #artTbody .art-title{font-weight:600}
 #pane-articles #artTbody td{padding-top:7px;padding-bottom:7px}
@@ -5044,19 +5047,20 @@ dialog{border-radius:20px;box-shadow:0 30px 80px rgba(2,6,23,.35)}
 #pane-articles #artTbody .slugline{display:inline-block;margin-top:2px;vertical-align:middle;max-width:52ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* 桌面文章表：给摘要稳定列宽，避免自动布局把摘要压成窄竖条、整行被撑高 */
 @media (min-width:761px){
-  #pane-articles table:has(#artTbody){table-layout:fixed;width:100%}
-  #pane-articles table:has(#artTbody) th:nth-child(1),
-  #pane-articles table:has(#artTbody) td:nth-child(1){width:34px}
-  #pane-articles table:has(#artTbody) th:nth-child(2),
-  #pane-articles table:has(#artTbody) td:nth-child(2){width:82px}
-  #pane-articles table:has(#artTbody) th:nth-child(3),
-  #pane-articles table:has(#artTbody) td:nth-child(3){width:27%}
-  #pane-articles table:has(#artTbody) th:nth-child(4),
-  #pane-articles table:has(#artTbody) td:nth-child(4){width:auto;overflow-wrap:anywhere}
-  #pane-articles table:has(#artTbody) th:nth-child(5),
-  #pane-articles table:has(#artTbody) td:nth-child(5){width:24%}
+  #pane-articles table{width:100%;table-layout:fixed}
+  #pane-articles #artTbody{width:100%}
+  #pane-articles table th:nth-child(1),
+  #pane-articles table td:nth-child(1){width:34px}
+  #pane-articles table th:nth-child(2),
+  #pane-articles table td:nth-child(2){width:82px}
+  #pane-articles table th:nth-child(3),
+  #pane-articles table td:nth-child(3){width:24%}
+  #pane-articles table th:nth-child(4),
+  #pane-articles table td:nth-child(4){width:auto;overflow-wrap:anywhere}
+  #pane-articles table th:nth-child(5),
+  #pane-articles table td:nth-child(5){width:29%;min-width:240px}
   #pane-articles #artTbody td:nth-child(5){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-content:start}
-  #pane-articles #artTbody td:nth-child(5)>*{min-width:0;min-height:28px;max-height:32px;margin:0!important;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box}
+  #pane-articles #artTbody td:nth-child(5)>*{min-width:0;min-height:28px;max-height:32px;margin:0!important;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box}
   #pane-articles #artTbody td:nth-child(3){overflow:hidden}
   #pane-articles #artTbody td:nth-child(3)>b{display:block;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #pane-articles #artTbody td:nth-child(3) .slugline{max-width:100%}
@@ -5065,6 +5069,87 @@ dialog{border-radius:20px;box-shadow:0 30px 80px rgba(2,6,23,.35)}
   #pane-articles #artTbody .artcat{min-height:44px;padding:8px 10px;font-size:13px}
   #pane-articles #artTbody td:nth-child(5){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:44px;gap:6px}
   #pane-articles #artTbody td:nth-child(5)>*{width:auto;min-width:0;min-height:44px;margin:0;padding:0 6px!important;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:none}
+}
+/* 文章表最终响应式规则：桌面固定列宽，移动端卡片独立网格。
+   这一组必须留在样式表末尾；dev-server 启动时复制 worker.js，改完要重启本地预览。 */
+#pane-articles > .card:has(#artTbody){
+  padding-left:14px;
+  padding-right:0;
+}
+#pane-articles #artTbody td:nth-child(3) .cthumb{
+  width:28px;
+  height:28px;
+  margin-right:6px;
+  border-radius:5px;
+  vertical-align:middle;
+}
+@media (min-width:761px){
+  #pane-articles table{
+    table-layout:auto;
+    width:100%;
+    max-width:954px;
+  }
+  #pane-articles table th:nth-child(1),
+  #pane-articles table td:nth-child(1){width:32px}
+  #pane-articles table th:nth-child(2),
+  #pane-articles table td:nth-child(2){width:72px}
+  #pane-articles table th:nth-child(3),
+  #pane-articles table td:nth-child(3){width:auto}
+  #pane-articles table th:nth-child(4),
+  #pane-articles table td:nth-child(4){width:auto}
+  #pane-articles table th:nth-child(5),
+  #pane-articles table td:nth-child(5){width:232px;min-width:232px}
+  #pane-articles #artTbody td:nth-child(5){
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:4px!important;
+    align-content:start;
+    white-space:normal!important;
+    box-sizing:border-box;
+  }
+  #pane-articles #artTbody td:nth-child(5)>*{
+    width:auto!important;
+    min-width:0!important;
+    height:30px!important;
+    min-height:30px!important;
+    max-height:32px!important;
+    margin:0!important;
+    padding:0 5px!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    white-space:nowrap!important;
+    box-sizing:border-box;
+    font-size:11.5px!important;
+    line-height:1!important;
+    box-shadow:none!important;
+  }
+}
+@media (max-width:760px){
+  #pane-articles #artTbody td:nth-child(5){
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-rows:44px!important;
+    gap:6px!important;
+    align-content:start;
+  }
+  #pane-articles #artTbody td:nth-child(5)>*{
+    width:auto!important;
+    min-width:0!important;
+    height:44px!important;
+    min-height:44px!important;
+    max-height:44px!important;
+    margin:0!important;
+    padding:0 5px!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    white-space:nowrap!important;
+    box-sizing:border-box;
+    font-size:12px!important;
+    line-height:1!important;
+    box-shadow:none!important;
+  }
 }
 #navAdmin td:last-child{white-space:nowrap}
 @media (max-width:900px){.main{padding:20px 16px 56px}.app{grid-template-columns:1fr}}

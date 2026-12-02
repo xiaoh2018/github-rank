@@ -1,0 +1,203 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
+const ARTICLE = '/?page=articles&post=tech%2F1';
+const PORT = 10080 + Math.floor(Math.random() * 80);
+const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'article-layout-'));
+const chrome = spawn(CHROME, [
+  '--headless=new', '--disable-gpu', '--hide-scrollbars',
+  `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`,
+  '--no-first-run', 'about:blank'
+], { stdio: 'ignore' });
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let ws;
+let seq = 0;
+const pending = new Map();
+const rows = [];
+
+async function connect() {
+  for (let i = 0; i < 100; i++) {
+    try {
+      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+      const page = list.find((item) => item.type === 'page');
+      if (page) {
+        ws = new WebSocket(page.webSocketDebuggerUrl);
+        await new Promise((resolve, reject) => {
+          ws.onopen = resolve;
+          ws.onerror = reject;
+        });
+        ws.onmessage = (event) => {
+          const message = JSON.parse(event.data);
+          if (message.id && pending.has(message.id)) {
+            pending.get(message.id)(message);
+            pending.delete(message.id);
+          }
+        };
+        return;
+      }
+    } catch (error) {}
+    await sleep(200);
+  }
+  throw new Error('CDP 连不上');
+}
+
+function send(method, params = {}) {
+  const id = ++seq;
+  return new Promise((resolve, reject) => {
+    pending.set(id, (message) => {
+      if (message.error) reject(new Error(message.error.message));
+      else resolve(message.result);
+    });
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+}
+
+async function evaluate(expression) {
+  const result = await send('Runtime.evaluate', {
+    expression,
+    returnByValue: true,
+    awaitPromise: true
+  });
+  if (result.exceptionDetails) {
+    throw new Error(
+      (result.exceptionDetails.exception && result.exceptionDetails.exception.description) ||
+      result.exceptionDetails.text
+    );
+  }
+  return result.result && result.result.value;
+}
+
+async function waitFor(expression, timeout = 25000) {
+  for (let elapsed = 0; elapsed < timeout; elapsed += 150) {
+    try {
+      if (await evaluate(expression)) return true;
+    } catch (error) {}
+    await sleep(150);
+  }
+  return false;
+}
+
+function check(name, condition, extra = '') {
+  rows.push({ name, ok: Boolean(condition), extra });
+}
+
+const metrics = `(function(){
+  var dialog = document.getElementById('artDlg');
+  var main = document.querySelector('.adl-main');
+  var aside = document.querySelector('.adl-aside');
+  var doc = document.querySelector('.adl-doc');
+  var body = document.getElementById('artDlgBody');
+  var toc = document.getElementById('adlTocWrap');
+  var related = document.getElementById('artDlgRelated');
+  var nav = document.getElementById('adlNav');
+  var end = document.querySelector('.adl-end');
+  function rect(el){ if(!el) return null; var r=el.getBoundingClientRect(); return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height),bottom:Math.round(r.bottom)}; }
+  return {
+    open: !!(dialog && dialog.open),
+    main: rect(main),
+    aside: rect(aside),
+    doc: rect(doc),
+    body: rect(body),
+    toc: rect(toc),
+    related: rect(related),
+    relatedVisible: !!(related && !related.hidden),
+    relatedText: related ? related.innerText : '',
+    nav: rect(nav),
+    navVisible: !!(nav && !nav.hidden),
+    end: rect(end),
+    tocOpen: !!(toc && toc.open),
+    tocBtn: document.getElementById('adlTocBtn') ? document.getElementById('adlTocBtn').getAttribute('aria-expanded') : '',
+    scrolls: document.getElementById('adlScroll') ? getComputedStyle(document.getElementById('adlScroll')).overflowY : '',
+    bodyOverflow: body ? getComputedStyle(body).overflowY : '',
+    docSW: document.documentElement.scrollWidth,
+    docCW: document.documentElement.clientWidth,
+    page: document.body.getAttribute('data-page')
+  };
+})()`;
+
+(async () => {
+  await connect();
+  await send('Page.enable');
+  await send('Runtime.enable');
+  await send('Network.enable');
+  await send('Network.setCacheDisabled', { cacheDisabled: true });
+
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 1440, height: 950, deviceScaleFactor: 1, mobile: false
+  });
+  await send('Page.navigate', { url: BASE + ARTICLE + '&probe=' + Date.now() });
+  const desktopReady = await waitFor(
+    "document.getElementById('artDlg') && document.getElementById('artDlg').open && document.getElementById('artDlgBody').textContent.trim().length>20"
+  );
+  await sleep(1000);
+  const desktop = await evaluate(metrics);
+  check('桌面真实深链打开', desktopReady && desktop.open, desktop);
+  check('桌面正文主栏 660px', desktop.main && Math.abs(desktop.main.w - 660) <= 1, desktop.main);
+  check('桌面辅助栏 238px', desktop.aside && Math.abs(desktop.aside.w - 238) <= 1, desktop.aside);
+  check('桌面双栏并排', desktop.main && desktop.aside && desktop.aside.x >= desktop.main.x + desktop.main.w, {
+    main: desktop.main, aside: desktop.aside
+  });
+  check('桌面目录默认收起', desktop.tocOpen === false && desktop.tocBtn === 'false', {
+    open: desktop.tocOpen, aria: desktop.tocBtn
+  });
+  check('阅读只走外层滚动容器', desktop.scrolls === 'auto' && desktop.bodyOverflow === 'visible', {
+    scrolls: desktop.scrolls, bodyOverflow: desktop.bodyOverflow
+  });
+  check('相关阅读已渲染', desktop.relatedVisible && /相关阅读/.test(desktop.relatedText), desktop.relatedText);
+  check('继续浏览含上一篇/下一篇', desktop.navVisible, desktop.nav);
+  check('桌面无横向溢出', desktop.docSW <= desktop.docCW + 1, [desktop.docSW, desktop.docCW]);
+
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 390, height: 844, deviceScaleFactor: 2, mobile: true
+  });
+  await send('Page.navigate', { url: BASE + ARTICLE + '&probe=' + Date.now() });
+  await waitFor(
+    "document.getElementById('artDlg') && document.getElementById('artDlg').open && document.getElementById('artDlgBody').textContent.trim().length>20"
+  );
+  await sleep(800);
+  const mobile = await evaluate(metrics);
+  check('390 真实深链打开', mobile.open);
+  check('390 正文优先于目录', mobile.body && mobile.toc && mobile.body.bottom <= mobile.toc.y + 1, {
+    body: mobile.body, toc: mobile.toc
+  });
+  check('390 目录默认收起', mobile.tocOpen === false && mobile.tocBtn === 'false', {
+    open: mobile.tocOpen, aria: mobile.tocBtn
+  });
+  check('390 目录在相关阅读之前', mobile.toc && mobile.related && mobile.toc.y < mobile.related.y, {
+    toc: mobile.toc, related: mobile.related
+  });
+  check('390 相关阅读在继续浏览之前', mobile.related && mobile.end && mobile.related.y < mobile.end.y, {
+    related: mobile.related, end: mobile.end
+  });
+  check('390 无横向溢出', mobile.docSW <= mobile.docCW + 1, [mobile.docSW, mobile.docCW]);
+
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 320, height: 700, deviceScaleFactor: 2, mobile: true
+  });
+  await send('Page.navigate', { url: BASE + ARTICLE + '&probe=' + Date.now() });
+  await waitFor("document.getElementById('artDlg') && document.getElementById('artDlg').open");
+  await sleep(800);
+  const small = await evaluate(metrics);
+  check('320 正文优先且目录收起', small.body && small.toc && small.body.bottom <= small.toc.y + 1 && !small.tocOpen, {
+    body: small.body, toc: small.toc, open: small.tocOpen
+  });
+  check('320 无横向溢出', small.docSW <= small.docCW + 1, [small.docSW, small.docCW]);
+
+  for (const row of rows) {
+    console.log((row.ok ? 'OK   ' : 'FAIL ') + row.name + (row.extra ? '  ' + JSON.stringify(row.extra) : ''));
+  }
+  const failed = rows.filter((row) => !row.ok).length;
+  console.log(failed ? `FAILED ${failed} / ${rows.length}` : `ALL OK (${rows.length})`);
+  try { ws.close(); } catch (error) {}
+  chrome.kill();
+  process.exit(failed ? 1 : 0);
+})().catch((error) => {
+  console.error('ERROR ' + error.message);
+  try { chrome.kill(); } catch (killError) {}
+  process.exit(1);
+});

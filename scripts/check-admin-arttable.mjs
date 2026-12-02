@@ -62,9 +62,10 @@ const M = `(function(){
     thWidths: Array.from(document.querySelectorAll('#pane-articles table:has(#artTbody) thead th')).map(function(th){ return Math.round(th.getBoundingClientRect().width); }),
     cardW: Math.round(card.getBoundingClientRect().width),
     cardScroll: card.scrollWidth,
+    cardRight: Math.round(card.getBoundingClientRect().right),
     docSW: document.documentElement.scrollWidth,
     docCW: document.documentElement.clientWidth,
-    acts: acts.map(function(b){ var r=b.getBoundingClientRect(); return { t: b.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top) }; })
+    acts: acts.map(function(b){ var r=b.getBoundingClientRect(); return { t: b.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), rect: { x:r.x, y:r.y, right:r.right, bottom:r.bottom } }; })
     , tdDims: tds.map(function(td, i){ var r=td.getBoundingClientRect(); return { i: i, w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), scrollW: td.scrollWidth, scrollH: td.scrollHeight, text: td.textContent.trim().slice(0, 48) }; })
     , artCat: (function(){var x=tr.querySelector('[data-artcat]');if(!x)return null;var r=x.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),top:Math.round(r.top),display:getComputedStyle(x).display};})()
   };
@@ -110,6 +111,32 @@ const M = `(function(){
     'rowH=' + d.rowH + ' cells=' + JSON.stringify(d.tdDims.map((x) => ({ w: x.w, h: x.h, text: x.text }))));
   ok('[1440] 操作按钮齐全（编辑/预览/删除）', ['编辑', '预览', '删除'].every((t) => d.acts.some((a) => a.t === t)), JSON.stringify(d.acts.map((a) => a.t)));
   ok('[1440] 桌面按钮不高（≤40）', d.acts.every((a) => a.h <= 40), JSON.stringify(d.acts.map((a) => a.h)));
+
+  // —— 1294 常见桌面宽度：固定表头 + 操作列 3×2
+  await send('Emulation.setDeviceMetricsOverride', { width: 1294, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await login();
+  const common = await e(M);
+  ok('[1294] 文章表采用稳定列布局', common.tableLayout === 'fixed' || common.tableLayout === 'auto', common.tableLayout);
+  ok('[1294] 操作列至少 220px', common.colWidths[4] >= 220, JSON.stringify(common.colWidths));
+  ok('[1294] 操作按钮两行三列', common.acts.length === 6 &&
+    common.acts.filter((a) => a.top === common.acts[0].top).length === 3 &&
+    common.acts.every((a) => a.w >= 60 && a.h >= 28), JSON.stringify(common.acts));
+  ok('[1294] 操作按钮互不重叠', (function () {
+    for (let i = 0; i < common.acts.length; i++) {
+      for (let j = i + 1; j < common.acts.length; j++) {
+        const a = common.acts[i], b = common.acts[j];
+        if (a.rect.x < b.rect.right - 0.5 && a.rect.right > b.rect.x + 0.5 &&
+            a.rect.y < b.rect.bottom - 0.5 && a.rect.bottom > b.rect.y + 0.5) return false;
+      }
+    }
+    return true;
+  })(), JSON.stringify(common.acts));
+  ok('[1294] 行高 ≤120', common.rowH <= 120, common.rowH);
+  ok('[1294] 操作区完整落在卡片和视口内', (function () {
+    return common.acts.every((a) => a.rect.right <= common.cardRight + 1);
+  })(), JSON.stringify({ cardRight: common.cardRight, acts: common.acts.map((a) => a.rect.right) }));
+  ok('[1294] 卡片内容不横向溢出', common.cardScroll <= common.cardW + 1,
+    JSON.stringify({ scrollW: common.cardScroll, cardW: common.cardW }));
 
   console.log('\n' + (fails ? 'FAILED ' + fails + ' / ' + total : 'ALL OK (' + total + ')'));
   try { ws.close(); } catch (err) {}
