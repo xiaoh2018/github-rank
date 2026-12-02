@@ -21,7 +21,13 @@
 - 本地专项：`check-ui-refresh.mjs` 74/74；`check-article-live-layout.mjs` 17/17；`check-related.mjs` 通过（单篇公开文章的相关阅读边界）；`check-worker.mjs` 全通过；JS 语法检查通过。
 - 全量 `check-all.mjs --no-reset --quiet` 启动后发现多个旧门禁硬编码 8123、若干门禁要求特定测试数据，且单项脚本仍会写 data 与截图；为避免继续污染已干净数据，已中止并把被明确确认的测试副作用恢复。全量套件不能报告为通过。
 - 首轮 SPA 阅读器专项测试在长时间全量套件期间误连错误页；使用独立 8135 预览后，UI 专项通过。旧 `check-reader-spa.mjs` 在隔离预览中仍未能打开文章视图；本轮通过同一浏览器的 SPA 项目专属断点/筛选验收及静态 17 项验收覆盖改版，但该旧脚本异常须留作验证限制。
-- `check-worker.mjs` 全部通过；`check-related.mjs` 通过。生产尚未推送，GitHub Actions 与生产端 v373 验收待执行。
+- `check-worker.mjs` 全部通过；`check-related.mjs` 通过。`check-reader-spa.mjs` 的旧脚本在隔离预览中未能打开文章页，原因未完全定位；改版相关的首页 SPA 断点/筛选在 `check-ui-refresh.mjs` 中全部通过。
+- 发布提交：本地 `0330152`（`v373: refresh article and FAQ UI`），REST 推送重建远端提交 `7bd3609e0c5c74bd8f74a63e96dbbace5afd5922`。
+- GitHub Actions：`46843597505`，`push` 事件，2026-12-02 16:41（北京时间）`completed/success`。
+- 生产 `/api/status`：`version=v373`、`configured=true`、`level=ok`。首页、`/articles`、`/faq` 与首页文章 SPA 深链均 HTTP 200，含 v373 和文章/问答改版代码信号。
+- 生产 `check-article-live-layout.mjs`：17/17；1440px 正文 660px + 辅助栏 238px；390/320px 正文优先、目录收起、相关阅读和继续浏览顺序正确且无横向溢出。生产 `check-related.mjs` 边界门禁通过。
+- 后台 CSS/响应式规则随同 Worker v373 已部署；生产完整登录态操作未验证（无管理员口令）。本地后台 UI 专项包含在 74/74 浏览器门禁中。
+- 全量门禁未全绿，且被中止：旧脚本硬编码默认 8123（验证服务为 8134/8135）、个别用例要求特定测试数据/依赖环境新鲜数据；这些约束造成的失败不等同于本轮改版回归。全量套件启动的测试数据和截图副作用已恢复，`output/` 未暂存、未提交。
 
 ## 本地完成
 
