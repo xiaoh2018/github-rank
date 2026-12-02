@@ -96,6 +96,7 @@ const metrics = `(function(){
   var h3 = body && document.createElement('h3');
   var h5 = body && body.querySelector('h5');
   var h6 = body && body.querySelector('h6');
+  var quote = body && body.querySelector('blockquote');
   var linkRow = body && body.querySelector('ul>li:has(>a:only-child)');
   var linkPara = body && body.querySelector('p:has(>a:only-child)');
   if(h3) body.appendChild(h3);
@@ -117,6 +118,8 @@ const metrics = `(function(){
       h3: h3Size,
       h5: h5 ? getComputedStyle(h5).fontSize : '',
       h6: h6 ? getComputedStyle(h6).fontSize : '',
+      quoteBorder: quote ? getComputedStyle(quote).borderLeftWidth : '',
+      quotePadding: quote ? getComputedStyle(quote).paddingLeft : '',
       h2Border: body && body.querySelector('h2') ? getComputedStyle(body.querySelector('h2')).borderBottomWidth : 'n/a',
       linkRowBorder: linkRow ? getComputedStyle(linkRow).borderBottomWidth : '',
       linkParaBorder: linkPara ? getComputedStyle(linkPara).borderBottomWidth : ''
@@ -185,6 +188,7 @@ const metrics = `(function(){
   check('相关阅读异步内容加载完成', desktopRelatedReady && desktop.relatedReady === '1', desktop.relatedReady);
   check('正文首行不重复显示文章标题', desktop.titleEchoes === 0, desktop.titleEchoes);
   check('正文标题层级与独立链接行有明确样式', desktop.bodyType.h3 === '22px' && desktop.bodyType.h5 === '17px' && desktop.bodyType.h6 === '15px' && (desktop.bodyType.h2Border === 'n/a' || desktop.bodyType.h2Border === '0px') && desktop.bodyType.linkRowBorder === '1px' && desktop.bodyType.linkParaBorder === '1px', desktop.bodyType);
+  check('首页阅读器引用不再显示竖线块', desktop.bodyType.quoteBorder === '0px' && desktop.bodyType.quotePadding === '0px', desktop.bodyType);
   check('继续浏览含上一篇/下一篇', desktop.navVisible, desktop.nav);
   check('桌面无横向溢出', desktop.docSW <= desktop.docCW + 1, [desktop.docSW, desktop.docCW]);
 
@@ -198,12 +202,15 @@ const metrics = `(function(){
     var h3Size=getComputedStyle(h3).fontSize;
     h3.remove();
     var h5=body.querySelector('h5'), h6=body.querySelector('h6');
+    var quote=body.querySelector('blockquote');
     var linkRow=body.querySelector('ul>li:has(>a:only-child)');
     var linkPara=body.querySelector('p:has(>a:only-child)');
     return {
       h3:h3Size,
       h5:h5?getComputedStyle(h5).fontSize:'',
       h6:h6?getComputedStyle(h6).fontSize:'',
+      quoteBorder:quote?getComputedStyle(quote).borderLeftWidth:'',
+      quotePadding:quote?getComputedStyle(quote).paddingLeft:'',
       linkRowBorder:linkRow?getComputedStyle(linkRow).borderBottomWidth:'',
       linkParaBorder:linkPara?getComputedStyle(linkPara).borderBottomWidth:'',
       scrollWidth:document.documentElement.scrollWidth,
@@ -211,6 +218,7 @@ const metrics = `(function(){
     };
   })()`);
   check('独立文章页使用相同的紧凑标题与链接行样式', staticReady && staticType && staticType.h3 === '22px' && staticType.h5 === '17px' && staticType.h6 === '15px' && staticType.linkRowBorder === '1px' && staticType.linkParaBorder === '1px', staticType);
+  check('独立文章页引用不再显示竖线块', staticReady && staticType && staticType.quoteBorder === '0px' && staticType.quotePadding === '0px', staticType);
   check('独立文章页无横向溢出', staticReady && staticType && staticType.scrollWidth <= staticType.clientWidth + 1, staticType && [staticType.scrollWidth, staticType.clientWidth]);
 
   await send('Emulation.setDeviceMetricsOverride', {
