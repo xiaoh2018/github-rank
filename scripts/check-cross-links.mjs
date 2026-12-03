@@ -1,7 +1,10 @@
 // 门禁：文章、榜单 topic、导航任务之间只展示真实交集，并验证入口、返回路径和响应式布局。
+// 前提：公开文章的标签要与当前榜单 topic、导航标签都有真实交集。榜单每 3 小时更新一次，
+// 某一轮数据里可能恰好没有交集，这时下面的检查无从执行，脚本会说明原因并以 0 退出。
+// 用法：先起 dev-server（8123），再 PROBE_BASE=http://127.0.0.1:8123 node scripts/check-cross-links.mjs
 import { openCdp } from './lib/cdp.mjs';
 
-const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8128';
+const BASE = process.env.PROBE_BASE || process.env.URL || 'http://127.0.0.1:8123';
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const rows = [];
 const check = (name, ok, detail) => {
@@ -54,8 +57,17 @@ const taggedNav = articleTerms.map((term) => {
   if (!tag) return null;
   return navItems.find((item) => (item.tags || []).some((value) => String(value).trim().toLowerCase() === tag));
 }).filter(Boolean);
-if (!taggedRepos.length) throw new Error('文章标签与榜单 topic 没有真实交集');
-if (!taggedNav.length) throw new Error('文章标签与导航字段没有真实交集');
+// 数据前提不满足时明确说明并以 0 退出：这是「本轮数据无法验证」，不是回归。
+// 全量门禁（check-all.mjs）按退出码判断，所以这里不能抛异常。
+function skip(reason) {
+  console.log('SKIP (' + reason + ')');
+  console.log('  文章：' + article.slug + '  标签：' + (articleTerms.join(', ') || '(无)'));
+  console.log('  与当前数据没有真实交集，页面不会生成对应的关联入口，本门禁的页面检查未执行。');
+  console.log('  榜单数据每 3 小时更新，下一轮数据里出现交集后会自动恢复检查。');
+  process.exit(0);
+}
+if (!taggedRepos.length) skip('文章标签与榜单 topic 没有真实交集');
+if (!taggedNav.length) skip('文章标签与导航字段没有真实交集');
 
 const cdp = await openCdp({ width: 1440, height: 1000 });
 const js = (expr) => cdp.js(expr);

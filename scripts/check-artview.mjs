@@ -97,8 +97,15 @@ const firstPublicTag = Array.isArray(firstPublic.tags) && firstPublic.tags.lengt
   push('卡片链接是规范地址 /articles/….html', after.hrefs.length > 0 && after.hrefs.every((h) => /^\/articles\/.+\.html$/.test(h)), after.hrefs.slice(0, 2).join(' '));
   push('公开文章卡有摘要、标签与阅读时长', await s.evalJs(`(function(){
     var cards=[].slice.call(document.querySelectorAll('#artViewList .artcard'));
+    // 期望值来自文章数据。卡片最多显示 3 个标签；正文为空的文章不显示阅读时长。
+    var want=${JSON.stringify(publicArts.map(function(a){ return { title: String(a.title||'').trim(), tags: (Array.isArray(a.tags)?a.tags:[]).map(String).slice(0,3), hasBody: !!String(a.body||'').trim() }; }))};
     return cards.length>0 && cards.every(function(c){
-      return !!c.querySelector('.artcard-sum') && !!c.querySelector('.artcard-tag') && !!c.querySelector('.artcard-min');
+      var title=(c.querySelector('h3')||{textContent:''}).textContent.trim();
+      var art=want.filter(function(a){ return a.title===title; })[0];
+      var shown=[].slice.call(c.querySelectorAll('.artcard-tag')).map(function(t){ return t.textContent.trim(); });
+      return !!art && !!c.querySelector('.artcard-sum') &&
+        (!!c.querySelector('.artcard-min'))===art.hasBody &&
+        shown.length===art.tags.length && shown.every(function(t,i){ return t===art.tags[i]; });
     });
   })()`), '');
 
@@ -150,6 +157,10 @@ const firstPublicTag = Array.isArray(firstPublic.tags) && firstPublic.tags.lengt
     push('标签筛选写进 URL', /(?:^|[?&])tag=/.test(tagState.url), tagState.url);
     push('标签筛选后只剩带该标签的文章', tagState.cards >= 1 && tagState.tags.every(function(list){ return list.indexOf(firstPublicTag) >= 0; }), JSON.stringify(tagState));
   }
+
+  // 排序前先回到「全部」，否则比较的是标签筛选后的卡片数。
+  await s.evalJs("(function(){var c=document.querySelector('#artTagChips [data-arttag=\"all\"]'); if(c) c.click();})()");
+  await sleep(400);
 
   // 排序下拉
   await s.evalJs("(function(){var s=document.getElementById('artSort'); s.value='old'; s.dispatchEvent(new Event('change',{bubbles:true}));})()");
