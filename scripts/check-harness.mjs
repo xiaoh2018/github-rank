@@ -1,6 +1,7 @@
 // 门禁聚合器自身的门禁：验证 scripts/check-all.mjs 与 package.json 的行为。
 // 跑法：node scripts/check-harness.mjs
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -29,6 +30,29 @@ push('发现的门禁 ≥ 100 个', gates.length >= 100, gates.length);
 
 const src = fs.readFileSync('scripts/check-all.mjs', 'utf8');
 push('默认跳过 check-live（除非 --live）', src.includes("flag('live')") && src.includes("!== 'check-live.mjs'"));
+
+// 4) data/ 有未提交改动时，默认模式必须拒绝运行（resetData 会 git checkout -- data/，改动会被删掉）
+//    用一个临时的已跟踪文件改动来验证；finally 里还原，失败也不能把改动留在工作区。
+const probeFile = 'data/qa.json';
+const probeBytes = fs.readFileSync(probeFile);
+const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
+let refused = null;
+let preserved = false;
+let bypass = null;
+try {
+  fs.appendFileSync(probeFile, '\n');
+  const dirtyHash = sha256(fs.readFileSync(probeFile));
+  refused = run(['--only=check-lang', '--quiet'], 60000);
+  preserved = sha256(fs.readFileSync(probeFile)) === dirtyHash;
+  bypass = run(['--only=check-lang', '--quiet', '--no-reset'], 240000);
+} finally {
+  fs.writeFileSync(probeFile, probeBytes);
+}
+push('data/ 有未提交改动时默认模式拒绝运行（exit 2）', refused && refused.status === 2, refused && refused.status);
+push('拒绝时说清原因（git checkout 还原 data/）', /git checkout 还原 data\/.*会被删除/.test((refused && refused.stderr) || ''), (refused && (refused.stderr || '').split('\n')[0]) || '');
+push('拒绝运行后 data/ 的改动原样保留', preserved);
+push('列出了被保护的文件', /data\/qa\.json/.test((refused && refused.stderr) || ''));
+push('--no-reset 仍可在 data/ 有改动时运行', bypass && bypass.status === 0, bypass && bypass.status);
 
 // 1) 只跑一个门禁：应通过
 const one = run(['--only=check-lang', '--quiet'], 240000);

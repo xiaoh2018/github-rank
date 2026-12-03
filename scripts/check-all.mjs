@@ -6,11 +6,68 @@
 //   node scripts/check-all.mjs --skip=check-a11y --quiet
 //   node scripts/check-all.mjs --json=docs/tmp-check-all.json
 // 退出码：0 全绿 / 1 有失败 / 2 参数或环境错误
+//
+// ⚠ data/ 有未提交的改动时默认模式会拒绝运行：下面 resetData() 会在每个门禁前后执行
+//   git checkout -- data/，那些改动会被直接删掉（2026-12-04 重建上下文时确认过这个风险）。
+//   确实要在有改动的情况下跑，加 --no-reset（门禁之间不再还原 data/，可能互相污染），
+//   或者先把改动提交 / 备份。
 import { spawn, spawnSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const args = process.argv.slice(2);
+
+const flag = (name) => args.includes('--' + name);
+const value = (name, def) => {
+  const hit = args.find((a) => a.startsWith('--' + name + '='));
+  return hit ? hit.slice(name.length + 3) : def;
+};
+const NO_RESET = flag('no-reset');
+const DIR = path.join(process.cwd(), 'scripts');
+
+// 默认模式要动 data/ 之前先问一句：本地有没有还没提交的内容在那里。
+// 只看「会被 checkout 抹掉」的那部分：已修改但未暂存、已暂存、合并冲突中的已跟踪文件。
+// 未跟踪的新文件不受 git checkout 影响，不算在内。
+// 这一段必须在下面「清理残留 headless chrome」之前：否则检查没过、脚本退出了，
+// 却已经把别人正在用的浏览器关掉。
+function dirtyDataFiles() {
+  const r = spawnSync('git', ['status', '--porcelain', '--', 'data/'], { cwd: process.cwd(), encoding: 'utf8' });
+  if (r.status !== 0) return null;
+  const out = String(r.stdout || '');
+  if (!out.trim()) return [];
+  const files = [];
+  for (const line of out.split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    if (line.slice(0, 2) === '??') continue;
+    files.push(line.slice(3).replace(/^"|"$/g, ''));
+  }
+  return files;
+}
+
+if (!fs.existsSync(path.join(DIR, 'check-all.mjs'))) {
+  console.error('找不到 scripts/ 目录，请在项目根目录运行');
+  process.exit(2);
+}
+
+if (!NO_RESET) {
+  const dirty = dirtyDataFiles();
+  if (dirty === null) {
+    console.error('无法确认 data/ 的状态（git status 失败），为避免误删改动，已停止。');
+    console.error('确认 data/ 干净后重试，或加 --no-reset 跳过还原。');
+    process.exit(2);
+  }
+  if (dirty.length) {
+    console.error('data/ 里有 ' + dirty.length + ' 个未提交的改动，默认模式会在每个门禁前后用 git checkout 还原 data/，这些改动会被删除。');
+    for (const f of dirty.slice(0, 12)) console.error('  ' + f);
+    if (dirty.length > 12) console.error('  … 还有 ' + (dirty.length - 12) + ' 个');
+    console.error('');
+    console.error('处理方式（三选一）：');
+    console.error('  1. 先提交或备份这些改动，再重新运行');
+    console.error('  2. 加 --no-reset 运行：不还原 data/，但门禁之间可能互相污染');
+    console.error('  3. 确认不要这些改动：git checkout -- data/ 之后再运行');
+    process.exit(2);
+  }
+}
 
 // 跑之前清掉残留的 headless chrome：各门禁自己 spawn 浏览器，异常退出会留下孤儿进程，
 // 后面的门禁连不上调试端口就 exit 2（表现为「随机某个门禁红一次」，第 18 轮全量跑踩过）。
@@ -39,24 +96,12 @@ function killHeadlessChrome() {
   } catch (e) {}
 }
 
-const flag = (name) => args.includes('--' + name);
-const value = (name, def) => {
-  const hit = args.find((a) => a.startsWith('--' + name + '='));
-  return hit ? hit.slice(name.length + 3) : def;
-};
-
-const DIR = path.join(process.cwd(), 'scripts');
 const TIMEOUT = Number(value('timeout', '300')) * 1000;
 const INCLUDE_LIVE = flag('live');
 const QUIET = flag('quiet');
 const ONLY = String(value('only', '')).split(',').map((s) => s.trim()).filter(Boolean);
 const SKIP = String(value('skip', '')).split(',').map((s) => s.trim()).filter(Boolean);
 const JSON_OUT = value('json', '');
-
-if (!fs.existsSync(DIR)) {
-  console.error('找不到 scripts/ 目录，请在项目根目录运行');
-  process.exit(2);
-}
 
 const all = fs
   .readdirSync(DIR)
@@ -112,7 +157,6 @@ function runOne(file) {
 const results = [];
 // 门禁之间没有隔离：谁写过 data/*.json 谁自己还原，漏一个就会污染后面所有门禁
 // （第 17 轮全量跑出 6 个假红，全是这一条造成的）。每个门禁前后各重置一次，用 --no-reset 关掉。
-const NO_RESET = flag('no-reset');
 function resetData(tag) {
   if (NO_RESET) return;
   const r = spawnSync('git', ['checkout', '--', 'data/'], { cwd: process.cwd(), encoding: 'utf8' });
