@@ -30,8 +30,8 @@
 - 后台可以加分类、加站点；填网址点「自动获取」会把网页标题、描述、图标抓回来（抓不到自己写）。
 
 **后台（`/admin`）**
-- 用管理密码登录，11 个标签按「常用 / 内容 / 站点信息 / 运维」分组：概览、榜单布局、文章、SEO 与 GEO、友链、导航页、广告、联系方式、备案信息、收录提交、翻译与密钥。
-- 广告有 8 个位置：5 个固定位（首页顶部、榜单上方、榜单下方、侧栏底部、文章区上方）+ 3 个信息流位（榜单、文章、导航，**间隔 1–50 可配**），每个位置独立开关，不勾就不渲染；每格可设「跳转链接」或「弹窗内容」（弹窗优先），另有**页头滚动条**（文字/速度/链接/弹窗）。位置示意图：[docs/shots/ad-slots.png](docs/shots/ad-slots.png)。
+- 用管理密码登录，14 个标签按「常用 / 内容 / 站点信息 / 运维」分组：概览、榜单布局、文章、问答、SEO 与 GEO、友链、导航页、广告、联系方式、备案信息、主题、收录提交、翻译与密钥。
+- 广告有 10 个位置：7 个固定位（首页顶部、榜单上方、榜单下方、侧栏底部、文章区上方、文章页侧栏、文章正文之后）+ 3 个信息流位（榜单、文章、导航，**间隔 1–50 可配**），每个位置独立开关，不勾就不渲染；每格可设「跳转链接」或「弹窗内容」（弹窗优先），另有**页头滚动条**（文字/速度/链接/弹窗）。位置示意图：[docs/shots/ad-slots.png](docs/shots/ad-slots.png)。
 - 收录提交：一键走 IndexNow（Bing / Yandex / Seznam / Naver），配 `BAIDU_TOKEN` 时也会推百度；面板上直接给出 `/sitemap.xml`、`/llms.txt` 与 key 文件的地址。
 - 密钥（GitHub Token、百度 Token 等）只在 Cloudflare 的 Variables and Secrets 里设置，后台只显示「配没配」并可以实测翻译链路。
 
@@ -59,7 +59,8 @@ worker.js           Cloudflare Worker：页面转发、后台、API、保活、�
 scripts/fetch.js    抓取榜单、翻译简介和 README 的脚本（Node 20，无依赖）
 scripts/split-data.js        把旧的合并数据文件拆成按时间范围的新格式（迁移用）
 scripts/make-og-image.ps1    生成 og-image.png（Windows 自带 GDI+，无需额外依赖）
-scripts/check-worker.mjs     本地模拟 Workers 运行时跑 17 组 90+ 断言自检（node scripts/check-worker.mjs）
+scripts/check-worker.mjs     本地模拟 Workers 运行时的单元自检（node scripts/check-worker.mjs，不需要浏览器）
+scripts/check-*.mjs          240 多个门禁脚本，覆盖前台、后台、接口与文档；scripts/check-all.mjs 一条命令跑全部
 scripts/dev-server.mjs       本地真的跑 worker.js（http://127.0.0.1:8123，后台密码 dev）
 scripts/preview-admin.mjs    生成后台各面板的预览页（自动用 dev 密码登录，便于截图核对）
 wrangler.toml       Cloudflare 部署配置（路由也在里面，避免部署时丢路由）
@@ -72,16 +73,20 @@ data/
   repos-year.js     近 1 年榜（Action 生成）
   repos-total.js    总榜：全站星标降序前 500（深翻 10 页抓取，Action 生成）
   repos-all.js      旧「全部」榜，已停更，仅作旧链接兜底
-  repos.js          旧版合并数据，已冻结，仅作新 Worker 部署前的兜底
+  repos.js          旧版合并数据，已冻结，不再生成
   desc-zh.json      简介中文译文（Action 和 Worker 共同维护）
   readme-zh.json    README 中文译文（Action 生成）
-  site.json         站点设置：SEO、GEO、广告（8 个位置）、联系方式、备案、榜单布局
+  site.json         站点设置：SEO、GEO、广告（10 个位置）、联系方式、备案、主题、榜单布局
   links.json        友情链接
-  articles.json     文章
+  articles.json     文章（支持草稿、置顶、封面与加密）
   nav.json          导航页：分类 + 站点卡片
+  qa.json           问答页内容
   .github/workflows/update-data.yml   定时抓取（每 3 小时）
-  .github/workflows/deploy-worker.yml 改了 worker.js 自动部署（需配 CLOUDFLARE_API_TOKEN）
+  .github/workflows/deploy-worker.yml 改了 worker.js 或 wrangler.toml 时自动部署
+  .github/workflows/index-check.yml   每天自动做一次收录自查（需配 INDEX_CRON_TOKEN）
 ```
+
+完整的模块说明、数据流、风险清单和待办事项见 [docs/项目理解文档.md](docs/项目理解文档.md)，日常维护见 [docs/操作手册.md](docs/操作手册.md)。
 
 ## 数据如何流动
 
@@ -132,7 +137,7 @@ GitHub → Settings → Developer settings → Fine-grained tokens，创建一�
 
 ### 5. 首次运行抓取
 
-GitHub 仓库 → Actions → `Update data` → Run workflow。成功后 `data/repos.js` 会生成，网站即可显示榜单。
+GitHub 仓库 → Actions → `Update data` → Run workflow。成功后 `data/repos-meta.js` 和 `data/repos-<范围>.js` 会生成，网站即可显示榜单。
 
 ### 6. 打开网站
 
@@ -150,7 +155,26 @@ node serve.js
 
 然后打开 http://localhost:8080 。Windows 下也可以双击 `启动网页.bat`。
 
-本地预览没有 Worker，所以后台、抽屉详情、中文译文接口不可用，页面会显示「暂时读取不到」，这是预期行为。要测试这些功能，需要部署 Worker。
+这种方式没有 Worker，所以后台、抽屉详情、中文译文接口不可用，页面会显示「暂时读取不到」，这是预期行为。
+
+要在本机测试后台和接口，用带 Worker 的本地预览：
+
+```bash
+npm run dev
+```
+
+然后打开 http://127.0.0.1:8123 ，后台在 http://127.0.0.1:8123/admin （密码 `dev`）。它把 `worker.js` 跑在 Node 里，用本地文件代替 GitHub 仓库，用模拟数据代替 GitHub 接口。端口被占用时可以换一个：`node scripts/dev-server.mjs 8130`。
+
+### 跑测试
+
+```bash
+node scripts/check-worker.mjs          # Worker 单元自检，不需要浏览器
+npm run check                          # 全部门禁，需要先启动 npm run dev
+```
+
+多数门禁通过无头浏览器访问本地预览，所以要先启动它。全量运行需要较长时间。
+
+`npm run check` 会在每个门禁前后用 `git checkout` 还原 `data/` 目录，以此隔离门禁之间的数据。**如果 `data/` 里有未提交的改动，脚本会拒绝运行并列出这些文件**，先提交或备份它们再运行。确认了解后果时，可以加 `--no-reset` 关掉还原。
 
 ## 手动抓取数据（可选）
 
@@ -170,7 +194,7 @@ GITHUB_TOKEN=你的Token node scripts/fetch.js
 ## 常见问题
 
 **网站打开是空白或没有榜单？**
-确认 Action 已经运行成功，并且 `data/repos.js` 存在。另外检查 Worker 的 `REPO_OWNER`、`REPO_NAME` 是否填对。
+确认 Action 已经运行成功，并且 `data/repos-meta.js` 和 `data/repos-week.js` 存在。另外检查 Worker 的 `REPO_OWNER`、`REPO_NAME` 是否填对。
 
 **后台提示「未配置」或登录失败？**
 `ADMIN_PASSWORD` 没有设置或拼写不对。修改后需要重新部署或等待 Worker 更新。
