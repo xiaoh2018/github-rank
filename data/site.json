@@ -104,7 +104,7 @@
     "allowUser": true
   },
   "layout": {
-    "mode": "auto",
+    "mode": "double",
     "side": "right",
     "users": "triple",
     "articleSide": "right"
