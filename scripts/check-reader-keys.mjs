@@ -94,10 +94,24 @@ await js(`window.scrollTo(0, 0)`);
 await sleep(400);
 await key('End');
 await sleep(1200);
-const endY = await js(`Math.round(window.scrollY)`);
-ok('按 End 跳到页面底部', typeof endY === 'number' && endY >= Math.round(maxY) - 4, JSON.stringify({ endY, maxY }));
+// End 的语义是「读到正文结尾」（与 Home 的「回到正文开头」对应）：正文最后一行停在视口底部。
+// 旧断言要求滚到页面最底部，但正文后面还有相关阅读和继续浏览，按那个要求会把整段正文滚出屏幕。
+const endState = await js(`(() => {
+  var ab = document.querySelector('#reader .abody');
+  if (!ab) return null;
+  var rect = ab.getBoundingClientRect();
+  return { y: Math.round(window.scrollY), vh: window.innerHeight, bodyBottom: Math.round(rect.bottom), bodyTop: Math.round(rect.top), pageMax: Math.round(document.documentElement.scrollHeight - window.innerHeight) };
+})()`);
+// 正文比视口高时：最后一行在视口底部附近，且视口里确实还有正文。
+// 正文比视口短时：页面已到底，正文结尾可见。
+const endOk = !!endState && (
+  (endState.bodyTop < 0 && Math.abs(endState.bodyBottom - endState.vh) <= 4) ||
+  (endState.bodyTop >= 0 && endState.bodyBottom <= endState.vh + 4 && endState.y >= endState.pageMax - 4)
+);
+ok('按 End 读到正文结尾（最后一行停在视口底部）', endOk, JSON.stringify(endState));
 const barEnd = await bar();
-ok('按 End 后进度条接近满格', !!barEnd && barEnd.w >= 95, JSON.stringify(barEnd));
+// 进度按页面滚动计算，正文结尾之后还有内容，所以这里不应要求接近 100%，只要求明显前进。
+ok('按 End 后进度条明显前进', !!barEnd && barEnd.w > 50, JSON.stringify(barEnd));
 
 await key('Home');
 await sleep(1200);

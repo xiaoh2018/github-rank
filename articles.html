@@ -1237,8 +1237,14 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
       if (e.key === 'Home') { window.scrollTo({ top: Math.max(0, r.offsetTop - 24), behavior: window.__sb() }); }
       else {
         var ab = document.querySelector('#reader .abody') || r;
-        var bottom = ab.getBoundingClientRect().bottom + (window.scrollY || 0);
-        window.scrollTo({ top: bottom, behavior: window.__sb() });
+        // End 的语义是「读到正文结尾」（与 Home 的「回到正文开头」对应）：让正文最后一行停在视口底部。
+        // 原来的落点是正文末尾本身，按完之后正文会被整个滚出屏幕，第一屏只剩相关阅读和继续浏览。
+        // 正文比视口短时，页底就是能看到正文结尾的位置。
+        var abRect = ab.getBoundingClientRect();
+        var bodyBottom = abRect.bottom + (window.scrollY || 0);
+        var pageMax = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var top = abRect.height > window.innerHeight ? bodyBottom - window.innerHeight : pageMax;
+        window.scrollTo({ top: Math.max(0, Math.min(top, pageMax)), behavior: window.__sb() });
       }
       e.preventDefault();
       return;
