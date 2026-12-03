@@ -5066,7 +5066,8 @@ dialog{border-radius:20px;box-shadow:0 30px 80px rgba(2,6,23,.35)}
   #pane-articles #artTbody td:nth-child(3) .slugline{max-width:100%}
 }
 @media (max-width:760px){
-  #pane-articles #artTbody .artcat{min-height:44px;padding:8px 10px;font-size:13px}
+  /* 字号与其他移动端表单控件一致（16px）：13px 在手机上偏小，iOS Safari 聚焦时还会自动放大页面。 */
+  #pane-articles #artTbody .artcat{min-height:44px;padding:8px 10px;font-size:16px}
   #pane-articles #artTbody td:nth-child(5){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:44px;gap:6px}
   #pane-articles #artTbody td:nth-child(5)>*{width:auto;min-width:0;min-height:44px;margin:0;padding:0 6px!important;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:none}
 }

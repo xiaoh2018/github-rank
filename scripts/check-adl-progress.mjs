@@ -27,18 +27,34 @@ if (REMOTE) {
 }
 
 const cdp = await openCdp({ width: 1440, height: 900 });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// 滚动区的 scroll-behavior 是 smooth：给 scrollTop 赋值后滚动是渐进的，
+// 要等它停下来再读进度，否则读到的还是起步时的 0%。
+const scrollTo = async (top) => {
+  await cdp.js(`(function(){ document.getElementById('adlScroll').scrollTop = ${top}; })()`);
+  let last = -1;
+  for (let i = 0; i < 40; i++) {
+    await wait(100);
+    const now = await cdp.js("document.getElementById('adlScroll').scrollTop");
+    if (Math.abs(now - last) < 1) return now;
+    last = now;
+  }
+  return last;
+};
 try {
   await cdp.send('Page.navigate', { url: BASE + '/?page=articles&post=' + encodeURIComponent(post) });
   await new Promise((r) => setTimeout(r, 2200));
   const opened = await cdp.js("(function(){var d=document.getElementById('artDlg');return !!(d&&d.open)})()");
   push('深链能打开文章弹窗', opened === true, opened);
 
-  // 灌一段长内容，让正文内部可滚
+  // 灌一段长内容，让正文可滚。
+  // 滚动区是 #adlScroll（弹窗改成了内部滚动），#artDlgBody 本身不滚动；
+  // 进度条监听的也是 #adlScroll 的 scroll 事件，所以滚动操作要落在它上面。
   await cdp.js(`(function(){
     var b=document.getElementById('artDlgBody');
     var para='<p>这是用来测进度条的长段落，重复若干次让它超出一屏。</p>';
     b.innerHTML = new Array(60).join(para);
-    b.dispatchEvent(new Event('scroll'));
+    document.getElementById('adlScroll').dispatchEvent(new Event('scroll'));
     return 1;
   })()`);
   await new Promise((r) => setTimeout(r, 200));
@@ -47,20 +63,21 @@ try {
   push('刚打开（未滚动）是 0%', String(p0) === '0', p0);
 
   const mid = await cdp.js(`(function(){
-    var b=document.getElementById('artDlgBody');
+    var b=document.getElementById('adlScroll');
     var max=b.scrollHeight-b.clientHeight;
-    b.scrollTop=Math.round(max/2);
-    b.dispatchEvent(new Event('scroll'));
-    var p=document.getElementById('adlProg');
-    return {pct:+p.getAttribute('data-pct'), w:document.getElementById('adlProgFill').style.width, max:max};
+    return {max:max};
   })()`);
-  push('滚到一半约 50%', Math.abs(mid.pct - 50) <= 6, mid);
+  await scrollTo(Math.round(mid.max / 2));
+  Object.assign(mid, await cdp.js(`(function(){
+    var p=document.getElementById('adlProg');
+    return {pct:+p.getAttribute('data-pct'), w:document.getElementById('adlProgFill').style.width};
+  })()`));
+  push('正文足够长，确实可以滚动', mid.max > 200, mid);
+  push('滚到一半约 50%', mid.max > 200 && Math.abs(mid.pct - 50) <= 6, mid);
   push('细条宽度跟着走', mid.w === mid.pct + '%', mid.w);
 
+  await scrollTo(999999);
   const end = await cdp.js(`(function(){
-    var b=document.getElementById('artDlgBody');
-    b.scrollTop=b.scrollHeight;
-    b.dispatchEvent(new Event('scroll'));
     var p=document.getElementById('adlProg');
     return {pct:+p.getAttribute('data-pct'), title:p.getAttribute('title')};
   })()`);

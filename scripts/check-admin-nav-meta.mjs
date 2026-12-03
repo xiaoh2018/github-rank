@@ -1,7 +1,7 @@
 // 后台导航元数据保存：编辑标签/别名/用途后保存，再通过 API 读回，最后还原原结构。
 import { openCdp } from './lib/cdp.mjs';
 
-const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8125';
+const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const rows = [];
 const check = (name, ok, detail) => {

@@ -83,11 +83,13 @@ try {
       const mk=one&&one.querySelector('mark.hitmark');
       const src=one&&one.querySelector('.hitsrc');
       const st=mk?getComputedStyle(mk):null;
-      r({ n:cards.length, hasLine:!!(one&&one.querySelector('.hitline')), mark:mk?mk.textContent:'', src:src?src.textContent:'', bg:st?st.backgroundColor:'', p:(one&&one.querySelector('p'))?one.querySelector('p').textContent:'' });
+      // v368 起文章卡片重新显示摘要，命中片段与摘要共用卡片的 <p>，不再有单独的 .hitline 元素。
+      // 「出现命中片段」改以 .hitsrc 来源标注为准：正文 / 摘要命中时才有，标题命中时没有。
+      r({ n:cards.length, hasLine:!!src, mark:mk?mk.textContent:'', src:src?src.textContent:'', bg:st?st.backgroundColor:'', p:(one&&one.querySelector('p'))?one.querySelector('p').textContent:'' });
     },600));
   })()`);
   ok('只命中 1 篇', body1 && body1.n === 1, body1 && body1.n);
-  ok('出现命中片段行', body1 && body1.hasLine, JSON.stringify(body1).slice(0, 160));
+  ok('出现命中片段（带来源标注）', body1 && body1.hasLine, JSON.stringify(body1).slice(0, 160));
   ok('命中词被 <mark> 包住且大小写原样', body1 && body1.mark === 'ZZQ', body1 && body1.mark);
   ok('片段来源标「正文命中」', body1 && /正文命中/.test(body1.src || ''), body1 && body1.src);
   ok('片段带了上下文（不止搜索词本身）', body1 && body1.p && body1.p.length > 12, body1 && body1.p);
@@ -111,12 +113,13 @@ try {
     const s=document.getElementById('search'); s.value='命中词文章'; s.dispatchEvent(new Event('input',{bubbles:true}));
     return new Promise(r=>setTimeout(()=>{
       const one=document.querySelector('#cards .acard');
-      r({ n:document.querySelectorAll('#cards .acard').length, hasLine:!!(one&&one.querySelector('.hitline')), text:(one&&one.querySelector('p'))?one.querySelector('p').textContent:'' });
+      r({ n:document.querySelectorAll('#cards .acard').length, hasLine:!!(one&&one.querySelector('.hitsrc')), text:(one&&one.querySelector('p'))?one.querySelector('p').textContent:'' });
     },600));
   })()`);
   ok('只命中标题仍是 1 篇', body3 && body3.n === 1, body3 && body3.n);
   ok('标题命中时不换成片段', body3 && body3.hasLine === false, JSON.stringify(body3).slice(0, 160));
-  ok('标题命中时不补摘要（列表只留标题，不铺摘要段落）', !body3.text || body3.text === '', JSON.stringify(body3).slice(0, 120));
+  // v368 起卡片默认显示摘要，所以标题命中时卡片上应是文章原本的摘要，而不是从正文里截出来的片段。
+  ok('标题命中时卡片显示文章摘要，不是正文片段', !!body3 && !!body3.text && !/命中词文章/.test(body3.text) && body3.hasLine === false, JSON.stringify(body3).slice(0, 120));
 
   console.log('== 4. 清空搜索恢复 ==');
   const body4 = await ev(`(() => {

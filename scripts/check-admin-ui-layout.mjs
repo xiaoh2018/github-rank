@@ -1,6 +1,6 @@
 import { openCdp, runner } from './lib/cdp.mjs';
 
-const BASE = (process.env.PROBE_BASE || 'http://127.0.0.1:8138').replace(/\/+$/, '');
+const BASE = (process.env.PROBE_BASE || 'http://127.0.0.1:8123').replace(/\/+$/, '');
 const PASSWORD = process.env.ADMIN_PW || 'dev';
 const rows = [];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

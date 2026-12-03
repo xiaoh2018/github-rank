@@ -1,5 +1,6 @@
 // 门禁：后台表格空态卡（v143）
 // 1) /admin 源码里有 .empty-card 与 data-empty-act
+//    只确认样式规则存在，不绑定具体的内边距数值（那是界面整理会调整的细节）。
 // 2) 文章面板搜乱码 → 出现 .empty-card「没有匹配的文章」+ 重置按钮
 // 3) 点重置 → 列表回来、搜索框清空、空态消失
 import { spawn } from 'node:child_process';
@@ -14,7 +15,7 @@ const ok = (m) => { pass++; console.log('OK   ' + m); };
 const bad = (m) => { fail++; console.log('FAIL ' + m); };
 
 const adminHtml = await (await fetch(BASE + '/admin', { cache: 'no-store' })).text();
-(adminHtml.includes('.empty-card{padding:30px') ? ok : bad)('后台源码有 .empty-card 样式');
+(/\.empty-card\{[^}]*padding:\d+px/.test(adminHtml) ? ok : bad)('后台源码有 .empty-card 样式');
 (adminHtml.includes('data-empty-act="artreset"') ? ok : bad)('后台源码有「清空搜索与筛选」按钮');
 (adminHtml.includes('data-empty-act="link-add"') ? ok : bad)('后台源码有友链空态按钮');
 (adminHtml.includes('data-empty-act="cat-add"') ? ok : bad)('后台源码有分类空态按钮');

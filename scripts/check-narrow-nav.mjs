@@ -78,7 +78,10 @@ const probe = `(function(){
     push('320：每个标签都对应一个面板（无孤儿）', r && r.tabs >= 12 && r.paneMissing.length === 0, r ? r.tabs + ' 个标签' : '');
     push('320：侧栏可横滚（overflow-x auto）', r && r.sideOverflowX === 'auto', r && r.sideOverflowX);
     push('320：侧栏只占一行（高度 ≤64）', r && r.sideH > 0 && r.sideH <= 64, r && r.sideH);
-    push('320：标签高度 40–52（触控友好又不吃屏）', r && r.navH >= 40 && r.navH <= 52, r && r.navH);
+    // 标签高度 = 上下内边距 14 + 文字行高 23.2（14.5px × 1.6）+ 边框 2 ≈ 53.2px，
+    // 是 v370～v380 界面整理后两档窄屏（≤760 与 761～900）统一的值。上限取 54：既容纳这个设计值，
+    // 又能拦住标签重新变高（早期是两百多像素，占掉三分之一首屏）。侧栏总高另有 ≤64 的断言约束。
+    push('320：标签高度 40–54（触控友好又不吃屏）', r && r.navH >= 40 && r.navH <= 54, r && r.navH);
     const jumped = await s.evalJs(`(function(){
       var last = document.querySelectorAll('.side .nav');
       var t = last[last.length - 1];

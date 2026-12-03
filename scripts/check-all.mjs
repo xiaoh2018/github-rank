@@ -69,31 +69,29 @@ if (!NO_RESET) {
   }
 }
 
+// 清理残留的 headless chrome。失败时抛出，由调用方决定是否提示。
+function killHeadlessChromeOrThrow() {
+  if (process.platform !== 'win32') return;
+  // 命令用 -EncodedCommand 传递：里面带有引号和 $_，拼进 -Command "…" 时转义很容易出错。
+  // 原来的写法把内层引号转成 \"，PowerShell 并不认这种转义，这一步其实一直在静默失败。
+  const ps = [
+    "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\"",
+    "| Where-Object { $_.CommandLine -like '*--headless=new*' }",
+    '| ForEach-Object { try { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } catch {} }',
+  ].join(' ');
+  execSync('powershell -NoProfile -EncodedCommand ' + Buffer.from(ps, 'utf16le').toString('base64'), { stdio: 'ignore', timeout: 20000 });
+}
+
 // 跑之前清掉残留的 headless chrome：各门禁自己 spawn 浏览器，异常退出会留下孤儿进程，
 // 后面的门禁连不上调试端口就 exit 2（表现为「随机某个门禁红一次」，第 18 轮全量跑踩过）。
-// --keep-chrome 可跳过。
+// --keep-chrome 可跳过。失败只提示，不中断。
 if (process.platform === 'win32' && !args.includes('--keep-chrome')) {
+  const warn = (e) => console.log('（清理残留 headless chrome 失败，忽略：' + (e && e.message ? e.message : e) + '）');
   try {
-    const ps = [
-      'Get-CimInstance Win32_Process -Filter "Name=\'chrome.exe\'"',
-      "| Where-Object { $_.CommandLine -like '*--headless=new*' }",
-      '| ForEach-Object { try { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } catch {} }'
-    ].join(' ');
-    execSync('powershell -NoProfile -Command "' + ps.replace(/"/g, '\"') + '"', { stdio: 'ignore', timeout: 20000 });
+    killHeadlessChromeOrThrow();
   } catch (e) {
-    console.log('（清理残留 headless chrome 失败，忽略：' + (e && e.message ? e.message : e) + '）');
+    warn(e);
   }
-}
-function killHeadlessChrome() {
-  if (process.platform !== 'win32') return;
-  try {
-    const ps = [
-      'Get-CimInstance Win32_Process -Filter "Name=\'chrome.exe\'"',
-      "| Where-Object { $_.CommandLine -like '*--headless=new*' }",
-      '| ForEach-Object { try { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } catch {} }',
-    ].join(' ');
-    execSync('powershell -NoProfile -Command "' + ps.replace(/"/g, '\"') + '"', { stdio: 'ignore', timeout: 20000 });
-  } catch (e) {}
 }
 
 const TIMEOUT = Number(value('timeout', '300')) * 1000;
@@ -117,6 +115,36 @@ if (!INCLUDE_LIVE && !ONLY.includes('check-live.mjs')) picked = picked.filter((f
 if (!picked.length) {
   console.error('没有选中任何门禁：检查 --only / --skip 的写法（名字是 check-xxx.mjs）');
   process.exit(2);
+}
+
+// 选中的门禁里绝大多数要连本地预览（npm run dev）。预览没开时它们会全部失败，
+// 报错五花八门（「页面没加载出来」「后台面板数量为 0」……），很容易被当成大面积回归。
+// 所以开跑之前先探测一次：需要预览而预览不在，就直接停下并说明原因。
+// 只看脚本里有没有出现本地预览地址，不维护名单，免得新增门禁后名单过期。
+const needsPreview = picked.some((file) => {
+  try {
+    return /127\.0\.0\.1:\d+|localhost:\d+/.test(fs.readFileSync(path.join(DIR, file), 'utf8'));
+  } catch (e) {
+    return false;
+  }
+});
+if (needsPreview && !flag('skip-preview-check')) {
+  let previewUp = false;
+  try {
+    const res = await fetch('http://127.0.0.1:8123/api/status', { signal: AbortSignal.timeout(2500) });
+    previewUp = res.ok;
+  } catch (e) {
+    previewUp = false;
+  }
+  if (!previewUp) {
+    console.error('本地预览没有在运行（http://127.0.0.1:8123 没有响应）。');
+    console.error('选中的门禁里大多数需要连接它，现在运行只会全部失败。');
+    console.error('');
+    console.error('处理方式（二选一）：');
+    console.error('  1. 先在另一个终端运行 npm run dev，等它启动后再运行本命令');
+    console.error('  2. 加 --skip-preview-check 运行：只适合 --only 选中的门禁都不需要预览的情况');
+    process.exit(2);
+  }
 }
 
 function runOne(file) {
@@ -172,7 +200,7 @@ for (const file of picked) {
   // 偶发竞态（孤儿 chrome 占端口 / 页面还没渲染完）不该判死：清一次再跑一遍
   if (!ok && !r.timedOut) {
     process.stdout.write('重试…  ');
-    killHeadlessChrome();
+    try { killHeadlessChromeOrThrow(); } catch (e) {}
     await new Promise((res) => setTimeout(res, 2500));
     const r2 = await runOne(file);
     resetData('retry ' + file);

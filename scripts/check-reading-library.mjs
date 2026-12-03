@@ -1,7 +1,7 @@
 // 阅读闭环门禁：稍后阅读、正文进度恢复、读完标记、独立清除进度。
 import { openCdp } from './lib/cdp.mjs';
 
-const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8126';
+const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const rows = [];
 const check = (name, ok, detail) => {

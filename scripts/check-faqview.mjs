@@ -80,6 +80,8 @@ async function session(width, height) {
       rankBarDisplay: rb ? getComputedStyle(rb).display : 'n/a',
       count: items.length,
       firstOpen: items.length ? items[0].hasAttribute('open') : null,
+      openCount: document.querySelectorAll('#faqList details.qa[open]').length,
+      expandBtn: !!document.getElementById('faqExpandAll'),
       qtags: Array.prototype.map.call(items, function(d){ var x=d.querySelector('.qtag'); return x?x.textContent.trim():''; })
     };
   })()`);
@@ -90,7 +92,17 @@ async function session(width, height) {
   push('tab 高亮与 aria-selected 同步', after.on === true && after.faqSel === 'true' && after.rankSel === 'false', JSON.stringify({ on: after.on, faqSel: after.faqSel, rankSel: after.rankSel }));
   push('问答视图里榜单工具栏不显示', after.rankBarDisplay === 'none', after.rankBarDisplay);
   push('条目数与 data/qa.json 一致', after.count === qaCount, '页面 ' + after.count + ' / 数据 ' + qaCount);
-  push('第一条默认展开', after.firstOpen === true, String(after.firstOpen));
+  // v370 起问答默认全部折叠，由「展开全部 / 收起全部」按钮控制批量状态；
+  // 「第一条默认展开」是 v370 之前的旧设计。
+  push('默认全部折叠（v370 起由按钮控制批量展开）', after.count > 0 && after.openCount === 0, '展开 ' + after.openCount + ' / ' + after.count);
+  await s.evalJs("document.getElementById('faqExpandAll').click();");
+  await sleep(400);
+  const expanded = await s.evalJs("document.querySelectorAll('#faqList details.qa[open]').length");
+  push('点「展开全部」后全部展开', expanded === after.count, expanded + ' / ' + after.count);
+  await s.evalJs("document.getElementById('faqExpandAll').click();");
+  await sleep(400);
+  const collapsed = await s.evalJs("document.querySelectorAll('#faqList details.qa[open]').length");
+  push('再点一次全部收起', collapsed === 0, String(collapsed));
 
   // 搜索
   await s.evalJs(`(function(){ var i=document.getElementById('faqSearch'); i.value='更新'; i.dispatchEvent(new Event('input',{bubbles:true})); })()`);

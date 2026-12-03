@@ -1,7 +1,7 @@
 // 门禁：榜单主题可分享、可回退，收藏摘要可跨榜单范围读取，旧收藏格式不丢失。
 import { openCdp } from './lib/cdp.mjs';
 
-const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8126';
+const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const rows = [];
 const check = (name, ok, detail) => {
@@ -37,11 +37,9 @@ async function openRank(query = '') {
 try {
   await cdp.init();
   await openRank();
-  await js("localStorage.removeItem('ghrank:favs'); location.reload()");
-  for (let i = 0; i < 30; i++) {
-    if (await js("!!document.querySelector('#list .item .name') && !document.querySelector('#list .skel')")) break;
-    await wait(200);
-  }
+  await js("localStorage.removeItem('ghrank:favs')");
+  const READY = "!!document.querySelector('#list .item .name') && !document.querySelector('#list .skel')";
+  await cdp.reloadUntil(READY);
 
   const tagged = await js(`(function(){
     var card=[].slice.call(document.querySelectorAll('#list .item')).find(function(li){
@@ -74,11 +72,7 @@ try {
   check('topic 筛选条可见且命名正确', clicked.bar && clicked.name === tagged, clicked);
   check('topic 筛选后只保留精确匹配项目', clicked.cards > 0 && JSON.stringify(clicked.names) === JSON.stringify(expectedNames), { actual: clicked.names, expected: expectedNames });
 
-  await cdp.send('Page.reload');
-  for (let i = 0; i < 30; i++) {
-    if (await js("!!document.querySelector('#list .item .name') && !document.querySelector('#list .skel')")) break;
-    await wait(200);
-  }
+  await cdp.reloadUntil(READY);
   const restored = await js("({topic:(new URLSearchParams(location.search)).get('topic')||'',bar:!document.getElementById('topicBar').hidden,name:(document.getElementById('topicName')||{}).textContent||''})");
   check('刷新后从 URL 还原 topic', restored.topic === tagged && restored.bar && restored.name === tagged, restored);
 
@@ -122,11 +116,8 @@ try {
   })()`);
   check('切换榜单范围后收藏仍显示摘要', favView.count === 1 && favView.name === snapshot.name && /★/.test(favView.detail || ''), favView);
 
-  await js(`localStorage.setItem('ghrank:favs', JSON.stringify(['legacy/repo'])); location.reload()`);
-  for (let i = 0; i < 30; i++) {
-    if (await js("!!document.querySelector('#list .item .name') && !document.querySelector('#list .skel')")) break;
-    await wait(200);
-  }
+  await js(`localStorage.setItem('ghrank:favs', JSON.stringify(['legacy/repo']))`);
+  await cdp.reloadUntil(READY);
   await js(`document.querySelector("#views [data-view='favs']").click()`);
   await wait(700);
   const legacy = await js(`(function(){

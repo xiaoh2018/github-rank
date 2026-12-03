@@ -21,22 +21,26 @@ try {
   await cdp.js(`localStorage.removeItem('ghrank:dens'); location.reload()`);
   await new Promise((r) => setTimeout(r, 3500));
 
+  // 取样对象必须是一张带描述的卡片：榜单第一名不一定有描述（取决于上游数据），
+  // 拿它来比较「标准档显示、紧凑档隐藏」会得出错误结论。广告位的 .item 也不参与比较。
+  const PICK = "var it=[].find.call(document.querySelectorAll('#list .item'),function(i){return !i.classList.contains('ad-inline') && i.querySelector('.desc');});";
   const base = await cdp.js(`(function(){
     var l=document.getElementById('list');
-    var it=l.querySelector('.item');
+    ${PICK}
     var d=it? it.querySelector('.desc') : null;
     var pressed=[].find.call(document.querySelectorAll('.dens-b'), function(b){return b.getAttribute('aria-pressed')==='true'});
     return {dens: l.getAttribute('data-dens'), h: it? Math.round(it.getBoundingClientRect().height):0,
-            desc: d? getComputedStyle(d).display : 'none', pressed: pressed? pressed.textContent : ''};
+            hasCard: !!it, desc: d? getComputedStyle(d).display : 'missing', pressed: pressed? pressed.textContent : ''};
   })()`);
   push('默认是「标准」档', base.dens === 'standard' && /标准/.test(base.pressed), JSON.stringify(base));
-  push('标准档显示描述', base.desc !== 'none', base.desc);
+  push('榜单里有一张带描述的卡片可用于比较', base.hasCard === true, JSON.stringify(base));
+  push('标准档显示描述', base.hasCard === true && base.desc !== 'none', base.desc);
 
   await cdp.js(`(function(){var b=[].find.call(document.querySelectorAll('.dens-b'),function(x){return x.getAttribute('data-dens')==='compact'}); b.click(); return 1})()`);
   await new Promise((r) => setTimeout(r, 700));
   const compact = await cdp.js(`(function(){
-    var l=document.getElementById('list'); var it=l.querySelector('.item'); var d=it.querySelector('.desc');
-    return {dens: l.getAttribute('data-dens'), h: Math.round(it.getBoundingClientRect().height), desc: getComputedStyle(d).display,
+    var l=document.getElementById('list'); ${PICK} var d=it? it.querySelector('.desc') : null;
+    return {dens: l.getAttribute('data-dens'), h: it? Math.round(it.getBoundingClientRect().height):0, desc: d? getComputedStyle(d).display : 'missing',
             pressed: [].find.call(document.querySelectorAll('.dens-b'), function(b){return b.getAttribute('aria-pressed')==='true'}).getAttribute('data-dens')};
   })()`);
   push('切到「紧凑」后 data-dens=compact 且按钮选中', compact.dens === 'compact' && compact.pressed === 'compact', JSON.stringify(compact));

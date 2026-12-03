@@ -1,7 +1,7 @@
 // 导航任务搜索与回访门禁：同时验证数据契约、AND 搜索、命中原因、收藏和最近使用。
 import { openCdp } from './lib/cdp.mjs';
 
-const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8124';
+const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:8123';
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const rows = [];
 const check = (name, ok, detail) => {

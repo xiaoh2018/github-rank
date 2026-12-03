@@ -3,46 +3,26 @@
 //  2. 长正文时进度条要随滚动前进，到顶 0%、到底接近 100%
 //  3. End / Home 键要把页面带到对应位置，Esc 能关掉阅读器
 // 用法：先起 dev-server（8123），再 node scripts/check-reader-keys.mjs
-import { spawn } from 'node:child_process';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
+import { openCdp } from './lib/cdp.mjs';
 
 const base = process.env.BASE || 'http://127.0.0.1:8123';
 const W = Number(process.env.W || 1000);
-const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const port = 10090 + Math.floor(Math.random() * 60);
-const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'cr-keys-'));
-const child = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=' + port, '--user-data-dir=' + prof, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let fails = 0;
 const ok = (name, cond, detail) => { console.log((cond ? '  PASS  ' : '  FAIL  ') + name + (cond ? '' : '  [' + (detail == null ? '' : detail) + ']')); if (!cond) fails++; };
 
-let target;
-for (let i = 0; i < 40 && !target; i++) {
-  try { const l = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json(); target = l.find((x) => x.type === 'page'); } catch {}
-  if (!target) await sleep(250);
-}
-if (!target) { console.error('Chrome 没起来'); process.exit(1); }
-
-const ws = new WebSocket(target.webSocketDebuggerUrl);
-await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
-let id = 0;
-const pend = new Map();
-ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } };
-const send = (method, params = {}) => { const i = ++id; ws.send(JSON.stringify({ id: i, method, params })); return new Promise((r) => pend.set(i, r)); };
-const js = async (expression) => {
-  const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-  if (r.result && r.result.exceptionDetails) return { __err: JSON.stringify(r.result.exceptionDetails).slice(0, 200) };
-  return r.result && r.result.result ? r.result.result.value : undefined;
+// 共享启动器已按 W × 620 建好视口，并开启了 Page / Runtime。
+const cdp = await openCdp({ width: W, height: 620, mobile: false });
+const send = cdp.send, js = cdp.js;
+// 用真实按键：焦点落在某个按钮上时，浏览器对 End / Home 的默认滚动和合成事件的表现不一样。
+const KEY = { End: 35, Home: 36, Escape: 27 };
+const key = async (k) => {
+  await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: k, code: k, windowsVirtualKeyCode: KEY[k], nativeVirtualKeyCode: KEY[k] });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code: k, windowsVirtualKeyCode: KEY[k], nativeVirtualKeyCode: KEY[k] });
 };
-const key = (k) => js(`document.dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify(k)}, bubbles: true }))`);
+await cdp.init();
 const bar = () => js(`(() => { var b = document.getElementById('rprogress'); return b ? { hidden: b.hidden, w: parseFloat(b.style.width) || 0 } : null; })()`);
-
-await send('Page.enable');
-await send('Runtime.enable');
-await send('Emulation.setDeviceMetricsOverride', { width: W, height: 620, deviceScaleFactor: 1, mobile: false });
 
 console.log('== 阅读器进度条 ==');
 await send('Page.navigate', { url: base + '/articles?v=' + Date.now() });
@@ -128,7 +108,5 @@ ok('Esc 关闭阅读器', !!closed && closed.readerHidden === true, JSON.stringi
 ok('关闭后进度条隐藏', !!closed && closed.barHidden === true, JSON.stringify(closed));
 
 console.log(fails ? `\n${fails} FAILED` : '\nALL OK');
-ws.close();
-child.kill();
-try { fs.rmSync(prof, { recursive: true, force: true }); } catch {}
+await cdp.close();
 process.exit(fails ? 1 : 0);

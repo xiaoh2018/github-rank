@@ -75,9 +75,13 @@ const mini = await ev(`(() => {
   const first = btns[0];
   if (first) first.focus();
   const op = first ? 'pending' : null;
-  const inList = [...document.querySelectorAll('#list a[href],#list button')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).length;
+  // topic 标签按钮（v368 榜单主题）是卡片上的可变部分：项目有几个主题就显示几个（最多 3 个）。
+  // 固定控件（标题 / 收藏 / 复制链接 / 分享卡片 / 不感兴趣）才是这里要限制的，所以把两类分开数。
+  const visible = [...document.querySelectorAll('#list a[href],#list button')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+  const topicTags = visible.filter(el => el.matches('#list .item button[data-topic]')).length;
+  const inList = visible.length - topicTags;
   const cards = document.querySelectorAll('#list .item').length;
-  return { total: btns.length, named, opAfterFocus: op, inList, cards };
+  return { total: btns.length, named, opAfterFocus: op, inList, topicTags, cards };
 })()`);
 ok('卡片按钮都有可访问名（aria-label）', mini && mini.named === mini.total && mini.total > 0, JSON.stringify(mini));
 await sleep(200);
@@ -92,7 +96,8 @@ await sleep(260);
 const opAfter = await ev(`(() => { const b = document.querySelector('#list .mini'); return b ? getComputedStyle(b).opacity : null; })()`);
 if (opNow && opNow.skip) { pass++; console.log('OK   卡片迷你按钮在此视口不显示（移动端设计如此，跳过隐形焦点检查）'); }
 else ok('聚焦卡片内迷你按钮时它会显形（不是隐形焦点）', Number(opAfter) === 1, 'opacity=' + opAfter + ' focused=' + (opNow && opNow.focused));
-ok('每张卡的可聚焦控件数 ≤ 5（标题 / 收藏 / 复制 / 不感兴趣 / 卡片）', mini && mini.cards > 0 && mini.inList <= mini.cards * 5, JSON.stringify(mini));
+ok('每张卡的固定可聚焦控件数 ≤ 5（标题 / 收藏 / 复制链接 / 分享卡片 / 不感兴趣）', mini && mini.cards > 0 && mini.inList <= mini.cards * 5, JSON.stringify(mini));
+ok('topic 标签按钮每张卡最多 3 个（不含广告位）', mini && mini.cards > 0 && mini.topicTags <= mini.cards * 3, 'topic 标签 ' + mini.topicTags + ' 个 / ' + mini.cards + ' 张卡');
 
 console.log(fails.length ? '\nFAILED ' + fails.length + ' / ' + (pass + fails.length) : '\nALL OK (' + pass + ' 项，' + W + 'px)');
 try { await send('Browser.close'); } catch {}

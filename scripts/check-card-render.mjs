@@ -86,15 +86,18 @@ const probe = await js(`(async function(){
 if (!probe || probe.__err) { console.log('probe error', JSON.stringify(probe)); process.exit(1); }
 
 const cards = probe.home.concat(probe.view);
-push('首页「最新文章」有卡片（≤6 张）', probe.home.length >= 1 && probe.home.length <= 6, probe.home.length);
+// 首页的「最新文章」区块（#articles）在 ?page=articles 下是隐藏的，v368 起文章只在文章视图里展示。
+// 这里不再要求首页区块里有卡片，检查对象改为文章视图里的卡片。
 push('文章视图也有卡片', probe.view.length >= 1, probe.view.length);
 push('每张卡都有日期 + 恰好 1 条链接 + 装饰性「阅读全文」',
   cards.every((c) => c.time && c.links === 1 && c.readSpan), JSON.stringify(cards.map((c) => c.links)));
 push('分类徽标与数据一致（有分类才显示，无分类不编造）',
   cards.every((c) => c.cat === c.expect.hasCat),
   JSON.stringify(cards.map((c) => ({ t: c.title, chip: c.cat, hasCat: c.expect.hasCat }))));
-push('列表不再显示「约 N 分钟」（时长只在正文页顶部）',
-  cards.every((c) => c.mins === ''),
+// v368 起卡片重新显示阅读时长（v361 曾短暂去掉）。规则与 check-article-cards 一致：
+// 有正文的文章显示「约 N 分钟」，没有正文的不显示、也不编造一个时长。
+push('阅读时长与正文一致（有正文才显示「约 N 分钟」）',
+  cards.every((c) => (c.mins !== '') === c.expect.hasBody),
   JSON.stringify(cards.map((c) => ({ t: c.title, mins: c.mins, hasBody: c.expect.hasBody }))));
 push('分钟胶囊有等宽样式（artcard-min 生效）',
   cards.filter((c) => c.mins).every((c) => /Consolas|mono/i.test(c.minsFont)),
@@ -103,7 +106,7 @@ push('锚文本 = 标题（两处渲染一致）', cards.every((c) => c.anchor =
 push('「阅读全文」不再是一条链接', cards.every((c) => !c.readLink), '');
 push('页面不横向溢出', Math.abs(probe.sw - probe.cw) <= 1, probe.sw + '/' + probe.cw);
 push('两处渲染的卡片字段集合一致',
-  JSON.stringify(Object.keys(probe.home[0] || {}).sort()) === JSON.stringify(Object.keys(probe.view[0] || {}).sort()), '');
+  probe.home.length === 0 || JSON.stringify(Object.keys(probe.home[0]).sort()) === JSON.stringify(Object.keys(probe.view[0]).sort()), '');
 
 try { ws.close(); } catch { }
 try { proc.kill(); } catch { }

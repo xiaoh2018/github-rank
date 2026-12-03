@@ -41,17 +41,28 @@ async function goto(url, waitFor) {
   throw new Error('等不到 ' + waitFor + ' @ ' + url);
 }
 
-const SPA_READ = `(function(){
+const SPA_READ = `(async function(){
   var out=[];
+  // 按标题找到文章数据，用来判断「这篇本来有没有标签 / 正文」
+  // 文章视图渲染时 window.__ghrankArticles 可能还没填上，所以直接读数据文件（与页面加载的是同一份）。
+  var arts = [];
+  try { arts = await (await fetch('/data/articles.json?cb=' + Date.now())).json(); } catch (e) { arts = []; }
+  if (!Array.isArray(arts)) arts = [];
+  var clean = function(s){ return String(s||'').replace(/\\s+/g,' ').replace('🔒','').trim(); };
+  var find = function(title){ return arts.filter(function(a){ return clean(a.title) === clean(title); })[0] || null; };
   document.querySelectorAll('#artViewList .artcard').forEach(function(c){
+    var title=(c.querySelector('h3')||{}).textContent||'';
+    var a=find(title);
     out.push({
-      title:(c.querySelector('h3')||{}).textContent||'',
+      title:title,
       cat:(c.querySelector('.artcard-cat')||{}).textContent||'',
       date:(c.querySelector('time')||{}).textContent||'',
       mins:(c.querySelector('.artcard-min')||{}).textContent||'',
       summary:(c.querySelector('.artcard-sum')||{}).textContent||'',
       tags:Array.from(c.querySelectorAll('.artcard-tag')).map(function(x){ return x.textContent.trim(); }),
-      lock:(c.querySelector('.lock')||{}).textContent||''
+      lock:(c.querySelector('.lock')||{}).textContent||'',
+      dataTags:a ? (Array.isArray(a.tags) ? a.tags.map(function(t){ return String(t||'').trim(); }).filter(Boolean) : []) : null,
+      hasBody:!!(a && String(a.body||'').length > 0)
     });
   });
   return out;
@@ -99,15 +110,20 @@ const clean = (s) => norm(s).replace('🔒', '').trim();
     const minsOk = c.mins ? texts.includes(norm(c.mins)) : !texts.some((t) => t.includes('分钟'));
     ok(label + ' 阅读时长两处一致', minsOk, 'tab=' + c.mins + ' static=' + JSON.stringify(texts));
     ok(label + ' 两处都展示摘要', !!norm(c.summary) && norm(c.summary) === norm(s.summary), 'tab=' + c.summary + ' static=' + s.summary);
-    ok(label + ' 两处都展示标签', c.tags.length > 0 && JSON.stringify(c.tags) === JSON.stringify(s.tags), 'tab=' + JSON.stringify(c.tags) + ' static=' + JSON.stringify(s.tags));
+    // 标签与数据一致：文章有标签时两处都显示且相同；文章没有标签时两处都不编造。
+    // 卡片最多显示 3 个标签（index.html 与 articles.html 都是 slice(0, 3)），所以拿数据的前 3 个来比。
+    const wantTags = (c.dataTags || []).slice(0, 3).map((t) => norm(t));
+    const tagsOk = c.dataTags ? JSON.stringify(c.tags.map(norm)) === JSON.stringify(wantTags) && JSON.stringify(s.tags.map(norm)) === JSON.stringify(wantTags) : c.tags.length === s.tags.length;
+    ok(label + ' 标签与数据一致（两处相同）', tagsOk, 'data=' + JSON.stringify(c.dataTags) + ' tab=' + JSON.stringify(c.tags) + ' static=' + JSON.stringify(s.tags));
     const lockOk = c.lock ? texts.includes('🔒 需要密码') : !texts.some((t) => t.includes('密码'));
     ok(label + ' 加密标记两处一致', lockOk, 'tab=' + c.lock + ' static=' + JSON.stringify(texts));
   }
 
   ok('两处都不再出现「旧数据未加密」这种站务黑话', !JSON.stringify(spa).includes('未加密') && !JSON.stringify(st).includes('未加密'), JSON.stringify(st.map((c) => c.texts)));
   ok('静态页卡片已去掉多余标签（分类最多一个）', st.every((c) => c.texts.filter((t) => t && !/\d{4}-/.test(t) && !t.includes('分钟') && !t.includes('密码')).length <= 1), JSON.stringify(st.map((c) => c.texts)));
-  ok('SPA 列表卡展示阅读时长', spa.every((c) => /^约 \d+ 分钟$/.test(String(c.mins || '').trim())), JSON.stringify(spa.map((c) => c.mins)));
-  ok('公开文章卡都有摘要和标签', spa.every((c) => norm(c.summary) && c.tags.length > 0), JSON.stringify(spa.map((c) => ({ title: c.title, summary: c.summary, tags: c.tags }))));
+  // 阅读时长只在有正文时显示；正文为空的文章不显示，也不编造一个时长。
+  ok('SPA 列表卡阅读时长与正文一致', spa.every((c) => c.hasBody ? /^约 \d+ 分钟$/.test(String(c.mins || '').trim()) : c.mins === ''), JSON.stringify(spa.map((c) => ({ mins: c.mins, hasBody: c.hasBody }))));
+  ok('公开文章卡都有摘要，标签与数据一致（最多显示 3 个）', spa.every((c) => norm(c.summary) && c.dataTags && c.tags.length === Math.min(3, c.dataTags.length)), JSON.stringify(spa.map((c) => ({ title: c.title, summary: !!c.summary, tags: c.tags, dataTags: c.dataTags }))));
   ok('公开文章正文不暴露来源平台内部令牌', await evalJs(`(function(){
     return (window.__ghrankArticles||[]).filter(function(a){return a.draft!==true;}).every(function(a){
       return !/WikiToken|ObjToken|ObjType/.test(String(a.body||''));

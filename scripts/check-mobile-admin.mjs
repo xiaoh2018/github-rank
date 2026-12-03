@@ -136,7 +136,8 @@ const reader = await evaluate(`(() => {
     overflow: de.scrollWidth > de.clientWidth + 1,
   };
 })()`);
-check('阅读器标题窄屏 23px', reader && reader.size === '23px', reader && reader.size);
+// 窄屏阅读标题的字号由 v374「简化文章阅读器界面」定为 25px（行高 1.38），此前是 23px。
+check('阅读器标题窄屏 25px（v374 起）', reader && reader.size === '25px', reader && reader.size);
 check('阅读器窄屏不横向溢出', reader && !reader.overflow, reader);
 
 try { await send('Browser.close'); } catch {}

@@ -42,9 +42,9 @@ let bypass = null;
 try {
   fs.appendFileSync(probeFile, '\n');
   const dirtyHash = sha256(fs.readFileSync(probeFile));
-  refused = run(['--only=check-lang', '--quiet'], 60000);
+  refused = run(['--only=check-docs-toc', '--quiet'], 60000);
   preserved = sha256(fs.readFileSync(probeFile)) === dirtyHash;
-  bypass = run(['--only=check-lang', '--quiet', '--no-reset'], 240000);
+  bypass = run(['--only=check-docs-toc', '--quiet', '--no-reset'], 240000);
 } finally {
   fs.writeFileSync(probeFile, probeBytes);
 }
@@ -55,7 +55,8 @@ push('列出了被保护的文件', /data\/qa\.json/.test((refused && refused.st
 push('--no-reset 仍可在 data/ 有改动时运行', bypass && bypass.status === 0, bypass && bypass.status);
 
 // 1) 只跑一个门禁：应通过
-const one = run(['--only=check-lang', '--quiet'], 240000);
+//    样本用不需要本地预览的门禁（check-docs-toc）：这里测的是运行器本身，不该依赖浏览器环境。
+const one = run(['--only=check-docs-toc', '--quiet'], 240000);
 push('--only 单个门禁 exit 0', one.status === 0, one.status);
 push('--only 输出含「共 1 个：通过 1」', /共 1 个：通过 1 · 失败 0/.test(one.stdout), (one.stdout || '').split('\n').slice(-4).join(' | '));
 
@@ -66,12 +67,19 @@ push('给出可读的原因', /没有选中任何门禁/.test(bad.stderr || ''),
 
 // 3) JSON 输出
 const tmp = path.join(os.tmpdir(), 'ghrank-check-all-' + Date.now() + '.json');
-const json = run(['--only=check-lang', '--quiet', '--json=' + tmp], 240000);
+const json = run(['--only=check-docs-toc', '--quiet', '--json=' + tmp], 240000);
 let parsed = null;
 try { parsed = JSON.parse(fs.readFileSync(tmp, 'utf8')); } catch {}
 push('--json 写出结果文件', json.status === 0 && !!parsed, parsed ? { total: parsed.total, passed: parsed.passed, failed: parsed.failed.length } : 'no json');
-push('JSON 里记录了门禁名与耗时', !!(parsed && parsed.results && parsed.results[0] && parsed.results[0].file === 'check-lang.mjs' && parsed.results[0].ms > 0));
+push('JSON 里记录了门禁名与耗时', !!(parsed && parsed.results && parsed.results[0] && parsed.results[0].file === 'check-docs-toc.mjs' && parsed.results[0].ms > 0));
 try { fs.unlinkSync(tmp); } catch {}
+
+// 5) 预览服务预检查：选中的门禁需要本地预览而预览没开时，运行器应立刻停下（exit 2），
+//    而不是把门禁跑一遍、全部报失败。
+push('运行器会先检查本地预览是否在运行', src.includes('needsPreview') && /127\.0\.0\.1:8123\/api\/status/.test(src));
+// 预览开着时，跳过开关不应改变结果：需要预览的门禁照常运行并通过。
+const skipped = run(['--only=check-lang', '--quiet', '--skip-preview-check'], 240000);
+push('--skip-preview-check 时不因预览检查而停下', skipped.status !== 2, skipped.status);
 
 const bad2 = rows.filter((r) => !r.ok).length;
 console.log('\n' + (bad2 ? bad2 + ' FAILED' : 'ALL OK (' + rows.length + ')'));

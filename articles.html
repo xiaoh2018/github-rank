@@ -247,7 +247,9 @@ html[data-artcols="double"] .acard h3,html[data-artcols="triple"] .acard h3{font
   .reader-layout{grid-template-columns:minmax(0,1fr)}
   /* 让正文区的子节点直接参与单列排序，避免整块正文结束后才出现目录。 */
   .reader-main{display:contents}
-  #rBody{order:0}
+  /* 正文成为网格的直接子项后，宽度会按内容计算：正文里的宽表格会把整列撑到超出屏幕，
+     表格的滚动容器也就失效了。这里把宽度钉在列宽上，宽表格回到容器内横向滚动。 */
+  #rBody{order:0;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
   #adAPAfter{order:1}
   .reader-aside{position:static;order:2;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:4px}
   #rRelated{order:3}
@@ -695,7 +697,7 @@ html[data-artcols="triple"] .acard{
   <div class="blog" id="blog" data-side="right">
     <section class="blistwrap" id="listWrap">
       <div class="btools">
-        <input type="search" id="search" data-ph-lg="搜索标题、摘要、标签，可输入多个词…（按 / 快速定位）" data-ph-sm="搜标题、摘要、标签，可输入多个词…" placeholder="搜索标题、摘要、标签，可输入多个词…（按 / 快速定位）" autocomplete="off" aria-label="搜索文章，可输入多个关键词">
+        <input type="search" id="search" data-ph-lg="搜索标题、摘要、标签，可输入多个词…（按 / 快速定位）" data-ph-sm="搜标题、摘要、标签…" placeholder="搜索标题、摘要、标签，可输入多个词…（按 / 快速定位）" autocomplete="off" aria-label="搜索文章，可输入多个关键词">
         <select id="sort" aria-label="排序">
           <option value="new">最新在前</option>
           <option value="old">最早在前</option>

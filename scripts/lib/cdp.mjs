@@ -11,6 +11,7 @@
 //   const cdp = await openCdp({ width: 390, height: 844, mobile: true, onEvent: (m) => {} });
 //   await cdp.send('Page.navigate', { url });
 //   const v = await cdp.js('document.title');
+//   await cdp.reloadUntil("!!document.querySelector('#list .item')");   // 刷新并等新文档就绪
 //   await cdp.close();
 
 import { spawn } from 'node:child_process';
@@ -113,13 +114,33 @@ export async function openCdp(opts = {}) {
     await sleep(waitMs);
   };
 
+  // 刷新页面并等到新文档真正就绪。
+  // Page.reload 不等页面加载：调用后立刻轮询「列表已渲染」时，旧文档还满足条件，
+  // 循环会马上退出，读到的是刷新前的页面或者加载到一半的新页面。
+  // 这里先在旧文档上埋一个标记，等标记消失（说明新文档已经开始执行脚本），再等调用方给的条件成立。
+  const reloadUntil = async (readyExpr, { timeoutMs = 15000, stepMs = 200 } = {}) => {
+    await js('window.__cdpStale = true');
+    await send('Page.reload');
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      const fresh = await js('!window.__cdpStale');
+      if (fresh === true) break;
+      await sleep(stepMs);
+    }
+    while (Date.now() < deadline) {
+      if (await js(readyExpr) === true) return true;
+      await sleep(stepMs);
+    }
+    return false;
+  };
+
   const close = async () => {
     try { ws.close(); } catch { }
     try { proc && proc.kill(); } catch { }
     try { fs.rmSync(dir, { recursive: true, force: true }); } catch { }
   };
 
-  return { send, js, init, goto, close, width, height, mobile };
+  return { send, js, init, goto, reloadUntil, close, width, height, mobile };
 }
 
 // 单页截图（不点击、不交互）。注意 clip/`captureBeyondViewport` 的坐标系差异已在
