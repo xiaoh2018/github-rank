@@ -8419,5 +8419,8 @@
  "Open-source AI browser agent for Chrome and Firefox (monorepo) 🧠 ": "适用于 Chrome 和 Firefox 的开源 AI 浏览器代理（monorepo）🧠",
  "Turn Gemini Web & Google AI Studio into a local coding agent via MCP — read/edit local projects, run commands, and loop tool calls automatically. Enhanced MCP SuperAssistant fork with WebCodex & RTK support.": "通过 MCP 将 Gemini Web 和 Google AI Studio 变为本地编码代理——读取/编辑本地项目、运行命令并自动循环工具调用。增强型 MCP SuperAssistant 分支，支持 WebCodex 和 RTK。",
  "Your music is infinite with Stash. Connect your service & experience the joy of music. Free and open source forever. ": "有了Stash，您的音乐将是无限的。关联您的服务，体验音乐的乐趣。永远免费且开源。",
- "Zelda Wind Waker HD Recomp": "《塞尔达传说：风之杖 HD》重制版"
+ "Zelda Wind Waker HD Recomp": "《塞尔达传说：风之杖 HD》重制版",
+ "Native Android messenger client for DeepSeek Harness (DSH): pin sessions as named chats, no WebView, 2.8 MB APK, Kotlin + Compose": "适用于 DeepSeek Harness (DSH) 的原生 Android 即时通讯客户端：将会话固定为已命名聊天，无 WebView，2.8 MB APK，Kotlin + Compose",
+ "Game Autoresearch Bench measures how well AI agents train game-playing policies under a compute budget.": "Game Autoresearch Bench 用于衡量 AI 智能体在计算预算范围内训练游戏策略的优劣。",
+ "AI coding agent skills for KiCad electronics design. Works with Claude Code and OpenAI Codex. Analyze schematics, review PCB layouts, EMC pre-compliance, SPICE simulation, download datasheets, source components, and prep boards for fabrication.": "适用于 KiCad 电子设计的 AI 编码代理技能。可与 Claude Code 和 OpenAI Codex 配合使用。分析原理图、审核PCB布局、进行EMC预合规性检查、执行SPICE仿真、下载数据表、采购元器件以及为制造准备电路板。"
 }
