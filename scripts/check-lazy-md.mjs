@@ -48,6 +48,33 @@ try {
   const body = await cdp.js(`(function(){ var b=document.querySelector('#artDlg .adl-body'); return b ? { html: b.innerHTML.slice(0,60), hasH: /<h[2-4]/.test(b.innerHTML), hasHtml: /<(?:p|h[1-6]|ul|ol|blockquote|pre|table|figure)[\s>]/.test(b.innerHTML), busy: b.getAttribute('aria-busy') } : null; })()`);
   push('弹窗正文已渲染成 HTML（不是纯文本）', !!(body && body.hasHtml && !body.busy), JSON.stringify(body));
 
+  // 回归：v371~v380 首页阅读器打开文章后显示原始 Markdown。
+  // 原因是成功回调里的辅助功能抛错，被 .catch 当成「md.js 加载失败」，
+  // 用纯文本盖掉了已经渲染好的正文。纯文本里也可能带 <br>，所以不能只看有没有标签。
+  const raw = await cdp.js(`(function(){
+    var b=document.querySelector('#artDlg .adl-body');
+    if(!b) return null;
+    var text=String(b.textContent||'');
+    var rawLines=text.split(/\\r?\\n/).filter(function(l){ return /^\\s*(>|#{1,6}\\s|[-*+]\\s|\\d+\\.\\s)/.test(l) || /\\*\\*[^*]+\\*\\*/.test(l) || /\\[[^\\]]+\\]\\([^)]+\\)/.test(l); });
+    return { kids:b.children.length, rawLines:rawLines.length, sample:rawLines[0]||'', busy:b.getAttribute('aria-busy') };
+  })()`);
+  push('弹窗正文没有残留原始 Markdown 标记（不是纯文本回退）',
+    !!raw && raw.kids > 0 && raw.rawLines === 0 && raw.busy === null, JSON.stringify(raw));
+
+  // 深链直达（线上用户实际走的那条路径）：刷新页面直接带 post 参数打开。
+  hits.length = 0;
+  await cdp.goto(BASE + '/?page=articles&post=' + encodeURIComponent('tech/1') + '&cb=' + Date.now(), 3000);
+  const deep = await cdp.js(`(function(){
+    var b=document.getElementById('artDlgBody');
+    var d=document.getElementById('artDlg');
+    var r=document.getElementById('artDlgRelated');
+    return b ? { open:!!(d&&d.open), kids:b.children.length, busy:b.getAttribute('aria-busy'),
+      raw:(String(b.textContent||'').match(/(^|\\n)\\s*>\\s/g)||[]).length,
+      relatedReady:r?r.getAttribute('data-related-ready'):null } : null;
+  })()`);
+  push('深链直达文章：正文渲染且无原始标记', !!deep && deep.open && deep.kids > 0 && deep.busy === null && deep.raw === 0, JSON.stringify(deep));
+  push('深链直达后相关阅读计算完成', !!deep && deep.relatedReady === '1', JSON.stringify(deep));
+
   hits.length = 0;
   await cdp.goto(BASE + '/articles/tech/4.html?cb=' + Date.now(), 1800);
   push('静态文章页仍直接加载 md.js（首屏就要正文）', mdCount() >= 1, 'md.js 请求 ' + mdCount() + ' 次');

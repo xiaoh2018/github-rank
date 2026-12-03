@@ -1012,7 +1012,7 @@ else if (landscapeHideQuery.addListener) landscapeHideQuery.addListener(syncLand
         <svg class="star-dot" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
         <h1><a href="/" id="brandHome">GitHub 热门项目排行榜</a></h1>
       </div>
-      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v380</span></p>
+      <p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。<span class="sitever" id="siteVer" title="线上构建版本">v381</span></p>
     </div>
     <nav class="mainnav" id="mainNav" aria-label="主导航">
       <a class="mnav is-on" id="tabRank" data-view="rank" href="/" aria-selected="true" aria-current="page">榜单</a>
@@ -2238,8 +2238,10 @@ function artvUrlSync(){
   document.body.setAttribute('data-artcols', c); document.documentElement.setAttribute('data-artcols', c);
 }
 
+window.__ghrankSite=null;
 getJSON('/data/site.json').then(function(site){
       if(!site||typeof site!=='object') return;
+      window.__ghrankSite=site;
       applyLayout(site.layout);
   applyArtCols(site.article);
       var nextCatEn=!!(site.article&&site.article.catEn);
@@ -3453,6 +3455,13 @@ window.addEventListener("resize", adlProgPaint);
       relatedEl.setAttribute('data-related-ready','0');
     });
   }
+  // 正文渲染之后的辅助区域（目录、上下篇、相关阅读、进度条）。
+  // 逐个包住：任何一块出错都不影响正文和其他几块。
+  function afterRender(a){
+    [tocBuild, navPaint, function(){ relatedPaint(a); }, adlProgPaint].forEach(function(fn){
+      try{ fn(); }catch(e){ if(window.console&&console.error) console.error('[reader] afterRender', e); }
+    });
+  }
   function paint(a){
     tEl.textContent=String(a.title||'无标题');
     var parts=[]; if(a.category) parts.push(a.category); if(a.date) parts.push(String(a.date).slice(0,10)); var m=mins(a); if(m) parts.push('约 '+m+' 分钟');
@@ -3460,17 +3469,19 @@ window.addEventListener("resize", adlProgPaint);
     if(scrollEl) scrollEl.scrollTop=0;
     if(!a.body){
       bodyEl.innerHTML='<p class="adl-empty">这篇还没有正文。</p>';
-      tocBuild(); navPaint(); relatedPaint(a); adlProgPaint();
+      afterRender(a);
     } else {
       bodyEl.setAttribute('aria-busy','true');
+      // 两个回调分开传：成功分支里目录、相关阅读这类辅助功能出错时，
+      // 不能落进失败分支、用纯文本盖掉已经渲染好的正文。
       ensureMd().then(function(){
         bodyEl.removeAttribute('aria-busy');
         renderArticleBody(a);
-        tocBuild(); navPaint(); relatedPaint(a); adlProgPaint();
-      }).catch(function(){
+        afterRender(a);
+      }, function(){
         bodyEl.removeAttribute('aria-busy');
         renderArticleText(a);
-        tocBuild(); navPaint(); relatedPaint(a); adlProgPaint();
+        afterRender(a);
       });
     }
     var locked=!!(a.locked && a.hasLock!==false);
@@ -3522,9 +3533,15 @@ adlProgPaint();
       seen[key]=1; return true;
     });
   }
+  // 「分类显示英文」开关：首页其他视图读的是配置脚本块里的 siteCatEn，
+  // 阅读器这个脚本块拿不到那个变量，所以从 window.__ghrankSite 取值。
+  function readerCatEn(){
+    var s=window.__ghrankSite;
+    return !!(s && s.article && s.article.catEn);
+  }
   function readerCat(a){
     var cat=String((a&&a.category)||'未分类');
-    if(!siteCatEn) return cat;
+    if(!readerCatEn()) return cat;
     return String((a&&a.slug)||'').split('/')[0]||cat;
   }
   document.addEventListener('click', function(e){
@@ -3560,7 +3577,7 @@ adlProgPaint();
       .then(function(r){ return r.json().then(function(j){ return {s:r.status,j:j}; }); })
       .then(function(x){
         goEl.disabled=false;
-        if(x.j && x.j.ok){ cur.body=x.j.body||''; bodyEl.hidden=false; lockEl.hidden=true; ensureMd().then(function(){ renderArticleBody(cur); tocBuild(); navPaint(); relatedPaint(cur); adlProgPaint(); }).catch(function(){ renderArticleText(cur); tocBuild(); navPaint(); relatedPaint(cur); adlProgPaint(); }); }
+        if(x.j && x.j.ok){ cur.body=x.j.body||''; bodyEl.hidden=false; lockEl.hidden=true; ensureMd().then(function(){ renderArticleBody(cur); afterRender(cur); }, function(){ renderArticleText(cur); afterRender(cur); }); }
         else { errEl.hidden=false; errEl.textContent=(x.j&&x.j.error)||('解锁失败（'+x.s+'）'); }
       })
       .catch(function(){ goEl.disabled=false; errEl.hidden=false; errEl.textContent='网络不通，稍后再试'; });
