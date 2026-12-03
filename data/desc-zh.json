@@ -8440,5 +8440,8 @@
  "A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in": "一种用 Rust 编写的快速多线程 Redis® 和 Valkey 替代方案：即插即用兼容，内置全文和向量搜索",
  "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.": "AutoGPT 为您提供一支由人工智能专家组成的团队，负责研究、内容、销售和运营。使用托管平台，或使用您自己的基础设施和模型访问权限进行自托管。",
  "Clean, minimal, pure-PyTorch JEPA & latent world models (LeWM, LpWM, I-JEPA, V-JEPA, DINO-WM) for ML researchers — zero framework bloat.": "面向机器学习研究人员的简洁、精简、纯PyTorch JEPA和潜在世界模型（LeWM、LpWM、I-JEPA、V-JEPA、DINO-WM）——零框架臃肿。",
- "【PandaTv】 面向 Windows、macOS、Linux、Android 手机/平板/TV、iPhone 与 iPad 的免费看剧开源影视客户端，支持全端多彩实时弹幕与电视自定义 TVBox 路线": "【熊猫影视】面向 Windows、macOS、Linux、Android 手机/平板/电视、iPhone 与 iPad 的免费看剧开源影视客户端，支持全端多彩实时弹幕与电视自定义 TVBox 路线"
+ "【PandaTv】 面向 Windows、macOS、Linux、Android 手机/平板/TV、iPhone 与 iPad 的免费看剧开源影视客户端，支持全端多彩实时弹幕与电视自定义 TVBox 路线": "【熊猫影视】面向 Windows、macOS、Linux、Android 手机/平板/电视、iPhone 与 iPad 的免费看剧开源影视客户端，支持全端多彩实时弹幕与电视自定义 TVBox 路线",
+ "Google Antigravity（agy）上下文窗口、Token 用量、缓存命中率及额度仪表盘以及界面汉化功能等插件": "Google Antigravity（agy）上下文窗口、Token 用量、缓存命中率和额度仪表盘以及界面汉化功能等插件",
+ "《蓝色星原: 旅谣》插件平台 | AzurPromilia plugin platform": "《蓝色星原：旅谣》插件平台 | AzurPromilia 插件平台",
+ "A clean, glass-style LuCI theme for OpenWrt — dashboard, device brand icons, simple/pro navigation, light/dark": "适用于 OpenWrt 的简洁玻璃风格 LuCI 主题——仪表板、设备品牌图标、简单/专业导航、浅色/深色"
 }
