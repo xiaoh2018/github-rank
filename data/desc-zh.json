@@ -8410,5 +8410,11 @@
  "Embodied Feedback Harness v0.1 and sensor-onboarding Skill for a ROS 2 embodied home robot project": "用于 ROS 2 具身家用机器人项目的具身反馈线束 v0.1 和传感器接入技能",
  "Native Android port of OBS Studio for phones & tablets — zero-copy MediaCodec hardware encoding, low-latency USB/UVC capture,GPU screen capture,  WebView overlays, NDI® LAN I/O, and 10-bit HDR.": "OBS Studio 的原生安卓移植版，适用于手机和平板电脑——零拷贝 MediaCodec 硬件编码、低延迟 USB/UVC 采集、GPU 屏幕采集、WebView 叠加、NDI® LAN I/O 和 10 位 HDR。",
  "Jobee'sLair for PS4: a store app for jailbroken PS4 consoles (GoldHEN). Releases only.": "适用于 PS4 的 Jobee'sLair：一款适用于越狱 PS4 主机的商店应用（GoldHEN）。仅限发布版。",
- "中文版无线设备电量监视器：任务栏显示鼠标/耳机/键盘/手柄电量，单设备+滚轮切换（基于 krisgfx9/Wireless-Device-Battery-Monitor 汉化）": "中文版无线设备电量监视器：任务栏显示鼠标/耳机/键盘/手柄电量，单设备+滚轮切换（基于 krisgfx9/Wireless-Device-Battery-Monitor 汉化）"
+ "中文版无线设备电量监视器：任务栏显示鼠标/耳机/键盘/手柄电量，单设备+滚轮切换（基于 krisgfx9/Wireless-Device-Battery-Monitor 汉化）": "中文版无线设备电量监视器：任务栏显示鼠标/耳机/键盘/手柄电量，单设备+滚轮切换（基于 krisgfx9/Wireless-Device-Battery-Monitor 汉化）",
+ "Degeneracy-Aware, Efficient LiDAR-Inertial Odometry With Adaptive Multiresolution Mapping": "具备退化感知功能的自适应多分辨率建图高效LiDAR-惯性里程计",
+ "VS Code, rebuilt in Rust": "用 Rust 重建的 VS Code",
+ "Securely connect multiple Muses to Windows, Linux & macOS devices via Tailnet-only Serve or encrypted HTTPS tunnels — per-Muse folder-tree tokens, Windows write-restricted sandbox, out-of-band cross-device remote approval console with PIN, and memory-only timed auto-approve.": "通过仅限 Tailnet 的服务或加密的 HTTPS 隧道，将多个 Muse 安全地连接到 Windows、Linux 和 macOS 设备——每个 Muse 文件夹树令牌、Windows 写受限沙盒、带 PIN 码的带外跨设备远程审批控制台以及仅限内存的定时自动审批。",
+ "Freehand is an agent harness that leaves the decisions to the model: a ~200-word prompt, one bash tool, a context the model edits itself, and a meter for context, cost and time. With frontier models it beats Codex, Claude Code, Gemini CLI, OpenCode, Pi and DeepSeek Harness, scoring highest at the lowest cost in every setting we ran.": "Freehand 是一种代理工具，将决策交给模型：一个约 200 字的提示、一个 bash 工具、一个由模型自行编辑的上下文，以及一个用于衡量上下文、成本和时间的仪表。在使用前沿模型时，它优于 Codex、Claude Code、Gemini CLI、OpenCode、Pi 和 DeepSeek Harness，在我们运行的每种设置中都以最低成本获得了最高得分。",
+ "Personal finance project with an agent like grandma.": "与像奶奶这样的代理人一起开展个人理财项目。",
+ "Open-source AI browser agent for Chrome and Firefox (monorepo) 🧠 ": "适用于 Chrome 和 Firefox 的开源 AI 浏览器代理（monorepo）🧠"
 }
