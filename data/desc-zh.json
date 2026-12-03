@@ -8474,5 +8474,13 @@
  "Skills and tools that let Claude Code or Antigravity edit your YouTube videos in code, in your own design system (HyperFrames)": "让Claude Code或Antigravity在您的自有设计系统（HyperFrames）中通过代码编辑您的YouTube视频的技能和工具",
  "Draft GitHub, Slack, rich-text and plain-text messages with an agent, next to a live preview": "与客服代表一起撰写 GitHub、Slack、富文本和纯文本消息，并可同时查看实时预览",
  "智能求职 Agent（source-available，PolyForm 非商业许可；商业使用需另行书面授权）": "智能求职代理（源代码开放，PolyForm 非商业许可；商业使用需另行书面授权）",
- "Boss直聘爬虫 / BOSS直聘职位数据抓取工具，基于 Chrome CDP 协议复用真实登录态，绕过字体反爬，输出明文薪资 JSON/CSV + 薪资技能分析。A Chrome-CDP-based BOSS Zhipin job scraper/crawler.": "Boss直聘爬虫/BOSS直聘职位数据抓取工具，基于 Chrome CDP 协议复用真实登录态，绕过字体反爬，输出明文薪资 JSON/CSV + 薪资技能分析。基于 Chrome CDP 的 BOSS 直聘职位抓取工具/爬虫。"
+ "Boss直聘爬虫 / BOSS直聘职位数据抓取工具，基于 Chrome CDP 协议复用真实登录态，绕过字体反爬，输出明文薪资 JSON/CSV + 薪资技能分析。A Chrome-CDP-based BOSS Zhipin job scraper/crawler.": "Boss直聘爬虫/BOSS直聘职位数据抓取工具，基于 Chrome CDP 协议复用真实登录态，绕过字体反爬，输出明文薪资 JSON/CSV + 薪资技能分析。基于 Chrome CDP 的 BOSS 直聘职位抓取工具/爬虫。",
+ "Google One 多商品订阅链路复现笔记：AI 可执行手册 + 踩坑清单": "Google One 多商品订阅链路复现笔记：AI 可执行手册 + 踩坑清单",
+ "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.": "适用于 UniFi Protect 的免费开源虚拟 AI Key 和 AI Port：使用本地模型进行纯英文搜索、事件描述和第三方摄像头检测。",
+ "AMD Radeon (RDNA 2+) Windows x64 DirectX 12 compatibility and renderer-porting runtime for Xbox Series titles, written in Rust. Native 1440p first.": "AMD Radeon（RDNA 2+）Windows x64 DirectX 12 兼容性和渲染器移植运行时，适用于 Xbox Series 系列游戏，使用 Rust 编写。原生 1440p 首发。",
+ "Darner: an emulator for Xbox Series X|S games on Windows PCs. Mirror synced every minute. Please report issues and submit PRs to the official repository.": "Darner：一款用于在 Windows PC 上运行 Xbox Series X|S 游戏的模拟器。镜像每分钟同步一次。请将问题报告和拉取请求提交至官方代码仓库。",
+ "Remote desktop for Mac, iPhone and iPad. Free and open source. Controls Macs with Apple's High Performance screen sharing, Windows over Remote Desktop, and Linux and Raspberry Pi over VNC. SSH tunnels and Tailscale built in.": "适用于 Mac、iPhone 和 iPad 的远程桌面。免费且开源。通过 Apple 的高性能屏幕共享功能控制 Mac，通过远程桌面控制 Windows，通过 VNC 控制 Linux 和 Raspberry Pi。内置 SSH 隧道和 Tailscale。",
+ "WPRS: a native Rust rewrite of WordPress 7.1.4. One binary, no PHP.": "WPRS：使用原生 Rust 重写的 WordPress 7.1.4。一个二进制文件，无需 PHP。",
+ "Turn books and documents into structured, on-demand Agent Skills — ready to study, reference, and apply knowledge across AI agents.": "将书籍和文档转化为结构化、按需提供的代理技能——可供人工智能代理学习、参考和应用知识。",
+ "红果短剧 Android TV 及webOS、Mac、Windows 、Linux正式安装包、版本信息与更新说明 Android TV,webOS,Mac,Windows,Linux app for Hongguo short dramas.": "红果短剧 Android TV 及webOS、Mac、Windows 、Linux正式安装包、版本信息与更新说明 Android TV,webOS,Mac,Windows,Linux app for Hongguo short dramas."
 }
