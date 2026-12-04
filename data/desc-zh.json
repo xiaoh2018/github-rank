@@ -8713,5 +8713,8 @@
  "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.": "在任何消费级硬件上运行大型 AI 模型：一键安装，适用于 Windows/Linux/Mac。Strata 推理引擎支持所有英特尔、AMD、Nvidia 和苹果硬件。",
  "基于DSH的Agent酒馆。类酒馆文字游戏Agent。兼容SillyTavern生态，人物卡直接导入就能玩。更快、更稳、更鲜活。所有模型都能用。手机也能玩。 | An Agent-powered Tavern built on DSH. SillyTavern-compatible — import character cards and play. Faster, more stable, more alive. Any model, desktop & mobile.": "基于DSH的Agent酒馆。类酒馆文字游戏Agent。兼容SillyTavern生态，人物卡直接导入就能玩。更快、更稳、更鲜活。所有模型都能用。手机也能玩。| 基于DSH的Agent驱动型酒馆。兼容SillyTavern——导入角色卡即可游玩。更快、更稳定、更生动。任何模型，桌面端和移动端均可使用。",
  "Live messaging for coding agents": "面向编码客服代表的实时消息功能",
- "该项目已永久停止维护与代码分发，仓库已归档。This repository has been permanently discontinued and archived.": "该项目已永久停止维护与代码分发，仓库已归档。此代码仓库已永久停止维护并归档。"
+ "该项目已永久停止维护与代码分发，仓库已归档。This repository has been permanently discontinued and archived.": "该项目已永久停止维护与代码分发，仓库已归档。此代码仓库已永久停止维护并归档。",
+ "Zed IDE Pro 2026 for Windows 10/11. Writes and refactors code with AI-assisted completions, runs multi-language projects in a fast editor, and collaborates with teammates in shared real-time workspaces.": "适用于 Windows 10/11 的 Zed IDE Pro 2026。使用 AI 辅助补全功能编写和重构代码，在快速编辑器中运行多语言项目，并在共享的实时工作区中与团队成员协作。",
+ "Generate high-quality 3D assets. Fast \"image->3d->retopo->texture\" pipeline. For game devs with 8GB+ vram": "生成高品质 3D 资产。快速“图像->3D->重拓扑->纹理”管道。适用于拥有 8GB+ VRAM 的游戏开发者",
+ "A free, open-source alternative to Burp Suite: an intercepting proxy and web app security testing suite with Repeater, Intruder, Collaborator and a built-in OWASP ZAP scanner. Linux, AGPL-3.0.": "Burp Suite 的免费开源替代品：一款拦截代理和 Web 应用安全测试套件，包含 Repeater、Intruder、Collaborator 和内置的 OWASP ZAP 扫描器。Linux，AGPL-3.0。"
 }
