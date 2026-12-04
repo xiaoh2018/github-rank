@@ -8688,5 +8688,6 @@
  "Extract MP3 audio from saved FLV videos in Chrome. Choose a bitrate, keep a selected clip, and convert an existing local video on your device.": "从 Chrome 中保存的 FLV 视频中提取 MP3 音频。选择比特率，保留所选片段，并转换设备上现有的本地视频。",
  "Convert MKV audio to M4A AAC in Chrome. Export the default soundtrack in stereo with bitrate choices, optional trimming, and local processing.": "在 Chrome 中将 MKV 音频转换为 M4A AAC。以立体声导出默认音轨，可选择比特率、可选裁剪和本地处理。",
  "Convert AVI video to MP3 in Chrome. Extract a recording’s soundtrack, choose a bitrate or time range, and download the audio with local processing.": "在 Chrome 中将 AVI 视频转换为 MP3。提取录制的音轨，选择比特率或时间范围，并通过本地处理下载音频。",
- "A native Linux Roblox Studio, written in Rust": "一款用 Rust 编写的原生 Linux 版 Roblox Studio"
+ "A native Linux Roblox Studio, written in Rust": "一款用 Rust 编写的原生 Linux 版 Roblox Studio",
+ "GTA 6 Vice City PC Port is an unofficial project exploring desktop porting, Windows compatibility, graphics, and performance research.": "《GTA 6：罪恶都市》PC移植版是一个非官方项目，旨在探索桌面移植、Windows兼容性、图形和性能研究。"
 }
