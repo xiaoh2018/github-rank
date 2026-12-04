@@ -8645,5 +8645,8 @@
  "Google Antigravity 桌面端增强插件：Codex 昼夜主题、自定义本机字体、5h/7d 模型额度、用量与分析（本机/SSH）、侧栏活动视图、中文界面与右键菜单汉化、实时会话状态与统计（支持分屏/SSH）、嵌入式设置页与一键热更新、可选 Tab 输入预测。不修改安装包，支持按需安装。": "Google Antigravity 桌面端增强插件：Codex 昼夜主题、自定义本机字体、5 小时/7 天模型额度、用量与分析（本机/SSH）、侧栏活动视图、中文界面与右键菜单汉化、实时会话状态与统计（支持分屏/SSH）、嵌入式设置页与一键热更新、可选 Tab 输入预测。不修改安装包，支持按需安装。",
  "Install once, survives every app update — zero-asar-patch native UI localization pack (15 offline locales x 2,931 terms) for Google Antigravity, Antigravity IDE & VS Code on macOS, Windows & Linux.": "只需安装一次，即可在每次应用更新后继续使用——适用于 macOS、Windows 和 Linux 上的 Google Antigravity、Antigravity IDE 和 VS Code 的零 asar 补丁原生 UI 本地化包（15 种离线语言 x 2,931 个术语）。",
  "A Rust drop-in replacement for WordPress": "用于 WordPress 的 Rust 即插即用替代品",
- "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.": "用于运行和训练 LLM 和扩散模型的本地 UI。支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。"
+ "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.": "用于运行和训练 LLM 和扩散模型的本地 UI。支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。",
+ "Warren E. Buffett Communications Archive (1951-2026)": "沃伦·E·巴菲特通讯档案（1951-2026）",
+ "面向九号电动仪表调试的 Android BLE 工具": "面向九号电动仪表调试的 Android BLE 工具",
+ "Real-time tray battery monitor for 2.4G & Bluetooth mice, keyboards, headsets & controllers (80+ brands). Native C, 0% CPU, <5 MB RAM — no bloated drivers.": "适用于 2.4G 和蓝牙鼠标、键盘、耳机（含麦克风）和控制器（80 多个品牌）的实时托盘电量监测工具。原生 C 语言，0% CPU 占用，<5 MB RAM 占用——没有臃肿的驱动程序。"
 }
