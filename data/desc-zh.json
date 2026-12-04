@@ -8660,5 +8660,8 @@
  "星月写作 × Cola 联名网文小说 Skill：覆盖 150 章完整大纲、黄金开篇、逐章续写与审稿去 AI 味": "星月写作 × Cola 联名网文小说 Skill：覆盖 150 章完整大纲、黄金开篇、逐章续写与审稿去 AI 味",
  "Visual Studio Code, rebuilt in Rust": "使用 Rust 重建的 Visual Studio Code",
  "Path of Building for AI agents — import PoE builds via chat, run real PoB calcs, check PoEDB/Wiki, search trade & crafting. 专为 AI 打造的流放之路 PoB 工具": "专为 AI 打造的流放之路 PoB 工具——通过聊天导入流放之路角色配置，运行真实的 PoB 计算，查询 PoEDB/Wiki，搜索交易和合成。专为 AI 打造的流放之路 PoB 工具",
- "The GeoNeMo Toolkit turns general-purpose AI agents into Geospatial Agents. It gives them the skills, knowledge, tools and agent designs to understand and act on geospatial data.": "GeoNeMo 工具包将通用人工智能体转变为地理空间智能体。它为它们提供技能、知识、工具和代理设计，使它们能够理解地理空间数据并对其采取行动。"
+ "The GeoNeMo Toolkit turns general-purpose AI agents into Geospatial Agents. It gives them the skills, knowledge, tools and agent designs to understand and act on geospatial data.": "GeoNeMo 工具包将通用人工智能体转变为地理空间智能体。它为它们提供技能、知识、工具和代理设计，使它们能够理解地理空间数据并对其采取行动。",
+ "Google One 多商品订阅链路复现笔记：操作手册 + 踩坑清单": "Google One 多商品订阅链路复现笔记：操作手册 + 踩坑清单",
+ "Open-source router and token management gateway": "开源路由器和代币管理网关",
+ "Open-source forensic evaluator of AI coding-agent nerfing, refusals, session-sticky silent downgrades, ML unwiring, test weakening, and subterfuge—built off a 689B-token, 4-family audit (Claude Code, Codex, Gemini, local open weights).": "开源的取证评估工具，用于评估 AI 编码代理的削弱、拒绝、会话粘性静默降级、机器学习去关联、测试削弱和搪塞行为——基于 6890 亿个 token 的 4 个系列审计（Claude Code、Codex、Gemini、本地开源权重）。"
 }
