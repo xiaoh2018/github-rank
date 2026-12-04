@@ -8620,5 +8620,9 @@
  "Prisma Compute 免费云主机文件分享站：0元部署，上传文件生成分享链接，文件存自带 Postgres 数据库": "Prisma Compute 免费云主机文件分享站：0 元部署，上传文件生成分享链接，文件存入自带的 Postgres 数据库",
  "A Python-native editor: a live Python engine with frontends over JSON-RPC": "Python 原生编辑器：一个带有 JSON-RPC 前端的实时 Python 引擎",
  "Review code changes (without reviewing code)": "审核代码变更（不审核代码）",
- "Small, fast containers on macOS, Windows and Linux, plus free public links to share what you're running.": "适用于 macOS、Windows 和 Linux 的小型快速容器，以及用于共享您正在运行内容的免费公共链接。"
+ "Small, fast containers on macOS, Windows and Linux, plus free public links to share what you're running.": "适用于 macOS、Windows 和 Linux 的小型快速容器，以及用于共享您正在运行内容的免费公共链接。",
+ "How to Train Your GPT 中文版：从零手写一个 GPT（分词、注意力、训练、推理、LoRA/QLoRA/DPO 微调），每行代码都有中文注释": "《如何训练您的 GPT》中文版：从零手写一个 GPT（分词、注意力、训练、推理、LoRA/QLoRA/DPO 微调），每行代码都有中文注释",
+ "A meta-skill that distills any research domain's top-venue papers or study materials into an anti-defensive, mechanically verified Agent Skill (Antigravity / Claude Code / Codex / opencode).": "一种元技能，可将任何研究领域的顶级期刊论文或研究材料提炼为一种非防御性、经机械验证的代理技能（Antigravity/Claude Code/Codex/opencode）。",
+ "Your year with Claude, told like Spotify Wrapped. One command in Claude Code. Presented by AIS.": "您与Claude共度的这一年，以Spotify Wrapped的方式呈现。Claude Code 中的一个命令。由 AIS 提供。",
+ "Adoption kit for personal AI agent operations (Muse), plus two generalized skill documents — defect discovery, and the defect fixing and verification loop. Designs and procedures only, in Japanese and English.": "个人 AI 代理操作（Muse）采用工具包，外加两份通用技能文档——缺陷发现以及缺陷修复和验证循环。仅提供设计和程序，有日语和英语版本。"
 }
