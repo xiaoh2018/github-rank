@@ -8648,5 +8648,12 @@
  "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.": "用于运行和训练 LLM 和扩散模型的本地 UI。支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。",
  "Warren E. Buffett Communications Archive (1951-2026)": "沃伦·E·巴菲特通讯档案（1951-2026）",
  "面向九号电动仪表调试的 Android BLE 工具": "面向九号电动仪表调试的 Android BLE 工具",
- "Real-time tray battery monitor for 2.4G & Bluetooth mice, keyboards, headsets & controllers (80+ brands). Native C, 0% CPU, <5 MB RAM — no bloated drivers.": "适用于 2.4G 和蓝牙鼠标、键盘、耳机（含麦克风）和控制器（80 多个品牌）的实时托盘电量监测工具。原生 C 语言，0% CPU 占用，<5 MB RAM 占用——没有臃肿的驱动程序。"
+ "Real-time tray battery monitor for 2.4G & Bluetooth mice, keyboards, headsets & controllers (80+ brands). Native C, 0% CPU, <5 MB RAM — no bloated drivers.": "适用于 2.4G 和蓝牙鼠标、键盘、耳机（含麦克风）和控制器（80 多个品牌）的实时托盘电量监测工具。原生 C 语言，0% CPU 占用，<5 MB RAM 占用——没有臃肿的驱动程序。",
+ "Canon Digital Photo Pro 4 for Windows 10/11. Edits and organizes RAW photos from Canon cameras, applying exposure, white balance and lens corrections before exporting finished images as JPEG or TIFF files.": "适用于 Windows 10/11 的 Canon Digital Photo Pro 4。编辑和整理佳能相机的 RAW 照片，在将成品图像导出为 JPEG 或 TIFF 文件之前，应用曝光、白平衡和镜头校正。",
+ "Compile Linux into eBPF and make it a dynamically composable operating system": "将 Linux 编译成 eBPF，使其成为一个动态可组合的操作系统",
+ "Google Play Billing 9.1.0 multi-line subscription tool": "Google Play 计费 9.1.0 多行订阅工具",
+ "Codebase and dateset for PrevisWorld": "PrevisWorld 的代码库和数据集",
+ "An Agent Skill for making pixel art games and animations": "用于制作像素艺术游戏和动画的 Agent 技能",
+ "Official implementation of \"Code as Pixels: Language Model Code for Better Image Diffusion\"": "“代码即像素：用于更好图像扩散的语言模型代码”的官方实现",
+ "让远程 Mac 在任意设备上获得原生级体验。支持 UU远程、CrossDesk、连连控、RustDesk（自建服务器）与向日葵（官方适配版）：每台设备专属屏幕，画面铺满无黑边；触摸、桌面两种模式；原生触屏手势，App 资源库。Make your remote Mac native on any device. Works with UU Remote, CrossDesk, AskLink, RustDesk (self-hosted) and Sunlogin (official port): a dedicated screen per device, touch and desktop modes, native touch gestures and an App Library.": "让远程 Mac 在任意设备上获得原生级体验。支持 UU 远程、CrossDesk、连连控、RustDesk（自建服务器）与向日葵（官方适配版）：每台设备专属屏幕，画面铺满无黑边；触摸、桌面两种模式；原生触屏手势，App 资源库。让您的远程 Mac 在任何设备上都像原生一样。支持 UU 远程、CrossDesk、连连控、RustDesk（自建服务器）和向日葵（官方适配版）：每台设备专属屏幕，画面铺满无黑边；触摸、桌面两种模式；原生触屏手势，App 资源库。"
 }
