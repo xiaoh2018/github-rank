@@ -8671,5 +8671,16 @@
  "Free, open-source video downloader for YouTube, TikTok, Instagram and 1000+ sites: 8K video, MP3 with cover art, TikTok without watermark, playlists and subtitles. No ads, no account.": "适用于 YouTube、TikTok、Instagram 和 1000 多个网站的免费开源视频下载器：8K 视频、带封面的 MP3、无水印的 TikTok、播放列表和字幕。无广告，无需账号。",
  "FableFlight is an open-source Flight Simulator!": "FableFlight是一款开源飞行模拟器！",
  "WPRS: a standalone native Rust CMS compiled into a single binary. No PHP.": "WPRS：编译为单个二进制文件的独立原生 Rust CMS。不使用 PHP。",
- "All-in-One Multimodal Parsing Engine + Ontology-Powered, LLM Wiki-Driven AI-Ready Knowledge Engine": "一体化多模态解析引擎 + 基于本体论、由 LLM Wiki 驱动的 AI 就绪型知识引擎"
+ "All-in-One Multimodal Parsing Engine + Ontology-Powered, LLM Wiki-Driven AI-Ready Knowledge Engine": "一体化多模态解析引擎 + 基于本体论、由 LLM Wiki 驱动的 AI 就绪型知识引擎",
+ "Dictator for Windows: an AI agent for your PC that types what you say. Dictation in any app, any model, Telegram under your rules.": "Dictator for Windows：一款适用于您电脑的人工智能代理，能够将您说的话输入到电脑中。在任何应用程序、任何模型中进行听写，Telegram 听从您的指挥。",
+ "企业微信推送与微信通知网关（Server酱 / PushPlus 开源替代）— Claude Code / AI Agent 一条 HTTP 发消息直达个人微信 | Self-hosted WeCom / WeChat notification & push gateway": "企业微信推送与微信通知网关（Server酱/PushPlus 开源替代）— Claude Code/AI Agent 一条 HTTP 发消息直达个人微信 | 自托管企业微信/微信通知与推送网关",
+ "Free, open-source Fortnite FPS booster for Windows: picks the rendering mode and graphics settings for your PC, pre-compiles shaders to fix stutter, benchmarks 1% lows. One-click restore.": "适用于 Windows 的免费开源《堡垒之夜》帧率提升工具：为您选择适合电脑的渲染模式和图形设置，预编译着色器以解决卡顿问题，基准测试 1% 低帧率。一键还原。",
+ "Monero desktop wallet with a duress password: a two-slot vault, a decoy profile and built-in Tor. Windows, Linux and macOS. Beta, not audited.": "带有胁迫密码的门罗币桌面钱包：双槽保险库、诱饵账户和内置Tor。Windows、Linux和macOS。测试版，未经审计。",
+ "From-scratch arm64 OS in Rust with a desktop, written entirely by LLMs. Zero dependencies, 739 KiB kernel.": "使用 Rust 从头编写的 arm64 操作系统，带桌面，完全由 LLM 编写。零依赖，739 KiB 内核。",
+ "Reverse engineering a $6 Wi-Fi PTZ camera. RTSP, ONVIF, embedded Linux, built-in AI features, hidden commands, firmware research and fully local control": "对一款 6 美元的 Wi-Fi 云台摄像头进行逆向工程。RTSP、ONVIF、嵌入式Linux、内置AI功能、隐藏命令、固件研究和完全本地控制",
+ "抖音百宝箱：基于抖音开放CLI的Agent Skill。照妖镜、拆爆款、对标账号、热点、复盘、发布、AI分身。": "抖音百宝箱：基于抖音开放 CLI 的 Agent Skill。照妖镜、拆爆款、对标账号、热点、复盘、发布、AI分身。",
+ "VoiceBag— 最好用的 Android 离线多模型 TTS 与音色克隆（误），支持 GPU/NPU 加速 | Offline multi-model TTS & voice cloning on Android with GPU/NPU acceleration.": "VoiceBag— 最好用的 Android 离线多模型 TTS 与音色克隆（误），支持 GPU/NPU 加速 | Offline multi-model TTS & voice cloning on Android with GPU/NPU acceleration.",
+ "一款全能的刷机工具，支持骁龙，联发科，紫光展锐，全志，晶晨的可视化刷写": "一款全能的刷机工具，支持高通、联发科、紫光展锐、全志、晶晨的可视化刷写",
+ "Fiat Uno Mille EP com escada no teto, para pilotar no navegador. Três versões do mesmo pedido, cada uma de um modelo de IA diferente. WebGPU, sem engine.": "菲亚特 Uno Mille EP，车顶有梯子，可在浏览器中驾驶。同一请求的三个版本，每个版本使用不同的 AI 模型。WebGPU，无引擎。",
+ "一键全自动将 Google 桌面端强制跨设备扫码验证降级并自动弹出短信手机号输入框 (Based on havenicec/google-qr-sms-helper)": "一键全自动将 Google 桌面端强制跨设备扫码验证降级并自动弹出短信手机号输入框（基于 havenicec/google-qr-sms-helper）"
 }
