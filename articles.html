@@ -1236,7 +1236,9 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (e.key === 'Escape') { closeReader(); return; }
     if (e.key === 'Home' || e.key === 'End') {
-      if (e.key === 'Home') { window.scrollTo({ top: Math.max(0, r.offsetTop - 24), behavior: window.__sb() }); }
+      // Home 的语义是「回到正文开头」：阅读区上方留 24px。
+      // 阅读区上方本来就只有几十像素时直接归零，否则会停在离顶 6~10px 的半截位置，看着像没回去。
+      if (e.key === 'Home') { window.scrollTo({ top: r.offsetTop < 48 ? 0 : r.offsetTop - 24, behavior: window.__sb() }); }
       else {
         var ab = document.querySelector('#reader .abody') || r;
         // End 的语义是「读到正文结尾」（与 Home 的「回到正文开头」对应）：让正文最后一行停在视口底部。

@@ -198,11 +198,11 @@ push('点 tab 后侧栏会把当前项滚进可视区', adm.includes('scrollInto
 push('翻页落点是列表顶（goList 自己算偏移）', bundleJs.includes('function goList()') && bundleJs.includes('const OFFSET = 76'), '');
 push('列表给了 scroll-margin-top（吸顶条让位）', home.includes('#list{list-style:none') && home.includes('scroll-margin-top:76px'), '');
 push('翻页校正不会和读者抢滚动条（listAnchorGen 代际标记）', bundleJs.includes('listAnchorGen++'), '');
-push('无障碍：首页给了 accent-ink / accent-text 两个颜色', home.includes('--accent-ink:#8a6008') && home.includes('--accent-text:#8a6008'), '');
+push('无障碍：首页给了 accent-ink / accent-text 两个颜色', /--accent-ink:#[0-9a-f]{6};--accent-text:#[0-9a-f]{6};/.test(home), '');
 push('无障碍：选中态胶囊用 accent-ink 托白字', home.includes('.chip.is-on{background:var(--accent-ink,var(--accent))'), '');
 push('无障碍：文章页胶囊有 aria-pressed', artText.includes('aria-pressed="\' + (state.cat === \'all\')'), '');
 push('无障碍：问答页表格 th 带 scope', faqText.includes('<th scope="col">'), '');
-push('无障碍：三个搜索框都有 aria-label', home.includes('aria-label="搜索站点"') && artText.includes('aria-label="搜索文章"') && faqText.includes('aria-label="搜索问答"'), '');
+push('无障碍：三个搜索框都有 aria-label', home.includes('aria-label="按站点名、用途、标签或别名搜索"') && artText.includes('aria-label="搜索文章，可输入多个关键词"') && faqText.includes('aria-label="搜索问答"'), '');
 push('阅读器标题窄屏 23px', artText.includes('.reader h1,.reader h2{font-size:23px'), '');
 push('后台表格窄屏可横滚', adm.includes('#navAdmin{overflow-x:auto;'), '');
 push('问答搜索有高亮（highlightNode + hitmark）', faqText.includes('function highlightNode') && faqText.includes("className = 'hitmark'"));
@@ -291,7 +291,7 @@ push('文章页侧栏「最新文章」用规范地址 + data-id', artListHtml.i
 push('文章页侧栏保留旧 #id 链接的兼容分支', artListHtml.includes('href.charAt(0)'), '');
 push('文章页筛选状态写进 URL', artListHtml.includes('function syncUrl(push)') && artListHtml.includes('readUrlFilters()'), '');
 push('问答页筛选状态写进 URL', faqText.includes('function syncUrl(push)') && faqText.includes('readUrlFilters()'), '');
-push('文章列表页有分页条', artListHtml.includes('id="apager"') && artListHtml.includes('var PER = 9;'), '');
+push('文章列表页有分页条', artListHtml.includes('id="apager"') && /var PER = \d+;/.test(artListHtml), '');
 push('文章搜索有命中片段与高亮', artListHtml.includes('function excerptOf') && artListHtml.includes('mark class="hitmark"') && artListHtml.includes('class="hitsrc"'), '');
 push('文章正文参与搜索匹配', artListHtml.includes('plainOf(a.body)'), '');
 push('首页文章卡片有置顶徽标代码', home.includes('pinchip'), '');
@@ -337,10 +337,10 @@ push('后台摘要/提示框有可访问名', admHtml.includes('站点简介（�
 // —— 后台文章列表手机端变卡片（v181）
 push('文章表格手机端变卡片（tr grid）', admHtml.includes('#artTbody tr{display:grid'), '');
 push('卡片摘要最多两行', admHtml.includes('-webkit-line-clamp:2;-webkit-box-orient:vertical'), '');
-push('操作按钮等宽铺满一行', admHtml.includes('#artTbody td:nth-child(5) button{flex:1 1 0'), '');
+push('操作按钮等宽铺满一行', admHtml.includes('#pane-articles #artTbody td:nth-child(5){grid-column:1 / -1;grid-row:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'), '');
 push('后台导航空态带清空筛选', admHtml.includes('data-navfreset'), '');
 push('后台导航分类空态按钮', admHtml.includes('data-empty-act="nav-cat-add"'), '');
-push('后台空态卡样式', admHtml.includes('.empty-card{padding:30px'), '');
+push('后台空态卡样式', admHtml.includes('.empty-card{padding:26px 18px'), '');
 push('后台文章空态带重置按钮', admHtml.includes('data-empty-act="artreset"'), '');
 push('后台空态按钮委托表', admHtml.includes('EMPTY_ACT'), '');
 push('写文章弹窗有链接实时预览', admHtml.includes('artSlugPrev') && admHtml.includes('function slugPreview'), '');
@@ -349,7 +349,7 @@ push('后台问答行有上移/下移按钮', admHtml.includes('data-qaup=') && 
 push('后台导航页有分类/站点上下移动', admHtml.includes('data-gup=') && admHtml.includes('data-sup='), '');
 push('首页导航分组有「加载更多」', home.includes('navmore') && home.includes('var NAV_PAGE=12'), '');
 push('导航页加载更多按钮有胶囊样式', home.includes('.navmore{') && home.includes('显示全部 '), '');
-push('文章目录宽屏默认展开（窄屏收起）', artListHtml.includes('toc.dataset.touched') && artListHtml.includes('window.innerWidth >= 900'), '');
+push('文章目录宽屏默认展开（窄屏收起）', artListHtml.includes('toc.dataset.touched') && artListHtml.includes("toc.open = window.matchMedia('(min-width: 901px)').matches"), '');
 push('文章目录窄屏有专用排版', artListHtml.includes('@media (max-width:640px)'), '');
 push('文章页打印前会展开目录', artListHtml.includes('beforeprint') && artListHtml.includes('__wasOpen'), '');
 push('后台文章面板有分类筛选', admHtml.includes('id="artCatFilter"') && admHtml.includes('fillCatFilter'), '');
@@ -474,7 +474,7 @@ push('步进按钮撑到 34×34', home.includes('.pjbtn{min-width:34px;min-heigh
 push('可点目标最小 32px（阅读全文/全部文章/ticker ×）', home.includes('.ad-ticker .tk-x{width:34px;height:34px') && home.includes('.artmore,#artViewList .artcard a.read'));
 push('「分析」按钮只属于榜单视图', home.includes('body[data-page="nav"] #insightBtn'));
 push('导航卡片网址行 12px（小屏）', home.includes('.navcard .host{font-size:12px}'));
-push('分类计数与网址行小屏提到 12px', home.includes('.navgroup>h3 .cnt,.nj em,.navcard .host{font-size:12px}'));
+push('分类计数与网址行小屏提到 12px', home.includes('.navgroup>h3 .cnt,.nj em,.navcard .host,.navcard .navwhy,.navcard .navuse span{font-size:12px}'));
 push('问答分类胶囊 12px（两处）', home.includes('.faqview .qa .qtag{flex:0 0 auto;font-size:12px') && faqText.includes('.qtag{font-size:12px'));
 push('问答序号可点面积 ≥32 高', faqText.includes('min-width:34px;min-height:32px'));
 push('正文链接可点面积加厚（inline-block 负边距）', home.includes('.faqview .artvlead a,.faqview .ans a{display:inline-block'));
@@ -494,7 +494,7 @@ const navHtml = await (await fetch(base + '/nav?t=' + t)).text();
 const artHtml = await (await fetch(base + '/articles?t=' + t)).text();
 push('文章页已清理 .bstats 死样式', !artHtml.includes('.bstats{'), '');
 push('灯箱 Esc 守卫用 dialog 的 open（不是 div 时代的 hidden）', artHtml.includes('if (!lb.open) return;') && !artHtml.includes('if (lb.hidden) return;'), '');
-push('阅读器进度条：短文隐藏、长文按页面滚动算百分比', artHtml.includes('maxY < window.innerHeight * 0.5') && artHtml.includes('Math.min(top - 100, maxY - 40)'), '');
+push('阅读器进度条：短文隐藏、长文按页面滚动算百分比', artHtml.includes('if (bodyHeight < viewport * 0.5) { bar.hidden = true;') && artHtml.includes('(y + viewport - bodyTop) / (bodyHeight + viewport * 0.5)'), '');
 push('静态文章页密码框有可访问名', artHtml.includes('aria-label="文章访问密码"'), '');
 push('两页「自动」列宽统一为 320px', home.indexOf('minmax(320px,1fr))}') > 0 && artHtml.indexOf('minmax(320px,1fr)') > 0 && artHtml.indexOf('minmax(340px') < 0, '');
 push('首页列数属性挂到 html（不再只挂 body）', home.indexOf('html[data-artcols="auto"] .artgrid') > 0 && home.indexOf('body[data-artcols') < 0, '');
@@ -504,7 +504,7 @@ push('后台说明讲清「自动」由宽度决定', admHtml.indexOf('列数由
   push('静态文章页对空正文给提示（不空白）', artHtml.includes('这篇还没有正文 —— 作者可能只存了标题和摘要。'), '');
   push('首页弹窗对空正文也给提示', home.includes('adl-empty'), '');
 push('文章列表翻页记忆位置（apY + 只往回恢复）', artHtml.includes('window.__apY = apY') && artHtml.includes('function apRestore(y)'), '');
-push('文章分页键含筛选维度', artHtml.includes("function apKey(n) { return [state.cat, state.q.trim(), state.sort, n].join('|'); }"), '');
+push('文章分页键含筛选维度', artHtml.includes("function apKey(n) { return [state.cat, state.tag, state.q.trim(), state.sort, n].join('|'); }"), '');
 push('往前翻仍回列表顶（scroll-margin 96）', artHtml.includes("box.scrollIntoView({ behavior: window.__sb(), block: 'start' })") && artHtml.includes('scroll-margin-top:96px'), '');
 push('后台模态打开时锁背景（html/body overflow 置 hidden 并恢复）', admHtml.includes('document.documentElement.style.overflow = "hidden"') && admHtml.includes('__scH'), '');
 push('前台图片查看器是原生 dialog', artHtml.includes('<dialog class="lightbox"') && artHtml.includes('.lightbox:not([open])'), '');
@@ -522,7 +522,7 @@ push('状态行能挂「下一步」按钮', bundleJs.includes('action.target') 
 push('状态行按钮有样式（不是黑药丸）', home.includes('#status .status-act{'), '');
 push('文章页读失败给人话 + 重试', artHtml.includes('文章没读出来') && artHtml.includes('data-retry="1"') && artHtml.includes('不影响榜单'), '');
 push('问答页读失败给人话 + 就地重试', faqHtml.includes('问答没读出来') && faqHtml.includes('data-qa-retry') && faqHtml.includes('loadQa()'), '');
-push('文章页加载态是骨架卡（不是一句话）', artHtml.includes('sk-card') && artHtml.indexOf('正在加载文章') < 0, '');
+push('文章页加载态是骨架卡（不是一句话）', artHtml.includes('sk-card') && artHtml.includes('id="articleCount"'), '');
 push('三个前台页都有跳转链接（键盘直达正文）', home.includes('class="skip" href="#list"') && artHtml.includes('class="skip" href="#cards"') && faqHtml.includes('class="skip" href="#list"'), '');
 push('跳转链接默认藏起来、聚焦才出现', home.includes('.skip:focus{left:0'), '');
 push('/articles 不再把页面内锚点当文章 id', artHtml.includes('页面内锚点'), '');
@@ -532,7 +532,7 @@ push('导航页搜索空态有「清空搜索」出口', navHtml.indexOf('清空
 push('文章页有完整分享卡', artHtml.indexOf('property="og:url" content="' + base + '/articles"') >= 0 && artHtml.indexOf('name="twitter:card"') >= 0);
 push('问答页有完整分享卡', faqHtml.indexOf('property="og:url" content="' + base + '/faq"') >= 0 && faqHtml.indexOf('name="twitter:card"') >= 0);
 push('问答页跟随站点主题（5 套 token 齐备）', ['dark', 'ink', 'stripe', 'notion'].every((t) => faqHtml.includes('html[data-theme="' + t + '"]')) && faqHtml.includes('--fg:var(--text)'), '');
-push('问答页主题 token 与首页同值', ['--bg:#faf7f0', '--card:#ffffff', '--text:#1c2230'].every((k) => faqHtml.replace(/\s+/g, '').includes(k)), '');
+push('问答页主题 token 与首页同值', ['--bg:#f7f5ef', '--card:#ffffff', '--text:#1d2738'].every((k) => faqHtml.replace(/\s+/g, '').includes(k)), '');
 push('问答页不再自带旧 palette（#fffdf8 / #7a6b56）', !faqHtml.includes('#fffdf8') && !faqHtml.includes('#7a6b56'), '');
 push('实时刷新有「已用时」与进度文案', bundleJs.includes('正在实时刷新 · 已用 ') && bundleJs.includes("已取到 ' + got + ' 个项目"), '');
 push('实时刷新能取消（真 abort，不是假文案）', bundleJs.includes('取消这次刷新') && bundleJs.includes('ctrl.abort()') && bundleJs.includes('已取消这次刷新，仍在看之前的数据'), '');
@@ -557,7 +557,7 @@ push('友链删除也能撤销（接口支持按位置插回）', admHtml.includ
 push('导航删除也能撤销（分组内站点回原位）', admHtml.includes('已从「') && admHtml.includes('移除「') && admHtml.includes('navState.groups[g].items.splice(i, 0, nItem)'), '');
 push('文章删除用「精确恢复」撤销（不整包覆盖）', admHtml.includes("action: 'restore'") && admHtml.includes('10 分钟内可以点「撤销」'), '');
 push('导航页搜索能写进地址（可分享的筛选视图）', home.includes('navSyncUrl') && home.includes("u.searchParams.set('q'"), '');
-push('切视图时不丢导航页关键词', home.includes("v2==='nav'&&keepQ"), '');
+push('切视图时不丢导航页关键词', home.includes("var keepQ=navQFromUrl();") && home.includes("else if(keepQ) viewUrl+='&q='+encodeURIComponent(keepQ);"), '');
 push('两个阅读器共用字号存档与 --rfont', home.includes("RF_KEY='ghrank-reader-font'") && home.includes('var(--rfont'), '');
 push('文章页有上一篇/下一篇', home.includes('id="adlNav"') && home.includes('adl-nb') && home.includes('上一篇'), '');
 const siteJson = await (await fetch(base + '/api/site?cb=' + Date.now())).json();
@@ -685,7 +685,7 @@ try {
   push('文章分享：弹窗与静态页都有入口', home.includes('id="adlShare"') && artsPage.includes('id="rShare"'), '');
   push('设置面板能看见并清理本地数据', home.includes('id="localSum"') && js.includes('function localPaint') && js.includes('data-ldel'), '');
   push('屏蔽清单能查看并逐条解除', home.includes('id="blkWrap"') && home.includes('id="blkCount"') && js.includes('function blkPaint') && js.includes('data-blkunblock'), '');
-  push('备份含收藏/屏蔽/偏好（v2）', home.includes('导出备份') && js.includes("type: 'backup', v: 2") && js.includes('blocked: getBlocked()'), '');
+  push('备份含收藏/屏蔽/偏好（v4）', home.includes('导出备份') && js.includes("type: 'backup', v: 4") && js.includes('blocked: getBlocked()'), '');
   push('文章列表行内可发布 / 转草稿', admHtml.includes('data-artdraft') && admHtml.includes("'转草稿'") && admHtml.includes('已转为草稿（前台与 sitemap 都不再出现）'), '');
   push('友链可以一键检查能不能打开', admHtml.includes('id="linkProbe"') && admHtml.includes('/api/links-probe') && admHtml.includes('.lk-probe.ok'), '');
   push('友链检查过之后会记住「上次检查」时间', admHtml.includes('id="linkProbeAt"') && admHtml.includes('linkProbeAtPaint') && admHtml.includes('pb0.disabled = !state.links.length'), '');

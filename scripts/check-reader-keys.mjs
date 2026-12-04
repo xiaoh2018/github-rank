@@ -95,8 +95,9 @@ ok('按 End 后进度条明显前进', !!barEnd && barEnd.w > 50, JSON.stringify
 
 await key('Home');
 await sleep(1200);
-// Home 的语义是「回到正文开头」而不是「页面最顶」：articles.html 里滚到 r.offsetTop - 24
-const homeState = await js(`(() => { var r = document.getElementById('reader'); return { y: Math.round(window.scrollY), want: Math.max(0, Math.round((r ? r.offsetTop : 0) - 24)) }; })()`);
+// Home 的语义是「回到正文开头」而不是「页面最顶」：articles.html 里滚到 r.offsetTop - 24；
+// 阅读区上方本来就不足 48px 时直接归零（否则会停在离顶几像素的半截位置）。
+const homeState = await js(`(() => { var r = document.getElementById('reader'); var t = r ? r.offsetTop : 0; return { y: Math.round(window.scrollY), want: t < 48 ? 0 : Math.max(0, Math.round(t - 24)) }; })()`);
 ok('按 Home 回到正文开头', !!homeState && Math.abs(homeState.y - homeState.want) <= 6, JSON.stringify(homeState));
 const barHome = await bar();
 ok('按 Home 后进度条回到 0%', !!barHome && barHome.w <= 5, JSON.stringify(barHome));

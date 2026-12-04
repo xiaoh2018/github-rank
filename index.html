@@ -953,21 +953,22 @@ else if (landscapeHideQuery.addListener) landscapeHideQuery.addListener(syncLand
   --content-copy-size:14px;
 }
 .artview{width:100%;max-width:1040px;margin:20px auto 0}
-.artvhead{padding-bottom:14px;border-bottom:1px solid var(--border)}
-.artvhead h2{font-size:24px;line-height:1.3;letter-spacing:0;font-weight:700;margin:0 0 5px}
+.artview:not(.faqview){max-width:none;margin-top:16px}
+.artvhead{padding-bottom:12px;border-bottom:1px solid var(--border)}
+.artvhead h2{font-size:23px;line-height:1.3;letter-spacing:0;font-weight:700;margin:0 0 4px}
 .artvlead{max-width:68ch;font-size:14px;line-height:1.65}
-.artvbar{margin:14px 0 10px;gap:10px}
+.artvbar{margin:12px 0 8px;gap:8px}
 .artvbar input,.artvbar select{border-radius:8px;border-color:var(--border)}
 .artvbar select{min-width:132px}
-.artv-filter{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:8px;margin:0 0 4px;min-width:0}
-.artv-filter-label{padding-top:10px;color:var(--muted);font-size:12.5px;font-weight:650;line-height:1.5}
+.artv-filter{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;gap:8px;margin:0 0 3px;min-width:0}
+.artv-filter-label{padding-top:9px;color:var(--muted);font-size:12.5px;font-weight:650;line-height:1.5}
 .artv-filter .chips{min-width:0;margin:0;gap:6px}
-.artv-filter .chip{min-height:36px;padding:8px 12px}
-.artv-count{margin:8px 0 0;padding:10px 0 8px;border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.artv-filter .chip{min-height:36px;padding:7px 11px}
+.artv-count{margin:6px 0 0;padding:8px 0 6px;border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;line-height:1.5;font-variant-numeric:tabular-nums}
 .artview .artgrid{border-top:0}
-.artview .artcard{padding:13px 2px;row-gap:5px}
-.artview .artcard h3{font-size:16px;line-height:1.45;letter-spacing:0}
-.artview .artcard-sum{font-size:14px;line-height:1.62;max-width:76ch}
+.artview .artcard{padding:11px 2px;row-gap:4px}
+.artview .artcard h3{font-size:15.5px;line-height:1.45;letter-spacing:0}
+.artview .artcard-sum{font-size:13.5px;line-height:1.55;max-width:76ch}
 .artview .artcard-top,.artview .artcard-foot{font-size:12px}
 .faqview .qa-list{border-top:1px solid var(--border)}
 .faqview .qa{border-bottom:1px solid var(--border);background:transparent}
@@ -986,7 +987,7 @@ else if (landscapeHideQuery.addListener) landscapeHideQuery.addListener(syncLand
 @media (max-width:600px){
   .artvhead h2{font-size:22px}
   .artvlead{font-size:14px}
-  .artv-filter{grid-template-columns:40px minmax(0,1fr);gap:6px}
+  .artv-filter{grid-template-columns:36px minmax(0,1fr);gap:6px}
   .artv-filter-label{padding-top:13px;font-size:12px}
   .artv-filter .chip{min-height:44px;padding:8px 12px}
   .artv-count{margin-top:6px}
@@ -3148,37 +3149,41 @@ html[data-artcols="single"] .artcard-foot{grid-column:1 / -1;grid-row:4;margin-t
 html[data-artcols="single"] .artview .artgrid{grid-template-columns:minmax(0,1fr)}
 html[data-artcols="double"] .artview .artgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 html[data-artcols="triple"] .artview .artgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.artview .artcard,
 html[data-artcols="single"] .artview .artcard{
   min-width:0;
   display:grid;
-  grid-template-columns:minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) auto;
+  column-gap:16px;
   align-content:start;
   align-items:start;
-  gap:7px;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  background:var(--card);
+  row-gap:4px;
+  padding:11px 4px;
+  border:0;
+  border-bottom:1px solid var(--border);
+  border-radius:0;
+  background:none;
   box-shadow:none;
   transform:none;
 }
-.artview .artcard:hover,
-.artview .artcard:focus-within,
 html[data-artcols="single"] .artview .artcard:hover,
 html[data-artcols="single"] .artview .artcard:focus-within{
-  border-color:var(--accent);
-  background:var(--card);
+  border-color:transparent;
+  border-bottom-color:var(--accent);
+  background:var(--chip);
   box-shadow:none;
   transform:none;
 }
 .artview .artcard-cover{display:none}
-.artview .artcard-top{grid-column:1;grid-row:1;justify-content:flex-start;margin:0;font-size:12px}
-.artview .artcard h3{grid-column:1;grid-row:2;font-size:16px;line-height:1.45;letter-spacing:0}
-.artview .artcard-sum{grid-column:1;grid-row:3;margin:0;font-size:13.5px;line-height:1.65}
-.artview .artcard-tags{grid-column:1;grid-row:4;margin-top:0}
-.artview .artcard-foot{grid-column:1;grid-row:5;margin-top:0;font-size:12px}
-.artview .artcard-foot .read{display:none}
+html[data-artcols="single"] .artview .artcard-top{grid-column:2;grid-row:1;justify-content:flex-end;margin:0;font-size:12px;white-space:nowrap}
+html[data-artcols="single"] .artview .artcard h3{grid-column:1;grid-row:1;font-size:15.5px;line-height:1.45}
+html[data-artcols="single"] .artview .artcard-sum{grid-column:1/-1;grid-row:2;margin:0;font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+html[data-artcols="single"] .artview .artcard-tags{grid-column:1;grid-row:3;margin-top:1px}
+html[data-artcols="single"] .artview .artcard-foot{grid-column:2;grid-row:1/4;align-self:end;justify-self:end;margin:0 0 2px;font-size:12px}
+html[data-artcols="single"] .artview .artcard-foot .read{display:none!important}
+html[data-artcols="single"] .artview .artcard-foot .artcard-min{display:inline-flex;align-items:center;min-height:23px}
+.artview.faqview{max-width:1040px}
+html[data-artcols="single"] .artview .artgrid{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border)}
+html[data-artcols="single"] .artview .artcard:last-child{border-bottom:1px solid var(--border)}
 @media(max-width:1100px){
   html[data-artcols="triple"] .artview .artgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -3186,9 +3191,24 @@ html[data-artcols="single"] .artview .artcard:focus-within{
   .artview .artgrid,
   html[data-artcols="double"] .artview .artgrid,
   html[data-artcols="triple"] .artview .artgrid,
-  html[data-artcols="auto"] .artview .artgrid{grid-template-columns:minmax(0,1fr);gap:8px}
+  html[data-artcols="auto"] .artview .artgrid{display:flex;flex-direction:column;gap:0}
   .artview .artcard,
-  html[data-artcols="single"] .artview .artcard{padding:13px}
+  html[data-artcols="single"] .artview .artcard{
+    grid-template-columns:minmax(0,1fr);
+    row-gap:3px;
+    padding:12px 2px;
+  }
+  .artview .artcard-top,
+  html[data-artcols="single"] .artview .artcard-top{grid-column:1;grid-row:2;justify-content:flex-start;margin-top:1px}
+  .artview .artcard h3,
+  html[data-artcols="single"] .artview .artcard h3{grid-column:1;grid-row:1}
+  .artview .artcard-sum,
+  html[data-artcols="single"] .artview .artcard-sum{grid-column:1;grid-row:3}
+  .artview .artcard-tags,
+  html[data-artcols="single"] .artview .artcard-tags{grid-column:1;grid-row:4}
+  .artview .artcard-foot,
+  html[data-artcols="single"] .artview .artcard-foot{grid-column:1;grid-row:5;align-self:start;justify-self:start;margin:0}
+  .artcard-tag{min-height:28px;min-width:44px;padding:4px 8px}
 }
 </style>
 <script>

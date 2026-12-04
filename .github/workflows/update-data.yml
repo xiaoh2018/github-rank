@@ -8,6 +8,13 @@ on:
 permissions:
   contents: write
 
+# 同一时间只允许一个 Update data。两次运行同时抓取、各自提交时，
+# 后推送的那个会被拒绝，状态接口就会显示「最近一次运行失败」。
+# queue 而不是 cancel：排在后面的那次仍然要跑，手动点的「立即刷新」不能被丢掉。
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
