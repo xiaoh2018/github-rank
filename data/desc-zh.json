@@ -8663,5 +8663,13 @@
  "The GeoNeMo Toolkit turns general-purpose AI agents into Geospatial Agents. It gives them the skills, knowledge, tools and agent designs to understand and act on geospatial data.": "GeoNeMo 工具包将通用人工智能体转变为地理空间智能体。它为它们提供技能、知识、工具和代理设计，使它们能够理解地理空间数据并对其采取行动。",
  "Google One 多商品订阅链路复现笔记：操作手册 + 踩坑清单": "Google One 多商品订阅链路复现笔记：操作手册 + 踩坑清单",
  "Open-source router and token management gateway": "开源路由器和代币管理网关",
- "Open-source forensic evaluator of AI coding-agent nerfing, refusals, session-sticky silent downgrades, ML unwiring, test weakening, and subterfuge—built off a 689B-token, 4-family audit (Claude Code, Codex, Gemini, local open weights).": "开源的取证评估工具，用于评估 AI 编码代理的削弱、拒绝、会话粘性静默降级、机器学习去关联、测试削弱和搪塞行为——基于 6890 亿个 token 的 4 个系列审计（Claude Code、Codex、Gemini、本地开源权重）。"
+ "Open-source forensic evaluator of AI coding-agent nerfing, refusals, session-sticky silent downgrades, ML unwiring, test weakening, and subterfuge—built off a 689B-token, 4-family audit (Claude Code, Codex, Gemini, local open weights).": "开源的取证评估工具，用于评估 AI 编码代理的削弱、拒绝、会话粘性静默降级、机器学习去关联、测试削弱和搪塞行为——基于 6890 亿个 token 的 4 个系列审计（Claude Code、Codex、Gemini、本地开源权重）。",
+ "Active Vision Transformers 👁️ foveated ViTs with persistent memory. Up to 10x fewer FLOPs, runs DINOv3-B at up to 90fps on iPhone 13. Pretrained models & code for training your own active ViTs.": "主动视觉变换器👁️具有持久记忆的注视点ViT。FLOP 数最多可减少 10 倍，在 iPhone 13 上运行 DINOv3-B 时帧率最高可达 90fps。用于训练您自己的主动式 ViT 的预训练模型和代码。",
+ "Free, open-source scrcpy GUI: mirror and control your Android phone from Windows, macOS or Linux. 35 ms latency, 120 fps, audio, wireless QR pairing, APK install, no root.": "免费的开源 scrcpy 图形用户界面：从 Windows、macOS 或 Linux 镜像和控制您的安卓手机。35 毫秒延迟、120 帧/秒、音频、无线二维码配对、APK 安装，无需 Root。",
+ "Free, open-source Roblox FPS unlocker for Windows: removes the 60 FPS cap, sets 120/144/240 FPS for your monitor, fixes lag in busy servers. Survives Roblox updates, no injection.": "适用于 Windows 的免费开源 Roblox 帧率解锁器：解除 60 帧的上限，为您的显示器设置为 120/144/240 帧，解决繁忙服务器中的卡顿问题。不受 Roblox 更新影响，无需注入。",
+ "Lakeserve: Ultrafast, realtime database on Iceberg, Spark Connect compatible.": "Lakeserve：基于Iceberg的超快实时数据库，兼容Spark Connect。",
+ "Free, open-source video downloader for YouTube, TikTok, Instagram and 1000+ sites: 8K video, MP3 with cover art, TikTok without watermark, playlists and subtitles. No ads, no account.": "适用于 YouTube、TikTok、Instagram 和 1000 多个网站的免费开源视频下载器：8K 视频、带封面的 MP3、无水印的 TikTok、播放列表和字幕。无广告，无需账号。",
+ "FableFlight is an open-source Flight Simulator!": "FableFlight是一款开源飞行模拟器！",
+ "WPRS: a standalone native Rust CMS compiled into a single binary. No PHP.": "WPRS：编译为单个二进制文件的独立原生 Rust CMS。不使用 PHP。",
+ "All-in-One Multimodal Parsing Engine + Ontology-Powered, LLM Wiki-Driven AI-Ready Knowledge Engine": "一体化多模态解析引擎 + 基于本体论、由 LLM Wiki 驱动的 AI 就绪型知识引擎"
 }
