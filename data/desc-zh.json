@@ -8682,5 +8682,11 @@
  "VoiceBag— 最好用的 Android 离线多模型 TTS 与音色克隆（误），支持 GPU/NPU 加速 | Offline multi-model TTS & voice cloning on Android with GPU/NPU acceleration.": "VoiceBag— 最好用的 Android 离线多模型 TTS 与音色克隆（误），支持 GPU/NPU 加速 | Offline multi-model TTS & voice cloning on Android with GPU/NPU acceleration.",
  "一款全能的刷机工具，支持骁龙，联发科，紫光展锐，全志，晶晨的可视化刷写": "一款全能的刷机工具，支持高通、联发科、紫光展锐、全志、晶晨的可视化刷写",
  "Fiat Uno Mille EP com escada no teto, para pilotar no navegador. Três versões do mesmo pedido, cada uma de um modelo de IA diferente. WebGPU, sem engine.": "菲亚特 Uno Mille EP，车顶有梯子，可在浏览器中驾驶。同一请求的三个版本，每个版本使用不同的 AI 模型。WebGPU，无引擎。",
- "一键全自动将 Google 桌面端强制跨设备扫码验证降级并自动弹出短信手机号输入框 (Based on havenicec/google-qr-sms-helper)": "一键全自动将 Google 桌面端强制跨设备扫码验证降级并自动弹出短信手机号输入框（基于 havenicec/google-qr-sms-helper）"
+ "一键全自动将 Google 桌面端强制跨设备扫码验证降级并自动弹出短信手机号输入框 (Based on havenicec/google-qr-sms-helper)": "一键全自动将 Google 桌面端强制跨设备扫码验证降级并自动弹出短信手机号输入框（基于 havenicec/google-qr-sms-helper）",
+ "Anvil-1: 323.4ms Rust + CUDA / cuda-oxide runtime for Physical Intelligence's 3.3B Pi0.5 VLA policy in <4.8GB on an 8GB Jetson Orin Nano, GeForce RTX, or Mac": "Anvil-1：323.4 毫秒 Rust + CUDA / cuda-oxide 运行时，用于 Physical Intelligence 的 33 亿参数 Pi0.5 VLA 策略，在 8GB Jetson Orin Nano、GeForce RTX 或 Mac 上占用 <4.8GB 内存",
+ "Audio extractor for Chrome. Save sound from local videos as MP3, WAV or M4A, choose a time range, and process files offline.": "Chrome 浏览器音频提取工具。将本地视频中的声音保存为 MP3、WAV 或 M4A 格式，选择时间范围，并离线处理文件。",
+ "Extract MP3 audio from saved FLV videos in Chrome. Choose a bitrate, keep a selected clip, and convert an existing local video on your device.": "从 Chrome 中保存的 FLV 视频中提取 MP3 音频。选择比特率，保留所选片段，并转换设备上现有的本地视频。",
+ "Convert MKV audio to M4A AAC in Chrome. Export the default soundtrack in stereo with bitrate choices, optional trimming, and local processing.": "在 Chrome 中将 MKV 音频转换为 M4A AAC。以立体声导出默认音轨，可选择比特率、可选裁剪和本地处理。",
+ "Convert AVI video to MP3 in Chrome. Extract a recording’s soundtrack, choose a bitrate or time range, and download the audio with local processing.": "在 Chrome 中将 AVI 视频转换为 MP3。提取录制的音轨，选择比特率或时间范围，并通过本地处理下载音频。",
+ "A native Linux Roblox Studio, written in Rust": "一款用 Rust 编写的原生 Linux 版 Roblox Studio"
 }
