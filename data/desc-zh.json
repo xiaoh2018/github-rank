@@ -8907,5 +8907,20 @@
  "CS 1.6 в AutoCAD. Карта Dust 2, боты 5 на 5, векторная графика. AutoCAD 2020–2027, Windows x64.": "CS 1.6 在 AutoCAD 中。Dust 2 地图，5 对 5 机器人，矢量图形。AutoCAD 2020–2027，Windows x64。",
  "Non-intrusive multi-language launcher for Google Antigravity (日本語/한국어/한글/繁體中文/中文/9 languages, AI thinking localization) | Antigravity 多语言无损启动器": "适用于 Google Antigravity 的非侵入式多语言启动器（日本語/한국어/한글/繁体中文/中文/9 种语言，AI 思考本地化）| Antigravity 多语言无损启动器",
  "A reverse-engineered version of Zalo written in Swift — native macOS client": "使用Swift编写的Zalo逆向工程版本——原生macOS客户端",
- "H3-Tiny: pruned MiniMax-H3 (33B → 17B → 14B) for video + audio generation, with ComfyUI support": "H3-Tiny：经过剪枝的 MiniMax-H3（330 亿 → 170 亿 → 140 亿），用于视频 + 音频生成，支持 ComfyUI"
+ "H3-Tiny: pruned MiniMax-H3 (33B → 17B → 14B) for video + audio generation, with ComfyUI support": "H3-Tiny：经过剪枝的 MiniMax-H3（330 亿 → 170 亿 → 140 亿），用于视频 + 音频生成，支持 ComfyUI",
+ "A language model that keeps learning, one fact at a time, with or without an answer key, and forgets nothing it knew. An open project on safe superintelligence from Embedding Space.": "一种不断学习的语言模型，一次学习一个事实，无论是否有答案，都不会忘记它所知道的任何内容。Embedding Space 的安全超智能开放项目。",
+ "An unofficial, frame-by-frame design study of Spotify Wrapped 2026. Not affiliated with Spotify.": "对 Spotify Wrapped 2026 进行的非官方逐帧设计研究。与Spotify无关。",
+ "WenJing（问荆），针对中国A股市场的个人简易量化方案。基于：AkShare、PyTdx、BaoStock、PyWinAuto、飞书等。": "WenJing（问荆），针对中国A股市场的个人简易量化方案。基于：AkShare、PyTdx、BaoStock、PyWinAuto、飞书等。",
+ "Blender MCP, in Rust. 20x faster tool calls.": "Blender MCP，使用 Rust 编写。工具调用速度提升 20 倍。",
+ "HyScribe: Drop-in WordPress Rust replacement": "HyScribe：即插即用的 WordPress Rust 替代方案",
+ "ncnn implementation of MiniMax-H3-Image, with text-to-image and multi-reference image editing": "MiniMax-H3-Image 的 ncnn 实现，具备文生图和多参考图编辑功能",
+ "VIctory fork that runs the game on GPUs without mesh shaders, tested on RX 580 8 GB. Old Wolf launcher included.": "在没有网格着色器的GPU上运行游戏的VIctory分支，已在RX 580 8 GB上测试。包含 Old Wolf 启动器。",
+ "让已登录的 QQ 作为 OneBot v11 实现端运行（Windows / Linux / Docker）": "让已登录的 QQ 作为 OneBot v11 实现端运行（Windows/Linux/Docker）",
+ "富江破甲：DeepSeek Harness 提示词内核注入插件（适配 DSH 0.2.1 / 0.2.2-rc.1，含隔离实例与注入自检）": "富江破甲：DeepSeek Harness 提示词内核注入插件（适配 DSH 0.2.1 / 0.2.2-rc.1，含隔离实例与注入自检）",
+ "Autofit by Prior Labs: a Claude Code plugin that builds strong tabular prediction models on top of TabPFN-4": "Autofit by Prior Labs：一款基于 TabPFN-4 构建强大表格预测模型的 Claude Code 插件",
+ "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/GkcryMnJDM": "对任何事物进行逆向工程，重新构想一切。对从应用程序行为到原生二进制文件的任何内容进行逆向工程。   Discord：                  https://discord.gg/GkcryMnJDM",
+ "A local-first desktop workspace for persistent AI teammates. Run Codex, Claude, and Grok with dedicated workspaces, task queues, file sharing, browser control, and agent-to-agent collaboration.": "面向持久性 AI 队友的本地优先桌面工作空间。使用专用工作空间、任务队列、文件共享、浏览器控制和代理间协作来运行Codex、Claude和Grok。",
+ "Shevery - Modernized Android manager with Jetpack Compose, Material 3, and compatibility enhancements.": "Shevery - 采用 Jetpack Compose、Material 3 和兼容性增强功能的现代化 Android 管理器。",
+ "雪解けのように、半角/全角の壁を溶かす日本語入力。": "雪解けのように、半角/全角の壁を溶かす日本語入力。",
+ "该项目已永久停止维护，所有历史代码已彻底删除。This project is permanently discontinued and all source code has been deleted.": "该项目已永久停止维护，所有历史代码已彻底删除。该项目已永久停止维护，所有源代码均已彻底删除。"
 }
