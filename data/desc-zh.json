@@ -8941,5 +8941,7 @@
  "Drop-in Pandoc 3.13 replacement in safe Rust. 129 formats, Lua 5.4, citeproc, embedded PDF 1.7, RAG chunker, semantic diff, lint, and WebAssembly.": "使用安全的 Rust 实现的 Pandoc 3.13 替代品。支持 129 种格式、Lua 5.4、citeproc、嵌入式 PDF 1.7、RAG 分块器、语义差异、Lint 和 WebAssembly。",
  "open source agent engineering platform: traces, evals, and metrics to debug and improve your AI agents. Integrates with LangGraph, CrewAI, Claude Agent SDK, and more. ": "开源代理工程平台：用于调试和改进您的AI代理的跟踪、评估和指标。与LangGraph、CrewAI、Claude Agent SDK等集成。",
  "清风输入法 | 轻量、快速、可定制的开源中文输入法，专为五笔和码表输入方案设计，支持全拼/双拼（Windows / macOS / Linux）": "清风输入法 | 轻量、快速、可定制的开源中文输入法，专为五笔和码表输入方案设计，支持全拼/双拼（Windows/macOS/Linux）",
- "Zero-copy, content-addressed Rust build cache for Rust, C/C++ and more. No copies, no wasted disk": "适用于 Rust、C/C++ 等语言的零拷贝、内容寻址 Rust 构建缓存。无副本，不浪费磁盘空间"
+ "Zero-copy, content-addressed Rust build cache for Rust, C/C++ and more. No copies, no wasted disk": "适用于 Rust、C/C++ 等语言的零拷贝、内容寻址 Rust 构建缓存。无副本，不浪费磁盘空间",
+ "JASTX Market - AI-native quantitative trading system by NOKI Research Group. Project Home: https://jastx.com | Trading Portal: https://www.jastxmarket.com/ |Born from the Core DNA of TradingView. Pioneering the AI Era of Global Quantitative Trading.": "JASTX Market - NOKI Research Group 打造的 AI 原生量化交易系统。项目主页：https://jastx.com | 交易门户：https://www.jastxmarket.com/ |源自TradingView的核心DNA。引领全球量化交易的AI时代。",
+ "英语之道 (CETPath)：AI 驱动的四六级与考研英语真题工具 · 原卷做题、AI 助教讲题与记忆树背词": "英语之道 (CETPath)：AI 驱动的四六级与考研英语真题工具 · 原卷做题、AI 助教讲题与记忆树背词"
 }
