@@ -8964,5 +8964,11 @@
  "#codevember ": "#codevember",
  "A light SDK for Quantum & AI": "适用于量子计算和人工智能的轻量级 SDK",
  "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools": "对任何事物进行逆向工程，重新构想一切。对从应用程序行为到原生二进制文件的任何内容进行逆向工程。   Discord：                  https://discord.gg/reatools",
- "2026 机场推荐清单 | 免费试用/性价比/专线/按量计费 | 60+机场实测 | 每日更新": "2026 机场推荐清单 | 免费试用/性价比/专线/按量计费 | 60+机场实测 | 每日更新"
+ "2026 机场推荐清单 | 免费试用/性价比/专线/按量计费 | 60+机场实测 | 每日更新": "2026 机场推荐清单 | 免费试用/性价比/专线/按量计费 | 60+机场实测 | 每日更新",
+ "Zero-server virtualized micro-LOD geometry engine for WebGPU — 100M+ triangles over static HTTP/2 Range requests": "适用于 WebGPU 的零服务器虚拟化微 LOD 几何引擎 — 通过静态 HTTP/2 Range 请求处理超过 1 亿个三角形",
+ "Tetheron connects an Android phone to a Linux desktop over your own network. It aims to offer for linux what Microsoft Phone Link offers on Windows.": "Tetheron 通过您的自有网络将 Android 手机连接到 Linux 台式机。其目标是为 Linux 提供 Microsoft Phone Link 在 Windows 上提供的功能。",
+ "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 100+ themes & effects, post to social media, and create DM automations. Deploy-ready for your whitelabel & SaaS.": "AI 代理的内容技能：制作视频、编辑视频、全功能视频编辑器、撰写脚本、100 多种主题和特效、发布到社交媒体以及创建私信自动化。可随时部署到您的白标和 SaaS 中。",
+ "Free, open-source circuit simulator that runs while you draw. Wires show their voltage live, and full SPICE analyses match ngspice. Windows, macOS, Linux and the browser. KiCad, EasyEDA and LTspice import, MCP server for AI agents.": "免费的开源电路仿真器，可在您绘制电路时运行。导线实时显示其电压，完整的 SPICE 分析与 ngspice 相匹配。Windows、macOS、Linux 和浏览器。KiCad、EasyEDA 和 LTspice 导入，适用于 AI 代理的 MCP 服务器。",
+ "Copykiller 보고서 대조와 근거 중심 원고 검토를 위한 Codex 스킬": "用于Copykiller报告比对和基于证据的文稿审核的Codex技能",
+ "A markdown editor — and the bridge to your LLM. Local-first, MIT, ~15 MB. Bundled MCP server lets Claude Code / Codex / Cursor drive your vault directly. 14 AI providers BYOK.": "Markdown 编辑器，以及连接到您的 LLM 的桥梁。本地优先，MIT，约 15 MB。捆绑的 MCP 服务器让 Claude Code/Codex/Cursor 直接驱动您的 Vault。14 家 AI 提供商，自带密钥。"
 }
