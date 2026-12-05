@@ -8970,5 +8970,11 @@
  "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 100+ themes & effects, post to social media, and create DM automations. Deploy-ready for your whitelabel & SaaS.": "AI 代理的内容技能：制作视频、编辑视频、全功能视频编辑器、撰写脚本、100 多种主题和特效、发布到社交媒体以及创建私信自动化。可随时部署到您的白标和 SaaS 中。",
  "Free, open-source circuit simulator that runs while you draw. Wires show their voltage live, and full SPICE analyses match ngspice. Windows, macOS, Linux and the browser. KiCad, EasyEDA and LTspice import, MCP server for AI agents.": "免费的开源电路仿真器，可在您绘制电路时运行。导线实时显示其电压，完整的 SPICE 分析与 ngspice 相匹配。Windows、macOS、Linux 和浏览器。KiCad、EasyEDA 和 LTspice 导入，适用于 AI 代理的 MCP 服务器。",
  "Copykiller 보고서 대조와 근거 중심 원고 검토를 위한 Codex 스킬": "用于Copykiller报告比对和基于证据的文稿审核的Codex技能",
- "A markdown editor — and the bridge to your LLM. Local-first, MIT, ~15 MB. Bundled MCP server lets Claude Code / Codex / Cursor drive your vault directly. 14 AI providers BYOK.": "Markdown 编辑器，以及连接到您的 LLM 的桥梁。本地优先，MIT，约 15 MB。捆绑的 MCP 服务器让 Claude Code/Codex/Cursor 直接驱动您的 Vault。14 家 AI 提供商，自带密钥。"
+ "A markdown editor — and the bridge to your LLM. Local-first, MIT, ~15 MB. Bundled MCP server lets Claude Code / Codex / Cursor drive your vault directly. 14 AI providers BYOK.": "Markdown 编辑器，以及连接到您的 LLM 的桥梁。本地优先，MIT，约 15 MB。捆绑的 MCP 服务器让 Claude Code/Codex/Cursor 直接驱动您的 Vault。14 家 AI 提供商，自带密钥。",
+ "Open collection of machine-checked mathematical and computer science formalizations in Lean 4": "Lean 4 中经过机器检查的数学和计算机科学形式化表达的开放集合",
+ "High-performance Linux transparent proxy powered by eBPF": "由 eBPF 提供支持的高性能 Linux 透明代理",
+ "An MLIR-based lifter and deobfuscator for obfuscated code (x86-64, i386, AArch64, ARMv7, Android DEX, JavaScript).": "一款基于 MLIR 的混淆代码提取器和反混淆器（x86-64、i386、AArch64、ARMv7、Android DEX、JavaScript）。",
+ "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 1000+ effects, post to social media, and create DM automations. Ready-to-deploy whitelabel for your agency & SaaS.": "AI 代理的内容技能：制作视频、编辑视频、全功能视频编辑器、撰写脚本、1000 多种特效、发布到社交媒体以及创建私信自动化。可供您的代理机构和 SaaS 部署的白标产品。",
+ "RustText — Portable Text Editor & Large Log Viewer for Windows. Multi-cursor editing, unsaved tab recovery, JSON/JSONL tools, and paged logs tested at 20 GiB. Built with C# and .NET.": "RustText — 适用于 Windows 的便携式文本编辑器和大容量日志查看器。多光标编辑、未保存选项卡恢复、JSON/JSONL 工具以及经 20 GiB 测试的分页日志。使用 C# 和 .NET 构建。",
+ "How fast can one H100 train a humanoid motion tracker? SuperMimic speedrun on BONES-SEED.": "一个 H100 能以多快的速度训练人形动作跟踪器？SuperMimic 在 BONES-SEED 上的竞速跑。"
 }
