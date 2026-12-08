@@ -10132,5 +10132,12 @@
  "Give an AI agent a picture, get a real-time cinematic three.js scene. An open skill for Claude, Codex and other coding agents + a full 64 s trailer example.": "向 AI 代理提供一张图片，即可获得实时电影级 three.js 场景。适用于 Claude、Codex 和其他编码代理的开放技能 + 一个完整的 64 秒预告片示例。",
  "Project Malum (WIP): Bare-metal Apple macOS 27.2.1 (Golden Gate) on Raspberry Pi 5 (BCM2712) — Pure EL1 zero-Stage-2 binary translation + Hardware Broadcom VideoCore VII (V3D 7.1.7) 16-QPU Metal GPU acceleration": "Malum 项目（WIP）：在 Raspberry Pi 5 (BCM2712) 上运行裸机 Apple macOS 27.2.1（金门大桥）——纯 EL1 零级 2 二进制翻译 + 硬件 Broadcom VideoCore VII (V3D 7.1.7) 16-QPU Metal GPU 加速",
  "Turn Codex, Pi, or OpenClaw into a personal agent that remembers the plan and follows up for you.": "将 Codex、Pi 或 OpenClaw 转变为个人代理，它可以记住计划并为您跟进。",
- "Turn an old Android phone into a home server: SSH, web hosting, Jellyfin with hardware transcoding, Immich, qBittorrent, Home Assistant and a web dashboard. No root.": "将旧的安卓手机变成家庭服务器：SSH、网站托管、带硬件转码功能的Jellyfin、Immich、qBittorrent、Home Assistant和Web仪表板。无需Root。"
+ "Turn an old Android phone into a home server: SSH, web hosting, Jellyfin with hardware transcoding, Immich, qBittorrent, Home Assistant and a web dashboard. No root.": "将旧的安卓手机变成家庭服务器：SSH、网站托管、带硬件转码功能的Jellyfin、Immich、qBittorrent、Home Assistant和Web仪表板。无需Root。",
+ "🍌👉 Nano Banana 3 API — Python, Node.js & cURL client for Gemini Nano Banana 3, Nano Banana Pro and Nano Banana 2.1. Transparent PNG, layers, SVG, 8K.": "🍌👉 Nano Banana 3 API — 适用于 Gemini Nano Banana 3、Nano Banana Pro 和 Nano Banana 2.1 的 Python、Node.js 和 cURL 客户端。透明 PNG、图层、SVG、8K。",
+ "Curated list of awesome Claude trading resources.": "精选的优秀Claude交易资源列表。",
+ "Download HWID Spoofer for RUST, APEX, FORTNITE, ROB RUN, VALORANT": "下载适用于 RUST、APEX、FORTNITE、ROB RUN、VALORANT 的 HWID Spoofer",
+ "A 3D workspace Claude drives from the chat: models from pictures, bones, animations, skill effects and game-ready exports. No Blender needed.": "Claude 从聊天中衍生出的 3D 工作空间：来自图片的模型、骨骼、动画、技能特效和可直接用于游戏的导出文件。无需使用 Blender。",
+ "MacOS & iOS simulators for AI agents, on Linux VMs (No GPU).": "适用于 AI 代理的 macOS 和 iOS 模拟器，运行在 Linux VM 上（无 GPU）。",
+ "A Go compiler built on MLIR and LLVM: small, fast native executables from unchanged Go code": "基于 MLIR 和 LLVM 的 Go 编译器：由未更改的 Go 代码生成的小型、快速的本机可执行文件",
+ "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.": "面向 AI 代理的隐身浏览器基础设施。在 Stealth Bench V2 上通过机器人防护墙的成功率为 90.5%，在 7 款产品中排名第 1。"
 }
