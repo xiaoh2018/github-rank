@@ -10060,5 +10060,22 @@
  "Southwest Florida scripts: crisp on-screen info and in-game aids, zero bloat.": "西南佛罗里达脚本：简洁的屏幕信息和游戏内辅助，零冗余。",
  "Free Blender MCP server and add-on: 737 typed tools for AI-assisted 3D modeling, sculpting, rigging, animation and rendering in a running Blender 3.6-5.3. Works with Claude, Codex, Cursor and other MCP clients. Windows and macOS.": "免费的 Blender MCP 服务器和插件：737 款类型化工具，用于在运行中的 Blender 3.6-5.3 中进行 AI 辅助的 3D 建模、雕刻、骨架绑定、动画和渲染。可与 Claude、Codex、Cursor 和其他 MCP 客户端配合使用。适用于 Windows 和 macOS。",
  "YG助手：一条命令给 DSH 装上直通引擎与原生面板 —— 审批与沙箱直通、90 条引擎层补丁、逐层自检、四段面板（免责声明 / 模式 / 引擎 / 维护）、一键回滚；内置 27 篇红队技能与 REA / Craft 逆向工具链，适配 dsh-go 安卓与 Windows 桌面端。": "YG助手：一条命令即可为DSH安装直通引擎和原生面板——审批与沙盒直通、90条引擎层补丁、逐层自检、四段面板（免责声明/模式/引擎/维护）、一键回滚；内置27项红队技能和REA/Craft逆向工具链，适配dsh-go安卓和Windows桌面端。",
- "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.": "将亚马逊 Echo（Echo Dot 3、Echo Dot 2、Echo 2）变成本地 Home Assistant 语音卫星。保留亚马逊的麦克风处理和唤醒词引擎，用一个支持ESPHome或Wyoming的小型C守护进程取代Alexa。通过 Music Assistant、蓝牙音箱和代理实现多房间音乐，无需云端。"
+ "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.": "将亚马逊 Echo（Echo Dot 3、Echo Dot 2、Echo 2）变成本地 Home Assistant 语音卫星。保留亚马逊的麦克风处理和唤醒词引擎，用一个支持ESPHome或Wyoming的小型C守护进程取代Alexa。通过 Music Assistant、蓝牙音箱和代理实现多房间音乐，无需云端。",
+ "Rust Cheat — Rust Cheat, Rust External Cheat, Rust Script & Recoil ESP": "《腐蚀》作弊 - 《腐蚀》作弊、《腐蚀》外部作弊、《腐蚀》脚本和后坐力透视",
+ "Red Dead Redemption 2 Trainer — Official Windows 10/11 (x64) Release": "《荒野大镖客：救赎 2》修改器 — Windows 10/11（x64）正式版",
+ "Evm Vanity Address Gpu Sniper — Official Windows 10/11 (x64) Release": "EVM虚荣地址GPU狙击手 — Windows 10/11 (x64)正式版",
+ "PUBG Cheat — PUBG Cheat, PUBG External Cheat, PUBG ESP & Aimbot": "《绝地求生》作弊——《绝地求生》作弊、《绝地求生》外部作弊、《绝地求生》透视和瞄准自瞄",
+ "Deadlock Cheat — Deadlock Cheat, Deadlock External Cheat, Aimbot & ESP": "《绝境》作弊——《绝境》作弊、《绝境》外部作弊、瞄准辅助和 ESP",
+ "gta-5-mod-menu": "gta-5-mod-菜单",
+ "Rimworld Character Editor Mod — Official Windows 10/11 (x64) Release": "《环世界》角色编辑器模组 — Windows 10/11（x64）正式版",
+ "Yba Item Notifier Farm Script — Official Windows 10/11 (x64) Release": "Yba Item Notifier 刷屏脚本 — Windows 10/11 (x64) 官方版",
+ "Inzoi Trainer — Official Windows 10/11 (x64) Release": "Inzoi Trainer — Windows 10/11 (x64) 官方版本",
+ "Sinytra Connector Mod — Official Windows 10/11 (x64) Release": "Sinytra Connector Mod — Windows 10/11（x64）正式版",
+ "Roll A Stickman Script — Official Windows 10/11 (x64) Release": "Roll A Stickman 脚本 — Windows 10/11（x64）正式版",
+ "Chia Blockchain Sniper — Official Windows 10/11 (x64) Release": "Chia Blockchain Sniper — Windows 10/11 (x64) 官方版本",
+ "Pendle Yt Pt Yield Bot — Official Windows 10/11 (x64) Release": "Pendle Yt Pt 收益机器人 — Windows 10/11 (x64) 官方版本",
+ "Formal verification for Rust programs in Lean 4": "使用 Lean 4 对 Rust 程序进行形式化验证",
+ "Open-source alternative to Tencent WorkBuddy and Microsoft Agent 365. An enterprise agent workspace with the control plane built in: web, desktop and iOS clients, agent registry, policy gateway, approvals, traces, audit log. Sign-in with Feishu, WeCom, DingTalk or SSO. Self-hosted, built on OpenClaw.": "腾讯WorkBuddy和Microsoft Agent 365的开源替代方案。一款内置控制层的企业客服工作空间：Web、桌面和iOS客户端、客服注册表、策略网关、审批、跟踪、审计日志。使用飞书、企业微信、钉钉或 SSO 登录。自托管，基于 OpenClaw 构建。",
+ "An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.": "一种代理技能，可为 Claude Code、Codex 和其他编码代理以统一的风格绘制动画图标。附带 5,300 多个适用于 React、Vue、Svelte、Solid、SwiftUI 和 SVG 的开源图标，以及一个用于浏览这些图标的网站。",
+ "iOS App Store IPA downloader & installer (GPL-2.0). Public repo archived at v2.3.5; v2.3.6+ updates & source via Afdian (afdian.com/a/mengangs) & @ipadn_bot; announcements: t.me/ipadn_official": "iOS App Store IPA 下载器和安装器 (GPL-2.0)。公共仓库已在 v2.3.5 版本存档；v2.3.6+ 版本更新及源代码通过爱发电 (afdian.com/a/mengangs) 和 @ipadn_bot 提供；公告：t.me/ipadn_official"
 }
