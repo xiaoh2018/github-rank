@@ -10405,5 +10405,16 @@
  "Pukey ModLoader manages mods and provides a Lua API for PUKEY GODDESS SHOT TRICK.": "Pukey ModLoader 管理模组，并为《PUKEY GODDESS SHOT TRICK》提供 Lua API。",
  "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments": "EmbodiVerse：为开放世界具身智能进行通用物理智能基准测试",
  "章鱼总结是一款AI 视频总结、AI 视频笔记软件，电脑端软件免费使用，一键下载与总结B站视频，总结youtube视频，批量总结收藏夹视频，使用超省钱 / 总结很到位 / 多端随时看 / 快搜快查视频知识库 ，带有历时 1 年深度优化的本地模型执行引擎  ": "章鱼总结是一款 AI 视频总结、AI 视频笔记软件。电脑端软件免费使用，一键下载并总结 B 站视频，总结 YouTube 视频，批量总结收藏夹视频。使用超省钱/总结很到位/多端随时看/快搜快查视频知识库，配备历时 1 年深度优化的本地模型执行引擎。",
- "MCP server and CLI for Google Flow: generate Veo 3.1 and Omni video and Nano Banana / Imagen images from Claude Code, Claude Desktop, Cursor, VS Code, Codex or the terminal. Free, MIT, on PyPI. 中文文档: README.zh-CN.md. Independent project, not affiliated with Google.": "适用于 Google Flow 的 MCP 服务器和 CLI：通过 Claude Code、Claude Desktop、Cursor、VS Code、Codex 或终端生成 Veo 3.1 和 Omni 视频以及 Nano Banana/Imagen 图片。免费，MIT 许可证，在 PyPI 上。中文文档：README.zh-CN.md。独立项目，与 Google 无关。"
+ "MCP server and CLI for Google Flow: generate Veo 3.1 and Omni video and Nano Banana / Imagen images from Claude Code, Claude Desktop, Cursor, VS Code, Codex or the terminal. Free, MIT, on PyPI. 中文文档: README.zh-CN.md. Independent project, not affiliated with Google.": "适用于 Google Flow 的 MCP 服务器和 CLI：通过 Claude Code、Claude Desktop、Cursor、VS Code、Codex 或终端生成 Veo 3.1 和 Omni 视频以及 Nano Banana/Imagen 图片。免费，MIT 许可证，在 PyPI 上。中文文档：README.zh-CN.md。独立项目，与 Google 无关。",
+ "A world geocoder in one 2 MB Rust binary. 9.57 GiB planet, 3,250 req/s on 8 GB RAM, 625 req/s on 2 GB RAM, drop-in Photon API.": "一个 2 MB 的 Rust 二进制文件，包含全球地理编码器。9.57 GiB 全球数据，8 GB RAM 时 3,250 req/s，2 GB RAM 时 625 req/s，可直接替换 Photon API。",
+ "Cohere Transcribe 2.0 Nano on hand-written Metal kernels: about 400x real time on an M5 Pro, the same accuracy as Cohere's own code, word timestamps, and an optional 200 MB model.": "Cohere Transcribe 2.0 Nano 在手写 Metal 内核上：在 M5 Pro 上约 400 倍实时速度，与 Cohere 自有代码相同的准确性，单词时间戳，以及可选的 200 MB 模型。",
+ "AI Engineering Lab collects tutorials and example projects for learning about LLMs, RAG, and real-world AI agents.": "AI 工程实验室收集了用于学习 LLM、RAG 和真实世界 AI 代理的教程和示例项目。",
+ "AI SDK helps TypeScript developers build provider-agnostic AI applications, generative interfaces, and agents.": "AI SDK 可帮助 TypeScript 开发者构建与提供商无关的 AI 应用、生成式界面和代理。",
+ "TanStack AI is a type-safe TypeScript SDK for building provider-agnostic streaming chat, agents, and multimodal applications.": "TanStack AI 是一款类型安全的 TypeScript SDK，用于构建不依赖于特定提供商的流式聊天、代理和多模态应用程序。",
+ "GPT Crawler collects website text into knowledge files that can be uploaded to a custom GPT or assistant.": "GPT Crawler 将网站文本收集到知识文件中，这些文件可以上传到自定义 GPT 或助手。",
+ "GPT Crawler turns website content from one or more URLs into knowledge files for custom GPTs and assistants.": "GPT Crawler 可将一个或多个网址的网站内容转换为用于自定义 GPT 和助手的知识文件。",
+ "AI SDK is a provider-agnostic TypeScript toolkit for building AI-powered applications and agents.": "AI SDK 是一款不依赖于特定提供商的 TypeScript 工具包，用于构建由 AI 驱动的应用程序和代理。",
+ "AI Engineering Workshop brings together hands-on tutorials and projects covering LLMs, RAG, MCP, and AI agents.": "AI 工程工作坊汇集了涵盖 LLM、RAG、MCP 和 AI 代理的动手教程和项目。",
+ "TanStack AI helps TypeScript developers build streaming chat, typed tools, agents, and multimodal experiences across AI providers.": "TanStack AI 可帮助 TypeScript 开发人员跨 AI 提供商构建流式聊天、类型化工具、代理和多模态体验。",
+ "LLM-first, 3D-native robotics and simulation workspace.": "以大语言模型（LLM）为先导的3D原生机器人和模拟工作空间。"
 }
