@@ -10394,5 +10394,16 @@
  "HGhub · 黄果短剧客户端": "HGhub · 黄果短剧客户端",
  "Let AI agents read and operate any app on a real iPhone through the accessibility tree. No XCUITest, WebDriverAgent or Xcode signing.": "让 AI 代理通过辅助功能树读取和操作真实 iPhone 上的任何应用。无需 XCUITest、WebDriverAgent 或 Xcode 签名。",
  "Reinforcement-learning agents for Slay the Spire 2 at Ascension 10: code, networks, seeds, per-seed results and records behind the AlphaDefect paper": "《杀戮尖塔 2》的强化学习智能体，适用于升天 10：AlphaDefect 论文背后的代码、网络、种子、每个种子的结果和记录",
- "A cross-platform Flutter app that runs uncensored, 100% offline open-source AI models (GGUF) directly on your Android, iOS, or PC. No cloud, no filters, total privacy.": "一款跨平台Flutter应用，可在您的Android、iOS或PC上直接运行不受审查、100%离线的开源AI模型（GGUF）。无云端，无过滤，完全隐私。"
+ "A cross-platform Flutter app that runs uncensored, 100% offline open-source AI models (GGUF) directly on your Android, iOS, or PC. No cloud, no filters, total privacy.": "一款跨平台Flutter应用，可在您的Android、iOS或PC上直接运行不受审查、100%离线的开源AI模型（GGUF）。无云端，无过滤，完全隐私。",
+ "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)": "适用于 LangCore 的 Zero-SDK WebGL2 Live2D Studio（47 件 Nano Banana 3 骨架、Physics3、本地 ARKit 52 私有面部跟踪、5 种语言的桌面和移动端 UI + Agent Skill）",
+ "A Windows overlay for Drunken Goddess Reflux with trainer controls for drinks, progression, camera, and gameplay.": "Drunken Goddess Reflux 的 Windows 叠加层，包含用于饮料、进度、摄像头和游戏玩法的训练器控件。",
+ "HWID Spoofer Pro is a portable Windows utility for configuring a local identity profile and restoring a previous configuration.": "HWID Spoofer Pro 是一款便携式 Windows 实用工具，用于配置本地身份资料并恢复先前的配置。",
+ "Drunken Goddess Toolkit provides live trainer controls, glass inspection, GVAS save editing, and backups for PUKEY GODDESS SHOT TRICK.": "Drunken Goddess Toolkit提供实时培训师控制、玻璃杯检查、GVAS保存编辑以及PUKEY GODDESS SHOT TRICK的备份。",
+ "Pukey Goddess Trainer lets players modify live game values, inspect glasses, edit GVAS saves, and back up progress in PUKEY GODDESS SHOT TRICK.": "《Pukey Goddess Trainer》让玩家可以修改实时游戏数值、检查眼镜、编辑GVAS存档以及备份《PUKEY GODDESS SHOT TRICK》的进度。",
+ "Drunken Goddess Reflux Trainer provides Windows overlay controls for drinks, endings, FreeCam, and other gameplay settings.": "Drunken Goddess Reflux Trainer 提供 Windows 叠加层控件，用于控制饮料、结局、自由视角和其他游戏设置。",
+ "Pukey ModLoader lets players deploy mods and create Lua mods for PUKEY GODDESS SHOT TRICK.": "Pukey ModLoader 让玩家能够部署模组并为《PUKEY GODDESS SHOT TRICK》创建 Lua 模组。",
+ "Pukey ModLoader manages mods and provides a Lua API for PUKEY GODDESS SHOT TRICK.": "Pukey ModLoader 管理模组，并为《PUKEY GODDESS SHOT TRICK》提供 Lua API。",
+ "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments": "EmbodiVerse：为开放世界具身智能进行通用物理智能基准测试",
+ "章鱼总结是一款AI 视频总结、AI 视频笔记软件，电脑端软件免费使用，一键下载与总结B站视频，总结youtube视频，批量总结收藏夹视频，使用超省钱 / 总结很到位 / 多端随时看 / 快搜快查视频知识库 ，带有历时 1 年深度优化的本地模型执行引擎  ": "章鱼总结是一款 AI 视频总结、AI 视频笔记软件。电脑端软件免费使用，一键下载并总结 B 站视频，总结 YouTube 视频，批量总结收藏夹视频。使用超省钱/总结很到位/多端随时看/快搜快查视频知识库，配备历时 1 年深度优化的本地模型执行引擎。",
+ "MCP server and CLI for Google Flow: generate Veo 3.1 and Omni video and Nano Banana / Imagen images from Claude Code, Claude Desktop, Cursor, VS Code, Codex or the terminal. Free, MIT, on PyPI. 中文文档: README.zh-CN.md. Independent project, not affiliated with Google.": "适用于 Google Flow 的 MCP 服务器和 CLI：通过 Claude Code、Claude Desktop、Cursor、VS Code、Codex 或终端生成 Veo 3.1 和 Omni 视频以及 Nano Banana/Imagen 图片。免费，MIT 许可证，在 PyPI 上。中文文档：README.zh-CN.md。独立项目，与 Google 无关。"
 }
