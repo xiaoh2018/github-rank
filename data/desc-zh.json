@@ -10416,5 +10416,9 @@
  "AI SDK is a provider-agnostic TypeScript toolkit for building AI-powered applications and agents.": "AI SDK 是一款不依赖于特定提供商的 TypeScript 工具包，用于构建由 AI 驱动的应用程序和代理。",
  "AI Engineering Workshop brings together hands-on tutorials and projects covering LLMs, RAG, MCP, and AI agents.": "AI 工程工作坊汇集了涵盖 LLM、RAG、MCP 和 AI 代理的动手教程和项目。",
  "TanStack AI helps TypeScript developers build streaming chat, typed tools, agents, and multimodal experiences across AI providers.": "TanStack AI 可帮助 TypeScript 开发人员跨 AI 提供商构建流式聊天、类型化工具、代理和多模态体验。",
- "LLM-first, 3D-native robotics and simulation workspace.": "以大语言模型（LLM）为先导的3D原生机器人和模拟工作空间。"
+ "LLM-first, 3D-native robotics and simulation workspace.": "以大语言模型（LLM）为先导的3D原生机器人和模拟工作空间。",
+ "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9": "VODKA — 由 skuza 开发的高性能 Windows D3D12 Xbox 系列兼容层和桌面启动器。社区：https://fluxer.gg/KWtkSeP9",
+ "Connect WhatsApp, Telegram, Signal and more to Claude / ChatGPT": "将 WhatsApp、Telegram、Signal 等连接到 Claude/ChatGPT",
+ "React Native module for on-device face recognition and passive liveness detection on Android and iOS. Offline, no cloud. FaceOnLive.": "用于在 Android 和 iOS 设备上进行人脸识别和被动活体检测的 React Native 模块。离线，无需云端。FaceOnLive。",
+ "No bloatware, no account, no subscriptions, no payments, no telemetry; free forever. Top Tier control for your Windows, MacOS or Linux PC. Live hardware stats, drivers, apps, disk space, cleanup and hardware tests, all in one app.": "无捆绑软件、无账户、无订阅、无付费、无遥测；永久免费。为您的 Windows、MacOS 或 Linux 个人电脑提供顶级控制。实时硬件统计数据、驱动程序、应用程序、磁盘空间、清理和硬件测试，尽在一款应用程序中。"
 }
