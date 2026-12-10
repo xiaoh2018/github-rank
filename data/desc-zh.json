@@ -10521,5 +10521,11 @@
  "AmphionLive: An open-source full-duplex voice interaction agent. Open models, data, and harness.": "AmphionLive：一款开源的全双工语音交互代理。开放模型、数据和线束。",
  "Self-hosted mail hub: all your mailboxes on your own server, ready for AI agents via MCP and REST API": "自托管邮件中心：所有邮箱均位于您自己的服务器上，可通过 MCP 和 REST API 为 AI 代理做好准备",
  "Single-image to Live2D pipeline, pure-WebGPU interactive stage, and 27-gate automated QA.": "单图像到 Live2D 管道、纯 WebGPU 交互阶段和 27 门自动化质检。",
- "Open-source local secrets manager on a KeePass (KDBX) file: run apps without .env files, and AI agents get a secret only when you approve it or a rule you set allows it.": "基于 KeePass (KDBX) 文件的开源本地密钥管理器：无需 .env 文件即可运行应用程序，并且只有在您批准或您设置的规则允许时，AI 代理才会获得密钥。"
+ "Open-source local secrets manager on a KeePass (KDBX) file: run apps without .env files, and AI agents get a secret only when you approve it or a rule you set allows it.": "基于 KeePass (KDBX) 文件的开源本地密钥管理器：无需 .env 文件即可运行应用程序，并且只有在您批准或您设置的规则允许时，AI 代理才会获得密钥。",
+ "Open specification for native Liquid Glass on macOS 26+.": "适用于 macOS 26+ 的原生 Liquid Glass 开放规范。",
+ "The official download hub for the Jenny Mod (Fapcraft). Safe, verified files for Minecraft Forge 1.18 - 1.21.11.": "Jenny 模组（Fapcraft）的官方下载中心。适用于 Minecraft Forge 1.18 - 1.21.11 的安全、经过验证的文件。",
+ "Lumo · 本地优先的 AI 工作台，支持 Agent 协作、插件扩展与私有部署": "Lumo · 本地优先的 AI 工作台，支持 Agent 协作、插件扩展与私有部署",
+ "MuseLink securely connects Muse to Windows, Linux & macOS via Muse's official custom connector — no Muse account credentials. Per-Muse tokens, folder-scoped access, sandboxed commands, remote approval.": "MuseLink 通过 Muse 的官方自定义连接器将 Muse 安全地连接到 Windows、Linux 和 macOS，无需 Muse 账户凭据。每个 Muse 的令牌、文件夹范围访问、沙盒命令、远程审批。",
+ "Google Antigravity (agy) plugin for context window、token usage、cache hit rate、quota dashboard、and UI localization": "用于上下文窗口、令牌使用情况、缓存命中率、配额仪表板和 UI 本地化的 Google Antigravity (agy) 插件",
+ "Turn Gemini Web into a local Coding Agent or a 0-token-wait subagent for Claude Code, Cursor & Antigravity — Zero plugins, 100% official MCP, single Rust binary, any language, sandboxed patch & rollback | 把 Gemini 网页端变成你的本地 Coding Agent 与省额子代理": "将 Gemini Web 版转变为本地编码代理，或成为 Claude Code、Cursor 和 Antigravity 的 0 代币等待子代理——零插件、100% 官方 MCP、单个 Rust 二进制文件、任何语言、沙盒化补丁和回滚 | 把 Gemini 网页端变成你的本地 Coding Agent 与省额子代理"
 }
