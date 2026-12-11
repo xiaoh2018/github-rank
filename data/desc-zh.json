@@ -10615,5 +10615,11 @@
  "Every program running on your PC is a fish. A live wallpaper for Windows, written in Rust.": "在您的电脑上运行的每个程序都是一条鱼。一款使用 Rust 编写的 Windows 动态壁纸。",
  "Zero-dependency WebGL2 Live2D Rig Viewer & 25-part RGBA extractor built with Nano Banana 3 + Antigravity": "零依赖WebGL2 Live2D骨架查看器和25部分RGBA提取器，由Nano Banana 3 + Antigravity构建",
  "Free, open-source SSH client and connection manager for macOS, Windows and Linux: tabbed SSH, Telnet and serial, SFTP panel and commander, tunnels, X11, built-in RDP tab, VNC via your viewer. Rust + GPUI.": "适用于 macOS、Windows 和 Linux 的免费开源 SSH 客户端和连接管理器：选项卡式 SSH、Telnet 和串行、SFTP 面板和指挥器、隧道、X11、内置 RDP 选项卡、通过您的查看器使用 VNC。Rust + GPUI。",
- "一套为gemini设计的桥接器方案，通过MCP来远程调用你PC中的文件系统，或者运行脚本。A bridge solution designed for Gemini that uses MCP to remotely access your PC's file system or execute scripts.": "一套为Gemini设计的桥接器方案，通过MCP来远程调用你PC中的文件系统，或者运行脚本。专为 Gemini 设计的桥接解决方案，使用 MCP 远程访问您 PC 的文件系统或执行脚本。"
+ "一套为gemini设计的桥接器方案，通过MCP来远程调用你PC中的文件系统，或者运行脚本。A bridge solution designed for Gemini that uses MCP to remotely access your PC's file system or execute scripts.": "一套为Gemini设计的桥接器方案，通过MCP来远程调用你PC中的文件系统，或者运行脚本。专为 Gemini 设计的桥接解决方案，使用 MCP 远程访问您 PC 的文件系统或执行脚本。",
+ "AI tool for generating uncensored images and videos! Get For Free - https://top-nsfw-ai.pages.dev/": "用于生成未审查图像和视频的 AI 工具！免费获取 - https://top-nsfw-ai.pages.dev/",
+ "Free, open source macOS & Windows app that burns real 3D rainbow holograms onto blank Blu-ray and DVD discs with an ordinary USB burner": "一款免费的开源 macOS 和 Windows 应用程序，可使用普通的 USB 刻录机将真正的 3D 彩虹全息图刻录到空白蓝光光盘和 DVD 光盘上",
+ "WorldAA's unified evaluation toolkit for world models, spanning visual understanding, video generation, interactive world response, and robotic control.": "WorldAA 的世界模型统一评估工具包，涵盖视觉理解、视频生成、交互式世界响应和机器人控制。",
+ "Steelman Labs Dexter-1: a visual-language-action model for computer use": "Steelman Labs Dexter-1：用于计算机使用的视觉-语言-动作模型",
+ "iOS accessory-level location simulator(Virtual Accessory GPS) ": "iOS 配件级位置模拟器（虚拟配件 GPS）",
+ "Non-penetrating World Models": "非穿透式世界模型"
 }
