@@ -10624,5 +10624,14 @@
  "Non-penetrating World Models": "非穿透式世界模型",
  "123vips.com product and API guide: 18+ AI character video and companion platform with AI image generation, text-to-video, image-to-video, character templates, chat, workflows, credits and API integration docs.": "123vips.com产品和API指南：18+ AI角色视频和陪伴平台，提供AI图像生成、文本转视频、图像转视频、角色模板、聊天、工作流程、积分和API集成文档。",
  "微信聊天记录复制到excel，清理多余数据仅保留聊天内容": "将微信聊天记录复制到Excel，清理多余数据，仅保留聊天内容",
- "A colour MIP screen (JDI LPM009M360A) in the Ollee Watch: soldering guide, firmware (31 faces, 3D chess, BLE OTA) and a browser emulator": "Ollee 腕表中的彩色 MIP 屏幕（JDI LPM009M360A）：焊接指南、固件（31 个表盘、3D 国际象棋、BLE OTA）和浏览器模拟器"
+ "A colour MIP screen (JDI LPM009M360A) in the Ollee Watch: soldering guide, firmware (31 faces, 3D chess, BLE OTA) and a browser emulator": "Ollee 腕表中的彩色 MIP 屏幕（JDI LPM009M360A）：焊接指南、固件（31 个表盘、3D 国际象棋、BLE OTA）和浏览器模拟器",
+ "Uncensored NSFW AI video API & generator for adults — Seedance Spicy (2.5 & 3.0 NSFW), Wan NSFW, HappyWan, MAGI 2.0, 18+ text-to-video / image-to-video, AI character & companion video, async tasks, webhooks, credits billing. 成人向 AI 视频生成 API：Seedance Spicy、Wan NSFW、HappyWan、MAGI 2.0、文生/图生视频、积分计费。": "成人向无审查 NSFW AI 视频生成 API：Seedance Spicy（2.5 和 3.0 NSFW）、Wan NSFW、HappyWan、MAGI 2.0、18+ 文生/图生视频、AI 角色和伴侣视频、异步任务、Webhook、积分计费。成人向 AI 视频生成 API：Seedance Spicy、Wan NSFW、HappyWan、MAGI 2.0、文生/图生视频、积分计费。",
+ "Public, zero-PII GDPR / UK GDPR / CCPA / global privacy rights templates & offline generator aligned with Anthropic's Privacy Policy": "公开、不含个人身份信息 (PII) 的 GDPR/英国 GDPR/CCPA/全球隐私权模板和离线生成器，与 Anthropic 的隐私政策保持一致",
+ "Offline voice and text chat on Android: Qwen4-35B-A3B runs fully on the phone's GPU (Vulkan) with TensorFold. App AGPL-3.0, engine Apache 2.0.": "Android 上的离线语音和文本聊天：Qwen4-35B-A3B 通过 TensorFold 完全在手机的 GPU（Vulkan）上运行。应用 AGPL-3.0，引擎 Apache 2.0。",
+ "Sistema aberto para escritórios de advocacia: prazos, processos (DataJud/DJEN), clientes, WhatsApp, agenda, financeiro e site do escritório. Grátis, MIT.": "面向律师事务所的开放式系统：截止日期、流程（DataJud/DJEN）、客户、WhatsApp、日程、财务和事务所网站。免费，MIT。",
+ "Looped Visual Memory Transformer": "循环视觉记忆变换器",
+ "Minecraft Bedrock switch entrypoint": "Minecraft Bedrock Switch 入口点",
+ "Free Claude skill for viral Roblox story shorts (\"In this town, ...\"): the foundation, measured rules, a style menu and ~75 solved pitfalls.": "用于创作爆款 Roblox 短片的免费 Claude 技能（“在这个小镇上，……”）：基础知识、量化规则、风格菜单以及约 75 个已解决的陷阱。",
+ "iphone 虚拟定位+外设硬件定位+内置隧道版本，testflight 商店直接安装试用": "iPhone 虚拟定位+外设硬件定位+内置隧道版本，TestFlight 商店直接安装试用",
+ "SequenceLink serves robot policies from GPUs anywhere: the policy runs on a GPU, and the robot connects to it over the internet. Works with openpi, LeRobot, GR00T and Octo, and with any policy written as a class. pip install sequence-ai": "SequenceLink 可从任何地方的 GPU 提供机器人策略：策略在 GPU 上运行，机器人通过互联网连接到 GPU。可与 openpi、LeRobot、GR00T 和 Octo 一起使用，也可与任何以类形式编写的策略一起使用。pip install sequence-ai"
 }
