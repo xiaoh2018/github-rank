@@ -10650,5 +10650,16 @@
  "Blazing fast mail. No bloat. A native email client written in Rust.": "疾速邮件。不臃肿。一款用 Rust 编写的本地电子邮件客户端。",
  "Real-Time Streaming Audio-Video Generation for Interactive Digital Humans": "用于交互式数字人的实时流式音视频生成",
  "Blender 5.3 native volumetric Hair Groom & UE Groom / XPBD addon (100% geometry-driven)": "Blender 5.3 原生体积发型梳理与 UE 梳理/XPBD 插件（100% 几何驱动）",
- "Win顺：免费开源的 Windows 快速搜索启动器。双击 Ctrl，拼音秒搜文件、全文搜索 Word/Excel/PDF、剪贴板历史（代替 Win+V）、对话框搜索、任务栏搜索、插件、AI 助手 MCP。Free Windows search launcher: pinyin file search, full-text search, clipboard history, MCP server. Everything/Listary alternative.": "Win顺：免费开源的 Windows 快速搜索启动器。双击 Ctrl，拼音秒搜文件、全文搜索 Word/Excel/PDF、剪贴板历史（代替 Win+V）、对话框搜索、任务栏搜索、插件、AI 助手 MCP。免费的 Windows 搜索启动器：拼音文件搜索、全文搜索、剪贴板历史记录、MCP 服务器。Everything/Listary 的替代品。"
+ "Win顺：免费开源的 Windows 快速搜索启动器。双击 Ctrl，拼音秒搜文件、全文搜索 Word/Excel/PDF、剪贴板历史（代替 Win+V）、对话框搜索、任务栏搜索、插件、AI 助手 MCP。Free Windows search launcher: pinyin file search, full-text search, clipboard history, MCP server. Everything/Listary alternative.": "Win顺：免费开源的 Windows 快速搜索启动器。双击 Ctrl，拼音秒搜文件、全文搜索 Word/Excel/PDF、剪贴板历史（代替 Win+V）、对话框搜索、任务栏搜索、插件、AI 助手 MCP。免费的 Windows 搜索启动器：拼音文件搜索、全文搜索、剪贴板历史记录、MCP 服务器。Everything/Listary 的替代品。",
+ "Gestión de almacén para Windows de MVP Labs. Inventario, movimientos, vales y Excel con uso local gratuito.": "MVP Labs 的 Windows 版仓库管理系统。库存、移动、凭证和 Excel，可免费本地使用。",
+ "Portable Windows exe for chatting with local GGUF models - just run it, pick a .gguf file, get a browser chat UI over localhost. No install, no cloud, no API keys.": "用于与本地 GGUF 模型聊天的便携式 Windows 可执行文件 - 只需运行它，选择一个 .gguf 文件，即可通过 localhost 获取浏览器聊天界面。无需安装，无需云端，无需API密钥。",
+ "Xbox compatibility later": "稍后提供 Xbox 兼容性",
+ "A privacy-first network toolkit written in Rust: your IP and what your connection reveals, from a browser or a terminal.": "一款以 Rust 编写的隐私至上网络工具包：您的 IP 以及您的连接所透露的信息，无论是来自浏览器还是终端。",
+ "Brain Perception Decoder Reconstructing Long-Form Videos, Sounds and Language from fMRI": "大脑感知解码器：通过fMRI重建长篇视频、声音和语言",
+ "GTA VI Mod Menu / Trainer for VIctory, foxhound, darner, larp, Ocean Drive and Vodka": "GTA VI 模组菜单/VIctory、Foxhound、Darner、Larp、Ocean Drive 和 Vodka 辅助工具",
+ "无限N代 v1.2.1 - DeepSeek Harness 破甲插件（N2主引擎·运营层去自锁·22槽位库·25专家编队·11主题知识库·DSH 0.2.2+适配）| 288+测试全过 · V4.1-Flash 1017实测，求star支持开源分享！": "无限N代 v1.2.1 - DeepSeek Harness 破甲插件（N2主引擎·运营层去自锁·22槽位库·25专家编队·11主题知识库·DSH 0.2.2+适配）| 288+测试全过 · V4.1-Flash 1017实测，求star支持开源分享！",
+ "Turn anything your like (photos, videos, novels, films, memories) into worlds you can play in games you love. Coding agents (Claude Code, Codex, Gemini CLI, OpenCode…) build, playtest and refine the mod while you just chat.": "将您喜欢的任何内容（照片、视频、小说、电影、记忆）转化为您可以在喜爱的游戏中游玩的世界。编码代理（Claude Code、Codex、Gemini CLI、OpenCode……）会在您聊天时构建、测试和优化模组。",
+ "Small, fast containers on macOS, Windows and Linux, plus free public links to share what your containers ": "适用于macOS、Windows和Linux的小型快速容器，以及用于共享容器内容的免费公开链接",
+ "Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and 6 more engines. Checked on the real engines.": "使用您的 AI 编程代理制作游戏：79 项游戏开发技能和一个适用于 Godot、Unity、Unreal、Roblox、three.js、Phaser 和另外 6 款引擎的路由器。已在真实引擎上进行过测试。",
+ "A comprehensive open-source 3A game-generation skill and asset framework.": "一个全面的开源 3A 游戏制作技能和资源框架。"
 }
