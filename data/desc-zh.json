@@ -10608,5 +10608,12 @@
  "All-in-one Antigravity Console: Live Quota/Context HUD, 81% Token Handoff Saver, Wallpapers, 12 Input Styles & AI Desktop Pet | Antigravity 全能控制台": "多合一 Antigravity 控制台：实时配额/上下文 HUD、81% 代币转让节省、壁纸、12 种输入样式和 AI 桌面宠物 | Antigravity 全能控制台",
  "One private room for all your AI tools — self-starting Desktop app, Auto-Wake @mentions, 1-click setup for 35 apps incl. Hermes, Git diff/PR, 29 MCP tools, Rust Tauri v2.": "一个私密空间，囊括您的所有 AI 工具——自启动桌面应用、自动唤醒 @提及、一键设置 35 款应用，包括 Hermes、Git diff/PR、29 款 MCP 工具、Rust Tauri v2。",
  "A fast, native desktop Git client built with Rust and GPUI. Multi-repo grouped sync dashboard, async nested repo discovery, drag-and-drop import, interactive rebase, 3-way merge conflict resolver, side-by-side word diff, shelf, and Git worktrees.": "一款使用 Rust 和 GPUI 构建的快速原生桌面 Git 客户端。多仓库分组同步仪表板、异步嵌套仓库发现、拖放导入、交互式变基、三向合并冲突解决器、并排单词差异、搁置区和 Git 工作树。",
- "Open-source AI security for code, LLMs and dependencies. CLI, web console and CI integrations.": "针对代码、LLM 和依赖项的开源 AI 安全。CLI、Web 控制台和 CI 集成。"
+ "Open-source AI security for code, LLMs and dependencies. CLI, web console and CI integrations.": "针对代码、LLM 和依赖项的开源 AI 安全。CLI、Web 控制台和 CI 集成。",
+ "Run Apple's ecosystem at near-native speed on Linux, zero-VM iOS/iPadOS/watchOS/tvOS 27.2 simulators, Mac-free SwiftUI/XCTest dev, and 316ms instant-wake macOS KVM.": "在 Linux 上以接近原生速度运行苹果生态系统，包括零虚拟机 iOS/iPadOS/watchOS/tvOS 27.2 模拟器、无需 Mac 的 SwiftUI/XCTest 开发以及 316 毫秒即时唤醒的 macOS KVM。",
+ "Salvage all Claude Code sessions and data, verify the backup, then completely remove every trace of Claude software": "保留所有 Claude Code 会话和数据，验证备份，然后彻底清除所有 Claude 软件的痕迹",
+ "For work.": "工作用",
+ "Every program running on your PC is a fish. A live wallpaper for Windows, written in Rust.": "在您的电脑上运行的每个程序都是一条鱼。一款使用 Rust 编写的 Windows 动态壁纸。",
+ "Zero-dependency WebGL2 Live2D Rig Viewer & 25-part RGBA extractor built with Nano Banana 3 + Antigravity": "零依赖WebGL2 Live2D骨架查看器和25部分RGBA提取器，由Nano Banana 3 + Antigravity构建",
+ "Free, open-source SSH client and connection manager for macOS, Windows and Linux: tabbed SSH, Telnet and serial, SFTP panel and commander, tunnels, X11, built-in RDP tab, VNC via your viewer. Rust + GPUI.": "适用于 macOS、Windows 和 Linux 的免费开源 SSH 客户端和连接管理器：选项卡式 SSH、Telnet 和串行、SFTP 面板和指挥器、隧道、X11、内置 RDP 选项卡、通过您的查看器使用 VNC。Rust + GPUI。",
+ "一套为gemini设计的桥接器方案，通过MCP来远程调用你PC中的文件系统，或者运行脚本。A bridge solution designed for Gemini that uses MCP to remotely access your PC's file system or execute scripts.": "一套为Gemini设计的桥接器方案，通过MCP来远程调用你PC中的文件系统，或者运行脚本。专为 Gemini 设计的桥接解决方案，使用 MCP 远程访问您 PC 的文件系统或执行脚本。"
 }
