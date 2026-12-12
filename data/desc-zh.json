@@ -10693,5 +10693,9 @@
  "Calibrated paper acceptance probability & positioning for top AI conferences (ICLR, NeurIPS, ICML) with zero-shot transfer to architecture venues — blind peer-anchored ranking, local Web GUI, and Codex/Claude/Gemini Agent Skill.": "针对顶级人工智能会议（ICLR、NeurIPS、ICML）的校准论文接收概率和定位，实现对架构平台的零样本迁移——盲态同行锚定排名、本地Web GUI以及Codex/Claude/Gemini Agent Skill。",
  "指尖即达，零滞后真高清 全平台跨端远控引擎。": "指尖即达，零延迟真高清全平台跨端远控引擎。",
  "Single-exe Windows remote desktop, shell and AI Agent control over P2P.": "通过P2P实现的单exe Windows远程桌面、shell和AI代理控制。",
- "A Claude Skill for creating academic presentations (conference talks, seminar slides, thesis defenses, grant briefings). Enforces action titles, structured argument, exhibit discipline, citation standards, and communication-first design. Works alongside Anthropic's built-in PPTX skill.": "用于创建学术演示文稿（会议演讲、研讨会幻灯片、论文答辩、资助项目简介）的 Claude 技能。强制执行行动标题、结构化论证、展示纪律、引用标准和以沟通为先的设计。与 Anthropic 的内置 PPTX 技能配合使用。"
+ "A Claude Skill for creating academic presentations (conference talks, seminar slides, thesis defenses, grant briefings). Enforces action titles, structured argument, exhibit discipline, citation standards, and communication-first design. Works alongside Anthropic's built-in PPTX skill.": "用于创建学术演示文稿（会议演讲、研讨会幻灯片、论文答辩、资助项目简介）的 Claude 技能。强制执行行动标题、结构化论证、展示纪律、引用标准和以沟通为先的设计。与 Anthropic 的内置 PPTX 技能配合使用。",
+ "Folio 是一款本地 Windows 论文工作台，支持文献阅读、撰写、审阅和订阅。": "Folio 是一款本地 Windows 论文工作台，支持文献阅读、撰写、审阅和订阅。",
+ "Kanvis Studio 3.0 workbench snapshot for editable motion-layer reconstruction of the 50-effects tutorial promo.": "Kanvis Studio 3.0 工作台快照，用于 50 种效果教程宣传片的“可编辑运动图层重建”。",
+ "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.": "现代 Windows 任务管理器 · 采用 Rust 和 GPUI Kit 构建的现代 Windows 任务管理器。",
+ "The best file manager on Linux": "Linux 上最好的文件管理器"
 }
