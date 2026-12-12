@@ -10706,5 +10706,11 @@
  "Papers, benchmarks, datasets, and tools for 3D coding, from parametric CAD to interactive worlds.": "用于 3D 编码的论文、基准、数据集和工具，涵盖从参数化 CAD 到交互式世界等多个方面。",
  "InferGround: Explore the Physical Limits of AI Inference": "InferGround：探索人工智能推理的物理极限",
  "快速搭建个人VPN/科学上网/翻墙/教程/ssr/ss/bbr/梯子搭建/自建机场/自由上网/代理服务/VPN最新教程": "快速搭建个人VPN/科学上网/翻墙/教程/ssr/ss/bbr/梯子搭建/自建机场/自由上网/代理服务/VPN最新教程",
- "A compact monospace neo-grotesque font designed for developers (and adventurers).": "一款专为开发者（和冒险家）设计的紧凑型等宽新哥特体字体。"
+ "A compact monospace neo-grotesque font designed for developers (and adventurers).": "一款专为开发者（和冒险家）设计的紧凑型等宽新哥特体字体。",
+ "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex.": "一个代码库中的两条路径：从零开始学习量化交易，或者立即与由人工智能交易代理（Vibe-Trading、TradingAgents、OpenAI Agents SDK）和 GPT-6.3 Astra（作为大脑）组成的团队一起进行交易。回测、多头与空头委员会、模拟交易和Alpaca实盘交易。可与ChatGPT和Codex配合使用。",
+ "The reference implementation of Portable Markdown (PMD) in Rust": "Rust 中的 Portable Markdown (PMD) 参考实现",
+ "Lauren Tan’s engineering skills and single-purpose bots, ready for Orca.": "Lauren Tan的工程技能和单用途机器人，已准备好迎接Orca。",
+ "An open, machine-checked representation of a repository's intent, architecture, behavior, and reasoning, bound to source code.": "一种开放的、由机器检查的表示方式，用于描述与源代码绑定的代码仓库的意图、架构、行为和推理。",
+ "神灯 · 东方心理学（治根不治表，看见人心）——一套方法解决情绪、关系、商业三类问题，开源免费": "神灯 · 东方心理学（治根不治表，看见人心）——一套方法解决情绪、关系、商业三类问题，开源免费",
+ "Open-source (Apache 2.0) voice tool for Claude Code and Codex on macOS that reads your coding agent's progress aloud as spoken notifications. The voice runs locally with Kokoro, no account needed, or bring your own ElevenLabs or Speechify key. Hear a short spoken summary when your agent finishes, fails or needs approval.": "适用于 macOS 上 Claude Code 和 Codex 的开源（Apache 2.0）语音工具，可将您的编码代理的进度以语音通知的形式读出。语音通过 Kokoro 在本地运行，无需账号，或者您也可以使用自己的 ElevenLabs 或 Speechify 密钥。当您的代理完成、失败或需要批准时，您将听到一段简短的语音摘要。"
 }
