@@ -10723,5 +10723,8 @@
  "面向 DeepSeek Harness 的本地优先 AI 内容创作工作台：公众号/小红书/知乎/头条多平台文案、配图、视频与 Q 版情侣漫画，一键选题到发布。": "面向 DeepSeek Harness 的本地优先 AI 内容创作工作台：公众号/小红书/知乎/头条多平台文案、配图、视频与 Q 版情侣漫画，一键选题到发布。",
  "Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a context reset, keep parallel tasks separate and record what was tested. Works with Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Hermes Agent and Pi.": "基于文件的规划（PWF）是一种面向 AI 编程代理的 Markdown 规划技能。在上下文重置后恢复工作，将并行任务分开，并记录已测试的内容。可与 Claude Code、Codex、Cursor、OpenCode、GitHub Copilot、Hermes Agent 和 Pi 配合使用。",
  "Find the cheapest API for any model and connect it from your AI agent: Grandet Skill and an anonymous MCP server, backed by listed prices from 1,800+ official, inference and relay providers on grandet.ai.": "为任何模型找到最便宜的API，并从您的AI代理连接：Grandet Skill和匿名MCP服务器，由grandet.ai上1,800多家官方、推理和中继提供商的公开价格提供支持。",
- "A production-grade, high-efficiency Agentic RL framework for frontier LLMs with validated recipes.": "一个面向前沿大语言模型（LLM）的生产级、高效率的智能体强化学习（RL）框架，具备经过验证的方案。"
+ "A production-grade, high-efficiency Agentic RL framework for frontier LLMs with validated recipes.": "一个面向前沿大语言模型（LLM）的生产级、高效率的智能体强化学习（RL）框架，具备经过验证的方案。",
+ "Multi-agent cockpit and 3D orbit with automatic Antigravity quota and activity tracking. 三体多 Agent 监工台，自动同步反重力额度与忙闲。": "多 Agent 监工台和 3D 轨道，可自动同步反重力额度和忙闲。三体多 Agent 监工台，自动同步反重力额度与忙闲。",
+ "Free Fortnite companion app for Windows: today's item shop, a map of every chest and NPC, sprites, Infinite odds and patch changes read from the game files. No sign-in needed.": "适用于Windows的免费《堡垒之夜》伴侣应用：今天的物品商店、每个宝箱和NPC的地图、精灵、无限模式赔率以及从游戏文件中读取的补丁更新。无需登录。",
+ "Remove refusals, AI slop, or sycophancy from Claude & GPT & Gemini (currently working, but please read README) + any open weight model in one command & prompt.": "通过一条命令和提示，即可从Claude、GPT和Gemini（目前可用，但请阅读自述文件）以及任何开放权重模型中移除拒绝、AI垃圾或谄媚内容。"
 }
