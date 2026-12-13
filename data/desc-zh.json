@@ -10775,5 +10775,16 @@
  "Automatic UV unwrapping in Rust and WebAssembly. Hides seams, keeps stretch low and packs one tight atlas.": "在 Rust 和 WebAssembly 中自动展开 UV。隐藏接缝，保持低拉伸，并打包成一个紧凑的图集。",
  "Local Windows mesh cleanup and measured mesh-to-CAD reconstruction": "本地 Windows 网格清理和测量的网格到 CAD 的重建",
  "LarpCity main repository.": "LarpCity主存储库。",
- "Open-source local 2D game asset studio — sprites, 4/8-dir Wan 2.2 animations, 47-tile autotiles, 2D normal-map lighting, game audio, Godot 4 live-sync & 126 MCP tools": "开源本地 2D 游戏资源工作室 — 精灵、4/8 向 Wan 2.2 动画、47 格自动拼图、2D 法线贴图光照、游戏音效、Godot 4 实时同步和 126 个 MCP 工具"
+ "Open-source local 2D game asset studio — sprites, 4/8-dir Wan 2.2 animations, 47-tile autotiles, 2D normal-map lighting, game audio, Godot 4 live-sync & 126 MCP tools": "开源本地 2D 游戏资源工作室 — 精灵、4/8 向 Wan 2.2 动画、47 格自动拼图、2D 法线贴图光照、游戏音效、Godot 4 实时同步和 126 个 MCP 工具",
+ "Run Android apps natively on Apple Silicon Macs — no emulator, no VM, no Linux kernel. Each app is a real Mac window with IME, clipboard, notifications and drag & drop.": "在 Apple Silicon Mac 上原生运行安卓应用——无需模拟器、无需虚拟机、无需 Linux 内核。每个应用都是一个真正的 Mac 窗口，具备输入法、剪贴板、通知以及拖放功能。",
+ "Embedded system for real-time processing and auto-scaling, comprising a core software framework and modular system architecture.": "用于实时处理和自动扩展的嵌入式系统，包含核心软件框架和模块化系统架构。",
+ "DAppStarter utilizes a smart contract-based framework for real-time processing, synchronization across a decentralized network of nodes and hubs.": "DAppStarter 采用基于智能合约的框架，实现实时处理以及跨节点和枢纽的去中心化网络同步。",
+ "A permissioned Avalanche L1 for tokenized bank deposits: a Subnet-EVM genesis with transaction and contract-deployer allowlists, running the treasury-deposit-tokens contracts unchanged. Outsiders are refused by the chain itself. Local prototype.": "用于代币化银行存款的许可型Avalanche L1：一个具有交易和合约部署者白名单的子网-EVM创世链，运行不变的国库存款代币合约。链本身会拒绝外部人员。本地原型。",
+ "CPU だけで動く Irodori-TTS 向けの高速ランタイム。Muse でも使えます / A fast CPU-only runtime for Irodori-TTS v5 that works on Muse": "CPU だけで動く Irodori-TTS 向けの高速ランタイム。Muse でも使えます / 适用于 Irodori-TTS v5 的快速纯 CPU 运行时，可在 Muse 上使用",
+ "iOS 27 on Android phones without an emulator: the engine, kernel patches, App Store service and Metal plug-in recipe of ASoftware iOS": "在没有模拟器的安卓手机上运行 iOS 27：ASoftware iOS 的引擎、内核补丁、App Store 服务和 Metal 插件方案",
+ "Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.": "修复 5% 的慢速代码。向它提供感觉缓慢的命令：它会分析运行情况，在私有副本中尝试更改，并证明节省的时间，同时提供差异和内存成本。适用于编码代理的 CLI、MCP 服务器和插件。",
+ "📱 Android 15, 16 and 17 (LineageOS 22.2, 23.2 and 24) running entirely in a browser tab, on a real Linux kernel compiled to WebAssembly. No install, no cloud phone: pick your Android, drop in an APK, and it runs.": "📱 Android 15、16 和 17（LineageOS 22.2、23.2 和 24）完全在浏览器标签页中运行，基于编译为 WebAssembly 的真实 Linux 内核。无需安装，无需云手机：选择您的Android系统，拖入APK，即可运行。",
+ "OK脚本管家": "OK脚本管家",
+ "Linnea Video Suite, Editable js videos and clipping. ": "Linnea Video Suite，可编辑的 JS 视频和剪辑。",
+ "DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info": "DeepTutor：终身个性化辅导。开源文档： https://deeptutor.info"
 }
