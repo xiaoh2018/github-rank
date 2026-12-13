@@ -10833,5 +10833,9 @@
  "Your own voice AI assistant (\"Ultron\") for your PC, for $0: offline wake word, free NVIDIA Nemotron/OpenRouter brain, local Ollama fallback. Built on Stanford's OpenJarvis.": "您专属的电脑语音 AI 助手（“Ultron”），免费：离线唤醒词、免费的 NVIDIA Nemotron/OpenRouter 大脑、本地 Ollama 备用方案。基于斯坦福大学的 OpenJarvis 构建。",
  "An open-source video database for recordings and live feeds. Search the timeline and replay the source behind each result.": "一个用于录制和直播的开源视频数据库。搜索时间线，并重播每个结果背后的来源。",
  "A set of Oxlint rules that keep your design system clean and agent-ready.": "一套 Oxlint 规则，让您的设计系统保持整洁并为代理做好准备。",
- "Cinematic launch films and motion design from code, directed by your coding agent.": "由您的编码代理执导，从代码中生成电影级发布影片和动态设计。"
+ "Cinematic launch films and motion design from code, directed by your coding agent.": "由您的编码代理执导，从代码中生成电影级发布影片和动态设计。",
+ "lotjason — расписание уроков на iPhone. Виджет для Scriptable: кабинет, таймер до звонка и следующий урок. Установка и инструкция — в README.": "lotjason — iPhone上的课程表。Scriptable小工具：教室、下课倒计时和下一节课。安装和说明 — 见自述文件。",
+ "Blender source fork for direct CLI modeling, persistent JSON commands and automatic Cycles hardware selection": "用于直接 CLI 建模、持久性 JSON 命令和自动 Cycles 硬件选择的 Blender 源代码分支",
+ "Brazilian Civil Code (Lei 10.406/2002) in Lean 4. Check limitation periods and contractual penalties. CI verifies that urban and rural adverse possession tests match the modeled conditions of constitutional arts. 183 and 191. Both exclude public property. 44 Code findings and 224 on PL 4/2025. Lean Law Map A+B+C (L3 for selected rules). EN/PT": "《巴西民法典》（第 10.406/2002 号法律）在 Lean 4 中。核查时效期限和合同违约金。CI 验证了城乡时效取得测试是否符合宪法第 183 条和第 191 条的建模条件。两者均不包括公共财产。44 项法典发现和 224 项关于 PL 4/2025 的发现。精益法律图 A+B+C（L3 用于选定规则）。英文/葡萄牙文",
+ "Collection of tools for the Herdr desktop app to feel closer to the code without constantly switching to VS Code or another IDE.": "Herdr 桌面应用程序的工具集合，让您感觉更接近代码，而无需不断切换到 VS Code 或其他 IDE。"
 }
