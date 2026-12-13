@@ -10786,5 +10786,11 @@
  "📱 Android 15, 16 and 17 (LineageOS 22.2, 23.2 and 24) running entirely in a browser tab, on a real Linux kernel compiled to WebAssembly. No install, no cloud phone: pick your Android, drop in an APK, and it runs.": "📱 Android 15、16 和 17（LineageOS 22.2、23.2 和 24）完全在浏览器标签页中运行，基于编译为 WebAssembly 的真实 Linux 内核。无需安装，无需云手机：选择您的Android系统，拖入APK，即可运行。",
  "OK脚本管家": "OK脚本管家",
  "Linnea Video Suite, Editable js videos and clipping. ": "Linnea Video Suite，可编辑的 JS 视频和剪辑。",
- "DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info": "DeepTutor：终身个性化辅导。开源文档： https://deeptutor.info"
+ "DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info": "DeepTutor：终身个性化辅导。开源文档： https://deeptutor.info",
+ "The operating system for AI agents, running entirely inside the GPU.": "完全在 GPU 内运行的 AI 代理操作系统。",
+ "NexaCloud 免费容器 VLESS+WS 节点：Node 外壳 + 官方 Xray-core 内核": "NexaCloud 免费容器 VLESS+WS 节点：节点外壳 + 官方 Xray-core 内核",
+ "Local-first developer control plane & context-switching cockpit. Pick up any project where you left off via the Execution Queue, see its next step, and map every domain, database, service & recurring cost — run npx stackatlas with zero login and zero API tokens.": "本地优先的开发者控制面板和上下文切换驾驶舱。通过执行队列继续处理任何项目，查看其下一步，并映射每个域、数据库、服务和经常性成本——运行 npx stackatlas，无需登录，也无需 API 令牌。",
+ "Gullix P2P 网络系统：Go 网络核心、Flutter Windows 客户端、账号与设备激活服务，支持设备互信、TCP/UDP 服务共享和灯塔发现。": "Gullix P2P 网络系统：Go 网络核心、Flutter Windows 客户端、账号与设备激活服务，支持设备互信、TCP/UDP 服务共享和灯塔发现。",
+ "All-in-one ESP32 wireless security firmware. WiFi deauth, BLE attacks, AirTag scanning, skimmer detection, and 1400+ more tools in one flash. Web dashboard, browser flasher, 13 boards supported.": "一体化 ESP32 无线安全固件。一次闪存即可实现 Wi-Fi 身份验证、BLE 攻击、AirTag 扫描、读卡器检测以及 1400 多种其他工具。Web 控制面板、浏览器刷机工具，支持 13 款开发板。",
+ "中英双语终身学习指南：英语学习、AI 协作、真实项目与成长证据。": "中英双语终身学习指南：英语学习、AI 协作、真实项目与成长证据。"
 }
