@@ -10938,5 +10938,18 @@
  "Rendering potential future AI regulation USELESS by giving people easier ways to download and hoard models on Hugging Face.": "通过为人们提供更轻松的方式在 Hugging Face 上下载和囤积模型，使未来潜在的 AI 监管变得毫无用处。",
  "Drop redundant condition tokens, keep the quality, generate faster on H3-Ref2VA + H3-Image & more": "删除冗余条件标记，保持质量，在 H3-Ref2VA + H3-Image 等上更快地生成",
  "~11.8B free tokens a month. 505 providers, 76 with free access. 297 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.": "每月约118亿个免费代币。505家提供商，其中76家提供免费访问。297个免费模型。一个与OpenAI兼容的端点。智能路由、配额感知备用方案、缓存、令牌压缩、加密密钥。免费且开源（MIT）。可与 Claude Code、Codex、Cursor、Cline 和 Copilot 配合使用。",
- "DeepSeek Harness 破甲一体化安全分析插件：Android · Web · Native · Protocol · Malware · AI-Security 全领域聚合（9 bundle + 1 preset）": "DeepSeek Harness 破甲一体化安全分析插件：Android · Web · Native · 协议 · 恶意软件 · AI 安全全领域聚合（9 个捆绑包 + 1 个预设）"
+ "DeepSeek Harness 破甲一体化安全分析插件：Android · Web · Native · Protocol · Malware · AI-Security 全领域聚合（9 bundle + 1 preset）": "DeepSeek Harness 破甲一体化安全分析插件：Android · Web · Native · 协议 · 恶意软件 · AI 安全全领域聚合（9 个捆绑包 + 1 个预设）",
+ "Banana Live2D Studio · Open-source WebGL2 avatar studio with local face tracking, physics, character packs and creation tools.": "Banana Live2D Studio · 开源WebGL2头像工作室，具备本地面部跟踪、物理引擎、角色包和创作工具。",
+ "Folio is a local-first research workspace for Windows that lets you read, write, and review papers and subscribe to updates by topic or journal.": "Folio 是一个面向 Windows 的本地优先研究工作空间，可让您阅读、撰写和审阅论文，并按主题或期刊订阅更新。",
+ "Real take-home assessments from Anthropic, OpenAI, Stripe, Databricks, Airbnb and 170 top tech companies and startups, with practice tasks and runnable starters": "来自 Anthropic、OpenAI、Stripe、Databricks、爱彼迎以及 170 家顶级科技公司和初创企业的真实线上测评，包含练习任务和可运行的入门项目",
+ "番茄CLI（fanqiecli）：番茄小说全平台阅读与批量下载工具 — 在线书城阅读器 + 免依赖单文件跨平台 CLI + AI Agent Skill（Claude Code / Codex / Cursor / Antigravity）。无需模拟器与 App，打开网页或一行命令搜书、看目录、并发导出 TXT。": "番茄CLI（fanqiecli）：番茄小说全平台阅读与批量下载工具 — 在线书城阅读器 + 免依赖单文件跨平台 CLI + AI Agent Skill（Claude Code / Codex / Cursor / Antigravity）。无需模拟器与 App，打开网页或一行命令搜书、看目录、并发导出 TXT。",
+ "An Agent Skill for building Live2D avatars from illustrations with PSD2Live, layer registration, rig calibration and motion QA.": "一种 Agent 技能，用于使用 PSD2Live、图层注册、骨架校准和动作 QA 从插图创建 Live2D 头像。",
+ "Walk through Kōenji Station, Tokyo, in 2026 and 2126. A first-person Three.js experience.": "穿越东京高圆寺站，体验2026年和2126年的景象。第一人称Three.js体验。",
+ "为小游戏制作实机宣传视频的 Skill，适用于 Claude Code、Codex、Muse、Google Antigravity。": "为小游戏制作实机宣传视频的 Skill，适用于 Claude Code、Codex、Muse、Google Antigravity。",
+ "RoboFig automatically extracts the teaser figure (Figure 1) from papers at top robotics and graphics venues and turns them into a searchable, taggable gallery, so researchers can study what makes a first figure clear and attractive. It can also serve as a reference pool for AI-assisted figure generation.": "RoboFig 会自动从顶级机器人和图形学会议的论文中提取示意图（图 1），并将它们整理成一个可搜索、可加标签的图库，以便研究人员研究是什么让首图清晰且有吸引力。它还可以作为人工智能辅助生成插图的参考库。",
+ "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
+ "Rewrite any repo into a nano one. Half the code, and preserve all (selected) behaviors. Discord: https://discord.com/invite/dfVuTAB4GD": "将任何代码仓库重写为纳米级代码仓库。代码减半，保留所有（选定）行为。Discord：https://discord.com/invite/dfVuTAB4GD",
+ "Accept crypto payments, on your own terms.": "按照您自己的条件接受加密货币付款。",
+ "Drop redundant condition tokens, keep the quality, generate faster on MiniMax H3-Ref2VA + H3-Image & more": "删除多余的条件标记，保持质量，在 MiniMax H3-Ref2VA + H3-Image 等上更快地生成",
+ "Zero-cloud local memory for 53 coding agents. Indexes session logs on disk, 590-token MCP schema, sub-ms search.": "面向 53 个编码代理的零云本地内存。在磁盘上为会话日志建立索引，590 个 token 的 MCP 架构，毫秒级搜索。"
 }
