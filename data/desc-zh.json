@@ -11491,5 +11491,18 @@
  "Provider-neutral control plane for durable-state agent swarms: subprocess workers, leases, artifacts, memory, and deterministic stitching.": "适用于持久状态代理群的提供商中立控制平面：子进程工作线程、租约、构件、内存和确定性拼接。",
  "A filesystem designed for agents, with SOTA retrieval, automatic memory profiles, sync engine. Drop any file type (pdf, images, videos), and grep through them.": "专为代理设计的、具备最先进检索功能、自动内存配置文件和同步引擎的文件系统。拖放任何文件类型（PDF、图片、视频），并对其进行 grep 搜索。",
  "Active Directory Vulnerability Scanner": "Active Directory漏洞扫描器",
- "Self-hosted platform connecting agent sessions, computers, and model services. Resume tasks across devices, route chat and scheduled events, and control computers remotely. | 自托管 Agent 互联平台，连接已有会话、电脑与模型服务，支持跨设备继续原任务、消息路由、定时任务和远程操控。": "自托管平台，连接 Agent 会话、电脑和模型服务。跨设备恢复任务、路由聊天和定时事件，以及远程控制电脑。| 自托管 Agent 互联平台，连接已有会话、电脑与模型服务，支持跨设备继续原任务、消息路由、定时任务和远程操控。"
+ "Self-hosted platform connecting agent sessions, computers, and model services. Resume tasks across devices, route chat and scheduled events, and control computers remotely. | 自托管 Agent 互联平台，连接已有会话、电脑与模型服务，支持跨设备继续原任务、消息路由、定时任务和远程操控。": "自托管平台，连接 Agent 会话、电脑和模型服务。跨设备恢复任务、路由聊天和定时事件，以及远程控制电脑。| 自托管 Agent 互联平台，连接已有会话、电脑与模型服务，支持跨设备继续原任务、消息路由、定时任务和远程操控。",
+ "BandPilot（频段领航）1.2.3：按运营商选最优频段，root/Shizuku 下频段级强锁 + 通用制式 + 厂商工程模式；启动弹窗使用爷爷治疗求助与赞赏码海报，5 秒倒计时；Android APK + iOS 16+ 未签名 IPA。": "BandPilot（频段领航）1.2.3：按运营商选最优频段，root/Shizuku 下频段级强锁 + 通用制式 + 厂商工程模式；启动弹窗使用爷爷治疗求助与赞赏码海报，5 秒倒计时；Android APK + iOS 16+ 未签名 IPA。",
+ "用 GPT-6.3 Astra、Codex 和 Blender 重建雨后的爱丁堡老城。从韦弗利桥到皇家一英里，包含 14 幅街景静帧、44 秒短片及两处 360° 全景。 An editable Blender reconstruction of Edinburgh’s Old Town, built with Python, street maps and LiDAR elevation data.": "用 GPT-6.3 Astra、Codex 和 Blender 重建雨后的爱丁堡老城。从韦弗利桥到皇家一英里，包含 14 幅街景静帧、44 秒短片及两处 360° 全景。使用 Python、街道地图和 LiDAR 高程数据构建的可编辑 Blender 爱丁堡老城区重建模型。",
+ "Free order flow terminal for crypto. Footprints, delta clusters, CVD, TPO, DOM, tick replay. Windows and macOS.": "免费的加密货币订单流终端。足迹、德尔塔集群、CVD、TPO、DOM、行情回放。Windows 和 macOS。",
+ "Windows timer resolution utility for adjusting system timer intervals and measuring Sleep() precision in C++.": "Windows 定时器分辨率实用程序，用于调整系统定时器间隔并测量 C++ 中的 Sleep() 精度。",
+ "러스트기반 구동 AI 잡다한 연구": "基于 Rust 的驱动 AI 杂项研究",
+ "Quantitative Symbolic Dynamics mathematics, exact-rational Python kernel, and Lean proofs": "定量符号动力学数学、精确有理数 Python 内核和 Lean 证明",
+ "Document retrieval for AI agents (PDF, Word, PowerPoint, HTML). Same FinanceBench accuracy as PageIndex (97%) with no LLM at indexing; local MCP server, ~50 ms search.": "面向 AI 代理的文档检索（PDF、Word、PowerPoint、HTML）。与 PageIndex 具有相同的 FinanceBench 准确率（97%），索引时无需 LLM；本地 MCP 服务器，搜索用时约 50 毫秒。",
+ "A set of lint rules that ensure your agents build better interfaces.": "一套 Lint 规则，确保您的代理构建更好的界面。",
+ "Beyond Passive Evaluation：Verifiable Self-Improvement for Physical Intelligence": "超越被动评估：可验证的身体智能自我提升",
+ "Agent-first coding mode for any coding agent: -18% billed tokens on Claude Opus 5.5 and -23% on Gemini 4 Neon XHigh (16/16 SWE-Bench Pro, zero security loss, pre-registered).": "适用于任何编码代理的“代理优先”编码模式：Claude Opus 5.5 的计费令牌数减少 18%，Gemini 4 Neon XHigh 的计费令牌数减少 23%（16/16 SWE-Bench Pro，零安全损失，预注册）。",
+ "Sign-in with ChatGPT DevKit — local SDK, reusable React components, design assets, and the Paste Perfect desktop example.": "使用 ChatGPT DevKit 登录：本地 SDK、可重用 React 组件、设计资源以及 Paste Perfect 桌面示例。",
+ "Backport of Apple’s Liquid Glass system for iOS 13–18 with native API parity. Includes a reimplementation for iOS 26+ that unlocks advanced customization beyond the native system's limits.": "Apple Liquid Glass 系统针对 iOS 13–18 的反向移植，具有原生 API 同等功能。包括针对 iOS 26+ 的重新实现，可解锁超出原生系统限制的高级自定义功能。",
+ "Claude Code skills for AI-powered job search, resume tailoring, and cover letter writing": "用于 AI 驱动的求职、简历定制和求职信撰写的 Claude Code 技能"
 }
