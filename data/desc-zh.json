@@ -12296,5 +12296,7 @@
  "家宽自由 · Free home-broadband lines, zero budget — screened residential exits, relay entries, one subscription with speed/account split and self-healing patrols": "家宽自由 · 免费家庭宽带线路，零预算 — 经过筛选的住宅出口、中继入口、一个订阅即可享受速度/账户拆分和自愈巡检",
  "Hyper fast email client for the modern human, written in Rust. Linux, macOS and Windows.": "使用 Rust 编写的超快电子邮件客户端，专为现代人打造。Linux、macOS 和 Windows。",
  "USB accessory device with VL53L9 Time of Flight sensor (dToF 3D LiDAR) & 6-axis IMU": "带 VL53L9 飞行时间传感器（dToF 3D LiDAR）和 6 轴 IMU 的 USB 配件设备",
- "Control your Samsung appliances from Home Assistant over your home network, with no cloud account.": "通过家庭网络，使用 Home Assistant 控制您的三星电器，无需云账户。"
+ "Control your Samsung appliances from Home Assistant over your home network, with no cloud account.": "通过家庭网络，使用 Home Assistant 控制您的三星电器，无需云账户。",
+ "Autodesk Vred Professional 2026 is a real-time rendering and visualization tool used by automotive designers to review and present 3D product models on Windows.": "Autodesk Vred Professional 2026 是一款实时渲染和可视化工具，汽车设计师使用它在 Windows 上审阅和展示 3D 产品模型。",
+ "Lightweight native UI (~14 MB Rust) for 22 built-in coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini & more) + any ACP. Zero injection, zero footprint, mobile remote.": "轻量级原生UI（~14 MB Rust），适用于22个内置编码代理（Claude Code、Codex、Cursor、Antigravity、Gemini等）+任何ACP。零注入、零占用、移动远程。"
 }
