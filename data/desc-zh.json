@@ -12298,5 +12298,11 @@
  "USB accessory device with VL53L9 Time of Flight sensor (dToF 3D LiDAR) & 6-axis IMU": "带 VL53L9 飞行时间传感器（dToF 3D LiDAR）和 6 轴 IMU 的 USB 配件设备",
  "Control your Samsung appliances from Home Assistant over your home network, with no cloud account.": "通过家庭网络，使用 Home Assistant 控制您的三星电器，无需云账户。",
  "Autodesk Vred Professional 2026 is a real-time rendering and visualization tool used by automotive designers to review and present 3D product models on Windows.": "Autodesk Vred Professional 2026 是一款实时渲染和可视化工具，汽车设计师使用它在 Windows 上审阅和展示 3D 产品模型。",
- "Lightweight native UI (~14 MB Rust) for 22 built-in coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini & more) + any ACP. Zero injection, zero footprint, mobile remote.": "轻量级原生UI（~14 MB Rust），适用于22个内置编码代理（Claude Code、Codex、Cursor、Antigravity、Gemini等）+任何ACP。零注入、零占用、移动远程。"
+ "Lightweight native UI (~14 MB Rust) for 22 built-in coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini & more) + any ACP. Zero injection, zero footprint, mobile remote.": "轻量级原生UI（~14 MB Rust），适用于22个内置编码代理（Claude Code、Codex、Cursor、Antigravity、Gemini等）+任何ACP。零注入、零占用、移动远程。",
+ "VI Emotes | Fortnite-style emote wheel and custom skeletal pose engine for GTA VI (build 1.0.2.1)": "VI表情 | 适用于GTA VI（版本1.0.2.1）的堡垒之夜风格表情轮盘和自定义骨骼姿势引擎",
+ "Open Source Skydive": "开源跳伞",
+ "ply2d: zero-WebGL 2.5D pixel-art engine (6.9 KiB gzip), model importers, React components, engine adapters, and coding-agent skill.": "ply2d：零WebGL 2.5D像素艺术引擎（6.9 KiB gzip）、模型导入器、React组件、引擎适配器和编码代理技能。",
+ "Best AI For Generating Images And Videos For Free: https://mongoengine.org/ai-porn-generator/": "用于免费生成图像和视频的最佳人工智能：https://mongoengine.org/ai-porn-generator/",
+ "通用 AI 文生文写作与改稿秩序规程（Agent Skill），兼容 Antigravity / Claude Code / Codex 及网页端大模型": "通用 AI 文生文写作与改稿秩序规程（Agent Skill），兼容 Antigravity/Claude Code/Codex 及网页端大模型",
+ "Self-hosted personal AI workspace — coordinate Claude Code, Codex & 28+ local/SSH coding agents, live Markdown vault, and proactive inbox across desktop, web & mobile.": "自托管个人 AI 工作空间 — 在桌面、网页和移动设备上协调 Claude Code、Codex 和 28+ 个本地/SSH 编码代理、实时 Markdown 知识库以及主动收件箱。"
 }
