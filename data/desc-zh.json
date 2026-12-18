@@ -12773,5 +12773,6 @@
  "Unity Sentis runs neural network inference inside Unity projects, letting developers import ONNX models and use GPU compute for real-time AI in games and Windows apps.": "Unity Sentis 在 Unity 项目中运行神经网络推理，让开发者能够导入 ONNX 模型并使用 GPU 计算，在游戏和 Windows 应用中实现实时 AI。",
  "Soulshale: a Minecraft Java Edition server written in Rust that aims to play exactly like Vanilla. Fast, multithreaded, low on RAM.": "Soulshale：一款用 Rust 编写的《我的世界》Java 版服务器，旨在提供与原版完全一样的游戏体验。快速、多线程、低内存占用。",
  "SoloSpec turns a language model into its own diffusion drafter. ": "SoloSpec 将语言模型转化为其自身的扩散绘图工具。",
- "TurboQuant: Near-optimal KV cache quantization for LLM inference (3-bit keys, 2-bit values) with Triton kernels + vLLM integration": "TurboQuant：用于LLM推理的近乎最优KV缓存量化（3位键、2位值），采用Triton内核+vLLM集成"
+ "TurboQuant: Near-optimal KV cache quantization for LLM inference (3-bit keys, 2-bit values) with Triton kernels + vLLM integration": "TurboQuant：用于LLM推理的近乎最优KV缓存量化（3位键、2位值），采用Triton内核+vLLM集成",
+ "See your Mac’s screens, show your phone camera and talk to Skydive from your phone’s browser. Free and open source.": "查看 Mac 的屏幕，显示手机摄像头，并通过手机浏览器与 Skydive 对话。免费且开源。"
 }
