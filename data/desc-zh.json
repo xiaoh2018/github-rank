@@ -12759,5 +12759,13 @@
  "AI trading agent for US stocks: a stock scanner, stock picker and prediction engine in one CLI. Factor screening across 2,500+ tickers, risk-aware sizing, point-in-time backtests, MCP server for Claude Code, Cursor and Codex.": "美国股市的AI交易代理：将股票扫描器、选股器和预测引擎集成于一个CLI中。对2,500多个股票代码进行因子筛选、风险感知规模调整、时间点回测，以及用于Claude Code、Cursor和Codex的MCP服务器。",
  "GiliGili: A third-party Bilibili desktop client built with GPUI": "GiliGili：使用GPUI构建的第三方Bilibili桌面客户端",
  "Open-source job-search skills for Claude Code, Codex, Cursor, Copilot and Gemini CLI: score roles, tailor your résumé, fill applications up to Submit, track and prep. Uses the TrueInterview MCP.": "适用于 Claude Code、Codex、Cursor、Copilot 和 Gemini CLI 的开源求职技能：为职位评分、定制简历、填写申请表直至提交、跟踪和准备。使用 TrueInterview MCP。",
- "Multi-agent Trading System with Grok Bot.": "使用 Grok Bot 的多代理交易系统。"
+ "Multi-agent Trading System with Grok Bot.": "使用 Grok Bot 的多代理交易系统。",
+ "Dawesome Novum is a granular synthesis instrument plugin for Windows DAWs. Supports sample-to-granular resynthesis, a six-layer sound engine and modulation routing.": "Dawesome Novum是一款适用于Windows DAW的颗粒合成乐器插件。支持从采样到颗粒的再合成、六层声音引擎和调制路由。",
+ "Cinema 4D 2025 is 3D modeling and animation software used by motion designers to build scenes and render them for film and broadcast.": "Cinema 4D 2025 是一款 3D 建模和动画软件，供动态设计师用于构建场景并为其渲染，以用于电影和广播。",
+ "Layers cinematic hybrid trailer hits, risers and ensemble grooves for film scoring with the 8Dio Hybrid Tools Series.": "使用8Dio Hybrid Tools系列，为电影配乐叠加电影级混合预告片音效、渐强音和合奏律动。",
+ "Edits 4K multicam footage with titles, transitions and color grading, then exports to disc or device in Corel VideoStudio Ultimate 2025.": "使用 Corel VideoStudio Ultimate 2025 编辑 4K 多机位素材，添加片头、转场和色彩分级，然后导出到光盘或设备。",
+ "An agent-friendly game engine for pixel-art games, running on WebGPU. Sprite stacking, in Rust.": "一款基于 WebGPU 的像素风游戏引擎，对代理友好。使用 Rust 实现精灵堆叠。",
+ "Best Free AI Image And Realistic Video Generation. https://huggingface.co/ai-porns-generator.  https://undressher.ai/": "最佳免费AI图像和逼真视频生成。https://huggingface.co/ai-porns-generator。https://undressher.ai/",
+ "PCB design, reimagined. A free, open-source PCB design tool in Rust that opens and saves KiCad 10 projects, with an MCP server for AI agents.": "PCB设计，焕然一新。这是一款用Rust编写的免费开源PCB设计工具，可以打开和保存KiCad 10项目，并配备用于AI代理的MCP服务器。",
+ "THE FIRST DLSS 5 MANAGER ": "首款 DLSS 5 管理器"
 }
