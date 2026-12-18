@@ -12340,5 +12340,11 @@
  "Windows 10/11 原生任务栏音乐胶囊、独立桌面卡片与 3D 逐字歌词伴侣（水波纹调音 · 28 款动态光影专注模式 · 零注入）| Native Windows taskbar lyrics & floating music companion": "Windows 10/11 原生任务栏音乐胶囊、独立桌面卡片与 3D 逐字歌词伴侣（水波纹调音 · 28 款动态光影专注模式 · 零注入）| 原生 Windows 任务栏歌词与悬浮音乐伴侣",
  "A lightweight internet speed test utility (TUI & command), written in Rust.": "一款用 Rust 编写的轻量级网速测试工具（TUI 和命令行）。",
  "Transub Player : Not just understand it — make it look better. Live subtitle translation that keeps up, plus scene tone & LUT. ": "Transub Player：不仅要理解，还要让它看起来更好。实时字幕翻译，跟得上节奏，还提供场景色调和 LUT。",
- "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.": "一个由参数化人体模型和感知栈组成的开放生态系统，从 GNM Head 开始。"
+ "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.": "一个由参数化人体模型和感知栈组成的开放生态系统，从 GNM Head 开始。",
+ "fast image-to-3D on Mac or GPU": "在 Mac 或 GPU 上快速将图像转换为 3D",
+ "开源的企业级多租户合同与电子印章管理系统：PostgreSQL RLS 硬隔离、印章信封加密与白纸智能抠图、可视化盖章与多页骑缝签发、不可变审计。Open-source multi-tenant contract & electronic seal platform.": "开源的企业级多租户合同与电子印章管理系统：PostgreSQL RLS 硬隔离、印章信封加密与白纸智能抠图、可视化盖章与多页骑缝签发、不可变审计。开源多租户合同与电子印章平台。",
+ "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.": "面向 AI 代理和团队的开源上下文系统。具备记忆等功能的Agentic Dropbox：人员和代理共享版本化文件和知识，每个代理都能获得与其任务相关的引用上下文。",
+ "本地优先的液态玻璃音乐播放器：九源聚合搜索、无损优先下载、封面与歌词自动归档；macOS / Windows / Linux 提供约 3 MB 的 Rust 原生桌面版，也支持浏览器使用。": "本地优先的液态玻璃音乐播放器：九源聚合搜索、无损优先下载、封面与歌词自动归档；macOS/Windows/Linux 提供约 3 MB 的 Rust 原生桌面版，也支持浏览器使用。",
+ "Open-source database migration and replication with log-based CDC, data comparison and repair. Supports selected routes across MySQL, PostgreSQL, Oracle, SQL Server and TiDB.": "开源数据库迁移和复制，具备基于日志的 CDC、数据比较和修复功能。支持跨 MySQL、PostgreSQL、Oracle、SQL Server 和 TiDB 的选定路由。",
+ "Best AI For Generating Images And Videos For Free. Realistic results, fast generation, and millions already using it daily. https://mongoengine.org/ai-porn-generator/.         https://mongoengine.org/ai-porn-generator/": "用于免费生成图像和视频的最佳人工智能。逼真的效果，快速生成，已有数以百万计的用户每天使用。https://mongoengine.org/ai-porn-generator/。         https://mongoengine.org/ai-porn-generator/"
 }
