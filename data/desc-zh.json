@@ -12784,5 +12784,8 @@
  "Runs cloaked virtualized workspaces with isolated process and network containers in the Windows desktop app Clo Standalone 2026.": "在 Windows 桌面应用程序 Clo Standalone 2026 中运行带隔离进程和网络容器的隐藏式虚拟化工作空间。",
  "Vienna Symphonic Library Synchron Strings Pro is a virtual string ensemble library for Windows. Includes 16 first violins, 14 second violins and 12 violas recorded in Synchron Stage Vienna.": "Vienna Symphonic Library Synchron Strings Pro是一款适用于Windows的虚拟弦乐合奏音色库。包含在维也纳同步录音厅（Synchron Stage Vienna）录制的16把第一小提琴、14把第二小提琴和12把中提琴。",
  "\"Build-A-Library\" exercises for Beginner C Programmers": "面向初级 C 语言程序员的“构建库”练习",
- "A modern local-first project manager for Mac, Windows, and Linux, with a CLI and MCP server for AI agents.": "一款适用于 Mac、Windows 和 Linux 的现代化本地优先项目管理工具，配备 CLI 和 MCP 服务器，适用于 AI 代理。"
+ "A modern local-first project manager for Mac, Windows, and Linux, with a CLI and MCP server for AI agents.": "一款适用于 Mac、Windows 和 Linux 的现代化本地优先项目管理工具，配备 CLI 和 MCP 服务器，适用于 AI 代理。",
+ "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.": "面向 Rust 应用的免费开源应用商店和包管理器。包括一个用于 AI 代理的 MCP 服务器、一个 REST API 和一个开放注册表。",
+ "Luminar AI is a photo editor for Windows and Mac that uses automated AI tools to enhance and retouch images without manual masking.": "Luminar AI 是一款适用于 Windows 和 Mac 的照片编辑器，它使用自动化 AI 工具来增强和润色图像，无需手动抠图。",
+ "Forecast's modifications to the LAME MP3 encoder": "Forecast 对 LAME MP3 编码器的修改"
 }
