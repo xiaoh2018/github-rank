@@ -12310,5 +12310,8 @@
  "Boris FX is a professional creative software developer known for its tools for video editing, visual effects, motion graphics, compositing, and audio production.": "Boris FX是一家专业的创意软件开发商，以其视频编辑、视觉特效、动态图形、合成和音频制作工具而闻名。",
  "World of Oldcraft: The Broken Sky. An online MMO in Unreal Engine 5.9, built with AI agents. Play it, take it apart, build on it.": "《老手工艺世界：破碎的天空》。一款基于虚幻引擎5.9的在线MMO游戏，由AI代理构建。玩一玩，拆一拆，再在此基础上进行构建。",
  "Server-rendered React applications with a native Rust server.": "使用原生 Rust 服务器的服务器端渲染 React 应用程序。",
- "Open Source Implementation of Karpathy's LLM Wiki. Upload documents, connect your Claude account via MCP, and have it write your wiki ! ": "Karpathy 的 LLM Wiki 的开源实现。上传文档，通过 MCP 连接您的 Claude 账户，让它为您撰写维基！"
+ "Open Source Implementation of Karpathy's LLM Wiki. Upload documents, connect your Claude account via MCP, and have it write your wiki ! ": "Karpathy 的 LLM Wiki 的开源实现。上传文档，通过 MCP 连接您的 Claude 账户，让它为您撰写维基！",
+ "AI manga girl generator: design your own manga or anime heroine and get new pictures of her on request. Not a manga reader or downloader. Runs in the browser, 18+. Try it: https://dchai.in/g/github.com/ss": "AI漫画少女生成器：设计您自己的漫画或动漫女主角，并根据要求获得她的新图片。这不是漫画阅读器或下载器。在浏览器中运行，18+。快来试试：https://dchai.in/g/github.com/ss",
+ "Use OpenAI Skydive on Linux (Wayland/X11), Windows and Android. Ask by voice or text, draw click-through hints over apps and control them in real time. Unofficial open-source client built with Rust, Kotlin and WebRTC.": "在 Linux（Wayland/X11）、Windows 和 Android 上使用 OpenAI Skydive。通过语音或文本提问，在应用程序上绘制点击提示，并实时控制应用程序。使用 Rust、Kotlin 和 WebRTC 构建的非官方开源客户端。",
+ "Background AI agents with your tools, logins and connectors. They work until done and bring you only what needs you. Self-hosted, any model, web, desktop and phone apps.": "使用您的工具、登录信息和连接器的后台 AI 代理。它们会一直工作到完成任务，只为您提供您需要的信息。自托管，任何模型，Web、桌面和手机应用。"
 }
