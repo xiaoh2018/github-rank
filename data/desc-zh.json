@@ -12810,5 +12810,6 @@
  "In-game character editor for GTA VI: body sliders with the game's own names, size, bounce, clothes fit and whole looks. Press F5. A VISE plugin.": "GTA VI的游戏内角色编辑器：带有游戏自带名称、尺寸、弹跳、服装合身度和整体外观的身体滑块。按F5。VISE插件。",
  "UI for AI agents. React components for what agents do – agent trees, tool calls, traces, handoffs and approvals – and for the rest of your app. One file each, install with shadcn or via MCP. Free and open source.": "AI 代理的 UI。用于代理功能（代理树、工具调用、跟踪、交接和审批）以及应用程序其他部分的 React 组件。每个组件一个文件，使用 shadcn 或通过 MCP 安装。免费且开源。",
  "把 Cloudflare WARP 变成可直接导入 mihomo / Clash Meta 与小火箭的订阅链接：单文件 Worker 后端 + 管理面板，支持 AmneziaWG、MASQUE(H2/H3) 与 VPN Gate 住宅落地节点，一键部署到 Cloudflare Workers。": "将 Cloudflare WARP 转换为可直接导入 mihomo/Clash Meta 和小火箭的订阅链接：单文件 Worker 后端 + 管理面板，支持 AmneziaWG、MASQUE (H2/H3) 和 VPN Gate 住宅落地节点，一键部署到 Cloudflare Workers。",
- "VISF - WIP native paired-animation & intimacy framework for an Xbox title on VODKA & LARP": "VISF - VODKA & LARP 上 Xbox 游戏的 WIP 原生配对动画与亲密关系框架"
+ "VISF - WIP native paired-animation & intimacy framework for an Xbox title on VODKA & LARP": "VISF - VODKA & LARP 上 Xbox 游戏的 WIP 原生配对动画与亲密关系框架",
+ "TVBox Desktop —— 纯白极简的 Windows 影视聚合客户端（Electron 44 + React 19 + TypeScript 7 + Vite 7）": "TVBox Desktop —— 纯白极简的 Windows 影视聚合客户端（Electron 44 + React 19 + TypeScript 7 + Vite 7）"
 }
