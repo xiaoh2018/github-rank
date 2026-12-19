@@ -12840,5 +12840,9 @@
  "Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps": "用于将 3uTools 的 FairPlay 凭据安装到设备的独立脚本，允许对已下架的应用进行永久签名",
  "muse-inference is a standalone inference engine for running Meta's Muse models locally, starting with Muse Glimmer.": "muse-inference 是一款独立推理引擎，用于在本地运行 Meta 的 Muse 模型，首款模型为 Muse Glimmer。",
  "Complete upgrade kit for ARTEX: skills, custom tools, MCP presets, hardening rules, stealth profiles and a cross-platform installer for Windows, macOS and Linux.": "ARTEX完整升级套件：技能、自定义工具、MCP预设、强化规则、隐身配置文件以及适用于Windows、macOS和Linux的跨平台安装程序。",
- "Your app needs data from software without an API. An agent skill that builds the bridge (REST, MCP, CLI) with REA.": "您的应用程序需要来自没有 API 的软件的数据。一种使用 REA 构建桥梁（REST、MCP、CLI）的代理技能。"
+ "Your app needs data from software without an API. An agent skill that builds the bridge (REST, MCP, CLI) with REA.": "您的应用程序需要来自没有 API 的软件的数据。一种使用 REA 构建桥梁（REST、MCP、CLI）的代理技能。",
+ "Best And Realistic AI Image And Video Generators of 2026. No Signup, free lists. https://huggingface.co/nsfw-ai-generator.   https://huggingface.co/undres-ai-apps": "2026年最佳且最逼真的AI图像和视频生成器。无需注册，免费列表。https://huggingface.co/nsfw-ai-generator。   https://huggingface.co/undres-ai-apps",
+ "Open-source desktop agent harness for Windows. Coordinate models with dependency-aware parallel tasks, scoped handoffs, and in-chat artifact previews.": "适用于 Windows 的开源桌面代理工具。通过具备依赖性感知能力的并行任务、范围限定的交接以及聊天中构件预览来协调模型。",
+ "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review, decision inbox, share with team, and send all feedback to agents with one click. ": "用于随时掌握最新情况并掌控客服代表的工作空间——塑造、决策、规划、注释、审核、决策收件箱、与团队共享，以及一键将所有反馈发送给客服代表。",
+ "Open Telco (OTel) AI: an open ecosystem of telecom models, datasets, benchmarks, and reproducible training and inference recipes. A shared AI foundation that gives operators the freedom to choose their models, software, hardware, and infrastructure.": "开放式电信 (OTel) AI：一个由电信模型、数据集、基准以及可复现的训练和推理方案组成的开放式生态系统。一个共享的AI基础，让运营商能够自由选择其模型、软件、硬件和基础设施。"
 }
