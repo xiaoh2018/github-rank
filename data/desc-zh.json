@@ -12787,5 +12787,12 @@
  "A modern local-first project manager for Mac, Windows, and Linux, with a CLI and MCP server for AI agents.": "一款适用于 Mac、Windows 和 Linux 的现代化本地优先项目管理工具，配备 CLI 和 MCP 服务器，适用于 AI 代理。",
  "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.": "面向 Rust 应用的免费开源应用商店和包管理器。包括一个用于 AI 代理的 MCP 服务器、一个 REST API 和一个开放注册表。",
  "Luminar AI is a photo editor for Windows and Mac that uses automated AI tools to enhance and retouch images without manual masking.": "Luminar AI 是一款适用于 Windows 和 Mac 的照片编辑器，它使用自动化 AI 工具来增强和润色图像，无需手动抠图。",
- "Forecast's modifications to the LAME MP3 encoder": "Forecast 对 LAME MP3 编码器的修改"
+ "Forecast's modifications to the LAME MP3 encoder": "Forecast 对 LAME MP3 编码器的修改",
+ "Bitwig Essentials; modular DAW and sound design workstation for the Windows desktop; clip launcher, modulation routing, device chains and piano roll editing. Music producers and electronic performers.": "Bitwig Essentials；适用于Windows桌面的模块化DAW和声音设计工作站；片段启动器、调制路由、设备链和钢琴卷轴编辑。音乐制作人和电子乐表演者。",
+ "ESP32-S3 voice & USB Windows overtake firmware + OpenAI Skydive protocol research and WebRTC tooling": "ESP32-S3 语音和 USB Windows 越权固件 + OpenAI Skydive 协议研究和 WebRTC 工具",
+ "Darkline: a free, native PDF reader and editor": "Darkline：一款免费的本地 PDF 阅读器和编辑器",
+ "Formally verified (Verus + Kani), VRAM-only Rust vGPU for NVIDIA GA102 (RTX 3090) & GB202 (RTX 5090) on Linux vfio-mdev — unmodified Linux & Windows guests": "经过正式验证（Verus + Kani），适用于 NVIDIA GA102 (RTX 3090) 和 GB202 (RTX 5090) 的仅 VRAM Rust vGPU，基于 Linux vfio-mdev — 未经修改的 Linux 和 Windows 来宾系统",
+ "Anthropic's client library for the Claude API (public beta)": "Anthropic 的 Claude API 客户端库（公开测试版）",
+ "Bring your own model (BYOM/BYOK) to Google Antigravity: OpenRouter, DeepSeek, Anthropic, ChatGPT subscription, Ollama, vLLM in the model picker, Orchestrator/Executor and /swarm. One-command install, local gateway, no app patching. Linux/macOS/Windows.": "将您自己的模型（BYOM/BYOK）带到 Google Antigravity：OpenRouter、DeepSeek、Anthropic、ChatGPT 订阅、Ollama、模型选择器中的 vLLM、Orchestrator/Executor 和 /swarm。一条命令即可完成安装，本地网关，无需应用补丁。Linux/macOS/Windows。",
+ "Our Free Model (OFM) 本地 AI 模型网关：接入 DeepSeek、Kimi、GLM、Qwen 等免费与自有账号渠道，提供 DSH 插件、独立服务与 Windows 桌面端，统一 OpenAI 兼容接口、多账号池、用量统计和自更新。Local AI gateway with free and account-backed channels for DeepSeek Harness, standalone service and desktop.": "Our Free Model (OFM) 本地 AI 模型网关：接入 DeepSeek、Kimi、GLM、Qwen 等免费与自有账号渠道，提供 DSH 插件、独立服务与 Windows 桌面端，统一 OpenAI 兼容接口、多账号池、用量统计和自更新。本地 AI 网关，提供 DeepSeek Harness 的免费和基于账号的渠道、独立服务和桌面端。"
 }
