@@ -12838,5 +12838,7 @@
  "3D modeling, lighting and path-tracing engine built for AI agents. One 1.02 MB file. Up to 497x faster than Blender.": "专为 AI 代理打造的 3D 建模、光照和路径追踪引擎。一个 1.02 MB 的文件。比 Blender 快 497 倍。",
  "The #1 fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows and Linux. Install with npx localdive, Homebrew or Scoop.": "完全本地化、免费且开源的 OpenAI Skydive 替代品中的佼佼者。与您的电脑对话，它就会执行任务：localdive 在 macOS、Windows 和 Linux 上使用本地模型进行聆听、回答、指向和点击。使用 npx localdive、Homebrew 或 Scoop 进行安装。",
  "Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps": "用于将 3uTools 的 FairPlay 凭据安装到设备的独立脚本，允许对已下架的应用进行永久签名",
- "muse-inference is a standalone inference engine for running Meta's Muse models locally, starting with Muse Glimmer.": "muse-inference 是一款独立推理引擎，用于在本地运行 Meta 的 Muse 模型，首款模型为 Muse Glimmer。"
+ "muse-inference is a standalone inference engine for running Meta's Muse models locally, starting with Muse Glimmer.": "muse-inference 是一款独立推理引擎，用于在本地运行 Meta 的 Muse 模型，首款模型为 Muse Glimmer。",
+ "Complete upgrade kit for ARTEX: skills, custom tools, MCP presets, hardening rules, stealth profiles and a cross-platform installer for Windows, macOS and Linux.": "ARTEX完整升级套件：技能、自定义工具、MCP预设、强化规则、隐身配置文件以及适用于Windows、macOS和Linux的跨平台安装程序。",
+ "Your app needs data from software without an API. An agent skill that builds the bridge (REST, MCP, CLI) with REA.": "您的应用程序需要来自没有 API 的软件的数据。一种使用 REA 构建桥梁（REST、MCP、CLI）的代理技能。"
 }
