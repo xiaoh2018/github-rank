@@ -12924,5 +12924,11 @@
  "ai stocks ranker: open-source Python CLI scoring NVIDIA, AMD, Broadcom, Microsoft, Meta and other AI names on growth, momentum and valuation with explainable factor scores from a bundled snapshot CSV.": "人工智能股票排名工具：开源Python CLI，根据捆绑式快照CSV中的可解释性因子得分，对NVIDIA、AMD、博通、微软、Meta和其他人工智能概念股的增长、动能和估值进行评分。",
  "Unofficial Windows helper utility and PowerShell scripts to automate VMware vCenter Converter Standalone P2V/V2V migrations, pre-conversion checks, and agent cleanup.": "非官方 Windows 帮助实用程序和 PowerShell 脚本，用于自动化 VMware vCenter Converter Standalone P2V/V2V 迁移、转换前检查和代理清理。",
  "免费中国城市天气(3577城)、全国中央气象台实时预警、ECMWF/GFS/GRAPES数值预报与ERA5历史API · 零依赖CLI(qc-meteo) / AI Skill / Remote MCP Server": "免费中国城市天气（3577个城市）、全国中央气象台实时预警、ECMWF/GFS/GRAPES数值预报和ERA5历史API · 零依赖CLI（qc-meteo）/ AI技能/远程MCP服务器",
- "Typed agent tools on Qdrant 1.20 hybrid search, exposed as MCP tools and Java/.NET/TS packages by Graftcode Gateway": "Qdrant 1.20 混合搜索上的类型化代理工具，由 Graftcode Gateway 以 MCP 工具和 Java/ .NET/TS 包的形式提供"
+ "Typed agent tools on Qdrant 1.20 hybrid search, exposed as MCP tools and Java/.NET/TS packages by Graftcode Gateway": "Qdrant 1.20 混合搜索上的类型化代理工具，由 Graftcode Gateway 以 MCP 工具和 Java/ .NET/TS 包的形式提供",
+ "a no‑jailbreak customization toolbox for iPhone/iPad on iOS 26–27.3. Icon themes, wallpapers, status bar, resolution, badges, dialer & passcode themes, cleaner, Wallet card art, and Liquid Glass": "适用于 iOS 26–27.3 的 iPhone/iPad 无越狱定制工具箱。图标主题、壁纸、状态栏、分辨率、徽章、拨号器和密码主题、清理工具、钱包卡片图案和Liquid Glass",
+ "Compare interactive HTML prototypes on a local canvas and share pinned feedback with your coding agent.": "在本地画布上比较交互式 HTML 原型，并与您的编码代理共享置顶反馈。",
+ "Modular PowerShell automation scripts for unattended P2V (Physical-to-Virtual) disk backups using Sysinternals Disk2vhd on Windows.": "用于在 Windows 上使用 Sysinternals Disk2vhd 进行无人值守 P2V（物理到虚拟）磁盘备份的模块化 PowerShell 自动化脚本。",
+ "Native Rust coding-agent harness — CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm": "原生 Rust 编码代理框架 — CLI、Ratatui TUI、Tauri v2 桌面、MCP、ACP 和内置 /swarm",
+ "OlympicBench: Can Agents Win Olympic Events? 19 MuJoCo events for a Unitree G1 humanoid, scored against human world records.": "OlympicBench：智能体能否在奥运会项目中夺冠？19 项 MuJoCo 项目，由 Unitree G1 类人机器人完成，得分与人类世界纪录进行比较。",
+ "Multithreaded CPU PhysX for classic PhysX games: Metro, Borderlands 2, Mafia II, Batman: Arkham and more.": "适用于经典 PhysX 游戏的 PhysX 多线程 CPU：地铁、无主之地 2、黑手党 2、蝙蝠侠：阿卡姆等。"
 }
