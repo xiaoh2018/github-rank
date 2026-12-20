@@ -12890,5 +12890,10 @@
  "液态玻璃助手：直板 iPhone 数据层开启微信、QQ、X、微博、淘宝、小红书、哔哩哔哩、大众点评、TikTok 液态玻璃界面，不注入、不重签、不越狱。Liquid Glass enabler for WeChat, QQ, X, Weibo, Taobao, Xiaohongshu, Bilibili, Dianping and TikTok on straight iPhones (iOS 26+), data-layer config only. No injection, no re-signing, no jailbreak. UI: 中文 / English / Tiếng Việt / العربية / Русский": "液态玻璃助手：直板 iPhone 数据层开启微信、QQ、X、微博、淘宝、小红书、哔哩哔哩、大众点评、TikTok 液态玻璃界面，不注入、不重签、不越狱。适用于直板 iPhone（iOS 26+）的微信、QQ、X、微博、淘宝、小红书、哔哩哔哩、大众点评和 TikTok 的 Liquid Glass 启用工具，仅限数据层配置。无需注入，无需重签，无需越狱。UI：中文/English/Tiếng Việt/العربية/Русский",
  "Open-source coding agent harness. Run competing patches in parallel, design tests independently, and compare diffs in Git worktrees. CLI, MCP server, web and desktop.": "开源编码代理工具。并行运行相互竞争的补丁，独立设计测试，并在 Git 工作树中比较差异。CLI、MCP 服务器、网页和桌面。",
  "Sideload apps onto your Apple devices from Mac, Windows or Linux. Big updates in seconds, apps kept signed while your phone is away from home, and no iTunes needed on Windows.": "从 Mac、Windows 或 Linux 将应用旁加载到您的 Apple 设备上。几秒钟内完成大型更新，当您的手机不在家时，应用仍保持签名状态，并且在 Windows 上无需使用 iTunes。",
- "GitHub Stacked PRs": "GitHub 堆叠式拉取请求"
+ "GitHub Stacked PRs": "GitHub 堆叠式拉取请求",
+ "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.": "开源的 TradingView 替代品，采用单个原生二进制文件，使用 Anthropic 的 Rattle 编写。130 KB UI，约 8 MB RAM，0 个依赖项。无需注册，无需 API 密钥。",
+ "Open-source Windows helper & patch utility fixing archive extraction hangs, long path errors, and CLI workflow bugs in WinRAR": "开源 Windows 助手和补丁实用程序，用于修复 WinRAR 中的存档提取挂起、长路径错误和 CLI 工作流错误",
+ "An open-source Skydive alternative for Android.": "适用于Android的开源Skydive替代品。",
+ "Agent skills for BUBU Brain memory, BUBU DATA over MCP, and PIA-mRNA skill development. Each package includes a SKILL.md, task-specific references and a versioned integrity file. Browse the public catalog and request the next skill.": "用于 BUBU Brain 记忆、MCP 上的 BUBU DATA 以及 PIA-mRNA 技能开发的客服代表技能。每个软件包都包含一个 SKILL.md、针对具体任务的参考资料和一个带版本号的完整性文件。浏览公共目录并申请下一个技能。",
+ "The open-source indie mobile app stack for AI agents: 300+ iOS UI styles, 100 60fps SwiftUI/Expo motions, 166 paywalls, 1,000 ASO storefronts, 814 video ads, preflight CLI & 520k-app MCP.": "面向 AI 代理的开源独立移动应用栈：300 多种 iOS UI 样式、100 种 60fps SwiftUI/Expo 动画、166 个付费墙、1,000 个 ASO 应用商店页面、814 个视频广告、预检 CLI 和 52 万个应用的 MCP。"
 }
