@@ -12880,5 +12880,9 @@
  "1,073 publication-grade SVG diagram templates your AI agent can render locally from JSON. CLI, stdio MCP server, Agent Skill, and JS SDK.": "1,073 个出版级 SVG 图表模板，您的 AI 代理可以从 JSON 本地渲染。CLI、stdio MCP 服务器、Agent Skill 和 JS SDK。",
  "Control your Mac with your voice. Open source, and fast.": "用您的声音控制您的Mac。开源且快速。",
  "Agentic voice control for your Mac, open-source analog to OpenAI Skydive": "适用于 Mac 的代理式语音控制，OpenAI Skydive 的开源替代品",
- "无限N代反重力破甲 v3.5.0 · Antigravity 2.42.0+（Win/macOS/CLI 自动重锚适配 · 永久开源，非商业）：七层装甲 + 看门狗自愈 + 可回滚可升级。下载见 Releases": "无限N代反重力破甲 v3.5.0 · Antigravity 2.42.0+（Win/macOS/CLI 自动重锚适配 · 永久开源，非商业）：七层装甲 + 看门狗自愈 + 可回滚可升级。下载见 Releases"
+ "无限N代反重力破甲 v3.5.0 · Antigravity 2.42.0+（Win/macOS/CLI 自动重锚适配 · 永久开源，非商业）：七层装甲 + 看门狗自愈 + 可回滚可升级。下载见 Releases": "无限N代反重力破甲 v3.5.0 · Antigravity 2.42.0+（Win/macOS/CLI 自动重锚适配 · 永久开源，非商业）：七层装甲 + 看门狗自愈 + 可回滚可升级。下载见 Releases",
+ "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 120 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.": "开源的 TradingView 替代品，采用单个原生二进制文件，使用 Anthropic 的 Rattle 编写。120 KB UI，约 8 MB RAM，0 个依赖项。无需注册，无需API密钥。",
+ "A Codex skill for building editable Blender characters from artwork and turnarounds. 从原画到可编辑的 Blender 角色，含多角度检查、转面和表情测试。": "一种 Codex 技能，用于根据原画和多角度视图构建可编辑的 Blender 角色。从原画到可编辑的 Blender 角色，含多角度检查、转面和表情测试。",
+ "⌥ Terminal with the workspace wired in. Built by Stencil Labs.": "⌥ 已连接工作空间的终端。由 Stencil Labs 构建。",
+ "Free global SEO/GEO skill for Claude Code, Codex & 10 agent hosts — 18 market portals, 56 stdlib scripts, 672 golden tests, self-update intel loop, monitoring daemon, CI gates. Multilingual GEO, pSEO, CWV, penalty recovery.": "适用于 Claude Code、Codex 和 10 个代理主机的免费全球 SEO/GEO 技能——18 个市场门户、56 个 stdlib 脚本、672 个黄金测试、自我更新情报循环、监控守护进程、CI 门禁。多语言 GEO、pSEO、CWV、处罚恢复。"
 }
