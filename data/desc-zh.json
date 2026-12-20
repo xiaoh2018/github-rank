@@ -12863,5 +12863,8 @@
  "🌍 AuraWorld: An Agent Harness for Self-Evolving Code to World": "🌍 AuraWorld：一种用于自我进化代码到世界的代理工具",
  "All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio tools wired for coding agents. By @GMIDave.": "一体化AI动态图形和3D工作室工具包——38款开源视频、3D、CAD、语音和音频工具，专为编码代理而设计。由@GMIDave提供。",
  "Multi-tenant knowledge graph SaaS. Upload docs → LLM extracts entities & relations → Neo4j + Milvus → query with vector + graph retrieval. Self-hosted via Docker. 上传文档自动构建知识图谱。": "多租户知识图谱SaaS。上传文档 → LLM 提取实体和关系 → Neo4j + Milvus → 使用向量 + 图谱检索进行查询。通过 Docker 自托管。上传文档自动构建知识图谱。",
- "Official Hex-Rays IDA MCP Server.": "官方Hex-Rays IDA MCP服务器。"
+ "Official Hex-Rays IDA MCP Server.": "官方Hex-Rays IDA MCP服务器。",
+ "Prevent target apps from detecting AI Computer Use clicks on macOS — 100% zero hooks, SIP enabled, pure Kernel Virtual HID (Apple Silicon)": "防止目标应用程序检测到 macOS 上的 AI 电脑使用点击—— 100% 无钩子，SIP 已启用，纯内核虚拟 HID（Apple Silicon）",
+ "~11.8B free tokens a month. 540 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.": "每月约 118 亿个免费代币。540 家提供商，其中 78 家提供免费访问。311 个免费模型。一个与OpenAI兼容的端点。智能路由、配额感知备用方案、缓存、令牌压缩、加密密钥。免费且开源（MIT）。可与 Claude Code、Codex、Cursor、Cline 和 Copilot 配合使用。",
+ "后端+AI 全栈面试指南，覆盖Java、Go、计算机基础、数据库、分布式、高并发、系统设计、 AI 应用开发和 AI 编程。": "后端+AI 全栈面试指南，涵盖 Java、Go、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 AI 编程。"
 }
