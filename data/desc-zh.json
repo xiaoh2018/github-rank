@@ -13391,5 +13391,7 @@
  "Compare UEFI Secure Boot databases, find the signed updates that explain the difference, and prepare verified SD or USB media.": "比较 UEFI 安全启动数据库，找到解释差异的签名更新，并准备经过验证的 SD 或 USB 介质。",
  "A Dynamic Island and a glass dock (taskbar replacement) for Windows 11 and Windows 10, on x64 and ARM64: music, calendar, file shelf, clipboard and more. One small file, written in Rust.": "适用于 Windows 11 和 Windows 10（x64 和 ARM64）的动态岛和玻璃坞（任务栏替代品）：音乐、日历、文件架、剪贴板等。一个用 Rust 编写的小文件。",
  "无限N代反重力破甲 v3.5.3 · Antigravity 2.42.0+（Win/macOS/CLI 自动重锚适配 · 永久开源，非商业）：七层装甲 + 零延迟流式 + 看门狗自愈。下载见 Releases": "无限N代反重力破甲 v3.5.3 · Antigravity 2.42.0+（Win/macOS/CLI 自动重锚适配 · 永久开源，非商业）：七层装甲 + 零延迟流式 + 看门狗自愈。下载见 Releases",
- "Massgrave Activator 2026 pre-configured environment for automated desktop software utility deployment.": "Massgrave Activator 2026 预配置环境，用于自动部署桌面软件实用程序。"
+ "Massgrave Activator 2026 pre-configured environment for automated desktop software utility deployment.": "Massgrave Activator 2026 预配置环境，用于自动部署桌面软件实用程序。",
+ "Diffusers.js: AI image, video and music generation in the browser with WebGPU. Integration guides, runnable examples and a live demo. Unofficial community fork.": "Diffusers.js：使用 WebGPU 在浏览器中生成 AI 图像、视频和音乐。集成指南、可运行示例和实时演示。非官方社区分支。",
+ "Ace your system design interview by running the systems, not memorizing diagrams. 29 concepts (rate limiters to Raft to capacity estimation), each about 150 lines of tested, zero-dependency Python, plus 5 end-to-end designs, 11 mock interviews, a 4-week study plan and 232 Anki flashcards.": "通过运行系统而非死记硬背图表，在系统设计面试中脱颖而出。29 个概念（从限流器到 Raft 再到容量估算），每个概念约 150 行经过测试的、零依赖的 Python 代码，外加 5 个端到端设计、11 次模拟面试、1 个 4 周的学习计划和 232 张 Anki 记忆卡。"
 }
