@@ -13370,5 +13370,15 @@
  "Production Agent Skills for Trpc Security Audit & Vercel Ai Code Review Agent Skills Kit (Claude Code, Cursor, Codex, Windsurf).": "用于 Trpc 安全审计的生产代理技能与 Vercel AI 代码审查代理技能套件（Claude Code、Cursor、Codex、Windsurf）。",
  "Production Agent Skills for Stripe Security Audit & Codex Code Review Agent Skills Kit (Claude Code, Cursor, Codex, Windsurf).": "Stripe 安全审计与 Codex 代码审查的生产代理技能工具包（Claude Code、Cursor、Codex、Windsurf）。",
  "An all-purpose phone agent: describe what you want and it operates your phone, or automate repeat work with rules and macros.": "全能手机助手：描述您的需求，它就能操作您的手机，或者使用规则和宏来自动执行重复性工作。",
- "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.": "超过3,899项可重复使用的AI代理技能，适用于Claude Code、Codex、Cursor和Gemini CLI。AAS Core 新增了本地目录发现、代理自有选择和计划预览功能。CLI、MCP 和插件。"
+ "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.": "超过3,899项可重复使用的AI代理技能，适用于Claude Code、Codex、Cursor和Gemini CLI。AAS Core 新增了本地目录发现、代理自有选择和计划预览功能。CLI、MCP 和插件。",
+ "stock signals — swing-trade signal automation for US stocks: webhooks, dashboards and AI agents.": "股票信号——针对美国股票的波段交易信号自动化：Webhook、仪表板和AI代理。",
+ "Options calculator — Black-Scholes and binomial option pricing with greeks, breakeven and payoff.": "期权计算器 — 带有希腊字母、盈亏平衡点和收益的布莱克-舒尔斯期权定价模型和二项式期权定价模型。",
+ "Iron5G — Rust 5G NR UE, gNodeB and core simulation with no_std + alloc support": "Iron5G — Rust 5G NR UE、gNodeB 和核心模拟，支持 no_std + alloc",
+ "从一句话到能走的 HD-2D 地图。用 AI 比较布局，试走白模，制作模型与贴图，检查角色通行和镜头效果。": "从一句话到能走的 HD-2D 地图。用 AI 比较布局，试走白模，制作模型与贴图，检查角色通行和镜头效果。",
+ "[Preprint 2026] Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis": "[预印本 2026] 在能力前沿进行训练：通过策略引导的任务合成实现自我改进的搜索代理",
+ "Persistent mode plugin for Oh My Pi (OMP): multi-round execution with parallel read-only specialists, independent review, interruptible waits, and budget controls.": "适用于 Oh My Pi (OMP) 的持久模式插件：多轮执行，配备并行只读专家、独立审核、可中断等待和预算控制。",
+ "An asynchronous multi-agent reinforcement learning system for research.": "用于研究的异步多智能体强化学习系统。",
+ "iOS Wallet card face, status bar & system customization utility (iOS 26.0–27.4 beta & TrollStore)": "iOS 钱包卡片正面、状态栏和系统自定义实用工具（iOS 26.0–27.4 测试版和 TrollStore）",
+ "Best Free AI Image And Realistic Video Generation. https://huggingface.co/adult-ai-generators.  https://undressher.ai/": "最佳免费AI图像和逼真视频生成。https://huggingface.co/adult-ai-generators。https://undressher.ai/",
+ "Check Risk WAF is an all-in-one Web Application Firewall with Anti-Bot and Anti-DDoS protection at L3, L4, and L7. Available on-premises or as SaaS, it protects web apps against OWASP Top 10 attacks, CWE vulnerabilities, botnets, and DoS/DDoS. Free and unlimited for everyone, forever for personal, non-commercial use.": "Check Risk WAF 是一款一体化 Web 应用防火墙，提供 L3、L4 和 L7 层的反机器人和反 DDoS 保护。该防火墙可供本地部署或作为 SaaS 使用，可保护 Web 应用免受 OWASP 十大攻击、CWE 漏洞、僵尸网络和 DoS/DDoS 的侵害。面向所有人免费且无限制，个人非商业用途可永久使用。"
 }
