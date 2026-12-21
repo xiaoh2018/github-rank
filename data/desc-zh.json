@@ -13103,5 +13103,13 @@
  "破甲资源收藏": "破甲资源收藏",
  "GeeFox — An AI agent-powered, no-code visual web scraper that generates, fixes, and iterates scraping workflows with a single natural language prompt, designed for data collection, web scraping, and automated testing. / AI Agent 驱动的无代码可视化爬虫，一句话即可生成/修复/迭代爬虫工作流程，适用于数据采集、网页抓取和自动化测试。": "GeeFox — 一款由 AI 代理驱动的无代码可视化网页爬虫，只需一个自然语言提示即可生成、修复和迭代爬虫工作流程，专为数据采集、网页抓取和自动化测试而设计。/ AI Agent 驱动的无代码可视化爬虫，一句话即可生成/修复/迭代爬虫工作流程，适用于数据采集、网页抓取和自动化测试。",
  "Color-code Windows folders, add custom icons and cover art, and undo a whole batch. Free, open source and portable; core features work offline.": "为 Windows 文件夹添加颜色标记，添加自定义图标和封面图片，并撤消整批操作。免费、开源、便携；核心功能可离线使用。",
- "3D modeling, lighting and path tracing for AI agents. One 1.15 MB file, no dependencies.": "面向 AI 代理的 3D 建模、光照和路径追踪。一个 1.15 MB 的文件，无依赖项。"
+ "3D modeling, lighting and path tracing for AI agents. One 1.15 MB file, no dependencies.": "面向 AI 代理的 3D 建模、光照和路径追踪。一个 1.15 MB 的文件，无依赖项。",
+ "Automated mitigation, hardening, and remediation tool to protect Microsoft IIS and ASP.NET servers against the NemesIIS (CVE-2026-142748) RCE vulnerability.": "用于保护 Microsoft IIS 和 ASP.NET 服务器免受 NemesIIS (CVE-2026-142748) RCE 漏洞影响的自动化缓解、加固和修复工具。",
+ "用闲置安卓机在浏览器里接打电话、收发短信、切换 BeeSIM。Self-hosted Android calls and SMS over WebRTC.": "用闲置安卓机在浏览器里接打电话、收发短信、切换 BeeSIM。通过 WebRTC 实现自托管的安卓通话和短信功能。",
+ "The fastest open-source Skydive alternative for macOS, Windows and Linux (native Swift and .NET, 100% local voice, BYOK, no telemetry)": "适用于 macOS、Windows 和 Linux 的最快开源 Skydive 替代品（原生 Swift 和 .NET，100% 本地语音，BYOK，无遥测）",
+ "Unofficial Windows helper utility and PowerShell scripts to automate StarWind V2V Converter workflows, batch VM disk conversions (VMDK, VHDX, QCOW2), and P2V migrations.": "非官方 Windows 帮助实用程序和 PowerShell 脚本，用于自动化 StarWind V2V Converter 工作流、批量虚拟机磁盘转换（VMDK、VHDX、QCOW2）和 P2V 迁移。",
+ "Best Free AI Image And Realistic Video Generation. https://huggingface.co/ai-porn-apps.  https://undressher.ai/": "最佳免费AI图像和逼真视频生成。https://huggingface.co/ai-porn-apps。https://undressher.ai/",
+ "论文 AIGC 检测与语义降ai。降低知网、维普、格子达等平台的 AIGC/AI 检测率": "论文 AIGC 检测与语义降 ai。降低知网、维普、格子达等平台的 AIGC/AI 检测率",
+ "Claude Code skills for academic papers: deep analysis, comics, summaries | 论文工艺：深度解读、漫画生成、速览总结": "适用于学术论文的 Claude Code 技能：深度分析、漫画生成、速览总结 | 论文工艺：深度解读、漫画生成、速览总结",
+ "Lume Windows 桌面美化客户端源码（AGPL-3.0）。个性化材质目前仅支持 Windows 11 25H2 之后的版本。": "Lume Windows 桌面美化客户端源码（AGPL-3.0）。个性化材质目前仅支持 Windows 11 25H2 之后的版本。"
 }
