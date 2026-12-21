@@ -13085,5 +13085,12 @@
  "A local LaTeX and Typst editor with live preview, in-page LaTeX editing and native PDF export. 本地 LaTeX 与 Typst 编辑器，支持实时预览、LaTeX 排版页改稿和原生 PDF 导出。": "本地 LaTeX 和 Typst 编辑器，支持实时预览、LaTeX 排版页改稿和原生 PDF 导出。本地 LaTeX 与 Typst 编辑器，支持实时预览、LaTeX 排版页改稿和原生 PDF 导出。",
  "Record your day. See your progress. DayMark brings your work journal, projects, and time tracking together in one lightweight HTML file. Capture daily work, follow project progress, and create weekly reports and summaries. No installation needed. Works offline. Your data stays local.": "记录您的一天。查看您的进度。DayMark 将您的工作日志、项目和时间跟踪整合到一个轻量级的 HTML 文件中。记录日常工作，跟踪项目进度，并创建每周报告和摘要。无需安装。可离线使用。您的数据将保存在本地。",
  "Pi agent, optimized on the Hugging Face leaderboard, usable as a Pi plugin": "Pi 代理，在 Hugging Face 排行榜上经过优化，可用作 Pi 插件",
- "Folder structure as agent architecture.  ICM replaces framework-level orchestration with filesystem structure.": "文件夹结构作为代理架构。  ICM 用文件系统结构取代了框架级别的编排。"
+ "Folder structure as agent architecture.  ICM replaces framework-level orchestration with filesystem structure.": "文件夹结构作为代理架构。  ICM 用文件系统结构取代了框架级别的编排。",
+ "Anime-style 3D character editor for games. Edit VRM 1.0 avatars in a browser, on desktop, or with an AI agent.": "适用于游戏的动漫风格3D角色编辑器。在浏览器、桌面或使用 AI 代理编辑 VRM 1.0 头像。",
+ "PS5 14.00: Debug Settings physical write, kernel R/W, ELF64/elfldr v0.28 TCP 9021 loader, source-rebuilt AniketosHEN v0.04w live (single-send auto-spawn, clean reloads).": "PS5 14.00：调试设置物理写入、内核读写、ELF64/elfldr v0.28 TCP 9021 加载器、源代码重建的 AniketosHEN v0.04w 实时（单次发送自动生成、干净重载）。",
+ "Generate 3000+ procedural effects in your browser with Three.js and WebGL 2. Explore 4,804 presets and export live 3D modules, shader atlases, images or video.": "使用 Three.js 和 WebGL 2 在浏览器中生成 3000 多种程序化效果。探索 4,804 个预设，并导出实时 3D 模块、着色器图集、图像或视频。",
+ "An exploration of direct-to-Metal UI for Apple platforms in the agentic era.": "在智能体时代探索适用于 Apple 平台的直接面向 Metal 的 UI。",
+ "Open-source ImmortalWrt firmware for ZTE ZX279133, ZX279132, and ZX279131 routers and 10G PON/FTTR gateways — with NPU hardware packet offload, native 10G fiber access, and open-source Wi-Fi 6/7": "适用于 ZTE ZX279133、ZX279132 和 ZX279131 路由器以及 10G PON/FTTR 网关的开源 ImmortalWrt 固件，具备 NPU 硬件数据包分载、原生 10G 光纤接入和开源 Wi-Fi 6/7",
+ "Spanner Code Graph empowers coding agents with enterprise codebase context.": "Spanner Code Graph 为编码代理提供企业代码库上下文。",
+ "A powerful toolkit packaged as a Skill that lets coding agents turn your ideas into hight-quality, editable artwork.": "一款功能强大的工具包，以技能的形式提供，让编码代理将您的创意转化为高质量的可编辑艺术作品。"
 }
