@@ -13092,5 +13092,11 @@
  "An exploration of direct-to-Metal UI for Apple platforms in the agentic era.": "在智能体时代探索适用于 Apple 平台的直接面向 Metal 的 UI。",
  "Open-source ImmortalWrt firmware for ZTE ZX279133, ZX279132, and ZX279131 routers and 10G PON/FTTR gateways — with NPU hardware packet offload, native 10G fiber access, and open-source Wi-Fi 6/7": "适用于 ZTE ZX279133、ZX279132 和 ZX279131 路由器以及 10G PON/FTTR 网关的开源 ImmortalWrt 固件，具备 NPU 硬件数据包分载、原生 10G 光纤接入和开源 Wi-Fi 6/7",
  "Spanner Code Graph empowers coding agents with enterprise codebase context.": "Spanner Code Graph 为编码代理提供企业代码库上下文。",
- "A powerful toolkit packaged as a Skill that lets coding agents turn your ideas into hight-quality, editable artwork.": "一款功能强大的工具包，以技能的形式提供，让编码代理将您的创意转化为高质量的可编辑艺术作品。"
+ "A powerful toolkit packaged as a Skill that lets coding agents turn your ideas into hight-quality, editable artwork.": "一款功能强大的工具包，以技能的形式提供，让编码代理将您的创意转化为高质量的可编辑艺术作品。",
+ "A GIF encoder written in Rust. 26–32% smaller files at comparable image quality, using the same GIF89a format since 1989.": "一款用 Rust 编写的 GIF 编码器。在图像质量相当的情况下，文件大小可缩小 26–32%，且自 1989 年以来一直使用相同的 GIF89a 格式。",
+ "Unofficial Windows helper utility and PowerShell scripts to automate BackupChain tasks, Hyper-V/VM backup pre-checks, log monitoring, and retention cleanup.": "非官方 Windows 帮助实用程序和 PowerShell 脚本，用于自动化 BackupChain 任务、Hyper-V/VM 备份预检查、日志监控和保留清理。",
+ "张滚滚开源的 AI 教学视频《张滚滚的 AI 技能树》｜107 集免费中文动画课，8 个学习阶段，附讲稿、字幕、练习和源码。从零基础学 AI、提示词、知识库、自动化、智能体和编程。": "张滚滚开源的 AI 教学视频《张滚滚的 AI 技能树》｜107 集免费中文动画课，8 个学习阶段，附讲稿、字幕、练习和源码。从零基础学 AI、提示词、知识库、自动化、智能体和编程。",
+ "Robota": "Robota",
+ "Native keyboard & mouse controls: keys send the game's own actions, with keycap prompts": "原生键盘和鼠标控制：按键发出游戏自己的操作，并带有键帽提示",
+ "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.": "每月约 118 亿个免费 token。541 家提供商，其中 78 家提供免费访问。311 个免费模型。一个与OpenAI兼容的端点。智能路由、配额感知备用方案、缓存、令牌压缩、加密密钥。免费且开源（MIT）。可与 Claude Code、Codex、Cursor、Cline 和 Copilot 配合使用。"
 }
