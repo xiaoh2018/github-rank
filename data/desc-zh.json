@@ -13564,5 +13564,9 @@
  "Ace your system design interview by running the systems, not memorizing diagrams. 31 concepts (rate limiters to Raft to capacity estimation), each about 150 lines of tested, zero-dependency Python, plus 5 end-to-end designs, 11 mock interviews, a 4-week study plan and 248 Anki flashcards.": "通过运行系统而不是死记硬背图表，在系统设计面试中脱颖而出。31 个概念（从限流器到 Raft 再到容量估算），每个概念约 150 行经过测试的、零依赖的 Python 代码，外加 5 个端到端设计、11 次模拟面试、一个 4 周的学习计划和 248 张 Anki 记忆卡。",
  "Modular full-duplex spoken dialogue and proactive voice companion system": "模块化全双工语音对话和主动式语音伴侣系统",
  "Awesome Generative Renderers & Living Survey Hub — Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond": "出色的生成式渲染器和 Living Survey Hub——视频模型作为生成式渲染器：基础、界面、系统及其他",
- "Multimodal RL training framework for diffusion & omni models": "用于扩散模型和全向模型的多模态强化学习训练框架"
+ "Multimodal RL training framework for diffusion & omni models": "用于扩散模型和全向模型的多模态强化学习训练框架",
+ "Thin Matrix Multiplication in O(N²) Time — Przemysław Uznański (Pathway). Paper and Lean formalization.": "O(N²) 时间内的稀疏矩阵乘法 — Przemysław Uznański（Pathway）。论文和精益形式化。",
+ "Open-source token scanner and launch radar for BNB Chain: owner powers, buy and sell simulation, CAS20 roles.": "适用于BNB Chain的开源代币扫描器和上线雷达：所有者权限、买卖模拟、CAS20角色。",
+ "Ace your system design interview by running the systems, not memorizing diagrams. 32 concepts (rate limiters to Raft to capacity estimation), each about 150 lines of tested, zero-dependency Python, plus 5 end-to-end designs, 11 mock interviews, a 4-week study plan and 256 Anki flashcards.": "通过运行系统而不是死记硬背图表，在系统设计面试中脱颖而出。32 个概念（从限流器到 Raft 再到容量估算），每个概念约 150 行经过测试的、零依赖的 Python 代码，外加 5 个端到端设计、11 次模拟面试、1 个 4 周的学习计划和 256 张 Anki 闪卡。",
+ "Fortnite Skin Swapper is a client-side cosmetic modification utility for Fortnite that patches local game asset PAK and UCAS archives to swap owned default outfits, back blings, pickaxes, and emotes with rare or unreleased cosmetics visible only to the local player.": "《堡垒之夜》皮肤切换器是一款客户端外观修改工具，适用于《堡垒之夜》，它会修补本地游戏资源的 PAK 和 UCAS 存档，将已拥有的默认服装、背饰、镐和表情切换为仅本地玩家可见的稀有或未发布外观。"
 }
