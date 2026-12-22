@@ -13586,5 +13586,11 @@
  "ESP-SDR uses the undocumented raw I/Q capture functionality of ESP32 family chips to turn them into (low-duty-cycle) Software Defined Radios": "ESP-SDR 使用 ESP32 系列芯片的未记录原始 I/Q 捕获功能，将其转换为（低占空比）软件定义无线电",
  "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser.": "将游戏、应用程序和自制软件发送到越狱的 PS5，并通过电脑、手机或浏览器管理游戏机。",
  "【Mac解锁助手 / MacOverseas】原生 macOS 跨区解锁与 AI 伴侣：一键解锁 Apple 智能 / Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理 · Unlock Apple Intelligence, Any AI for Siri, Apple News & Global Maps on Mac (Liquid Glass · 中文/日本語/EN)": "【Mac解锁助手/MacOverseas】原生 macOS 跨区解锁与 AI 伴侣：一键解锁 Apple 智能/Siri 接 Claude·DeepSeek·GPT·Gemini/Apple News/国际地图/私密代理 · Unlock Apple Intelligence, Any AI for Siri, Apple News & Global Maps on Mac (Liquid Glass · 中文/日本語/EN)",
- "Block explorer for Bitcoin Efficient's PoC Network": "Bitcoin Efficient 的 PoC 网络区块浏览器"
+ "Block explorer for Bitcoin Efficient's PoC Network": "Bitcoin Efficient 的 PoC 网络区块浏览器",
+ "Lightweight Windows C++20/D3D11/DirectComposition cursor overlay that smoothly morphs a Skydive-style arrow into a sleek comet trail when moving fast.": "轻量级 Windows C++20/D3D11/DirectComposition 光标叠加层，在快速移动时将 Skydive 风格的箭头平滑地变形为流畅的彗星轨迹。",
+ "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.": "一款由Gemma和Apple Core AI驱动的本地优先macOS电脑使用代理。它能理解您的屏幕内容，并提出操作建议，而无需将数据发送到云端。",
+ "Multi-Agent Collective Intelligence — four local-first research agents for AI venture intelligence: research tracking, VC deal monitoring, WeChat and Xiaohongshu intelligence.": "多代理集体智能——四个以本地为先的研究代理，用于提供人工智能领域的创业情报：研究跟踪、风险投资交易监测、微信和小红书情报。",
+ "EZCAM: Data, Benchmark, and Policy for Embodied Photography": "EZCAM：用于实体摄影的数据、基准和政策",
+ "FeedForward for LichtFeld Studio turns video and photos into COLMAP datasets for Gaussian splatting using LingBot-Map, VGGT-Omega or LoopMap.": "LichtFeld Studio 的 FeedForward 使用 LingBot-Map、VGGT-Omega 或 LoopMap 将视频和照片转换为用于高斯渲染的 COLMAP 数据集。",
+ "酷狗概念版 第三方音乐播放器 Flutter + Rust   ": "酷狗概念版 第三方音乐播放器 Flutter + Rust"
 }
