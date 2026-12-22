@@ -44,5 +44,20 @@
     "date": "2026-11-25",
     "slug": "cat/1",
     "hasLock": true
+  },
+  {
+    "id": "1797940358304",
+    "unlockHint": "",
+    "title": "近7天 GitHub 最火的开源项目有哪些？",
+    "summary": "近7天 GitHub 新项目星标榜前10：AI 代理、3D 生成、系统移植与硬件通信最受关注。榜单数据每3小时更新、每榜取前500，适合发现刚火起来的新项目。",
+    "body": "想知道近7天 GitHub 最火的开源项目有哪些，可以看本站的「近 7 天」榜：它收录最近 7 天内创建的新项目，按星标数排序，专门用来发现刚火起来的仓库。以下为 2026-12-22 本站近7天榜的前 10 名及各自的方向。\n\n## 本周榜单前 10 项目\n\n1. **anthropics/rattle**（Rust，★ 30.8k）——本周新项目中星标最高，活跃度也居前。\n2. **the-shop/mitnc**（★ 21k）——开源许可证方向，提出 MIT + 无 CLAUDE 许可证（MITNC-1.0）。\n3. **jonathanmuller/NoModem**（C，★ 10.2k）——硬件与通信方向，用 5 美元的 ESP32-S3 实现 LTE，无调制解调器芯片、无 SIM 卡。\n4. **GuangYiDing/OPPO-Pad-Mini-macOS-Release**（C++，★ 3.1k）——系统移植方向，在 OPPO Pad Mini 上运行原生 macOS。\n5. **Bndrwe/bob**（Python，★ 2.9k）——AI 代理 + 3D 方向，面向 AI 代理的 3D 建模、动画和逼真渲染。\n6. **SirilLM/siri-llm**（JavaScript，★ 2.6k）——大模型应用方向，把 Siri 的通用问答和绘图换成自己的大模型。\n7. **emberian/swarmholler**（Python，★ 2.4k）——离线搜索方向，离线检索书籍和论文目录。\n8. **julianpatrick73/Anime-AI-Image-Video-Generator**（Python，★ 2.2k）——AI 生成方向，动漫风格的 AI 图片和视频生成。\n9. **khanhduytran0/3uFPSync**（Python，★ 2k）——工具脚本方向，处理 FairPlay 凭据与应用签名。\n10. **TiElixir/blender-anything**（Python，★ 1.9k）——3D 重建 + 代理技能方向，用手机拍摄一个地方，再在 Blender 中按真实尺寸还原。\n\n## 本周热门方向\n\n从前 10 名看，本周最火的方向集中在：AI 代理与大模型应用（3D 建模代理、Siri 接入大模型、AI 图片视频生成）、3D 生成与重建、系统移植（平板跑 macOS），以及硬件通信（ESP32 实现 LTE）。开源许可证这类话题项目也冲到了第 2 名。\n\n## 数据多久更新一次？\n\n本站榜单数据取自 GitHub，每 3 小时自动更新一次，每个榜单取前 500 个项目。除了「近 7 天」，还有「近 30 天」「近 1 年」和「总榜」可以切换，也能按语言、分类筛选，或按星标、今日增量、活跃度、Fork 排序。\n\n因为近7天榜只看新创建的项目，它特别适合发现新项目：一个仓库刚发布几天就冲进前列，往往意味着它正被开发者社区快速关注。想持续追踪 GitHub 热门项目，每天打开近7天榜看一眼即可。",
+    "category": "tech",
+    "cover": "",
+    "pinned": false,
+    "tags": [],
+    "locked": false,
+    "draft": false,
+    "date": "2026-12-22",
+    "slug": "tech/5"
   }
 ]
