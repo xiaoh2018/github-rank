@@ -13606,5 +13606,11 @@
  "Free, all-in-one, local-first video editor for Windows": "适用于 Windows 的免费一体化本地优先视频编辑器",
  "ArchLayers · An Agent Skill for turning technical documents into editable architecture diagrams. Five layouts, local rendering, SVG, PNG, HTML, JSON and draw.io.": "ArchLayers · 一种将技术文档转换为可编辑架构图的 Agent 技能。五种布局、本地渲染、SVG、PNG、HTML、JSON 和 draw.io。",
  "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Linux), ultra-low-latency, butter smooth, over Tailscale & LAN.": "最快的远程桌面。0.5 MB 原生主机（macOS · Windows · Linux），超低延迟，流畅如丝，通过 Tailscale 和局域网连接。",
- "Qwen3-TTS is an open-source series of TTS models developed by the Qwen team at Alibaba Group, supporting stable, expressive, and streaming speech generation, free-form voice design, and vivid voice cloning.": "Qwen3-TTS 是由阿里巴巴集团 Qwen 团队开发的开源 TTS 模型系列，支持稳定、富有表现力和流式语音生成、自由形式语音设计以及逼真的语音克隆。"
+ "Qwen3-TTS is an open-source series of TTS models developed by the Qwen team at Alibaba Group, supporting stable, expressive, and streaming speech generation, free-form voice design, and vivid voice cloning.": "Qwen3-TTS 是由阿里巴巴集团 Qwen 团队开发的开源 TTS 模型系列，支持稳定、富有表现力和流式语音生成、自由形式语音设计以及逼真的语音克隆。",
+ "【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unlock Apple Intelligence, Siri LLM, Apple News, Global Apple Maps & iCloud Private Relay on China/Global Mac (Liquid Glass · 中文/日本語/EN)": "【Mac解锁助手/MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。在中国/全球版 Mac 上解锁 Apple Intelligence、Siri LLM、Apple News、全球版 Apple 地图和 iCloud 私有中继（Liquid Glass · 中文/日本語/EN）",
+ "Formally Verified DeepSeek Harness": "经过正式验证的 DeepSeek Harness",
+ "An MIT-licensed reimplementation of Nix in Rust — evaluator, store, and builder. No daemon, no /nix, no Nix required.": "采用 MIT 许可证的 Nix 在 Rust 中的重新实现——求值器、存储库和构建器。无需守护进程，无需 /nix，无需 Nix。",
+ "[星布谷地] 星球资源地图-全图资源显示": "[星布谷地] 星球资源地图-全图资源显示",
+ "A UDP tunnel and VPN for bad network paths: rebuilds lost packets instead of waiting for them, uses several routes at once, and keeps packets out of sizes the path drops.": "适用于不良网络路径的 UDP 隧道和 VPN：重建丢失的数据包，而不是等待数据包；同时使用多条路由；使数据包大小不至于超出路径的丢包阈值。",
+ "📸 Free and fast RAW photo editor for Linux, macOS, and Windows.": "📸 适用于 Linux、macOS 和 Windows 的免费快速 RAW 照片编辑器。"
 }
