@@ -13592,5 +13592,19 @@
  "Multi-Agent Collective Intelligence — four local-first research agents for AI venture intelligence: research tracking, VC deal monitoring, WeChat and Xiaohongshu intelligence.": "多代理集体智能——四个以本地为先的研究代理，用于提供人工智能领域的创业情报：研究跟踪、风险投资交易监测、微信和小红书情报。",
  "EZCAM: Data, Benchmark, and Policy for Embodied Photography": "EZCAM：用于实体摄影的数据、基准和政策",
  "FeedForward for LichtFeld Studio turns video and photos into COLMAP datasets for Gaussian splatting using LingBot-Map, VGGT-Omega or LoopMap.": "LichtFeld Studio 的 FeedForward 使用 LingBot-Map、VGGT-Omega 或 LoopMap 将视频和照片转换为用于高斯渲染的 COLMAP 数据集。",
- "酷狗概念版 第三方音乐播放器 Flutter + Rust   ": "酷狗概念版 第三方音乐播放器 Flutter + Rust"
+ "酷狗概念版 第三方音乐播放器 Flutter + Rust   ": "酷狗概念版 第三方音乐播放器 Flutter + Rust",
+ "rea: reverse engineer anything — from app behavior to native binaries, with claude-code / dsh / mcp / cli integration, Android / Linux / Windows / macOS support and one-click reverse reports.": "rea：反向工程任何内容——从应用行为到原生二进制文件，支持 claude-code/dsh/mcp/cli 集成、Android/Linux/Windows/macOS，并提供一键式反向报告。",
+ "tailremote: 0.5MB ultra-low-latency remote desktop with Tailscale mesh, HEVC encoding and WebRTC transport, plus virtual display support for headless machines.": "tailremote：采用 Tailscale 网状网络、HEVC 编码和 WebRTC 传输的 0.5MB 超低延迟远程桌面，并支持无显示器的机器使用虚拟显示器。",
+ "dsh-go: DeepSeek Harness in your pocket — run DSH right on your phone, or remotely control the DSH session on your computer; DSH plugin + TUI adapter.": "dsh-go：随身携带的 DeepSeek Harness — 直接在手机上运行 DSH，或远程控制电脑上的 DSH 会话；DSH 插件 + TUI 适配器。",
+ "t3code: control Claude Code / Codex from your phone or any computer — cloud terminal + scan-to-pair, take over a running session in 30 seconds.": "t3code：通过手机或任何电脑控制 Claude Code/Codex——云终端 + 扫描配对，30 秒内接管正在运行的会话。",
+ "decepticon: an autonomous AI red-team agent that orchestrates the full pentest workflow with LangGraph — planning, recon, verification and a reviewable evidence chain.": "Decepticon：一种自主人工智能红队代理，使用 LangGraph 协调完整的渗透测试工作流程——规划、侦察、验证和可审查的证据链。",
+ "orca: run a fleet of bots with your own subscription — Claude Code, Codex, Grok and Agy; agent-IDE parallel sessions and terminals, mobile fleet view.": "orca：使用您自己的订阅运行一组机器人——Claude Code、Codex、Grok和Agy；agent-IDE并行会话和终端，移动端机器人视图。",
+ "skills: a collection of engineer skills organized per the .agents directory convention — out-of-the-box, copy-paste ready, covering code, review, debug and release.": "技能：根据 .agents 目录约定组织的工程师技能集合——开箱即用、可直接复制粘贴，涵盖代码、评审、调试和发布。",
+ "artex: an AI autonomous penetration-testing system — self-hosted, model-agnostic, MCP tool ecosystem, evidence-driven finding reports, one-click Docker deploy.": "artex：一款人工智能自主渗透测试系统——自托管、模型无关、MCP 工具生态系统、基于证据的发现报告、一键式 Docker 部署。",
+ "ViceExchange by XenoRift · A free GTA VI story save editor for PS5 and Xbox X|S. Explore the apps or build your own in the browser playground.": "XenoRift 推出的 ViceExchange · 适用于 PS5 和 Xbox X|S 的免费《GTA VI》剧情存档编辑器。探索各种应用，或在浏览器沙盒中自行构建。",
+ "Official implementation of WorldMirror 3 and Delta3R for scalable, accurate 3D reconstruction from unordered images and streaming video.": "正式实施 WorldMirror 3 和 Delta3R，以便从无序图像和流式视频中实现可扩展、准确的 3D 重建。",
+ "Free, all-in-one, local-first video editor for Windows": "适用于 Windows 的免费一体化本地优先视频编辑器",
+ "ArchLayers · An Agent Skill for turning technical documents into editable architecture diagrams. Five layouts, local rendering, SVG, PNG, HTML, JSON and draw.io.": "ArchLayers · 一种将技术文档转换为可编辑架构图的 Agent 技能。五种布局、本地渲染、SVG、PNG、HTML、JSON 和 draw.io。",
+ "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Linux), ultra-low-latency, butter smooth, over Tailscale & LAN.": "最快的远程桌面。0.5 MB 原生主机（macOS · Windows · Linux），超低延迟，流畅如丝，通过 Tailscale 和局域网连接。",
+ "Qwen3-TTS is an open-source series of TTS models developed by the Qwen team at Alibaba Group, supporting stable, expressive, and streaming speech generation, free-form voice design, and vivid voice cloning.": "Qwen3-TTS 是由阿里巴巴集团 Qwen 团队开发的开源 TTS 模型系列，支持稳定、富有表现力和流式语音生成、自由形式语音设计以及逼真的语音克隆。"
 }
