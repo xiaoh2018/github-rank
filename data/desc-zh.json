@@ -13701,5 +13701,9 @@
  "🔱SonicDecision — Pure-JEPA multilingual System-1 decision routing (63.5–327.3 MiB, multimodal & 5-language SDKs). 纯 JEPA 多语言 System-1 决策路由模型（零自回归解码、校准级联、多模态与五语言 SDK）。": "🔱SonicDecision — 纯 JEPA 多语言 System-1 决策路由模型（63.5–327.3 MiB，多模态与五语言 SDK）。纯 JEPA 多语言 System-1 决策路由模型（零自回归解码、校准级联、多模态与五语言 SDK）。",
  "AI stock screener for US equities - YAML factor strategies, MCP server, agent skill. 4 core dependencies.": "用于美国股票的 AI 选股工具 - YAML 因子策略、MCP 服务器、代理技能。4 个核心依赖项。",
  "Zero-dependency Agentic Search customer support architecture (multi-step policy lookup, channel overrides, anti-hallucination & cache": "零依赖的Agentic Search客户支持架构（多步策略查找、渠道覆盖、防幻觉和缓存）",
- "Multiagent Intelligence at Scale": "大规模多智能体智能"
+ "Multiagent Intelligence at Scale": "大规模多智能体智能",
+ "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do.": "您只需一个链接，即可将您的LLM连接到您控制的任何内容。这就是PCP（海盗上下文协议）背后的前提。无需插件、SDK或供应商批准。PCP覆盖GET（我们知道这很糟糕），因为打开链接是几乎所有AI代理都能做的一件事。",
+ "Zero-dependency WebAssembly tree-shaker in Odin + post-AST TypeScript bundler plugins (Vite/Rollup/Rolldown/esbuild)": "Odin 中的零依赖 WebAssembly tree-shaker + 后 AST TypeScript 打包工具插件（Vite/Rollup/Rolldown/esbuild）",
+ "Custom ID6 Apps: fourteen native iDrive apps (MBoost, MShift, MHDLive, MCodes, MService, MStrobe, MTemps, MLaunch, MTools, Airplay, BM3, MGFlasher, MHybrid, Save Diagnostics), plus M Apps (five of them in one app), and a Windows installer and Android app for the BMW NBT Evo ID6 head unit": "自定义 ID6 应用：十四款原生 iDrive 应用（MBoost、MShift、MHDLive、MCodes、MService、MStrobe、MTemps、MLaunch、MTools、Airplay、BM3、MGFlasher、MHybrid、Save Diagnostics），以及 M 应用（五款应用合而为一），还有适用于宝马 NBT Evo ID6 主机的 Windows 安装程序和安卓应用",
+ "小米基于灵玑OS开发并开源的面向物联网终端的智能体，应用在智能手表、AI眼镜、AI耳机、智能音箱等场景，能实现从感知到记忆，从推理到行动的全链路智能化能力，具有接入三方MCP工具、与手机智能体互联、多模型成本控制和隐私数据不出端等特性。": "小米基于灵玑OS开发并开源的面向物联网终端的智能体，应用于智能手表、AI眼镜、AI耳机、智能音箱等场景，能够实现从感知到记忆、从推理到行动的全链路智能化能力，具备接入第三方MCP工具、与手机智能体互联、多模型成本控制和隐私数据不出端等特性。"
 }
