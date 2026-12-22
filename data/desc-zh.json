@@ -13612,5 +13612,12 @@
  "An MIT-licensed reimplementation of Nix in Rust — evaluator, store, and builder. No daemon, no /nix, no Nix required.": "采用 MIT 许可证的 Nix 在 Rust 中的重新实现——求值器、存储库和构建器。无需守护进程，无需 /nix，无需 Nix。",
  "[星布谷地] 星球资源地图-全图资源显示": "[星布谷地] 星球资源地图-全图资源显示",
  "A UDP tunnel and VPN for bad network paths: rebuilds lost packets instead of waiting for them, uses several routes at once, and keeps packets out of sizes the path drops.": "适用于不良网络路径的 UDP 隧道和 VPN：重建丢失的数据包，而不是等待数据包；同时使用多条路由；使数据包大小不至于超出路径的丢包阈值。",
- "📸 Free and fast RAW photo editor for Linux, macOS, and Windows.": "📸 适用于 Linux、macOS 和 Windows 的免费快速 RAW 照片编辑器。"
+ "📸 Free and fast RAW photo editor for Linux, macOS, and Windows.": "📸 适用于 Linux、macOS 和 Windows 的免费快速 RAW 照片编辑器。",
+ "ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action": "ZDTaichu5.1-4B：一种用于理解物理世界和长时程具身动作的多模态基础模型",
+ "A growing catalogue of gym equipment modelled in code with three.js and GLSL, 66 pieces so far: real-world sizes, moving parts, live colours": "使用three.js和GLSL以代码建模的健身器材目录不断扩充，迄今已有66件：真实尺寸、可移动部件、鲜艳色彩",
+ "Same drop, standalone & ultra-light — native Xiaomi HyperConnect file transfer (50-60 MB/s) & clipboard sync on Windows & Linux in pure Rust, zero official binaries (~22 MB RAM). ｜ 同样的互传，彻底独立更轻盈 — 纯 Rust 原生双向互传（实测 50-60 MB/s）与剪贴板同步，零原厂依赖，常驻仅 ~22 MB。": "同样的互传，彻底独立更轻盈 — 纯 Rust 原生双向互传（实测 50-60 MB/s）与剪贴板同步，零原厂依赖，常驻仅 ~22 MB。｜同样的互传，彻底独立更轻盈 — 纯 Rust 原生双向互传（实测 50-60 MB/s）与剪贴板同步，零原厂依赖，常驻仅 ~22 MB。",
+ "Claude中转站测评｜Claude Code 中转站选型｜AI中转站分组对比": "Claude 中转站测评｜Claude Code 中转站选型｜AI 中转站分组对比",
+ "AI中转站推荐｜API中转站测评｜中转站排行榜": "AI中转站推荐｜API中转站测评｜中转站排行榜",
+ "GPT中转站七日实测｜Codex 中转站选型｜AI中转站比价": "GPT中转站七日实测｜Codex中转站选型｜AI中转站比价",
+ "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.": "适用于第 1 代和第 2 代 Echo Show 5 的开源固件：使用 Alpine Linux 取代 Android，不含 Alexa。一款本地 Home Assistant 语音卫星设备，配备专属触摸屏、设备内置唤醒词、SSH 和 A/B 无线更新功能。"
 }
