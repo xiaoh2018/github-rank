@@ -31,7 +31,8 @@
     "tags": [],
     "locked": false,
     "date": "2026-11-25",
-    "slug": "tech/4"
+    "slug": "tech/4",
+    "draft": true
   },
   {
     "id": "1795584752367",
@@ -43,7 +44,8 @@
     "locked": true,
     "date": "2026-11-25",
     "slug": "cat/1",
-    "hasLock": true
+    "hasLock": true,
+    "draft": true
   },
   {
     "id": "1797940358304",
