@@ -13651,5 +13651,10 @@
  "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.": "在普通应用中，在 Android 上原生运行未修改的 iOS。还包括 iPadOS、macOS、watchOS 和 tvOS。无需 Root，无需模拟。",
  "Open exercise database in JSON & CSV with muscles, equipment, gym aliases, and 3D MP4 previews. Zero-key ExerciseDB alternative backed by MoveKit's commercial H.264 workout animations and API.": "以 JSON 和 CSV 格式提供的开放式锻炼数据库，包含肌肉、器械、健身房别名和 3D MP4 预览。零密钥 ExerciseDB 替代方案，由 MoveKit 的商业 H.264 健身动画和 API 提供支持。",
  "Open firmware for Amazon Echo Shows, the Echo Spot and other smart displays: Alpine Linux instead of Fire OS, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word and signed A/B updates.": "适用于亚马逊 Echo Show、Echo Spot 和其他智能显示器的开放固件：使用 Alpine Linux 取代 Fire OS，不含 Alexa。一款本地 Home Assistant 语音卫星设备，配备专属触摸屏、设备内置唤醒词以及签名 A/B 更新。",
- "A free, open-source Stardock Fences alternative for Windows 11 and 10. Glass fences, live folders, tabs, Peek. Rust, a few MB of RAM at rest, 11 languages, portable.": "适用于 Windows 11 和 10 的免费开源 Stardock Fences 替代品。玻璃围栏、实时文件夹、选项卡、Peek。Rust，闲置时仅占用几 MB 的 RAM，支持 11 种语言，可随身携带。"
+ "A free, open-source Stardock Fences alternative for Windows 11 and 10. Glass fences, live folders, tabs, Peek. Rust, a few MB of RAM at rest, 11 languages, portable.": "适用于 Windows 11 和 10 的免费开源 Stardock Fences 替代品。玻璃围栏、实时文件夹、选项卡、Peek。Rust，闲置时仅占用几 MB 的 RAM，支持 11 种语言，可随身携带。",
+ "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.": "一款面向 AI 代理的 3D 建模、光照和渲染引擎。一个 1.16 MB 的文件，无依赖项。",
+ "给 AI 编程助手用的角色绑定、修形与动画技能：728 条经验、自查流程和 Blender 检查脚本": "给 AI 编程助手用的角色绑定、修形与动画技能：728 条经验、自查流程和 Blender 检查脚本",
+ "MonetSU · Android ADB / Root 授权管理器，采用超级莫奈液态玻璃控件": "MonetSU · Android ADB/Root 授权管理器，采用超级莫奈液态玻璃控件",
+ "Arcode desktop workspace - gate-free open-source release. No license key, no activation, no trial.": "Arcode 桌面工作区 - 无门槛开源版本。无需许可证密钥，无需激活，无需试用。",
+ "Open exercise database for fitness apps: a JSON & CSV dataset of workout exercises with muscles, equipment, gym aliases, and 3D MP4 previews. Zero-key ExerciseDB alternative backed by MoveKit's commercial H.264 exercise animations and API.": "面向健身应用的开放式锻炼数据库：一个 JSON 和 CSV 格式的锻炼动作数据集，包含肌肉、器械、健身房别名和 3D MP4 预览。零密钥 ExerciseDB 替代方案，由 MoveKit 的商业 H.264 锻炼动画和 API 提供支持。"
 }
