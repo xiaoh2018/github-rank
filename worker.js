@@ -2262,7 +2262,7 @@ async function rssXml(env, origin) {
   xml += '  <language>zh-CN</language>\n';
   xml += '  <lastBuildDate>' + new Date().toUTCString() + '</lastBuildDate>\n';
   for (const a of list.slice(0, 30)) {
-    if (!a || !a.title) continue;
+    if (!a || !a.title || a.draft === true) continue;
     const path = a.slug
       ? '/articles/' + String(a.slug).split('/').map(encodeURIComponent).join('/') + '.html'
       : '/articles#' + encodeURIComponent(String(a.id || ''));
@@ -2350,7 +2350,7 @@ async function llmsTxt(env, origin) {
     lines.push('## 文章');
     lines.push('');
     for (const a of list.slice(0, 50)) {
-      if (!a || !a.title) continue;
+      if (!a || !a.title || a.draft === true) continue;
       const artUrl = root + '/articles/' + String(a.slug || a.id).split('/').map(encodeURIComponent).join('/') + '.html';
       lines.push('- [' + String(a.title) + '](' + artUrl + ')' + (a.date ? '（' + String(a.date).slice(0, 10) + '）' : '') +
         (a.summary ? '：' + String(a.summary) : ''));
