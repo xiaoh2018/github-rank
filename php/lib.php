@@ -73,18 +73,18 @@ function lang_color($l){ $m=['Python'=>'#3572A5','JavaScript'=>'#f1e05a','TypeSc
 function head_html($title,$desc){
   $page=basename($_SERVER['SCRIPT_NAME']??'index.php'); $period=($_GET['period']??'7')==='30'?'30':'7';
   $on=function($k)use($page,$period){ $hit=($k==='7'&&$page==='index.php'&&$period==='7')||($k==='30'&&$page==='index.php'&&$period==='30')||($k==='articles'&&in_array($page,['articles.php','article.php']))||($k==='faq'&&$page==='faq.php'); return $hit?' class="on"':''; };
-  echo '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#312e81">';
+  echo '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f0b429">';
   echo '<title>'.e($title).'</title><meta name="description" content="'.e($desc).'">';
   echo '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">';
-  echo '<link rel="stylesheet" href="style.css?v=5"><script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><div class="wrap"><header>';
+  echo '<link rel="stylesheet" href="style.css?v=6"><script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><div class="wrap"><header>';
   echo '<div class="brand"><div class="title-row"><svg class="star-dot" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><h1><a href="index.php">'.e(cfg()['site_name']).'</a></h1></div>';
   echo '<p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。</p></div>';
   $rank_on=($page==='index.php')?' is-on':'';
-  echo '<nav class="mainnav"><a class="mnav'.$rank_on.'" href="index.php">榜单</a><a class="mnav'.($page==='articles.php'||$page==='article.php'?' is-on':'').'" href="articles.php">文章</a><a class="mnav'.($page==='faq.php'?' is-on':'').'" href="faq.php">问答</a><button class="mnav" type="button" onclick="showAbout()">关于本站</button><button class="mnav" type="button" onclick="showSettings()">设置</button></nav>';
-  echo '<div class="head-actions"><button class="btn" id="descBtn" type="button" title="项目描述用中文翻译，再点一次改成 GitHub 原文" onclick="toggleDesc()">描述：中文</button><button class="btn" type="button" onclick="toggleTheme()">切换主题</button></div></header><main>';
+  echo '<nav class="mainnav" aria-label="主导航"><a class="mnav'.$rank_on.'" href="index.php">榜单</a><a class="mnav'.($page==='articles.php'||$page==='article.php'?' is-on':'').'" href="articles.php">文章</a><a class="mnav'.($page==='faq.php'?' is-on':'').'" href="faq.php">问答</a></nav>';
+  echo '<div class="head-actions"><button class="btn" type="button" onclick="showAbout()">关于本站</button><button class="btn" type="button" onclick="showSettings()">设置</button><button class="btn" id="descBtn" type="button" aria-pressed="false" title="项目描述用中文翻译；再点一次改成 GitHub 原文" onclick="toggleDesc()">描述：中文</button><button class="btn" type="button" onclick="toggleTheme()">切换主题</button></div></header>';
   echo '<div id="modal" class="modal" style="display:none" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="btn modal-x" onclick="closeModal()">关闭</button><div id="modalBody"></div></div></div>';
 }
-function foot_html(){ echo '</main><footer>数据取自 GitHub，每 3 小时自动更新，每个榜取前 100 个 · 筛选条件会写进网址，复制链接就能分享同一个视图 · <a href="feed.php">榜单 Top 50（RSS）</a> · <a href="feed.php?type=articles">文章（RSS）</a><br><button class="btn" onclick="showAbout()">数据怎么来的</button> <button class="btn" onclick="scrollTo({top:0,behavior:\'smooth\'})">回到顶部</button> <a class="btn" href="admin.php">后台</a></footer></div>';
+function foot_html(){ echo '<footer>数据取自 GitHub，每 3 小时自动更新，每个榜取前 100 个 · 筛选条件会写进网址，复制链接就能分享同一个视图 · <a href="feed.php">榜单 Top 50（RSS）</a> · <a href="feed.php?type=articles">文章（RSS）</a><br><button class="btn" onclick="showAbout()">数据怎么来的</button> <button class="btn" onclick="scrollTo({top:0,behavior:\'smooth\'})">回到顶部</button> <a class="btn" href="admin.php">后台</a></footer></div>';
 echo <<<'JS'
 <script>
 function toggleTheme(){var d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"":"dark";try{localStorage.setItem("theme",d?"":"dark")}catch(e){}}
@@ -97,14 +97,15 @@ async function renderDesc(){applyDescBtn();var els=document.querySelectorAll(".d
 function toggleDesc(){descZh=!descZh;ls("descZh",descZh);renderDesc()}
 /* 收藏 / 屏蔽 */
 function favs(){return ls("favs")||[]} function blocked(){return ls("blocked")||[]}
-function markFav(){var f=favs(),b=blocked();document.querySelectorAll(".item[data-name]").forEach(function(c){var n=c.dataset.name;if(b.indexOf(n)>-1)c.style.display="none";var btn=c.querySelector(".fav-btn");if(btn)btn.textContent=f.indexOf(n)>-1?"★ 已收藏":"☆ 收藏"});var only=document.body.dataset.view==="favorites";if(only)document.querySelectorAll(".item[data-name]").forEach(function(c){if(f.indexOf(c.dataset.name)<0)c.style.display="none"})}
+function markFav(){var f=favs(),b=blocked();document.querySelectorAll(".item[data-name]").forEach(function(c){var n=c.dataset.name;if(b.indexOf(n)>-1)c.style.display="none";var btn=c.querySelector(".fav-btn");var on=f.indexOf(n)>-1;c.classList.toggle("faved",on);if(btn){btn.textContent=on?"★":"☆";btn.classList.toggle("on",on);btn.title=on?"取消收藏":"收藏"}});var only=document.body.dataset.view==="favorites";if(only)document.querySelectorAll(".item[data-name]").forEach(function(c){if(f.indexOf(c.dataset.name)<0)c.style.display="none"})}
 function toggleFav(n){var f=favs(),i=f.indexOf(n);if(i>-1)f.splice(i,1);else f.push(n);ls("favs",f);markFav()}
 function blockItem(n){var b=blocked();if(b.indexOf(n)<0)b.push(n);ls("blocked",b);markFav()}
 function copyLink(n){navigator.clipboard&&navigator.clipboard.writeText("https://github.com/"+n)}
 /* 密度 */
-function setDensity(d){ls("density",d);document.body.dataset.density=d}
+function setDensity(d){ls("density",d);document.body.dataset.density=d;document.querySelectorAll(".dens-b").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.dens===d?"true":"false")})}
 document.body.dataset.density=ls("density")||"standard";
-document.addEventListener("DOMContentLoaded",function(){renderDesc();markFav()});
+document.addEventListener("DOMContentLoaded",function(){renderDesc();markFav();setDensity(document.body.dataset.density||"standard")});
+window.addEventListener("scroll",function(){var t=document.getElementById("top");if(t)t.classList.toggle("show",scrollY>600)});
 /* 弹窗：关于 / 设置 */
 function closeModal(){document.getElementById("modal").style.display="none"}
 function openModal(h){document.getElementById("modalBody").innerHTML=h;document.getElementById("modal").style.display="flex"}
@@ -116,7 +117,7 @@ function exportCsv(){dl("favorites.csv","full_name,url\n"+favs().map(function(n)
 function importFav(inp){var f=inp.files[0];if(!f)return;f.text().then(function(t){try{ls("favs",JSON.parse(t));markFav();alert("导入完成")}catch(e){alert("文件不对")}})}
 </script>
 JS;
-echo '</body></html>'; }
+echo '<button id="top" type="button" aria-label="回到顶部" onclick="scrollTo({top:0,behavior:\'smooth\'})">↑</button></body></html>'; }
 function gh_get($url){
   $h=["User-Agent: php-github-rank","Accept: application/vnd.github+json","X-GitHub-Api-Version: 2022-11-28"];
   if(!empty(cfg()['github_token']))$h[]='Authorization: Bearer '.cfg()['github_token']; // Token 可选：无 Token 走公开 API 限额
