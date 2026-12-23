@@ -1,0 +1,18 @@
+name: FTP Deploy PHP Rank to 3V etool
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+      - name: Deploy via FTP to 3V etool
+        env:
+          FTP_USER: ${{ secrets.FTP_3V_USER }}
+          FTP_PASS: ${{ secrets.FTP_3V_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USER","$FTP_PASS" g3.3vftp.vip -e "set ftp:ssl-allow no; set ftp:passive-mode on; mkdir -pf wwwroot/etool; mirror -R --no-perms --verbose php/ wwwroot/etool/; bye"
