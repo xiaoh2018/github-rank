@@ -13757,5 +13757,9 @@
  "无限N代反重力破甲 v3.5.4 · Antigravity 2.42.0+（Win/macOS/CLI 自动重锚适配 · 永久开源，非商业）：七层装甲 + 零延迟流式 + 看门狗自愈。下载见 Releases": "无限N代反重力破甲 v3.5.4 · Antigravity 2.42.0+（Win/macOS/CLI 自动重锚适配 · 永久开源，非商业）：七层装甲 + 零延迟流式 + 看门狗自愈。下载见 Releases",
  "为 macOS · Windows · iOS · Android · Android TV 打造的全平台极简影院端 · Cross-platform minimalist cinema client": "为 macOS · Windows · iOS · Android · Android TV 打造的全平台极简影院端 · Cross-platform minimalist cinema client",
  "具身智能实验室 Embodied AI Laboratory — 面向机器人教学与入门科研的 Windows 桌面应用：MuJoCo 物理仿真 + RGB-D 视觉 + 行为克隆/PPO 强化学习全链路闭环": "具身智能实验室 Embodied AI Laboratory — 面向机器人教学与入门科研的 Windows 桌面应用：MuJoCo 物理仿真 + RGB-D 视觉 + 行为克隆/PPO 强化学习全链路闭环",
- "Minimal graphics API. Built on top of latest Vulkan extensions. As close as possibly to my \"No Graphics API\" blog post and the SIGGRAPH talk.": "极简图形 API。基于最新 Vulkan 扩展构建。尽可能贴近我的“无图形 API”博客文章和 SIGGRAPH 演讲。"
+ "Minimal graphics API. Built on top of latest Vulkan extensions. As close as possibly to my \"No Graphics API\" blog post and the SIGGRAPH talk.": "极简图形 API。基于最新 Vulkan 扩展构建。尽可能贴近我的“无图形 API”博客文章和 SIGGRAPH 演讲。",
+ "单词斩怪大作战（Word Rush）｜边打怪边背单词，学英语和日语。选对词义就出招，连续答对触发连击。免费、无广告、无需注册。A 3D Godot game for Chinese speakers learning English and Japanese vocabulary.": "单词斩怪大作战（Word Rush）｜边打怪边背单词，学英语和日语。选对词义就出招，连续答对触发连击。免费、无广告、无需注册。一款面向汉语使用者学习英语和日语词汇的 3D Godot 游戏。",
+ "A Rust virtual machine manager with a Craft interface, guided OS setup and native virtualization.": "一款使用 Rust 编写的虚拟机管理器，具有 Craft 界面、引导式操作系统设置和原生虚拟化功能。",
+ "Run model-specific optimization profiles for enhanced AI spec-driven implementation": "运行针对特定模型的优化配置文件，以实现基于 AI 规格的增强型实施",
+ "Warehouse reconstruction and multi-camera tracking with Blender, Roboflow Cloud Streaming and Rerun": "使用 Blender、Roboflow 云流媒体和 Rerun 进行仓库重建和多摄像头跟踪"
 }
