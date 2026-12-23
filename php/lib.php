@@ -32,6 +32,9 @@ class JsonDB{
     if(strpos($s,'INSERT INTO FAQS')===0){
       $this->data['faqs'][]=['id'=>++$this->data['seq']['faqs'],'q'=>$p[0],'a'=>$p[1]]; $this->save(); return [];
     }
+    if(strpos($s,'UPDATE ARTICLES')===0){foreach($this->data['articles'] as &$r)if($r['id']==(int)$p[3]){$r['title']=$p[0];$r['summary']=$p[1];$r['body']=$p[2];}$this->save();return [];}
+    if(strpos($s,'UPDATE FAQS')===0){foreach($this->data['faqs'] as &$r)if($r['id']==(int)$p[2]){$r['q']=$p[0];$r['a']=$p[1];}$this->save();return [];}
+    if(strpos($s,'DELETE FROM FAQS')===0){$this->data['faqs']=array_values(array_filter($this->data['faqs'],function($r)use($p){return $r['id']!=(int)$p[0];}));$this->save();return [];}
     if(strpos($s,'DELETE FROM ARTICLES')===0){
       $this->data['articles']=array_values(array_filter($this->data['articles'],function($r)use($p){return $r['id']!=(int)$p[0];})); $this->save(); return [];
     }
@@ -73,7 +76,7 @@ function head_html($title,$desc){
   echo '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#312e81">';
   echo '<title>'.e($title).'</title><meta name="description" content="'.e($desc).'">';
   echo '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">';
-  echo '<link rel="stylesheet" href="style.css?v=4"><script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><div class="wrap"><header>';
+  echo '<link rel="stylesheet" href="style.css?v=5"><script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><div class="wrap"><header>';
   echo '<div class="brand"><div class="title-row"><svg class="star-dot" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><h1><a href="index.php">'.e(cfg()['site_name']).'</a></h1></div>';
   echo '<p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。</p></div>';
   $rank_on=($page==='index.php')?' is-on':'';
@@ -81,7 +84,7 @@ function head_html($title,$desc){
   echo '<div class="head-actions"><button class="btn" id="descBtn" type="button" title="项目描述用中文翻译，再点一次改成 GitHub 原文" onclick="toggleDesc()">描述：中文</button><button class="btn" type="button" onclick="toggleTheme()">切换主题</button></div></header><main>';
   echo '<div id="modal" class="modal" style="display:none" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="btn modal-x" onclick="closeModal()">关闭</button><div id="modalBody"></div></div></div>';
 }
-function foot_html(){ echo '</main><footer>数据取自 GitHub，每 3 小时自动更新，每个榜取前 100 个 · 筛选条件会写进网址，复制链接就能分享同一个视图 · <a href="feed.php">榜单 Top 50（RSS）</a> · <a href="feed.php?type=articles">文章（RSS）</a><br><button class="btn" onclick="showAbout()">数据怎么来的</button> <button class="btn" onclick="scrollTo({top:0,behavior:\'smooth\'})">回到顶部</button></footer></div>';
+function foot_html(){ echo '</main><footer>数据取自 GitHub，每 3 小时自动更新，每个榜取前 100 个 · 筛选条件会写进网址，复制链接就能分享同一个视图 · <a href="feed.php">榜单 Top 50（RSS）</a> · <a href="feed.php?type=articles">文章（RSS）</a><br><button class="btn" onclick="showAbout()">数据怎么来的</button> <button class="btn" onclick="scrollTo({top:0,behavior:\'smooth\'})">回到顶部</button> <a class="btn" href="admin.php">后台</a></footer></div>';
 echo <<<'JS'
 <script>
 function toggleTheme(){var d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"":"dark";try{localStorage.setItem("theme",d?"":"dark")}catch(e){}}

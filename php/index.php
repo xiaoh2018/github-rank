@@ -34,12 +34,13 @@ echo '<label>筛选 <select name="lang"><option value="">全部语言</option>';
 echo '<label>排序 <select name="sort">';foreach(['stars'=>'按星标','today'=>'按今日增量','activity'=>'按活跃度','forks'=>'按 Fork','updated'=>'按最近更新'] as $k=>$v)echo '<option value="'.$k.'"'.($sort===$k?' selected':'').'>'.$v.'</option>';echo '</select></label>';
 echo '<label>每页 <select name="per">';foreach([20,50,100] as $n)echo '<option value="'.$n.'"'.($per===$n?' selected':'').'>每页 '.$n.' 条</option>';echo '</select></label>';
 echo '<label>密度 <select onchange="setDensity(this.value)"><option value="compact">紧凑</option><option value="standard" selected>标准</option><option value="card">卡片</option></select></label>';
-echo '<input type="text" id="q" name="q" class="grow" value="'.e($q).'" placeholder="搜索：如 rust 命令行、AI 绘图、前端 框架（按 / 快速定位）" aria-label="搜项目、语言、标签"><button class="btn on">搜索</button></form>';
+echo '<input type="search" id="q" name="q" class="grow" autocomplete="off" oninput="instantSearch(this.value)" value="'.e($q).'" placeholder="搜索：如 rust 命令行、AI 绘图、前端 框架（按 / 快速定位）" aria-label="搜项目、语言、标签"><button class="btn on">搜索</button></form>';
 echo '</div><div class="cats"><span>项目分类</span>';
 echo '<a class="tag'.($cat===''?' on':'').'" href="'.$qs(['cat'=>'','page'=>1]).'">全部</a>';
 foreach(array_keys($cats) as $c)echo '<a class="tag'.($cat===$c?' on':'').'" href="'.$qs(['cat'=>$c,'page'=>1]).'">'.e($c).'</a>';
 if($cat)echo '<span>正在看主题 '.e($cat).' <a href="'.$qs(['cat'=>'']).'">清除主题</a></span>';
 echo '</div></section>';
+echo '<div class="toolrow"><div class="controls"><a class="btn ghost" href="'.$qs(['view'=>'favorites','page'=>1]).'">☆ 只看收藏</a><button class="btn ghost" type="button" id="btnRefresh" onclick="refreshNow()">↻ 立即刷新</button><button class="btn ghost" type="button" id="btnClearQ" onclick="clearQ()"'.($q?'':' hidden').'>清空搜索</button></div></div><p class="note" id="srcNote"></p><div id="status" role="status"></div>';
 $total=0;foreach($filtered as $r)$total+=(int)$r['stars'];
 echo '<div class="stats"><div class="stat"><b>'.count($filtered).'</b><span>上榜项目</span></div><div class="stat"><b>'.fmt_num($total).'</b><span>总星标</span></div><div class="stat"><b>'.($filtered?'★ '.fmt_num($filtered[0]['stars']):'-').'</b><span>榜首星标</span></div><div class="stat"><b>'.e($rows?substr($rows[0]['fetched_at']??'',5,11):'-').'</b><span>更新时间</span></div></div>';
 if($langs){echo '<section class="panel"><h2 class="sec" style="margin:0 0 8px">分析：语言 · 作者 · 变化</h2><div class="langbar">';$mx=max($langs);foreach(array_slice($langs,0,10,true) as $l=>$c)echo '<div class="langrow"><span><i class="lang-dot" style="background:'.lang_color($l).'"></i>'.e($l).'</span><div class="bar"><i style="width:'.round($c/$mx*100).'%"></i></div><b>'.$c.'</b></div>';echo '</div></section>';}
@@ -67,6 +68,21 @@ if($view==='developers'||$view==='organizations'){
  echo '<nav class="pager">';if($page>1)echo '<a class="btn" href="'.$qs(['page'=>$page-1]).'">上一页</a>';echo '<span>跳到 '.$page.' / '.$pages.' 页</span>';if($page<$pages)echo '<a class="btn" href="'.$qs(['page'=>$page+1]).'">下一页</a>';echo '</nav>';
 }
 echo '<script>document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();document.getElementById("q").focus()}})</script>';
+echo <<<'JS'
+<script>
+var ZHMAP={'绘图':'image','命令行':'cli','框架':'framework','智能':'ai','翻译':'translate','下载':'download','视频':'video','图片':'image','音乐':'music','聊天':'chat','浏览器':'browser'};
+function instantSearch(v){var ws=v.trim().toLowerCase().split(/\s+/).filter(Boolean).map(function(w){return ZHMAP[w]||w});var n=0;document.querySelectorAll('#list .item').forEach(function(c){var hay=c.textContent.toLowerCase();var hit=ws.every(function(w){return hay.indexOf(w)>-1});c.style.display=hit?'':'none';if(hit)n++});var b=document.getElementById('btnClearQ');if(b)b.hidden=!v;document.getElementById('status').textContent=v?('当前页匹配 '+n+' 个，按回车在全部榜单里搜'):'';try{var u=new URL(location.href);if(v)u.searchParams.set('q',v);else u.searchParams.delete('q');history.replaceState(null,'',u)}catch(e){}}
+function clearQ(){var q=document.getElementById('q');q.value='';instantSearch('');q.focus()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+async function refreshNow(){var btn=document.getElementById('btnRefresh'),note=document.getElementById('srcNote');btn.disabled=true;btn.textContent='↻ 刷新中…';note.textContent='正在从 GitHub 实时抓取…';
+var period=new URLSearchParams(location.search).get('period')||'7';var query='stars:>50';if(period!=='all'){var d=new Date(Date.now()-parseInt(period)*864e5);query+=' created:>='+d.toISOString().slice(0,10)}
+var h={'Accept':'application/vnd.github+json'};var tok=(typeof ls==='function'&&ls('ghToken'))||'';if(tok)h['Authorization']='Bearer '+tok;
+try{var r=await fetch('https://api.github.com/search/repositories?q='+encodeURIComponent(query)+'&sort=stars&order=desc&per_page=100',{headers:h});if(!r.ok)throw new Error('GitHub 返回 '+r.status+(r.status===403?'（限额，设置里填 Token 可提高）':''));var j=await r.json();var items=j.items||[];
+document.getElementById('list').innerHTML=items.map(function(x,i){return '<li class="item" data-name="'+esc(x.full_name)+'"><div class="rank">'+(i+1)+'</div><div><a class="name" target="_blank" rel="nofollow noopener" href="'+esc(x.html_url)+'">'+esc(x.full_name)+'</a> <button class="btn fav-btn" onclick="toggleFav(this.closest(\'.item\').dataset.name)">☆ 收藏</button>'+(x.description?'<p class="desc" data-orig="'+esc(x.description)+'">'+esc(x.description)+'</p>':'')+'<div class="meta"><span class="stars">★ '+x.stargazers_count.toLocaleString()+'</span><span>⑂ '+(x.forks_count||0).toLocaleString()+'</span>'+(x.language?'<span>'+esc(x.language)+'</span>':'')+'<span>创建 '+String(x.created_at).slice(0,10)+'</span><span>更新 '+String(x.pushed_at).slice(0,10)+'</span></div></div></li>'}).join('');
+note.textContent='已实时刷新：'+items.length+' 个项目 · '+new Date().toLocaleTimeString()+'（浏览器直连 GitHub，不写服务器）';if(typeof renderDesc==='function')renderDesc();if(typeof markFav==='function')markFav();
+}catch(e){note.textContent='刷新失败：'+e.message+'，仍显示服务器数据。'}btn.disabled=false;btn.textContent='↻ 立即刷新'}
+</script>
+JS;
 $arts=db()->query("SELECT * FROM articles ORDER BY id DESC LIMIT 6")->fetchAll();
 echo '<h2 class="sec">最新文章 <a class="btn" href="articles.php">全部文章</a></h2>';
 if($arts){echo '<div class="arts">';foreach($arts as $a)echo '<div class="art"><h3><a href="article.php?id='.(int)$a['id'].'">'.e($a['title']).'</a></h3><p>'.e($a['summary']).'</p></div>';echo '</div>';}else echo '<div class="empty">暂无文章</div>';
