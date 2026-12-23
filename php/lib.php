@@ -93,7 +93,7 @@ function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)|
 var descZh=ls("descZh")!==false;
 function applyDescBtn(){var b=document.getElementById("descBtn");if(b)b.textContent=descZh?"描述：中文":"描述：原文"}
 async function tr(t){var c=ls("trCache")||{};if(c[t])return c[t];try{var r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q="+encodeURIComponent(t));var j=await r.json();var s=j[0].map(function(x){return x[0]}).join("");c[t]=s;ls("trCache",c);return s}catch(e){return t}}
-async function renderDesc(){applyDescBtn();var els=document.querySelectorAll(".desc[data-orig]");for(var i=0;i<els.length;i++){var el=els[i],o=el.dataset.orig;if(!o)continue;if(!descZh||/[\u4e00-\u9fff]/.test(o)){el.textContent=o}else{el.textContent=await tr(o)}}}
+async function renderDesc(){applyDescBtn();var els=document.querySelectorAll(".desc[data-orig]");for(var i=0;i<els.length;i++){var el=els[i],o=el.dataset.orig,zh=el.dataset.zh||'';if(descZh&&zh){el.textContent=zh;continue}if(!o){el.textContent=zh;continue}if(!descZh||/[\u4e00-\u9fff]/.test(o)){el.textContent=o}else{el.textContent=await tr(o)}}}
 function toggleDesc(){descZh=!descZh;ls("descZh",descZh);renderDesc()}
 /* 收藏 / 屏蔽 */
 function favs(){return ls("favs")||[]} function blocked(){return ls("blocked")||[]}
@@ -118,6 +118,50 @@ function importFav(inp){var f=inp.files[0];if(!f)return;f.text().then(function(t
 </script>
 JS;
 echo '<button id="top" type="button" aria-label="回到顶部" onclick="scrollTo({top:0,behavior:\'smooth\'})">↑</button></body></html>'; }
+
+/* 作者没写简介的项目：用 README 首段补原文 + 人工中文译文，避免卡片空白 */
+function desc_map(){ return [
+ 'anthropics/rattle'=>['Rattle is a Rust-like, dependently-typed language for end-to-end verification of general-purpose programs, with fast compilation and fast binaries.','Anthropic 的研究预览：类 Rust 的依赖类型编程语言，主打程序端到端形式化验证（一直验证到可执行文件字节），同时追求编译快、二进制性能高。作者未写简介，此为 README 摘要。'],
+ 'taehnkim/webxtract'=>['Extract title, authors, publication date, and clean article body from raw HTML in ~4.6 ms. Zero runtime dependencies.','从原始 HTML 里快速提取标题、作者、发布日期和干净正文，约 4.6 毫秒，零运行时依赖，可跑在 Node、边缘 Worker 和浏览器。'],
+ 'Mdx2025/prisma-render'=>['Build 3D models in code. Render photorealistic images and animations on the CPU. No GPU required.','用代码建 3D 模型、只用 CPU 渲染照片级图片和动画，不需要 GPU 的实验性 C++20 引擎。'],
+ 'dodoflump/K2XPC'=>['K2XPC runs Killzone 2 natively on Windows, built from your own copy of the game. It is not an emulator.','让 PS3 游戏《杀戮地带2》在 Windows 上原生运行（把原代码转译成 x86-64，不是模拟器），需自备正版游戏。'],
+ 'Destroyerterbarn/PClabs'=>['','作者未填写简介，README 也没有项目说明；主题标签涉及游戏移植。点项目名去 GitHub 看详情。'],
+ 'wy51ai/weduboard'=>['老师在无限白板上写例题、画图或贴入题目截图，AI 读懂板书并生成可审核的题目草稿。','教师白板与教研工作台：在无限白板上写画或贴题目截图，AI 读懂板书生成可审核的题目草稿，支持课堂投屏、组卷和题库导入。'],
+ 'QwenLM/Qwen-SVG'=>['Qwen-SVG generates visuals, language, and audio through a shared code representation.','通义千问的 SVG 生成模型：用共享的代码表示同时生成视觉、语言和音频。'],
+ 'MiniMax-AI/MFlashKV'=>['MFlashKV lets accelerator kernels read and write 4 KiB blocks on an NVMe SSD.','MiniMax 的存储加速库：让 GPU 等加速器内核直接读写 NVMe SSD 上的 4 KiB 数据块，服务大模型 KV 缓存。'],
+ 'lostfnm/hotd0g'=>['Hotd0g is a sandbox escape for iOS 15.0 to 27.3 (RC).','iOS 15.0–27.3 的沙盒逃逸漏洞研究（安全研究项目，介绍其利用链原理）。'],
+ 'LumineResearch/Lumine2'=>['Lumine 2: The First Generalist Agent that Completes Full-Length AAA Games','通用游戏智能体：能完整打通整部 3A 大作的 AI Agent，含模型权重与数据集。'],
+ 'wespreadjam/openaeo'=>['Free, open-source AEO: how to get your product recommended when buyers ask ChatGPT, Claude, Gemini and other AI what to use.','免费开源的 AEO（AI 搜索优化）工具包：让产品在用户问 ChatGPT、Claude、Gemini 等 AI 时被推荐，含审计技能和案例知识库。'],
+ 'larp-more-better/larp-more-better'=>['General-purpose Windows x64 compatibility and translation runtime for Xbox Series (GDK) titles.','在 Windows x64 上运行 Xbox Series（GDK）游戏的兼容转译运行时，需自备正版游戏文件。'],
+ 'EchoStretch/kstuff-ng'=>['FPKG support. FSELF loading. Integrated rest-mode handling. Next-generation PS5 kstuff.','PS5 的 kstuff 下一代载荷：支持 FPKG、FSELF 加载和待机模式处理，兼容固件 1.00–13.60。'],
+ 'google-research/harness2'=>['Recursive Agent Harnessing for an Open World','Google Research 的智能体框架研究：面向开放世界的递归 Agent 编排（Harness²），含论文与基准测试。'],
+];}
+function repo_desc($r){
+  $name=$r['full_name']??''; $orig=trim((string)($r['description']??'')); $map=desc_map();
+  if(isset($map[$name]))return ['orig'=>$orig!==''?$orig:$map[$name][0],'zh'=>$map[$name][1]];
+  if($orig!=='')return ['orig'=>$orig,'zh'=>''];
+  $bits=[]; if(!empty($r['language']))$bits[]=$r['language'].' 项目';
+  if(!empty($r['topics']))$bits[]='主题：'.implode('、',array_slice($r['topics'],0,4));
+  return ['orig'=>'','zh'=>'作者未填写简介'.($bits?'（'.implode('，',$bits).'）':'').'，点项目名去 GitHub 看 README。'];
+}
+function gh_readme_desc($full){
+  $url='https://api.github.com/repos/'.$full.'/readme';
+  $h=["User-Agent: php-github-rank","Accept: application/vnd.github.raw+json"];
+  if(!empty(cfg()['github_token']))$h[]='Authorization: Bearer '.cfg()['github_token'];
+  $body=false;
+  if(function_exists('curl_init')){$ch=curl_init($url);curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_HTTPHEADER=>$h,CURLOPT_TIMEOUT=>8,CURLOPT_CONNECTTIMEOUT=>5]);$body=curl_exec($ch);$code=curl_getinfo($ch,CURLINFO_RESPONSE_CODE);curl_close($ch);if($code!==200)$body=false;}
+  else{$ctx=stream_context_create(['http'=>['header'=>implode("\r\n",$h),'timeout'=>8,'ignore_errors'=>true]]);$body=@file_get_contents($url,false,$ctx);}
+  if(!$body)return '';
+  foreach(preg_split('/\n\s*\n/',$body) as $para){
+    $t=trim($para);
+    if($t===''||$t[0]==='#'||$t[0]==='<'||$t[0]==='>'||$t[0]==='|'||strpos($t,'![')===0||strpos($t,'[!')!==false)continue;
+    $t=preg_replace('/!\[[^\]]*\]\([^)]*\)/','',$t);
+    $t=preg_replace('/\[([^\]]+)\]\([^)]*\)/','$1',$t);
+    $t=trim(preg_replace('/\s+/',' ',strip_tags(str_replace(['**','__','`'],'',$t))));
+    if(mb_strlen($t)>=40)return mb_substr($t,0,240);
+  }
+  return '';
+}
 function gh_get($url){
   $h=["User-Agent: php-github-rank","Accept: application/vnd.github+json","X-GitHub-Api-Version: 2022-11-28"];
   if(!empty(cfg()['github_token']))$h[]='Authorization: Bearer '.cfg()['github_token']; // Token 可选：无 Token 走公开 API 限额
@@ -147,6 +191,6 @@ function fetch_repos($period){
   $data=gh_get($url); $pdo=db(); $now=date('Y-m-d H:i:s');
   $pdo->prepare("DELETE FROM repos WHERE period=?")->execute([(string)$days]);
   $s=$pdo->prepare("REPLACE INTO repos(id,full_name,description,language,stars,forks,url,created_at,pushed_at,period,fetched_at,topics,owner_type,owner_avatar) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
-  $n=0; foreach($data['items'] as $r){ $s->execute([$r['id'],$r['full_name'],$r['description']??'',$r['language']??'',$r['stargazers_count'],$r['forks_count'],$r['html_url'],$r['created_at'],$r['pushed_at'],(string)$days,$now,$r['topics']??[],$r['owner']['type']??'',$r['owner']['avatar_url']??'']); $n++; }
+  $n=0; $cache=[]; foreach($data['items'] as $r){ $desc=trim((string)($r['description']??'')); if($desc===''){ $m=desc_map(); if(isset($m[$r['full_name']])&&$m[$r['full_name']][0]!=='')$desc=$m[$r['full_name']][0]; else { if(!isset($cache[$r['full_name']]))$cache[$r['full_name']]=gh_readme_desc($r['full_name']); $desc=$cache[$r['full_name']]; } } $s->execute([$r['id'],$r['full_name'],$desc,$r['language']??'',$r['stargazers_count'],$r['forks_count'],$r['html_url'],$r['created_at'],$r['pushed_at'],(string)$days,$now,$r['topics']??[],$r['owner']['type']??'',$r['owner']['avatar_url']??'']); $n++; }
   return $n;
 }

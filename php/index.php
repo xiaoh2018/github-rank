@@ -15,7 +15,7 @@ if($sort==='today')usort($rows,function($a,$b)use($age){return ($b['stars']/$age
 if($sort==='activity')usort($rows,function($a,$b){$sc=function($r){return ($r['forks']??0)*2+max(0,30-(time()-strtotime($r['pushed_at']??'now'))/86400)*100;};return $sc($b)<=>$sc($a);});
 $filtered=array_values(array_filter($rows,function($r)use($q,$lang,$cat,$cats,$zhmap){
  if($lang&&strtolower($r['language']??'')!==strtolower($lang))return false;
- $hay=strtolower($r['full_name'].' '.($r['language']??'').' '.($r['description']??'').' '.implode(' ',$r['topics']??[]));
+ $rd0=repo_desc($r); $hay=strtolower($r['full_name'].' '.($r['language']??'').' '.($r['description']??'').' '.$rd0['zh'].' '.implode(' ',$r['topics']??[]));
  if($cat&&isset($cats[$cat])){$hit=false;foreach($cats[$cat] as $k)if(strpos($hay,strtolower($k))!==false)$hit=true;if(!$hit)return false;}
  if($q){foreach(preg_split('/\s+/',$q) as $w){$w=strtolower($zhmap[$w]??$w);if(strpos($hay,$w)===false)return false;}}
  return true;}));
@@ -63,7 +63,7 @@ if($view==='developers'||$view==='organizations'){
  foreach($slice as $r){$i++;
   echo '<li class="item" data-name="'.e($r['full_name']).'"><div class="rank">'.($i<=3?'<span class="rank-top rank-'.$i.'">'.$i.'</span>':str_pad($i,2,'0',STR_PAD_LEFT)).'</div><div>';
   echo '<a class="name" href="'.e($r['url']).'" target="_blank" rel="nofollow noopener">'.e($r['full_name']).'</a>';
-  if(!empty($r['description']))echo '<p class="desc" data-orig="'.e($r['description']).'">'.e($r['description']).'</p>';
+  $rd=repo_desc($r); echo '<p class="desc" data-orig="'.e($rd['orig']).'" data-zh="'.e($rd['zh']).'">'.e($rd['zh']!==''?$rd['zh']:$rd['orig']).'</p>';
   if(!empty($r['topics'])){echo '<div class="tags">';foreach(array_slice($r['topics'],0,6) as $t)echo '<a class="tag" href="'.$qs(['q'=>$t,'page'=>1]).'">'.e($t).'</a>';echo '</div>';}
   echo '<div class="meta"><span class="stars">★ '.fmt_num($r['stars']).'</span><span>今日增量 ≈'.fmt_num(round($r['stars']/$age($r))).'</span><span>⑂ '.fmt_num($r['forks']??0).'</span>';
   if(!empty($r['language']))echo '<span><i class="lang-dot" style="background:'.lang_color($r['language']).'"></i>'.e($r['language']).'</span>';
@@ -99,6 +99,7 @@ $chg=$filtered;usort($chg,function($a,$b)use($age){return ($b['stars']/$age($b))
 if($chg){echo '<div class="dist"><div class="dist-title">今日增量</div>';foreach(array_slice($chg,0,6) as $r)echo '<div class="chg-row"><a target="_blank" rel="nofollow noopener" href="'.e($r['url']).'">'.e($r['full_name']).'</a><b>+'.fmt_num(round($r['stars']/$age($r))).'</b></div>';echo '</div>';}
 echo '</aside></div>';/* .layout */
 echo '<script>document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();document.getElementById("q").focus()}})</script>';
+echo '<script>var DESC_ZH='.json_encode(array_map(function($v){return $v[1];},desc_map()),JSON_UNESCAPED_UNICODE).';</script>';
 echo <<<'JS'
 <script>
 var ZHMAP={'绘图':'image','命令行':'cli','框架':'framework','智能':'ai','翻译':'translate','下载':'download','视频':'video','图片':'image','音乐':'music','聊天':'chat','浏览器':'browser'};
@@ -110,7 +111,7 @@ var period=new URLSearchParams(location.search).get('period')||'7';var query='st
 var h={'Accept':'application/vnd.github+json'};var tok=(typeof ls==='function'&&ls('ghToken'))||'';if(tok)h['Authorization']='Bearer '+tok;
 try{var r=await fetch('https://api.github.com/search/repositories?q='+encodeURIComponent(query)+'&sort=stars&order=desc&per_page=100',{headers:h});if(!r.ok)throw new Error('GitHub 返回 '+r.status+(r.status===403?'（限额，设置里填 Token 可提高）':''));var j=await r.json();var items=j.items||[];
 var top=items.length?items[0].stargazers_count:1;
-document.getElementById('list').innerHTML=items.map(function(x,i){var rank=i<3?'<span class="rank-top rank-'+(i+1)+'">'+(i+1)+'</span>':String(i+1).padStart(2,'0');return '<li class="item" data-name="'+esc(x.full_name)+'"><div class="rank">'+rank+'</div><div><a class="name" target="_blank" rel="nofollow noopener" href="'+esc(x.html_url)+'">'+esc(x.full_name)+'</a>'+(x.description?'<p class="desc" data-orig="'+esc(x.description)+'">'+esc(x.description)+'</p>':'')+'<div class="meta"><span class="stars">★ '+x.stargazers_count.toLocaleString()+'</span><span>⑂ '+(x.forks_count||0).toLocaleString()+'</span>'+(x.language?'<span>'+esc(x.language)+'</span>':'')+'<span>创建 '+String(x.created_at).slice(0,10)+'</span><span>更新 '+String(x.pushed_at).slice(0,10)+'</span></div><div class="starbar"><i style="width:'+Math.max(2,Math.round(x.stargazers_count/top*100))+'%"></i></div></div><button class="fav fav-btn" type="button" title="收藏" aria-label="收藏" onclick="toggleFav(this.closest(\'.item\').dataset.name)">☆</button><div class="item-acts"><button class="mini" type="button" onclick="copyLink(this.closest(\'.item\').dataset.name)">复制链接</button><button class="mini" type="button" onclick="blockItem(this.closest(\'.item\').dataset.name)">不感兴趣</button></div></li>'}).join('');
+document.getElementById('list').innerHTML=items.map(function(x,i){var rank=i<3?'<span class="rank-top rank-'+(i+1)+'">'+(i+1)+'</span>':String(i+1).padStart(2,'0');return '<li class="item" data-name="'+esc(x.full_name)+'"><div class="rank">'+rank+'</div><div><a class="name" target="_blank" rel="nofollow noopener" href="'+esc(x.html_url)+'">'+esc(x.full_name)+'</a>'+'<p class="desc" data-orig="'+esc(x.description||'')+'" data-zh="'+esc(DESC_ZH[x.full_name]||(x.description?'':'作者未填写简介'+(x.language?'（'+x.language+' 项目）':'')+'，点项目名去 GitHub 看 README。'))+'">'+esc(DESC_ZH[x.full_name]||x.description||'作者未填写简介，点项目名去 GitHub 看 README。')+'</p>'+'<div class="meta"><span class="stars">★ '+x.stargazers_count.toLocaleString()+'</span><span>⑂ '+(x.forks_count||0).toLocaleString()+'</span>'+(x.language?'<span>'+esc(x.language)+'</span>':'')+'<span>创建 '+String(x.created_at).slice(0,10)+'</span><span>更新 '+String(x.pushed_at).slice(0,10)+'</span></div><div class="starbar"><i style="width:'+Math.max(2,Math.round(x.stargazers_count/top*100))+'%"></i></div></div><button class="fav fav-btn" type="button" title="收藏" aria-label="收藏" onclick="toggleFav(this.closest(\'.item\').dataset.name)">☆</button><div class="item-acts"><button class="mini" type="button" onclick="copyLink(this.closest(\'.item\').dataset.name)">复制链接</button><button class="mini" type="button" onclick="blockItem(this.closest(\'.item\').dataset.name)">不感兴趣</button></div></li>'}).join('');
 note.textContent='已实时刷新：'+items.length+' 个项目 · '+new Date().toLocaleTimeString()+'（浏览器直连 GitHub，不写服务器）';if(typeof renderDesc==='function')renderDesc();if(typeof markFav==='function')markFav();
 }catch(e){note.textContent='刷新失败：'+e.message+'，仍显示服务器数据。'}btn.disabled=false;btn.textContent='↻ 立即刷新'}
 </script>
