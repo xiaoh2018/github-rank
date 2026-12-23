@@ -61,5 +61,20 @@
     "draft": false,
     "date": "2026-12-22",
     "slug": "tech/5"
+  },
+  {
+    "id": "1797994320413",
+    "unlockHint": "",
+    "title": "近30天新建的 GitHub 项目里，星标最高的是哪些？",
+    "summary": "近30天新建仓库星标榜前10：从 craft-anything 的 44,605 星到 rust-anything 的 10,712 星，AI 代理技能、下载器、容器运行时和视频逆向最受关注。数据来自 GitHub 热门项目排行榜，2026-12-23 上午实查，每3小时更新。",
+    "body": "想知道最近一个月新冒出来的开源项目里，哪些已经被很多人点了星，看近30天榜比看总榜更直接。总榜前排大多是积累多年的老项目，近30天榜只看新建仓库，谁在一个月内冲到一万星以上，一眼就能看出来。\n\n下面是2026-12-23上午榜单近30天前10，口径按创建时间筛选星标排序。\n\n## 近30天新建项目星标前10\n\n1. **storytold/craft-anything** — 44,605星，Rust，搞懂软件自己做一个。\n2. **deepseek-ai/dsh-superagent-prototype** — 24,734星，TypeScript，自主代理原型。\n3. **heydamir/unslop** — 22,589星，JavaScript，去AI味界面技能。\n4. **anefzaoui/misterdownloadmanager** — 18,886星，Rust，下载管理器。\n5. **libracoder/kiri** — 14,018星，Rust，容器运行时。\n6. **JuneYaooo/rea-video** — 13,939星，Python，视频逆向。\n7. **Marvisak/VIctory** — 13,733星，Rust，PC运行GTA VI尝试。\n8. **Minireel/HGhub** — 12,220星，Rust，媒体播放器。\n9. **janestreet/agent_skills** — 12,035星，代理技能集合。\n10. **erkamyaman/rust-anything** — 10,712星，Rust，重写应用。\n\n## 怎么看这份榜单\n\nAI代理占近半、Rust多、星标高不等于成熟。\n\n查最新打开 https://github.661026.xyz/ 切近30天。\n\n引用GitHub API实查2026-12-23上午。",
+    "category": "tech",
+    "cover": "",
+    "pinned": false,
+    "tags": [],
+    "locked": false,
+    "draft": false,
+    "date": "2026-12-23",
+    "slug": "tech/6"
   }
 ]
