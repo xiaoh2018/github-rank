@@ -1,8 +1,8 @@
 <?php require __DIR__.'/lib.php';
-$period=in_array($_GET['period']??'7',['7','30','365','all'])?$_GET['period']:'7';
-$view=in_array($_GET['view']??'projects',['projects','favorites','developers','organizations'])?$_GET['view']:'projects';
-$sort=in_array($_GET['sort']??'stars',['stars','today','activity','forks','updated'])?$_GET['sort']:'stars';
-$per=in_array((int)($_GET['per']??20),[20,50,100])?(int)$_GET['per']:20;
+$period=in_array($_GET['period']??'7',['7','30','365','all'],true)?($_GET['period']??'7'):'7';
+$view=in_array($_GET['view']??'projects',['projects','favorites','developers','organizations'],true)?($_GET['view']??'projects'):'projects';
+$sort=in_array($_GET['sort']??'stars',['stars','today','activity','forks','updated'],true)?($_GET['sort']??'stars'):'stars';
+$per=in_array((int)($_GET['per']??20),[20,50,100],true)?(int)($_GET['per']??20):20;
 $page=max(1,(int)($_GET['page']??1)); $q=trim($_GET['q']??''); $lang=$_GET['lang']??''; $cat=$_GET['cat']??'';
 $cats=['AI'=>['ai','agent','llm','gpt','模型','智能'],'前端'=>['frontend','ui','react','vue','css','前端','界面'],'后端'=>['backend','server','api','database','后端','服务器'],'工具'=>['tool','cli','工具','命令行'],'游戏'=>['game','游戏'],'安全'=>['security','安全','pentest'],'移动'=>['android','ios','mobile','手机'],'数据'=>['data','数据','analytics']];
 $zhmap=['绘图'=>'image','命令行'=>'cli','框架'=>'framework','智能'=>'ai','翻译'=>'translate','下载'=>'download','视频'=>'video','图片'=>'image','音乐'=>'music','聊天'=>'chat','浏览器'=>'browser'];
