@@ -13749,5 +13749,13 @@
  "Real-time computer use: our vLLM fork on a B300 and a Mac client": "实时计算机使用：我们的 vLLM 分支在 B300 和 Mac 客户端上运行",
  "OpenRemote · 开源跨平台远程桌面，支持局域网免账号直连和自托管。 | Cross-platform, open-source remote desktop with account-free LAN pairing and self-hosting.": "OpenRemote · 开源跨平台远程桌面，支持局域网免账号直连和自托管。| 跨平台、开源的远程桌面，支持免账号局域网配对和自托管。",
  "AnyMotion: Declarative whole-body trajectory optimization (AnyTO) and differentiable world-model tracking (BlinkMimic 2) across 8 robots, 489 acrobatic stunts (AnyFlip), and 15 3D parkour, apparatus & multi-body arenas (AnyTask).": "AnyMotion：跨 8 台机器人、489 个杂技动作（AnyFlip）和 15 个 3D 跑酷、器械和多体竞技场（AnyTask）的声明式全身轨迹优化（AnyTO）和可微分世界模型跟踪（BlinkMimic 2）。",
- "Procedural grass, row crops, vineyards and wildflower habitats for Three.js and WebGPU.": "适用于 Three.js 和 WebGPU 的程序化草地、列式作物、葡萄园和野花栖息地。"
+ "Procedural grass, row crops, vineyards and wildflower habitats for Three.js and WebGPU.": "适用于 Three.js 和 WebGPU 的程序化草地、列式作物、葡萄园和野花栖息地。",
+ "Device location spoofing via the CVE-2026-114015 gs-loc MITM. Based on wloc-ios.": "通过 CVE-2026-114015 gs-loc MITM 进行设备位置欺骗。基于wloc-ios。",
+ "A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.": "关于Claude、Claude技能、代理技能、AI越狱、提示注入、LLM安全、红队演练和更安全地使用AI的负责任教育指南。",
+ "Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.": "与您的电脑对话。剩下的交给它。开源语音助手，与您一起使用您的 Windows 应用程序。",
+ "6D pose esitmation for unseen objects": "对未见过的物体进行 6D 姿态估计",
+ "无限N代反重力破甲 v3.5.4 · Antigravity 2.42.0+（Win/macOS/CLI 自动重锚适配 · 永久开源，非商业）：七层装甲 + 零延迟流式 + 看门狗自愈。下载见 Releases": "无限N代反重力破甲 v3.5.4 · Antigravity 2.42.0+（Win/macOS/CLI 自动重锚适配 · 永久开源，非商业）：七层装甲 + 零延迟流式 + 看门狗自愈。下载见 Releases",
+ "为 macOS · Windows · iOS · Android · Android TV 打造的全平台极简影院端 · Cross-platform minimalist cinema client": "为 macOS · Windows · iOS · Android · Android TV 打造的全平台极简影院端 · Cross-platform minimalist cinema client",
+ "具身智能实验室 Embodied AI Laboratory — 面向机器人教学与入门科研的 Windows 桌面应用：MuJoCo 物理仿真 + RGB-D 视觉 + 行为克隆/PPO 强化学习全链路闭环": "具身智能实验室 Embodied AI Laboratory — 面向机器人教学与入门科研的 Windows 桌面应用：MuJoCo 物理仿真 + RGB-D 视觉 + 行为克隆/PPO 强化学习全链路闭环",
+ "Minimal graphics API. Built on top of latest Vulkan extensions. As close as possibly to my \"No Graphics API\" blog post and the SIGGRAPH talk.": "极简图形 API。基于最新 Vulkan 扩展构建。尽可能贴近我的“无图形 API”博客文章和 SIGGRAPH 演讲。"
 }
