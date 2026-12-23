@@ -39,7 +39,7 @@ class JsonDB{
       $this->data['repos']=array_values(array_filter($this->data['repos'],function($r)use($p){return (string)$r['period']!==(string)$p[0];})); $this->save(); return [];
     }
     if(strpos($s,'REPLACE INTO REPOS')===0||strpos($s,'INSERT')===0&&strpos($s,'REPOS')!==false){
-      $keys=['id','full_name','description','language','stars','forks','url','created_at','pushed_at','period','fetched_at'];
+      $keys=['id','full_name','description','language','stars','forks','url','created_at','pushed_at','period','fetched_at','topics','owner_type','owner_avatar'];
       $row=array_combine($keys,$p);
       $this->data['repos']=array_values(array_filter($this->data['repos'],function($r)use($row){return !($r['id']==$row['id']&&(string)$r['period']===(string)$row['period']);}));
       $this->data['repos'][]=$row; $this->save(); return [];
@@ -47,7 +47,7 @@ class JsonDB{
     if(strpos($s,'FROM REPOS')!==false){
       $rows=array_values(array_filter($this->data['repos'],function($r)use($p){return empty($p)||(string)$r['period']===(string)$p[0];}));
       usort($rows,function($a,$b){return $b['stars']<=>$a['stars'];});
-      return array_slice($rows,0,100);
+      return array_slice($rows,0,500);
     }
     if(strpos($s,'FROM ARTICLES')!==false){
       $rows=$this->data['articles'];
@@ -73,14 +73,47 @@ function head_html($title,$desc){
   echo '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#312e81">';
   echo '<title>'.e($title).'</title><meta name="description" content="'.e($desc).'">';
   echo '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">';
-  echo '<link rel="stylesheet" href="style.css?v=3"><script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><div class="wrap"><header>';
+  echo '<link rel="stylesheet" href="style.css?v=4"><script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><div class="wrap"><header>';
   echo '<div class="brand"><div class="title-row"><svg class="star-dot" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><h1><a href="index.php">'.e(cfg()['site_name']).'</a></h1></div>';
   echo '<p class="sub">按星标数排序。"近 N 天"指创建时间在此之后的新项目，用来发现新火起来的仓库。</p></div>';
   $rank_on=($page==='index.php')?' is-on':'';
-  echo '<nav class="mainnav"><a class="mnav'.$rank_on.'" href="index.php">榜单</a><a class="mnav'.($page==='articles.php'||$page==='article.php'?' is-on':'').'" href="articles.php">文章</a><a class="mnav'.($page==='faq.php'?' is-on':'').'" href="faq.php">问答</a></nav>';
-  echo '<div class="head-actions"><button class="btn" type="button" onclick="toggleTheme()">切换主题</button></div></header><main>';
+  echo '<nav class="mainnav"><a class="mnav'.$rank_on.'" href="index.php">榜单</a><a class="mnav'.($page==='articles.php'||$page==='article.php'?' is-on':'').'" href="articles.php">文章</a><a class="mnav'.($page==='faq.php'?' is-on':'').'" href="faq.php">问答</a><button class="mnav" type="button" onclick="showAbout()">关于本站</button><button class="mnav" type="button" onclick="showSettings()">设置</button></nav>';
+  echo '<div class="head-actions"><button class="btn" id="descBtn" type="button" title="项目描述用中文翻译，再点一次改成 GitHub 原文" onclick="toggleDesc()">描述：中文</button><button class="btn" type="button" onclick="toggleTheme()">切换主题</button></div></header><main>';
+  echo '<div id="modal" class="modal" style="display:none" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="btn modal-x" onclick="closeModal()">关闭</button><div id="modalBody"></div></div></div>';
 }
-function foot_html(){ echo '</main><footer>数据取自 GitHub 官方 API · 按星标排序，无广告置顶</footer></div><script>function toggleTheme(){var d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"":"dark";try{localStorage.setItem("theme",d?"":"dark")}catch(e){}}</script></body></html>'; }
+function foot_html(){ echo '</main><footer>数据取自 GitHub，每 3 小时自动更新，每个榜取前 100 个 · 筛选条件会写进网址，复制链接就能分享同一个视图 · <a href="feed.php">榜单 Top 50（RSS）</a> · <a href="feed.php?type=articles">文章（RSS）</a><br><button class="btn" onclick="showAbout()">数据怎么来的</button> <button class="btn" onclick="scrollTo({top:0,behavior:\'smooth\'})">回到顶部</button></footer></div>';
+echo <<<'JS'
+<script>
+function toggleTheme(){var d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"":"dark";try{localStorage.setItem("theme",d?"":"dark")}catch(e){}}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+/* 描述翻译：默认中文，点切换原文；译文缓存本地 */
+var descZh=ls("descZh")!==false;
+function applyDescBtn(){var b=document.getElementById("descBtn");if(b)b.textContent=descZh?"描述：中文":"描述：原文"}
+async function tr(t){var c=ls("trCache")||{};if(c[t])return c[t];try{var r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q="+encodeURIComponent(t));var j=await r.json();var s=j[0].map(function(x){return x[0]}).join("");c[t]=s;ls("trCache",c);return s}catch(e){return t}}
+async function renderDesc(){applyDescBtn();var els=document.querySelectorAll(".desc[data-orig]");for(var i=0;i<els.length;i++){var el=els[i],o=el.dataset.orig;if(!o)continue;if(!descZh||/[\u4e00-\u9fff]/.test(o)){el.textContent=o}else{el.textContent=await tr(o)}}}
+function toggleDesc(){descZh=!descZh;ls("descZh",descZh);renderDesc()}
+/* 收藏 / 屏蔽 */
+function favs(){return ls("favs")||[]} function blocked(){return ls("blocked")||[]}
+function markFav(){var f=favs(),b=blocked();document.querySelectorAll(".item[data-name]").forEach(function(c){var n=c.dataset.name;if(b.indexOf(n)>-1)c.style.display="none";var btn=c.querySelector(".fav-btn");if(btn)btn.textContent=f.indexOf(n)>-1?"★ 已收藏":"☆ 收藏"});var only=document.body.dataset.view==="favorites";if(only)document.querySelectorAll(".item[data-name]").forEach(function(c){if(f.indexOf(c.dataset.name)<0)c.style.display="none"})}
+function toggleFav(n){var f=favs(),i=f.indexOf(n);if(i>-1)f.splice(i,1);else f.push(n);ls("favs",f);markFav()}
+function blockItem(n){var b=blocked();if(b.indexOf(n)<0)b.push(n);ls("blocked",b);markFav()}
+function copyLink(n){navigator.clipboard&&navigator.clipboard.writeText("https://github.com/"+n)}
+/* 密度 */
+function setDensity(d){ls("density",d);document.body.dataset.density=d}
+document.body.dataset.density=ls("density")||"standard";
+document.addEventListener("DOMContentLoaded",function(){renderDesc();markFav()});
+/* 弹窗：关于 / 设置 */
+function closeModal(){document.getElementById("modal").style.display="none"}
+function openModal(h){document.getElementById("modalBody").innerHTML=h;document.getElementById("modal").style.display="flex"}
+function showAbout(){openModal("<h2>关于本排行榜</h2><p>它把 GitHub 上星标数较高的开源仓库按时间范围（近 7 天、近 30 天、近 1 年）整理成排行榜，并单独提供全站按星标降序的总榜，并提供语言分布、今日增量、活跃度、热门开发者与组织等视图。</p><p>页面默认读取定时抓取的数据，数据来自 GitHub 公开的 Search API。总榜是全站按星标降序前列，近 7 天 / 30 天 / 1 年只收该时间段内新建的仓库。筛选条件会写进网址，复制地址栏即可分享同一视图。</p><p>搜索框只检索本站已经抓取并展示的榜单数据。搜不到时不会自动请求 GitHub 全站，可以调整时间范围、语言或分类，也可以点项目名直接去 GitHub 继续查找。</p><h3>数据是怎么取的（技术细节）</h3><p>抓取规则：每个榜单按星标降序查询，取前 100 个。口径：今日增量按星标与创建时间估算；开发者榜与组织榜按上榜项目作者聚合星标。搜索支持多关键词和中文主题词映射。</p><p>订阅：<a href='feed.php'>榜单 Top 50（RSS）</a> · <a href='feed.php?type=articles'>文章（RSS）</a></p>")}
+function showSettings(){var t=ls("ghToken")||"";openModal("<h2>设置</h2><h3>配色主题</h3><p>只影响这个浏览器</p><button class='btn' onclick='toggleTheme()'>暖纸白 / 冷暗 切换主题</button><h3>GitHub Token（可选 · 不上传）</h3><p>粘贴以 ghp_ 开头的 Token（可不填，只存在你自己的浏览器里）。只在立即刷新时用到。不填也能看榜单，数据每 3 小时自动更新。</p><input id='tok' style='width:100%' placeholder='ghp_...' value='"+t+"'><p><button class='btn' onclick=\"ls('ghToken',document.getElementById('tok').value);alert('已保存')\">保存</button> <button class='btn' onclick=\"ls('ghToken','');showSettings()\">清除</button> <a class='btn' target='_blank' href='https://github.com/settings/tokens/new'>打开 GitHub 创建 Token 页面</a></p><p>怎么获取 Token（约 1 分钟）：登录 GitHub，名称随便填比如 ghrank，选 90 days，权限一个都不要勾，拉到最下面点 Generate token，立即复制回来粘贴保存。泄露了就回 GitHub 设置页删掉，本页点清除也会立刻失效。</p><h3>数据</h3><p>收藏只存在这个浏览器</p><p><button class='btn' onclick='exportFav()'>导出备份</button> <label class='btn'>导入备份<input type='file' hidden onchange='importFav(this)'></label> <button class='btn' onclick='exportCsv()'>导出 CSV</button> <button class='btn' onclick=\"if(confirm('清空收藏？')){ls('favs',[]);markFav()}\">清空收藏</button></p><p>屏蔽的项目（"+blocked().length+"）<button class='btn' onclick=\"ls('blocked',[]);location.reload()\">撤销屏蔽</button></p><p><button class='btn' onclick=\"localStorage.clear();location.reload()\">清除全部本地数据</button></p>")}
+function dl(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click()}
+function exportFav(){dl("favorites.json",JSON.stringify(favs()),"application/json")}
+function exportCsv(){dl("favorites.csv","full_name,url\n"+favs().map(function(n){return n+",https://github.com/"+n}).join("\n"),"text/csv")}
+function importFav(inp){var f=inp.files[0];if(!f)return;f.text().then(function(t){try{ls("favs",JSON.parse(t));markFav();alert("导入完成")}catch(e){alert("文件不对")}})}
+</script>
+JS;
+echo '</body></html>'; }
 function gh_get($url){
   $h=["User-Agent: php-github-rank","Accept: application/vnd.github+json","X-GitHub-Api-Version: 2022-11-28"];
   if(!empty(cfg()['github_token']))$h[]='Authorization: Bearer '.cfg()['github_token']; // Token 可选：无 Token 走公开 API 限额
@@ -104,11 +137,12 @@ function gh_get($url){
   throw new Exception('GitHub API 抓取失败（'.$last.'），无 Token 时为公开限额，稍后重试');
 }
 function fetch_repos($period){
-  $days=(int)$period; $since=date('Y-m-d',time()-$days*86400);
-  $url='https://api.github.com/search/repositories?q='.urlencode("created:>$since").'&sort=stars&order=desc&per_page=100';
+  if((string)$period==='all'){$q='stars:>50000';$days='all';}
+  else{$days=(int)$period;$since=date('Y-m-d',time()-$days*86400);$q="created:>$since";}
+  $url='https://api.github.com/search/repositories?q='.urlencode($q).'&sort=stars&order=desc&per_page=100';
   $data=gh_get($url); $pdo=db(); $now=date('Y-m-d H:i:s');
   $pdo->prepare("DELETE FROM repos WHERE period=?")->execute([(string)$days]);
-  $s=$pdo->prepare("REPLACE INTO repos(id,full_name,description,language,stars,forks,url,created_at,pushed_at,period,fetched_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)");
-  $n=0; foreach($data['items'] as $r){ $s->execute([$r['id'],$r['full_name'],$r['description']??'',$r['language']??'',$r['stargazers_count'],$r['forks_count'],$r['html_url'],$r['created_at'],$r['pushed_at'],(string)$days,$now]); $n++; }
+  $s=$pdo->prepare("REPLACE INTO repos(id,full_name,description,language,stars,forks,url,created_at,pushed_at,period,fetched_at,topics,owner_type,owner_avatar) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+  $n=0; foreach($data['items'] as $r){ $s->execute([$r['id'],$r['full_name'],$r['description']??'',$r['language']??'',$r['stargazers_count'],$r['forks_count'],$r['html_url'],$r['created_at'],$r['pushed_at'],(string)$days,$now,$r['topics']??[],$r['owner']['type']??'',$r['owner']['avatar_url']??'']); $n++; }
   return $n;
 }
