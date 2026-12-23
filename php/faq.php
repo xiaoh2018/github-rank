@@ -9,4 +9,4 @@ $ld=['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>[]];
 foreach($faqs as $f){echo '<section class="faq"><h2>'.e($f['q']).'</h2><p>'.e($f['a']).'</p></section>';$ld['mainEntity'][]=['@type'=>'Question','name'=>$f['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f['a']]];}
 if(!$faqs)echo '<div class="empty">没找到匹配的问答。</div>';
 echo '<script type="application/ld+json">'.json_encode($ld,JSON_UNESCAPED_UNICODE).'</script>';foot_html();
-<?php echo '<script>function instantFilter(v){var ws=v.trim().toLowerCase().split(/\s+/).filter(Boolean);document.querySelectorAll(".art,.faq-item,.item,article,li").forEach(function(c){if(c.closest("form"))return;var hay=c.textContent.toLowerCase();c.style.display=ws.every(function(w){return hay.indexOf(w)>-1})?"":"none"})}</script>';
+echo '<script>function instantFilter(v){var ws=v.trim().toLowerCase().split(/\s+/).filter(Boolean);document.querySelectorAll(".art,.faq-item,.item,article,li").forEach(function(c){if(c.closest("form"))return;var hay=c.textContent.toLowerCase();c.style.display=ws.every(function(w){return hay.indexOf(w)>-1})?"":"none"})}</script>';

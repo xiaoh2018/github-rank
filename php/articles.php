@@ -13,4 +13,4 @@ echo '<select name="tag"><option value="">全部标签</option>';foreach(array_k
 echo '<h2 class="sec">文章</h2><div class="arts">';
 foreach($arts as $a)echo '<div class="art"><h3><a href="article.php?id='.(int)$a['id'].'">'.e($a['title']).'</a></h3><p>'.e($a['summary']).'</p><p class="meta">'.e(substr($a['created_at']??'',0,10)).' '.e($a['category']??'').'</p></div>';
 echo '</div>';if(!$arts)echo '<div class="empty">暂无文章</div>';foot_html();
-<?php echo '<script>function instantFilter(v){var ws=v.trim().toLowerCase().split(/\s+/).filter(Boolean);document.querySelectorAll(".art,.faq-item,.item,article,li").forEach(function(c){if(c.closest("form"))return;var hay=c.textContent.toLowerCase();c.style.display=ws.every(function(w){return hay.indexOf(w)>-1})?"":"none"})}</script>';
+echo '<script>function instantFilter(v){var ws=v.trim().toLowerCase().split(/\s+/).filter(Boolean);document.querySelectorAll(".art,.faq-item,.item,article,li").forEach(function(c){if(c.closest("form"))return;var hay=c.textContent.toLowerCase();c.style.display=ws.every(function(w){return hay.indexOf(w)>-1})?"":"none"})}</script>';
