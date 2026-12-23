@@ -13842,5 +13842,12 @@
  "Optical UI, Prism Dock, static/video wallpaper studio & pixel companions for OpenAI Codex Desktop (GPL-3.0 unofficial port inspired by RMvdesi/obsidian-prism)": "适用于 OpenAI Codex Desktop 的光学 UI、Prism Dock、静态/视频壁纸工作室和像素伴侣（受 RMvdesi/obsidian-prism 启发的 GPL-3.0 非官方移植）",
  "Your all-in-one, Nintendo-inspired Recomp OS.": "您的多合一、灵感源自任天堂的 Recomp OS。",
  "3,925+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.": "超过 3,925 项可重复使用的 AI 代理技能，适用于 Claude Code、Codex、Cursor 和 Gemini CLI。AAS Core 新增了本地目录发现、代理所有选择和计划预览功能。CLI、MCP 和插件。",
- "Small, fast containers on macOS, Windows and Linux, plus free public links to share your containers": "适用于 macOS、Windows 和 Linux 的小型快速容器，以及用于共享容器的免费公共链接"
+ "Small, fast containers on macOS, Windows and Linux, plus free public links to share your containers": "适用于 macOS、Windows 和 Linux 的小型快速容器，以及用于共享容器的免费公共链接",
+ "24 loading states, 12 tqdm bars, and 23 agent spinners for the terminal, made only of typed characters": "24 种加载状态、12 个 tqdm 进度条和 23 个终端代理加载动画，仅由键入的字符组成",
+ "Camera-only dictation for Mac. Read lips and type with Right Option.": "仅限摄像头的 Mac 听写功能。读唇并使用右 Option 键输入。",
+ "Zero images. 20,000 animated pixel art sprites in pure JavaScript (4,000 subjects x 5 styles, 12fps, CC0).": "零图像。20,000个动画像素艺术精灵，纯JavaScript（4,000个主题x 5种风格，12帧/秒，CC0）。",
+ "FE (Fuck Everything) — 纯 Rust 编写的 Android APK 静态逆向、反编译、SAST 安全审计与重打包工作台（CLI · MCP · 桌面端 GUI，零 JVM / 零 Android SDK）": "FE（Fuck Everything）— 纯 Rust 编写的 Android APK 静态逆向、反编译、SAST 安全审计与重打包工作台（CLI · MCP · 桌面端 GUI，零 JVM / 零 Android SDK）",
+ "Open-source desktop Git client with a commit graph, line-level staging, reusable workflows, and GitLab pipelines.": "一款开源的桌面 Git 客户端，具备提交图、行级暂存、可重用工作流和 GitLab 管道。",
+ "Pure Rust + Direct Metal 4 LLM/VLM inference engine for Apple Silicon (Qwen4 & Mistral 5 95B). https://oxil.dev": "适用于 Apple Silicon 的纯 Rust + Direct Metal 4 LLM/VLM 推理引擎（Qwen4 和 Mistral 5 95B）。https://oxil.dev",
+ "Minecraft 26.4 rewritten in Rust.": "用 Rust 重写的 Minecraft 26.4。"
 }
