@@ -13849,5 +13849,12 @@
  "FE (Fuck Everything) — 纯 Rust 编写的 Android APK 静态逆向、反编译、SAST 安全审计与重打包工作台（CLI · MCP · 桌面端 GUI，零 JVM / 零 Android SDK）": "FE（Fuck Everything）— 纯 Rust 编写的 Android APK 静态逆向、反编译、SAST 安全审计与重打包工作台（CLI · MCP · 桌面端 GUI，零 JVM / 零 Android SDK）",
  "Open-source desktop Git client with a commit graph, line-level staging, reusable workflows, and GitLab pipelines.": "一款开源的桌面 Git 客户端，具备提交图、行级暂存、可重用工作流和 GitLab 管道。",
  "Pure Rust + Direct Metal 4 LLM/VLM inference engine for Apple Silicon (Qwen4 & Mistral 5 95B). https://oxil.dev": "适用于 Apple Silicon 的纯 Rust + Direct Metal 4 LLM/VLM 推理引擎（Qwen4 和 Mistral 5 95B）。https://oxil.dev",
- "Minecraft 26.4 rewritten in Rust.": "用 Rust 重写的 Minecraft 26.4。"
+ "Minecraft 26.4 rewritten in Rust.": "用 Rust 重写的 Minecraft 26.4。",
+ "Event-driven runtime rules, completion gates, and isolated review for coding agents (Pi, DeepSeek Harness, OpenCode)": "事件驱动型运行时规则、完成门和针对编码代理的隔离审核（Pi、DeepSeek Harness、OpenCode）",
+ "Loading states, tqdm bars, and spinners for the terminal, made only of typed characters": "仅由键入的字符组成的终端加载状态、tqdm进度条和旋转图标",
+ "Nineteen engines you can drive from your terminal. Every sound is simulated live in C++": "您可以在终端上驾驶的十九款机车。每种声音都在C++中实时模拟",
+ "Skills for coding agents": "适用于编码客服代表的技能",
+ "GRIDLOCK '02 — Skate, ride and drive through New York City in 2002. An open-world macOS game in a single C++17 file from Bijan Bowen’s Claude Opus 5.6 test.": "GRIDLOCK '02 — 在2002年的纽约市滑板、骑行和驾车穿行。一款开放世界的 macOS 游戏，来自 Bijan Bowen 的 Claude Opus 5.6 测试，仅包含一个 C++17 文件。",
+ "ChatGPT 充值、GPT 代充、ChatGPT Plus / Pro 订阅开通与 Codex 接码服务介绍，附官网入口及使用说明。": "ChatGPT 充值、GPT 代充、ChatGPT Plus/Pro 订阅开通与 Codex 接码服务介绍，附官网入口及使用说明。",
+ "Ouroboros — self-creating AI agent. Born Feb 16, 2026.": "衔尾蛇——自我创造的人工智能代理。诞生于2026年2月16日。"
 }
