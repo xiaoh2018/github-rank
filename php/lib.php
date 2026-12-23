@@ -72,17 +72,34 @@ function head_html($title,$desc){
   echo '<nav><a href="index.php?period=7">近7天</a> <a href="index.php?period=30">近30天</a> <a href="articles.php">文章</a> <a href="faq.php">问答</a></nav></header><main>';
 }
 function foot_html(){ echo '</main><footer>数据取自 GitHub 官方 API</footer></body></html>'; }
+function gh_get($url){
+  $h=["User-Agent: php-github-rank","Accept: application/vnd.github+json","X-GitHub-Api-Version: 2022-11-28"];
+  if(!empty(cfg()['github_token']))$h[]='Authorization: Bearer '.cfg()['github_token']; // Token 可选：无 Token 走公开 API 限额
+  $last='';
+  for($try=0;$try<3;$try++){
+    if($try)sleep(2*$try);
+    $body=false;$code=0;
+    if(function_exists('curl_init')){
+      $ch=curl_init($url);curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_HTTPHEADER=>$h,CURLOPT_TIMEOUT=>25,CURLOPT_CONNECTTIMEOUT=>10]);
+      $body=curl_exec($ch);$code=curl_getinfo($ch,CURLINFO_RESPONSE_CODE);$last=curl_error($ch);curl_close($ch);
+    }else{
+      $ctx=stream_context_create(['http'=>['header'=>implode("\r\n",$h),'timeout'=>25,'ignore_errors'=>true]]);
+      $body=@file_get_contents($url,false,$ctx);
+      if(isset($http_response_header[0])&&preg_match('/ (\d{3}) /',$http_response_header[0],$m))$code=(int)$m[1];
+    }
+    $data=$body?json_decode($body,true):null;
+    if($code===200&&!empty($data['items']))return $data;
+    $last='HTTP '.$code.' '.($data['message']??$last);
+    if($code!==403&&$code!==429&&$code!==0)break;
+  }
+  throw new Exception('GitHub API 抓取失败（'.$last.'），无 Token 时为公开限额，稍后重试');
+}
 function fetch_repos($period){
   $days=(int)$period; $since=date('Y-m-d',time()-$days*86400);
   $url='https://api.github.com/search/repositories?q='.urlencode("created:>$since").'&sort=stars&order=desc&per_page=100';
-  $h=["User-Agent: php-github-rank","Accept: application/vnd.github+json"];
-  if(cfg()['github_token'])$h[]='Authorization: Bearer '.cfg()['github_token'];
-  $ctx=stream_context_create(['http'=>['header'=>implode("\r\n",$h),'timeout'=>20]]);
-  $json=@file_get_contents($url,false,$ctx);
-  if($json===false)throw new Exception('GitHub API 请求失败，检查 Token 和主机出站');
-  $data=json_decode($json,true); $pdo=db(); $now=date('Y-m-d H:i:s');
+  $data=gh_get($url); $pdo=db(); $now=date('Y-m-d H:i:s');
   $pdo->prepare("DELETE FROM repos WHERE period=?")->execute([(string)$days]);
   $s=$pdo->prepare("REPLACE INTO repos(id,full_name,description,language,stars,forks,url,created_at,pushed_at,period,fetched_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)");
-  $n=0; foreach(($data['items']??[]) as $r){ $s->execute([$r['id'],$r['full_name'],$r['description']??'',$r['language']??'',$r['stargazers_count'],$r['forks_count'],$r['html_url'],$r['created_at'],$r['pushed_at'],(string)$days,$now]); $n++; }
+  $n=0; foreach($data['items'] as $r){ $s->execute([$r['id'],$r['full_name'],$r['description']??'',$r['language']??'',$r['stargazers_count'],$r['forks_count'],$r['html_url'],$r['created_at'],$r['pushed_at'],(string)$days,$now]); $n++; }
   return $n;
 }
