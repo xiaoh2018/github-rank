@@ -216,3 +216,5 @@ function fetch_repos($period){
   $n=0; $cache=[]; foreach($data['items'] as $r){ $desc=trim((string)($r['description']??'')); if($desc===''){ $m=desc_map(); if(isset($m[$r['full_name']])&&$m[$r['full_name']][0]!=='')$desc=$m[$r['full_name']][0]; else { if(!isset($cache[$r['full_name']]))$cache[$r['full_name']]=gh_readme_desc($r['full_name']); $desc=$cache[$r['full_name']]; } } $s->execute([$r['id'],$r['full_name'],$desc,$r['language']??'',$r['stargazers_count'],$r['forks_count'],$r['html_url'],$r['created_at'],$r['pushed_at'],(string)$days,$now,$r['topics']??[],$r['owner']['type']??'',$r['owner']['avatar_url']??'']); $n++; }
   return $n;
 }
+function site_settings(){ $f=__DIR__.'/data/settings.json'; $d=is_file($f)?(json_decode(file_get_contents($f),true)?:[]):[]; return $d; }
+function save_site_settings($patch){ $d=array_merge(site_settings(),$patch); if(!is_dir(__DIR__.'/data'))mkdir(__DIR__.'/data',0755,true); file_put_contents(__DIR__.'/data/settings.json',json_encode($d,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX); return $d; }
