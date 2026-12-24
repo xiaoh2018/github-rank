@@ -76,5 +76,20 @@
     "draft": false,
     "date": "2026-12-23",
     "slug": "tech/6"
+  },
+  {
+    "id": "1798075666630",
+    "unlockHint": "",
+    "title": "GitHub 上星标最多的开源项目是哪些？",
+    "summary": "GitHub 总榜星标前10：morluto/rea 以页面显示的 ★508.9k 排第一，freeCodeCamp、免费编程书籍汇总、openclaw 等紧随其后。数据来自 GitHub 热门项目排行榜，2026-12-24 上午实查，每3小时更新。",
+    "body": "想知道 GitHub 上到底哪些项目被点了最多星，看总榜最直接。和近7天、近30天榜只看新建项目不同，总榜不分创建时间，拼的是长期积累下来的星标总数，老牌学习资源和这两年冲上来的 AI 工具会排在同一张表里。\n\n下面是 2026-12-24 上午 GitHub 热门项目排行榜（https://github.661026.xyz/）总榜的前10名。星标是页面显示的 k 格式数字，榜单每3小时更新一次，所以名次和数字过几天看可能已经变了。\n\n## 总榜前10名一览\n\n1. **morluto/rea** — ★508.9k，TypeScript。逆向工程工具，目前排总榜第一，也是近1年榜的第一。适合做逆向分析、想看这类工具怎么做的人。\n2. **freeCodeCamp/freeCodeCamp** — ★455.9k，TypeScript。免费编程学习平台，靠课程和练习积累了大量星标。适合自学编程、找系统练习题的人。\n3. **EbookFoundation/free-programming-books** — ★395.5k。免费编程书籍汇总，本身不是软件，是一份持续维护的书单。适合想找免费教材、按语言或方向查书的人。\n4. **openclaw/openclaw** — ★386.2k，TypeScript。个人 AI 助手。适合想在自己设备上跑一个 AI 助手、又希望开源可控的人。\n5. **mattpocock/skills** — ★356.2k，Shell。工程师技能集（.agents 方向）。适合在用 AI 编程代理、想参考技能文件写法的人。\n6. **codecrafters-io/build-your-own-x** — ★354.1k，Markdown。动手重建技术的教程汇总，教你从零做一个 Git、一个数据库之类的东西。适合不满足于看教程、想靠复刻学原理的人。\n7. **affaan-m/ECC** — ★327.5k，JavaScript。代理工具优化方向的项目。适合在折腾 AI 编程代理工具链的人。\n8. **sindresorhus/awesome** — ★318.5k。Awesome 清单汇总，各种主题的精选列表入口。适合想快速找某个方向的资源清单的人。\n9. **deepseek-ai/deepseek-harness** — ★299.3k，TypeScript。一切皆插件的代理框架。适合关注 AI 代理架构、想看插件化怎么做的人。\n10. **public-apis/public-apis** — ★287.8k，Python。免费公共 API 清单。适合做小项目、找免费接口练手或快速验证想法的人。\n\n## 这份榜单说明了什么\n\n第一，前10里主要有两类：一类是学习资源，freeCodeCamp、免费编程书籍、build-your-own-x、awesome、public-apis 占了一半，说明「收藏起来以后看」仍然是点星的主要动力；一类是 AI 助手和代理工具，openclaw、skills、ECC、deepseek-harness 占了四个；剩下一个是排第一的逆向工程工具 rea。\n\n第二，总榜和新榜的看法完全不同。总榜前排的星标是多年攒下来的，单个项目冲到 30 万星以上靠的是长期口碑；近7天、近30天榜看的是谁刚冒出来。想找成熟能用的看总榜，想找新东西看近7天和近30天，两个对照着看不容易被单一数字带偏。\n\n第三，星标高不等于适合你。书单、API 清单这类项目星标再高，也只是入口，具体内容质量参差不齐；AI 代理类项目更新快，今天的用法下个月可能就变了。点进去先看 README、最近提交和 issue，再决定要不要用。\n\n## 怎么自己查最新排名\n\n打开 GitHub 热门项目排行榜首页 https://github.661026.xyz/ ，切到「总榜」就能看到完整500名（直达链接：https://github.661026.xyz/?range=total），还能按语言、分类筛选，按星标、增速、最新创建、最近更新排序。数据来自 GitHub 公开数据，每3小时更新一次。想看新火起来的切「近7天」或「近30天」，想看这一年新建项目里谁星标最高切「近1年」。\n\n引用说明：本文星标与排名数据来自 GitHub 公开数据，由 GitHub 热门项目排行榜（https://github.661026.xyz/）整理，实查于 2026-12-24 上午，页面显示数据更新于约1小时前。",
+    "category": "tech",
+    "cover": "",
+    "pinned": false,
+    "tags": [],
+    "locked": false,
+    "draft": false,
+    "date": "2026-12-24",
+    "slug": "tech/7"
   }
 ]
