@@ -1,5 +1,27 @@
 <?php
-function cfg(){ static $c=null; if($c===null)$c=require __DIR__.'/config.php'; return $c; }
+function cfg(){
+  static $c=null;
+  if($c===null){
+    $c=['installed'=>false,'site_name'=>'GitHub 热门项目排行榜','site_desc'=>'按星标、增速发现近7天/30天最火的开源项目，数据来自 GitHub 官方 API。','base_url'=>'','github_token'=>'','admin_password'=>'','admin_password_hash'=>'','fetch_key'=>'','db'=>['driver'=>'sqlite','sqlite_path'=>__DIR__.'/data/rank.sqlite','host'=>'localhost','name'=>'','user'=>'','pass'=>'']];
+    if(is_file(__DIR__.'/config.php')){ $f=@include __DIR__.'/config.php'; if(is_array($f))$c=array_merge($c,$f); }
+    // 安装向导写的主配置：不在源码包里，后续部署覆盖 config.php 也不会冲掉已装配置
+    if(is_file(__DIR__.'/data/config.local.php')){ $f=@include __DIR__.'/data/config.local.php'; if(is_array($f))$c=array_merge($c,$f); }
+  }
+  return $c;
+}
+function is_installed(){
+  if(is_file(__DIR__.'/data/installed.lock'))return true;
+  $c=cfg(); return !empty($c['installed']);
+}
+function check_admin_password($pw){
+  $c=cfg();
+  if(!empty($c['admin_password_hash']))return password_verify((string)$pw,$c['admin_password_hash']);
+  return !empty($c['admin_password'])&&hash_equals($c['admin_password'],(string)$pw);
+}
+// 未安装：首次打开任何页面先进入安装向导（install.php 本身、命令行除外）
+if(php_sapi_name()!=='cli'&&basename($_SERVER['SCRIPT_NAME']??'')!=='install.php'&&!is_installed()){
+  header('Location: install.php'); exit;
+}
 class JsonStmt{
   private $sql,$db,$rows=[];
   function __construct($sql,$db){$this->sql=$sql;$this->db=$db;}

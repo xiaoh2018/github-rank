@@ -1,7 +1,7 @@
 <?php require __DIR__.'/lib.php'; session_start();
 if(isset($_GET['logout'])){session_destroy();header('Location: admin.php');exit;}
 if($_SERVER['REQUEST_METHOD']==='POST'&&isset($_POST['password'])){
- if(hash_equals(cfg()['admin_password'],$_POST['password']))$_SESSION['admin']=1; else $err='密码错误'; }
+ if(check_admin_password($_POST['password']))$_SESSION['admin']=1; else $err='密码错误'; }
 if(empty($_SESSION['admin'])){ head_html('后台登录',''); echo '<section class="panel"><h2>后台登录</h2><form method="post"><input type="password" name="password" placeholder="后台密码" autofocus> <button class="btn on">登录</button></form><p>'.e($err??'').'</p></section>'; foot_html(); exit; }
 $msg='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
@@ -25,7 +25,7 @@ echo '<div class="stats"><div class="stat"><b>'.$counts['7'].'</b><span>近7天<
 echo '<p>文章 '.count($arts).' 篇 · 问答 '.count($faqs).' 条 · 最近抓取 '.e($last?:'-').' · <a href="index.php">看前台</a> · <a href="admin.php?logout=1">退出</a></p>';
 echo '<form method="post"><button class="btn on" name="fetch" value="1">↻ 抓取全部榜单</button> ';
 foreach(['7'=>'近7天','30'=>'近30天','365'=>'近1年','all'=>'总榜'] as $k=>$v)echo '<button class="btn" name="fetch_one" value="'.$k.'">只抓'.$v.'</button> ';
-echo '</form><p class="note">定时抓取地址：fetch.php?key=后台密码（每3小时）</p></section>';
+echo '</form><p class="note">定时抓取地址：fetch.php?key=安装完成页给的抓取 key（每3小时）</p></section>';
 echo '<section class="panel"><h2>发文章</h2><form method="post"><input name="title" placeholder="标题用问句" style="width:100%"><br><input name="summary" placeholder="摘要" style="width:100%"><br><textarea name="body" rows="10" style="width:100%" placeholder="正文"></textarea><br><button class="btn on">发布</button></form></section>';
 echo '<section class="panel"><h2>文章列表（可编辑）</h2>';
 if(!$arts)echo '<p>暂无文章</p>';
