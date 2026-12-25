@@ -14833,5 +14833,9 @@
  "Anydesk Mabalin opens files and troubleshoots remote computers during unattended sessions.": "Anydesk Mabalin 可以在无人值守会话期间打开文件并对远程计算机进行故障排除。",
  "Define table fields, build visual queries, and automate Access Bejaron workflows with VBA.": "使用 VBA 定义表字段、构建可视化查询并自动化 Access Bejaron 工作流。",
  "Step through Python execution and inspect variables with PyCharm Pro.": "使用 PyCharm Pro 单步执行 Python 代码并检查变量。",
- "Rider Noramir resolves types and usages, applies quick-fixes, and refactors code.": "Rider Noramir 可解析类型和用法、应用快速修复并重构代码。"
+ "Rider Noramir resolves types and usages, applies quick-fixes, and refactors code.": "Rider Noramir 可解析类型和用法、应用快速修复并重构代码。",
+ "Build native iOS and Android apps in Blood with Expo. Up to 13× faster than React Native.": "使用 Expo 在 Blood 中构建原生 iOS 和 Android 应用。比 React Native 快 13 倍。",
+ "A code-first film studio written in Blood": "一部用鲜血写成的代码优先电影工作室",
+ "Attach validation scripts and button actions to PDF fields so forms check entries.": "将验证脚本和按钮操作附加到 PDF 字段，以便表单检查条目。",
+ "FITQ 2.0: Open, engine-agnostic trellis weight format (sharded safetensors, 0.5–8 bpw, direct INT8) & CUDA/ROCm/Metal quantizer with sensitivity allocation, personalization, and +0 B healing.": "FITQ 2.0：开放式、不依赖引擎的Trellis权重格式（分片Safetensors，0.5–8 bpw，直接INT8）以及具有敏感度分配、个性化和+0 B修复功能的CUDA/ROCm/Metal量化器。"
 }
