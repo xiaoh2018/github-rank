@@ -14689,5 +14689,8 @@
  "Math 3.0: an open handbook of all of mathematics for self-learners, from counting to current research. Full proofs, many figures, exercises with solutions, and a Lean proof for each theorem.": "Math 3.0：一本面向自学者的开放式数学全科手册，内容涵盖从计数到当前研究的方方面面。完整的证明、大量插图、带答案的习题，以及每个定理的 Lean 证明。",
  "画风志 Frame Atlas · Hailey 的 AI 视频审美图鉴。两辑共 32 种画风、33 张参考图、103 组创作提示词与 13 条动态建议。": "画风志 Frame Atlas · Hailey 的 AI 视频审美图鉴。两辑共 32 种画风、33 张参考图、103 组创作提示词与 13 条动态建议。",
  "Windows 11 / 10 桌面灵动岛。把音乐、计时、天气和网速放进一条胶囊，点击展开，拖出单独停放，拖回即可融合。内置插件商店，支持用 Lua 开发插件。": "Windows 11/10 桌面灵动岛。把音乐、计时、天气和网速放进一条胶囊，点击展开，拖出单独停放，拖回即可融合。内置插件商店，支持用 Lua 开发插件。",
- "用 Meta Muse Video 1:1 复刻参考视频的 Agent skill：ffprobe/ffmpeg 量数、10% 网格读构图、两套提示词模板、5 个硬坑与定向返工": "用 Meta Muse Video 1:1 复刻参考视频的 Agent skill：ffprobe/ffmpeg 量数、10% 网格读构图、两套提示词模板、5 个硬坑与定向返工"
+ "用 Meta Muse Video 1:1 复刻参考视频的 Agent skill：ffprobe/ffmpeg 量数、10% 网格读构图、两套提示词模板、5 个硬坑与定向返工": "用 Meta Muse Video 1:1 复刻参考视频的 Agent skill：ffprobe/ffmpeg 量数、10% 网格读构图、两套提示词模板、5 个硬坑与定向返工",
+ "PS5 14.xx kstuff-ng (history from mja00/kstuff-ng feat/14.00-no-tf)": "PS5 14.xx kstuff-ng（历史记录来自 mja00/kstuff-ng feat/14.00-no-tf）",
+ "Offline ElNino WebKit autoloader installer for PS5 14.00-14.42": "适用于 PS5 14.00-14.42 的离线 ElNino WebKit 自动加载器安装程序",
+ "Stealth browser infrastructure for AI agents.": "适用于AI代理的隐身浏览器基础设施。"
 }
