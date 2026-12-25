@@ -1287,16 +1287,163 @@ function applyArticleSeo(html, seo, art, origin, path) {
     mainEntityOfPage: full,
     image: img ? [img] : undefined,
     isAccessibleForFree: locked ? false : true,
-    publisher: siteName ? { '@type': 'Organization', name: siteName } : undefined,
+    author: siteName ? { '@type': 'Organization', name: siteName, url: base + '/' } : undefined,
+    publisher: siteName ? { '@type': 'Organization', name: siteName, url: base + '/' } : undefined,
+    inLanguage: 'zh-CN',
+    articleSection: art.category || undefined,
+    wordCount: locked ? undefined : String(art.body || '').replace(/\s+/g, '').length || undefined,
   };
   if (art.date) {
     ld.datePublished = String(art.date).slice(0, 10);
     ld.dateModified = String(art.date).slice(0, 10);
   }
-  let head = '<meta property="og:type" content="article">';
+  upsert(/<meta\s+property=["']og:type["'][^>]*>/i, '<meta property="og:type" content="article">');
+  upsert(/<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + escAttr(title) + '">');
+  upsert(/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + escAttr(desc) + '">');
+  let head = '';
   if (art.date) head += '<meta property="article:published_time" content="' + escAttr(String(art.date).slice(0, 10)) + '">';
   head += '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>';
   out = out.replace(/<\/head>/i, function () { return head + '\n</head>'; });
+  return out;
+}
+
+
+// ── 文章页服务端渲染（GEO）：把标题/摘要/数据条/正文/目录/上下篇直接写进 HTML，
+// 爬虫与 AI 检索器不跑 JS 也能读到全文；浏览器里 JS 加载后会用同一份数据接管阅读器，无重复内容。
+// 排版按公众号 A 摸鱼绿规范适配网页：一底一色（暖米白 #FAF7F0 + 深墨绿 #1F5C3D）、
+// 刊头眉题、数据条竖线分隔、章节编号、细线留白，灰阶承重。
+function mdInlineSsr(s) {
+  let t = escAttr(s);
+  t = t.replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy">');
+  t = t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+  return t;
+}
+function mdToHtmlSsr(md) {
+  const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let para = [], list = null, code = null, quote = [];
+  const flushPara = () => { if (para.length) { out.push('<p>' + mdInlineSsr(para.join(' ')) + '</p>'); para = []; } };
+  const flushList = () => { if (list) { out.push('</' + list + '>'); list = null; } };
+  const flushQuote = () => { if (quote.length) { out.push('<blockquote><p>' + mdInlineSsr(quote.join(' ')) + '</p></blockquote>'); quote = []; } };
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    if (code !== null) {
+      if (/^```/.test(line.trim())) { out.push('<pre><code>' + escAttr(code.join('\n')) + '</code></pre>'); code = null; }
+      else code.push(raw);
+      continue;
+    }
+    if (/^```/.test(line.trim())) { flushPara(); flushList(); flushQuote(); code = []; continue; }
+    if (!line.trim()) { flushPara(); flushList(); flushQuote(); continue; }
+    const h = /^(#{1,4})\s+(.*)$/.exec(line.trim());
+    if (h) {
+      flushPara(); flushList(); flushQuote();
+      const lv = Math.min(4, h[1].length + 1);
+      const txt = h[2].replace(/\*\*/g, '');
+      out.push('<h' + lv + ' id="sec-' + out.length + '">' + mdInlineSsr(txt) + '</h' + lv + '>');
+      continue;
+    }
+    if (/^(-{3,}|\*{3,})$/.test(line.trim())) { flushPara(); flushList(); flushQuote(); out.push('<hr>'); continue; }
+    if (/^>\s?/.test(line.trim())) { flushPara(); flushList(); quote.push(line.trim().replace(/^>\s?/, '')); continue; }
+    const ol = /^\d+[.、]\s+(.*)$/.exec(line.trim());
+    const ul = /^[-*]\s+(.*)$/.exec(line.trim());
+    if (ol || ul) {
+      flushPara(); flushQuote();
+      const kind = ol ? 'ol' : 'ul';
+      if (list !== kind) { flushList(); out.push('<' + kind + '>'); list = kind; }
+      out.push('<li>' + mdInlineSsr((ol || ul)[1]) + '</li>');
+      continue;
+    }
+    flushList(); flushQuote();
+    para.push(line.trim());
+  }
+  if (code !== null) out.push('<pre><code>' + escAttr(code.join('\n')) + '</code></pre>');
+  flushPara(); flushList(); flushQuote();
+  return out.join('\n');
+}
+const GEO_ARTICLE_CSS = '<style id="geo-article">'
+  + ':root{--bg:#FAF7F0;--card:#FFFFFF;--text:#333333;--muted:#666666;--border:#E5E0D5;--accent:#1F5C3D;--accent-ink:#1F5C3D;--accent-text:#1F5C3D;--chip:#EFF5F0}'
+  + '.geo-eyebrow{font-size:11px;letter-spacing:2px;color:#999;text-transform:uppercase;margin:0 0 10px}'
+  + '.geo-datastrip{display:flex;gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:18px 0;padding:12px 0}'
+  + '.geo-datastrip div{flex:1;padding:0 14px;border-left:1px solid var(--border)}'
+  + '.geo-datastrip div:first-child{border-left:none;padding-left:0}'
+  + '.geo-datastrip b{display:block;font-size:20px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}'
+  + '.geo-datastrip span{font-size:12px;color:#999}'
+  + '#rDeck{border-left:3px solid var(--accent);padding-left:14px;color:var(--muted);line-height:1.8}'
+  + '.abody{line-height:1.85;font-size:16px}'
+  + '.abody p{margin:0 0 14px}'
+  + '.abody h2{counter-increment:geo-sec;font-size:19px;margin:34px 0 14px;padding-top:20px;border-top:1px solid var(--border)}'
+  + '.abody{counter-reset:geo-sec}'
+  + '.abody h2::before{content:counter(geo-sec,decimal-leading-zero) "  ";color:var(--accent);font-size:15px;letter-spacing:1px}'
+  + '.abody h3{font-size:17px;margin:26px 0 10px}'
+  + '.abody li{margin:0 0 10px;line-height:1.8}'
+  + '.abody a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}'
+  + '.abody blockquote{border-left:3px solid var(--accent);background:#FFFDF8;margin:18px 0;padding:12px 16px;color:var(--muted)}'
+  + '.abody hr{border:none;border-top:1px solid var(--border);margin:28px 0}'
+  + '.abody code{background:var(--chip);padding:1px 5px;border-radius:4px;font-size:.92em}'
+  + '.geo-cite{border:1px solid var(--border);background:#FFFDF8;padding:14px 16px;margin:26px 0;font-size:14px;line-height:1.8;color:var(--muted)}'
+  + '.geo-cite b{color:var(--accent)}'
+  + '@media(max-width:640px){.geo-datastrip b{font-size:16px}.geo-datastrip div{padding:0 8px}}'
+  + '</style>';
+function injectArticleSsr(html, art, pool, origin, path) {
+  const locked = !!(art.locked && art.lock && art.lock.ct) || art.locked === true;
+  let out = html.replace(/<\/head>/i, function () { return GEO_ARTICLE_CSS + '\n</head>'; });
+  const date = String(art.date || '').slice(0, 10);
+  const mins = Math.max(1, Math.round(String(art.body || '').replace(/\s+/g, '').length / 400));
+  const summary = plainTextOf(art.summary || '', 300);
+  // 阅读态：与 JS openArticle 一致的 class，列表区按现有 CSS 收起，不闪屏
+  out = out.replace('<body>', '<body class="is-reading">');
+  out = out.replace('<div class="blog" id="blog"', '<div class="blog is-reading" id="blog"');
+  out = out.replace('<section class="blistwrap" id="listWrap">', '<section class="blistwrap is-reading" id="listWrap">');
+  out = out.replace('<div class="bhero" id="hero">', '<div class="bhero" id="hero" hidden>');
+  out = out.replace('<article class="reader" id="reader" hidden>', '<article class="reader" id="reader" itemscope itemtype="https://schema.org/BlogPosting">');
+  const strip = '<p class="geo-eyebrow">GitHub Rank · Articles</p>'
+    + '<div class="geo-datastrip">'
+    + '<div><b>' + escAttr(date || '—') + '</b><span>发布日期</span></div>'
+    + '<div><b>' + escAttr(art.category || 'tech') + '</b><span>分类</span></div>'
+    + '<div><b>' + mins + ' 分钟</b><span>阅读时长</span></div>'
+    + '<div><b>3 小时</b><span>榜单更新</span></div></div>';
+  out = out.replace('<h2 id="rTitle"></h2>', function () {
+    return strip + '<h1 id="rTitle" itemprop="headline">' + escAttr(art.title || '文章') + '</h1>';
+  });
+  if (summary) {
+    out = out.replace('<p class="radeck" id="rDeck" hidden></p>', function () {
+      return '<p class="radeck" id="rDeck" itemprop="description">' + escAttr(summary) + '</p>';
+    });
+  }
+  out = out.replace('<div class="rmeta" id="rMeta"></div>', function () {
+    return '<div class="rmeta" id="rMeta"><span><time datetime="' + escAttr(date) + '" itemprop="datePublished">' + escAttr(date) + '</time></span>'
+      + (art.category ? '<span class="tag">' + escAttr(art.category) + '</span>' : '')
+      + '<span>约 ' + mins + ' 分钟</span>'
+      + '<span>数据来源：GitHub 公开 API</span></div>';
+  });
+  if (!locked && String(art.body || '').trim()) {
+    const bodyHtml = mdToHtmlSsr(art.body)
+      + '<aside class="geo-cite"><b>引用说明</b>：本文数据来自 GitHub 公开 API，由 <a href="' + escAttr(origin) + '/">GitHub 热门项目排行榜</a> 整理'
+      + (date ? '，实查于 ' + escAttr(date) : '') + '；榜单每 3 小时更新，星标与名次以<a href="' + escAttr(origin) + '/">首页最新榜单</a>为准。原文地址：<a href="' + escAttr(origin + path) + '">' + escAttr(origin + path) + '</a></aside>';
+    out = out.replace('<div class="abody" id="rBody"></div>', function () {
+      return '<div class="abody" id="rBody" itemprop="articleBody">' + bodyHtml + '</div>';
+    });
+    const heads = String(art.body).split('\n').map(function (l) { return /^#{1,3}\s+(.*)$/.exec(l.trim()); })
+      .filter(Boolean).map(function (m) { return m[1].replace(/\*\*/g, ''); });
+    if (heads.length) {
+      out = out.replace('<ol id="rTocList"></ol>', function () {
+        return '<ol id="rTocList">' + heads.map(function (t) { return '<li>' + escAttr(t) + '</li>'; }).join('') + '</ol>';
+      });
+    }
+  }
+  // 上下篇内链（服务端可见，JS 接管后会重写同一区域）
+  const arts = (pool || []).filter(function (a) { return a && a.id && !a.draft; });
+  const idx = arts.findIndex(function (a) { return artPathOf(a) === path; });
+  if (idx >= 0 && arts.length > 1) {
+    const newer = arts[idx - 1], older = arts[idx + 1];
+    const nav = (newer ? '<a href="' + escAttr(artPathOf(newer)) + '">← ' + escAttr(newer.title || '') + '</a>' : '')
+      + (older ? '<a href="' + escAttr(artPathOf(older)) + '" style="margin-left:auto">' + escAttr(older.title || '') + ' →</a>' : '');
+    out = out.replace('<div class="rmeta" id="rNav" style="margin-top:12px"></div>', function () {
+      return '<div class="rmeta" id="rNav" style="margin-top:12px">' + nav + '</div>';
+    });
+  }
   return out;
 }
 
@@ -1351,6 +1498,7 @@ async function serveArticlePage(env, path, request) {
   }
   if (!art) return notFoundPage(u.origin);
   html = applyArticleSeo(html, seo, art, u.origin, path);
+  html = injectArticleSsr(html, art, pool, u.origin, path);
   const body = new TextEncoder().encode(html);
   const etag = '"' + hash32(body.buffer) + '"';
   const headers = new Headers({
