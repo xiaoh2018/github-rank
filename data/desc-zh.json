@@ -14718,5 +14718,14 @@
  "Tequila  —  Visual-parity & stability launcher for Windows (NVIDIA RTX) — flagship ray tracing, refined shaders, smooth frame pacing, and a custom desktop launcher.": "Tequila  —  适用于 Windows 的视觉一致性和稳定性启动器（NVIDIA RTX）— 旗舰级光线追踪、精细着色器、流畅帧速率和自定义桌面启动器。",
  "Windows 11 Task Manager clone in C++20 powered by KerneTile": "由 KerneTile 提供支持的 C++20 版 Windows 11 任务管理器克隆",
  "立创 EDA 工程级绘板 Skill：规则驱动的嘉立创EDA专业版 AI 画板全流程规范、CLI 闭环与原生工程量化验收工具 #嘉立创EDA AI生态热身赛": "立创 EDA 工程级绘板技能：规则驱动的嘉立创 EDA 专业版 AI 绘板全流程规范、CLI 闭环与原生工程量化验收工具 #嘉立创 EDA AI 生态热身赛",
- "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.": "面向 AI 代理的视频编辑：说出需要更改的内容，一次调用即可在您的计算机上使用 FFmpeg 完成操作并检查文件。字幕、竖屏、去除停顿、音量。适用于 Claude Code、Cursor 和 Codex。无需云，无需 API 密钥。"
+ "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.": "面向 AI 代理的视频编辑：说出需要更改的内容，一次调用即可在您的计算机上使用 FFmpeg 完成操作并检查文件。字幕、竖屏、去除停顿、音量。适用于 Claude Code、Cursor 和 Codex。无需云，无需 API 密钥。",
+ "Pick a diffusion stack, tune steps/CFG/seed presets and export a reproducible image generation params card with the Image Generation CLI — live parameter lab.": "选择一个扩散堆栈，调整步骤/CFG/种子预设，然后使用图像生成 CLI（实时参数实验室）导出可重现的图像生成参数卡。",
+ "medusa — adapted from a trending project": "medusa — 改编自热门项目",
+ "vibe-trading — adapted from a trending project": "情绪交易——改编自热门项目",
+ "infisical — adapted from a trending project": "infisical — 改编自一个热门项目",
+ "duckdb — adapted from a trending project": "duckdb — 改编自一个热门项目",
+ "crawl4ai — adapted from a trending project": "crawl4ai — 改编自热门项目",
+ "lightpanda — adapted from a trending project": "lightpanda — 改编自热门项目",
+ "Direct your gaussian splat into a completely controllable video. A free skill for Claude Code and other AI coding agents, rendering with Remotion, HyperFrames or PlayCanvas.": "将您的高斯点云渲染为完全可控的视频。适用于 Claude Code 和其他 AI 编程代理的免费技能，使用 Remotion、HyperFrames 或 PlayCanvas 进行渲染。",
+ "Aura domu — a beautiful, ready-to-use Home Assistant dashboard. Finds your rooms and devices by itself: lights, climate, heating, media, cameras, energy, security, weather, bins and sport. No YAML, 18 languages.": "Aura domu — 一个美观且即用型 Home Assistant 控制面板。自行查找您的房间和设备：灯光、空调、暖气、媒体、摄像头、能源、安防、天气、垃圾桶和体育。无需 YAML，支持 18 种语言。"
 }
