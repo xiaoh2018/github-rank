@@ -14661,5 +14661,15 @@
  "A bar, home panel, Start and window switcher for Windows 11, written in Rust": "一款用 Rust 编写的适用于 Windows 11 的任务栏、主面板、开始菜单和窗口切换器",
  "《电子化自己的家》配套 Codex Skill。手机扫描、尺寸复核、家具试摆与 Blender 建模。源码公开，许可范围外的商用需另行授权。": "《电子化自己的家》配套 Codex Skill。手机扫描、尺寸复核、家具试摆与 Blender 建模。源码公开，许可范围外的商用需另行授权。",
  "Unicorn Engine is a lightweight CPU emulator framework for binary analysis and reverse engineering. Supports multiple architectures, cross-platform builds for Windows, and bindings in Python, Rust and Java.": "Unicorn Engine是一个轻量级CPU仿真器框架，用于二进制分析和逆向工程。支持多种架构、Windows 的跨平台构建以及 Python、Rust 和 Java 的绑定。",
- "Echo — Windows 上的数字生活日记。你和 Windows 的每一天，都值得被记住。": "Echo — Windows 上的数字生活日记。你和 Windows 的每一天，都值得被记住。"
+ "Echo — Windows 上的数字生活日记。你和 Windows 的每一天，都值得被记住。": "Echo — Windows 上的数字生活日记。你和 Windows 的每一天，都值得被记住。",
+ "Open AI visibility benchmark dataset: 55 SaaS & AI brands, 1,540 ChatGPT/Perplexity answers, 10,867 cited URLs (JSON/CSV) + GEO platform matrix": "Open AI 可见性基准数据集：55 个 SaaS 和 AI 品牌、1,540 个 ChatGPT/Perplexity 回答、10,867 个引用网址 (JSON/CSV) + GEO 平台矩阵",
+ "江南老家：46 秒一镜到底的老屋小院，全是 Blender 渲的；还有一套照着 AI 视频把里面的地方建成三维的做法。场景代码、镜头、调色、声音、导出 glTF 和云渲染指引都在里面": "江南老家：46 秒一镜到底的老屋小院，全是 Blender 渲染的；还有一套照着 AI 视频把里面的地方建成三维的做法。场景代码、镜头、调色、声音、导出 glTF 和云渲染指引都在里面",
+ "Softube Drawmer S73 adapts Drawmer's analog compressor character for Windows mixing sessions, combining a three-band dynamics section with presets shaped by a mastering engineer.": "Softube Drawmer S73将Drawmer的模拟压缩器特性应用于Windows混音会话，将三频段动态部分与由母带工程师打造的预设相结合。",
+ "TDR Vos Slickeq is a Windows dynamic equalizer that slices and reshapes problem frequencies in real time during mastering.": "TDR Vos Slickeq 是一款 Windows 动态均衡器，可在母带处理过程中实时分割和重塑有问题的频率。",
+ "Arturia Flanger Bl 20; dual-mode flanger effect plugin for Windows desktop; thru-zero modulation, stereo spread and tempo-synced LFO. Producers and sound designers.": "Arturia Flanger Bl 20；适用于Windows桌面的双模式镶边效果插件；零点调制、立体声扩展和与速度同步的LFO。制作人和声音设计师。",
+ "Eventide Spring is a reverb plugin that models the physical spring tanks found in vintage guitar amps, adding drippy ambience to tracks in any DAW.": "Eventide Spring是一款混响插件，模拟复古吉他音箱中的物理弹簧混响箱，为任何DAW中的轨道增添滴水般的氛围。",
+ "Your Mac's pointer, replaced by an animated cat (or fox, or bunny). Make your own style.": "您的Mac指针被一只动画猫（或狐狸、或兔子）取代。打造您的专属风格。",
+ "The Ombrine web browser": "Ombrine 网页浏览器",
+ "基于原生JavaScript实现的桌面端PDF编辑器，支持各种PDF编辑，裁剪，导入导出等功能，并支持AI自动处理PDF": "基于原生 JavaScript 实现的桌面端 PDF 编辑器，支持各种 PDF 编辑、裁剪、导入导出等功能，并支持 AI 自动处理 PDF",
+ "Open-source IDE with a workspace for running coding agents in parallel. Code intelligence, debugger, Git, database and HTTP clients for 60+ languages. Built in Rust for macOS, Windows and Linux.": "开源 IDE，带有用于并行运行编码代理的工作区。适用于 60 多种语言的代码智能、调试器、Git、数据库和 HTTP 客户端。使用 Rust 构建，适用于 macOS、Windows 和 Linux。"
 }
