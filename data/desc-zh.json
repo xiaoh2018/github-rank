@@ -14727,5 +14727,21 @@
  "crawl4ai — adapted from a trending project": "crawl4ai — 改编自热门项目",
  "lightpanda — adapted from a trending project": "lightpanda — 改编自热门项目",
  "Direct your gaussian splat into a completely controllable video. A free skill for Claude Code and other AI coding agents, rendering with Remotion, HyperFrames or PlayCanvas.": "将您的高斯点云渲染为完全可控的视频。适用于 Claude Code 和其他 AI 编程代理的免费技能，使用 Remotion、HyperFrames 或 PlayCanvas 进行渲染。",
- "Aura domu — a beautiful, ready-to-use Home Assistant dashboard. Finds your rooms and devices by itself: lights, climate, heating, media, cameras, energy, security, weather, bins and sport. No YAML, 18 languages.": "Aura domu — 一个美观且即用型 Home Assistant 控制面板。自行查找您的房间和设备：灯光、空调、暖气、媒体、摄像头、能源、安防、天气、垃圾桶和体育。无需 YAML，支持 18 种语言。"
+ "Aura domu — a beautiful, ready-to-use Home Assistant dashboard. Finds your rooms and devices by itself: lights, climate, heating, media, cameras, energy, security, weather, bins and sport. No YAML, 18 languages.": "Aura domu — 一个美观且即用型 Home Assistant 控制面板。自行查找您的房间和设备：灯光、空调、暖气、媒体、摄像头、能源、安防、天气、垃圾桶和体育。无需 YAML，支持 18 种语言。",
+ "An OS for your agents. Pretty sloppy. Early alpha. Be careful.": "专为您的客服代表打造的操作系统。相当粗糙。早期内测版。请谨慎使用。",
+ "Control your Mac by voice. An open-source alternative to OpenAI Skydive that runs on the Claude plan you already have, through your own Claude Code. Also with a ChatGPT plan or a model of your own. Your voice stays on your Mac. Written in Rust.": "通过语音控制您的 Mac。一款 OpenAI Skydive 的开源替代品，通过您自己的 Claude Code 在您已有的 Claude 套餐上运行。还可以使用 ChatGPT 计划或您自己的模型。您的声音将保存在您的 Mac 上。使用 Rust 编写。",
+ "A programming language for robots. Catches dangerous mistakes before a motor turns.": "一种用于机器人的编程语言。在电机转动之前发现危险的错误。",
+ "DSH破甲：DSH 破甲提示词管理、多模式适配 / 状态诊断、一键回滚，v4.2.0，自测 100% 通过，实时最新版 + 内测版（免费）。": "DSH破甲：DSH 破甲提示词管理、多模式适配/状态诊断、一键回滚，v4.2.0，自测 100% 通过，实时最新版 + 内测版（免费）。",
+ "twenty — adapted from a trending project": "二十 — 改编自热门项目",
+ "erpnext — adapted from a trending project": "erpnext — 改编自一个热门项目",
+ "Free FPS optimizer & micro-stutter fix for Rust on Windows 10/11: auto-sizes gc.buffer from RAM, applies Raid Ready & Potato presets, cleans Steam launch options, and benchmarks frame times. One-click restore, no account.": "适用于 Windows 10/11 的《腐蚀》免费帧率优化器和微卡顿修复工具：自动调整 gc.buffer 的 RAM 大小，应用 Raid Ready 和 Potato 预设，清理 Steam 启动选项，并对帧时间进行基准测试。一键还原，无需账号。",
+ "A Rust-based alternative to Screen Studio for polished and smooth screen recordings": "Screen Studio 的 Rust 替代方案，用于录制精美流畅的屏幕视频",
+ "ChatGPT Astra and more models free local. ": "ChatGPT Astra 等更多模型免费本地使用。",
+ "GLM Full models and more models free local. ": "GLM 全系列车型以及更多车型，本地免费。",
+ "GTA V Menu (Undet). Full version. For online and offline. ": "《GTA V》菜单（未检测到）。完整版。适用于在线和离线。",
+ "Claude + GLM + Codex + Cursor(Abliterated) + OpenRouter(Abliterated) + Gemini + AWS AI. Full uncensored and jailbreak.": "Claude + GLM + Codex + Cursor（已移除）+ OpenRouter（已移除）+ Gemini + AWS AI。完全无审查且已越狱。",
+ "Ai Voice assistant. Jarvis, Horny anime girls, anime boys, Trump etc.": "AI语音助手。贾维斯、性感的动漫女孩、动漫男孩、特朗普等。",
+ "Wallpaper ENG + Wallpaper ENG Downloader (wp)": "Wallpaper ENG + Wallpaper ENG 下载器 (wp)",
+ "A lightweight, self-hosted MCP gateway built in Rust. Connect AI agents from web or desktop clients to your development machines, servers, and VPS through secure tunnels, with configurable permissions, human approvals, shared memory, and extensible automation.": "一款使用 Rust 构建的轻量级自托管 MCP 网关。通过安全隧道，将来自 Web 或桌面客户端的 AI 代理连接到您的开发机器、服务器和 VPS，并提供可配置的权限、人工审批、共享内存和可扩展的自动化功能。",
+ "3,967+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.": "超过 3,967 项可重复使用的 AI 代理技能，适用于 Claude Code、Codex、Cursor 和 Gemini CLI。AAS Core 新增了本地目录发现、代理所有选择和计划预览功能。CLI、MCP 和插件。"
 }
