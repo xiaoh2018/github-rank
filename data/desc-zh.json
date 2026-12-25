@@ -14695,5 +14695,15 @@
  "Stealth browser infrastructure for AI agents.": "适用于AI代理的隐身浏览器基础设施。",
  "Native Rust alternative to OpenAI Skydive (<= 21 MiB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, any model + MCP.": "OpenAI Skydive（<= 21 MiB）的原生 Rust 替代方案，适用于 Linux、macOS 和 Windows。捕获时间 <6 毫秒，即时接管，零遥测，支持任何模型 + MCP。",
  "A Claude skill that turns any topic or study material into an interactive, textbook-style study book: one HTML file for phone and PC.": "一项 Claude 技能，可将任何主题或学习材料转换为互动式教科书风格的学习书籍：一个适用于手机和电脑的 HTML 文件。",
- "A verification and repair layer for AI-generated 3D geometry. Check CAD exports against drawing tolerances, repair mesh defects on a copy, and verify the saved file locally via MCP, CLI, or Python.": "用于 AI 生成的 3D 几何体的验证和修复层。对照图纸公差检查 CAD 导出文件，在副本上修复网格缺陷，并通过 MCP、CLI 或 Python 在本地验证保存的文件。"
+ "A verification and repair layer for AI-generated 3D geometry. Check CAD exports against drawing tolerances, repair mesh defects on a copy, and verify the saved file locally via MCP, CLI, or Python.": "用于 AI 生成的 3D 几何体的验证和修复层。对照图纸公差检查 CAD 导出文件，在副本上修复网格缺陷，并通过 MCP、CLI 或 Python 在本地验证保存的文件。",
+ "Proposed Rust-first Smart TV platform on Redox OS, with a separate Tizen compatibility/migration track. Research and architecture scaffold; not an installable OS.": "在 Redox OS 上提议的以 Rust 为主的智能电视平台，并设有独立的 Tizen 兼容性/迁移路径。研究和架构框架；并非可安装的操作系统。",
+ "The open standard for building software with AI agents. It defines what a software factory is, tests your project against it and sets yours up, and everything on top is yours to change.": "使用 AI 代理构建软件的开放标准。它定义了什么是软件工厂，根据该定义测试您的项目并为您设置项目，而在此之上的所有内容均由您自行更改。",
+ "Free, open-source macOS menu-bar monitor for Codex, Claude Code, and Antigravity. Local-only, zero sign-up, with unread reminders, context alerts, quota projections, Mac stats, and MCP.": "适用于 Codex、Claude Code 和 Antigravity 的免费开源 macOS 菜单栏监控工具。仅限本地使用，无需注册，提供未读提醒、上下文警报、配额预测、Mac 统计数据和 MCP。",
+ "The most atomic way to train and inference a GPT in pure, dependency-free Blood": "在纯粹、无依赖的Blood中训练和推理GPT的最原子化方式",
+ "MeRiTA: mesh, rig, texturize, animate. One character sheet and one motion video to a rigged, animated GLB in ComfyUI.": "MeRiTA：建模、骨架绑定、纹理化、动画。一张角色表和一段动作视频，在ComfyUI中转换为已绑定骨骼的动画GLB文件。",
+ "Cross-platform AI compute orchestrator, universal multi-engine model deployer (llama.cpp, Strata, vLLM), unified OpenAI/Anthropic/Responses /v1 gateway, and local MCP server.": "跨平台 AI 计算编排器、通用多引擎模型部署器（llama.cpp、Strata、vLLM）、统一的 OpenAI/Anthropic/Responses /v1 网关以及本地 MCP 服务器。",
+ "Run Qwen 4 on an 8 GB GPU at 70 tok/s and 240 tok/s prefill. Private, offline, free. Built for the most common GPU on Earth.": "在 8 GB GPU 上运行 Qwen 4，速度为 70 个 token/秒，预填充速度为 240 个 token/秒。私有、离线、免费。专为地球上最常见的GPU打造。",
+ "EVK 日志平台 SRE 作品：交互式运维控制台、跨区 Kafka 采集、三轮百万条 Vector 回放与容量验证。": "EVK 日志平台 SRE 作品：交互式运维控制台、跨区 Kafka 采集、三轮百万条 Vector 回放与容量验证。",
+ "Watch your computer connect across the internet in real time. Discover the world behind your apps.": "实时观看您的计算机通过互联网建立连接。探索应用程序背后的世界。",
+ "KVMem virtualizes KV memory across inference backends to make ultra-long-context local AI accessible on limited hardware.": "KVMem 在推理后端之间对 KV 内存进行虚拟化，使超长上下文本地 AI 能够在有限的硬件上运行。"
 }
