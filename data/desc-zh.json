@@ -14888,5 +14888,12 @@
  "For mixing engineers, Waves Puigtec Eqp1a is the Windows plugin that recreates the Pultec EQP-1A program equalizer for shaping low and high frequencies.": "对于混音师来说，Waves Puigtec Eqp1a是一款Windows插件，可重现Pultec EQP-1A程序均衡器，用于塑造低频和高频。",
  "IK Multimedia Amplitube 5 brings the company's guitar amp and effects modeling suite to Windows, with dual amp chains and a large collection of cabinet and microphone simulations.": "IK Multimedia Amplitube 5将该公司的吉他音箱和效果建模套件带到Windows平台，提供双音箱链以及大量音箱和麦克风模拟。",
  "Waves Abbey Road Chambers; convolution reverb plugin for the Windows desktop; Studio Two echo chamber impulse response, stepped chamber send and filter controls.": "Waves Abbey Road Chambers；适用于Windows桌面的卷积混响插件；2号录音棚混响室脉冲响应、分级混响室发送和滤波器控件。",
- "75+ free React components, for everyone who can't afford premium but deserves quality. 400+ pro ones  on cue": "75+ 款免费 React 组件，适合所有负担不起高级版但值得享受高品质的人。400+ 款专业组件随时可用。"
+ "75+ free React components, for everyone who can't afford premium but deserves quality. 400+ pro ones  on cue": "75+ 款免费 React 组件，适合所有负担不起高级版但值得享受高品质的人。400+ 款专业组件随时可用。",
+ "Zero-dep Rust+CUDA sm_121a 4x DGX Spark (GB10) DeepSeek-V4.1-Flash engine | 100% Lossless (ΔNLL=0.000000) · 17,508 tok/s 32K Peak · 1.03M Cold in 73.9s · C=32 393.5 tok/s · 271/271 0-Spill": "零依赖 Rust+CUDA sm_121a 4x DGX Spark (GB10) DeepSeek-V4.1-Flash 引擎 | 100% 无损 (ΔNLL=0.000000) · 17,508 tok/s 32K 峰值 · 73.9 秒内 103 万冷启动 · C=32 393.5 tok/s · 271/271 0-Spill",
+ "Universal Audio Luna is a DAW for Mac and Windows that records, edits, and mixes music while modeling vintage analog hardware in real time.": "Universal Audio Luna是一款适用于Mac和Windows的DAW，可录制、编辑和混音音乐，同时实时模拟老式模拟硬件。",
+ "UI and UX assets for the terminal": "终端的UI和UX资产",
+ "Control your Windows & Mac PC from Gemini, Muse & Grok. Free Apache-2.0 local MCP server & desktop control PC tools with zero cloud relay and Android phone use from PC.": "通过 Gemini、Muse 和 Grok 控制您的 Windows 和 Mac 电脑。免费的 Apache-2.0 本地 MCP 服务器和桌面控制 PC 工具，零云端中继，可从 PC 使用 Android 手机。",
+ "Open-source e-commerce platforms compared in Markdown. Agentic commerce, B2B, maintenance, scalability, partner networks and more.": "使用 Markdown 对开源电子商务平台进行比较。代理式商务、B2B、维护、可扩展性、合作伙伴网络等。",
+ "JetBrains Writerside 2024 3 is the company's technical documentation authoring environment for Windows teams, with a live preview editor and single-source topic reuse.": "JetBrains Writerside 2024 3是该公司面向Windows团队的技术文档撰写环境，具备实时预览编辑器和单源主题重用功能。",
+ "Petabyte-scale Rust database for AI agent trajectories, voice/multimodal telemetry, 2000-attr wide traces, cognitive memory, MCP, and RLVR/evals.": "用于 AI 代理轨迹、语音/多模态遥测、2000 个属性的宽跟踪、认知记忆、MCP 和 RLVR/评估的 PB 级 Rust 数据库。"
 }
