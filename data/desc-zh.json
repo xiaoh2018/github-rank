@@ -14853,5 +14853,17 @@
  "Insert generated frames and upscale game windows with Lossless Scaling": "使用 Lossless Scaling 插入生成的帧并放大游戏窗口",
  "Morph four-layer sounds live and find related patches with Sound Match.": "使用“声音匹配”（Sound Match）功能，实时变换四层声音，并找到相关的音色。",
  "Capture a noise print, reduce hiss, and paint out hum in A Audition Besalan.": "在 Audition Besalan 中捕获噪声指纹、减少嘶嘶声并消除嗡嗡声。",
- "Jet Set Radio Future for PC, Mac, Linux and Android: a source port from a 100% byte-matching decompilation, with 64-player multiplayer": "适用于PC、Mac、Linux和Android的《喷射侠魂2》：一款来自100%字节匹配反编译的源代码移植版，支持64人多人游戏"
+ "Jet Set Radio Future for PC, Mac, Linux and Android: a source port from a 100% byte-matching decompilation, with 64-player multiplayer": "适用于PC、Mac、Linux和Android的《喷射侠魂2》：一款来自100%字节匹配反编译的源代码移植版，支持64人多人游戏",
+ "Waves Kramer Pie Compressor; dynamics compressor plugin for the Windows desktop; pie-style gain reduction, sidechain filtering and parallel mix control. Mixing and mastering engineers.": "Waves Kramer Pie Compressor；适用于 Windows 桌面的动态压缩器插件；饼图式增益衰减、侧链滤波和并行混音控制。混音和母带处理工程师。",
+ "Softube Fix Flanger And Doubler; modulation and doubling audio plugin for the Windows desktop; flanger mode, doubler mode, envelope and LFO control. Mix and mastering engineers.": "Softube Fix Flanger And Doubler；适用于Windows桌面的调制和加倍音频插件；镶边模式、加倍模式、包络和LFO控制。混音和母带处理工程师。",
+ "Valhalla Ubermod is a multi-effects plugin for Windows audio production. Includes modulated delay, chorus and reverb algorithms, plus stereo spread and feedback controls.": "Valhalla Ubermod是一款适用于Windows音频制作的多重效果插件。包括调制延迟、合唱和混响算法，以及立体声扩展和反馈控制。",
+ "Klanghelm Dc8c 3 continues the German developer's compressor line for Windows mixing and mastering, adding sidechain filtering and a parallel mix control for drum bus work.": "Klanghelm Dc8c 3延续了这家德国开发商的压缩器产品线，适用于Windows混音和母带处理，并增加了侧链滤波和并行混音控制，用于鼓总线处理。",
+ "Arturia Fx Collection 5 is an audio effects bundle for mixing and mastering in Windows DAWs. Includes 33 effect plugins, vintage and modern processor emulations, and preset chains for common mix tasks.": "Arturia Fx Collection 5 是一款音频效果插件包，用于在 Windows DAW 中进行混音和母带处理。包含 33 款效果插件、复古和现代处理器仿真以及用于常见混音任务的预设链。",
+ "Test MCP bundles on Windows, macOS and Linux. A CLI and GitHub Action for packaging checks, stdio negotiation and tool discovery.": "在 Windows、macOS 和 Linux 上测试 MCP 捆绑包。用于打包检查、stdio 协商和工具发现的 CLI 和 GitHub Action。",
+ "Model stories and grids — propagate typical-story edits through full building height.": "模型楼层和网格 — 将典型楼层的编辑内容传播到整栋建筑的高度。",
+ "A 3D modeling, lighting and rendering engine for AI agents. One small file, no dependencies.": "一款面向 AI 代理的 3D 建模、光照和渲染引擎。一个小型文件，无依赖项。",
+ "Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD": "开始使用nano。坚持使用nano。Nano 代码转视频。https://discord.com/invite/dfVuTAB4GD",
+ "For mixing engineers, Fuse Audio Labs Vpre 73 is the Windows plugin that emulates a classic British preamp and EQ chain for tracking and mixing.": "对于混音师来说，Fuse Audio Labs Vpre 73是一款Windows插件，可模拟经典的英国前置放大器和均衡器链，用于录音和混音。",
+ "Android gaming performance optimizer, Vulkan/GLES frame-generation engine, and launcher hub.": "Android 游戏性能优化器、Vulkan/GLES 帧生成引擎和启动器中心。",
+ "NVIDIA native Xbox Series builds with ray-tracing, ray-reconstruction, 32:9 ultrawide, Nvidia Reflex, HDR10, DLSS, frame generation up to 6x, a one-click launcher, and real crash reports. DLSS5 soon.": "NVIDIA 原生 Xbox Series 版本，具备光线追踪、光线重建、32:9 超宽屏、Nvidia Reflex、HDR10、DLSS、最高 6 倍帧生成、一键启动器和真实崩溃报告。DLSS5 即将推出。"
 }
