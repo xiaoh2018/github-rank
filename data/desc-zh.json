@@ -14837,5 +14837,21 @@
  "Build native iOS and Android apps in Blood with Expo. Up to 13× faster than React Native.": "使用 Expo 在 Blood 中构建原生 iOS 和 Android 应用。比 React Native 快 13 倍。",
  "A code-first film studio written in Blood": "一部用鲜血写成的代码优先电影工作室",
  "Attach validation scripts and button actions to PDF fields so forms check entries.": "将验证脚本和按钮操作附加到 PDF 字段，以便表单检查条目。",
- "FITQ 2.0: Open, engine-agnostic trellis weight format (sharded safetensors, 0.5–8 bpw, direct INT8) & CUDA/ROCm/Metal quantizer with sensitivity allocation, personalization, and +0 B healing.": "FITQ 2.0：开放式、不依赖引擎的Trellis权重格式（分片Safetensors，0.5–8 bpw，直接INT8）以及具有敏感度分配、个性化和+0 B修复功能的CUDA/ROCm/Metal量化器。"
+ "FITQ 2.0: Open, engine-agnostic trellis weight format (sharded safetensors, 0.5–8 bpw, direct INT8) & CUDA/ROCm/Metal quantizer with sensitivity allocation, personalization, and +0 B healing.": "FITQ 2.0：开放式、不依赖引擎的Trellis权重格式（分片Safetensors，0.5–8 bpw，直接INT8）以及具有敏感度分配、个性化和+0 B修复功能的CUDA/ROCm/Metal量化器。",
+ "Arturia Prophet V is a software synthesizer that combines emulations of the Prophet-5 and Prophet-VS into one instrument for sound designers.": "Arturia Prophet V是一款软件合成器，将Prophet-5和Prophet-VS的模拟功能结合到一个乐器中，供声音设计师使用。",
+ "Waves H EQ; parametric equalizer plugin for the Windows desktop; high and low shelf bands, four bell filters and spectrum analyser, mix and gain controls. Mixing and mastering engineers.": "Waves H EQ；适用于Windows桌面的参量均衡器插件；高频和低频搁置滤波器、四个峰值滤波器和频谱分析仪、混音和增益控制。混音和母带处理工程师。",
+ "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file": "一款从零开始用 Blood 编写的无头浏览器：HTML、Markdown、屏幕截图、Playwright、Puppeteer、Selenium 和 MCP 都在一个文件中",
+ "A Indesign Jabelen builds layouts with parent pages, styles, and preflight checks": "Indesign Jabelen 使用母版页、样式和拼版检查来构建版面",
+ "Scan hardware and software, group devices, push updates with Pdq Deploy Inventory.": "使用 Pdq Deploy Inventory 扫描硬件和软件、对设备进行分组、推送更新。",
+ "Coreldraw Suite traces bitmaps into editable curves and refines anchors for scalable artwork.": "CorelDRAW Suite 可将位图转换为可编辑的曲线，并优化锚点，以实现可缩放的艺术作品。",
+ "Illustrator Rasalen resizes, duplicates, and reorganizes artboards in one pass with ExtendScript.": "插画师 Rasalen 使用 ExtendScript 一次性调整画板大小、复制画板并重新排列画板。",
+ "Preview negatives with tonal controls and infrared dust and scratch removal before scanning.": "在扫描前，使用色调控制功能预览底片，并使用红外线功能去除灰尘和划痕。",
+ "Generate TikTok account records, review entries, and track status in Tiktok Accountgenerator": "在 TikTok 账号生成器中生成 TikTok 账号记录、审核条目并跟踪状态",
+ "Easeus Recovery Fajaron deep scans drives and previews recoverable files.": "Easeus Recovery Fajaron 可深度扫描驱动器并预览可恢复的文件。",
+ "Review VFX shots, conform edits, and build Nuke comps on a multi-track timeline.": "在多轨道时间线上审核 VFX 镜头、进行剪辑校准并创建 Nuke 合成。",
+ "Recuva Pro Taren scans storage devices and previews each file's condition before restoration.": "Recuva Pro Taren 会扫描存储设备，并在恢复前预览每个文件的状态。",
+ "Insert generated frames and upscale game windows with Lossless Scaling": "使用 Lossless Scaling 插入生成的帧并放大游戏窗口",
+ "Morph four-layer sounds live and find related patches with Sound Match.": "使用“声音匹配”（Sound Match）功能，实时变换四层声音，并找到相关的音色。",
+ "Capture a noise print, reduce hiss, and paint out hum in A Audition Besalan.": "在 Audition Besalan 中捕获噪声指纹、减少嘶嘶声并消除嗡嗡声。",
+ "Jet Set Radio Future for PC, Mac, Linux and Android: a source port from a 100% byte-matching decompilation, with 64-player multiplayer": "适用于PC、Mac、Linux和Android的《喷射侠魂2》：一款来自100%字节匹配反编译的源代码移植版，支持64人多人游戏"
 }
