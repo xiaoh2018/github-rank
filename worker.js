@@ -98,6 +98,56 @@ export default {
           headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' },
         });
       }
+      // Agent 发现文件（.well-known）：给 AI 检索器/智能体看的站点能力说明
+      if (url.pathname === '/.well-known/security.txt' && (request.method === 'GET' || request.method === 'HEAD')) {
+        const body = [
+          'Contact: ' + url.origin + '/faq',
+          'Expires: 2027-12-26T00:00:00.000Z',
+          'Preferred-Languages: zh, en',
+          'Canonical: ' + url.origin + '/.well-known/security.txt',
+          '',
+        ].join('\n');
+        return new Response(request.method === 'HEAD' ? null : body, {
+          headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=86400' },
+        });
+      }
+      if (url.pathname === '/.well-known/mcp.json' && (request.method === 'GET' || request.method === 'HEAD')) {
+        const body = JSON.stringify({
+          name: 'github-rank',
+          title: 'GitHub 热门项目排行榜',
+          description: 'GitHub 热门开源项目排行榜：近7天/近30天/近1年/总榜，按星标、今日增量、活跃度排序，数据每3小时更新。提供只读 JSON 接口与 llms.txt 说明，供 AI 检索器与智能体引用。',
+          homepage: url.origin + '/',
+          documentation: url.origin + '/llms.txt',
+          endpoints: [
+            { name: 'rank', method: 'GET', url: url.origin + '/api/rank?range=week&limit=20', description: '排行榜数据，range=week/month/year/total/all，limit 1-100，可选 lang/topic，format=tsv' },
+            { name: 'status', method: 'GET', url: url.origin + '/api/status', description: '数据新鲜度与最近一次抓取状态' },
+            { name: 'llms', method: 'GET', url: url.origin + '/llms.txt', description: '给大模型读的站点说明与引用口径' },
+            { name: 'sitemap', method: 'GET', url: url.origin + '/sitemap.xml', description: '全站页面清单' },
+            { name: 'rss', method: 'GET', url: url.origin + '/rss.xml', description: '文章 RSS' },
+            { name: 'feed', method: 'GET', url: url.origin + '/feed.xml', description: '近7天 Top 50 榜单 RSS' },
+          ],
+          auth: 'none',
+          license: '数据来自 GitHub 公开 API，引用请注明来源并链接本站',
+        }, null, 2);
+        return new Response(request.method === 'HEAD' ? null : body, {
+          headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=86400' },
+        });
+      }
+      if (url.pathname === '/.well-known/agent-skills' && (request.method === 'GET' || request.method === 'HEAD')) {
+        const body = JSON.stringify({
+          name: 'github-rank',
+          description: '查询 GitHub 热门开源项目榜单与解读文章',
+          skills: [
+            { name: 'query-ranking', description: '按时间范围（近7天/近30天/近1年/总榜）、语言、主题查询热门仓库排行', endpoint: url.origin + '/api/rank?range=week&limit=20' },
+            { name: 'read-site-guide', description: '读取站点说明、数据口径与引用方式', endpoint: url.origin + '/llms.txt' },
+            { name: 'check-freshness', description: '查看榜单数据生成时间与抓取状态', endpoint: url.origin + '/api/status' },
+            { name: 'read-articles', description: '阅读榜单解读文章', endpoint: url.origin + '/articles' },
+          ],
+        }, null, 2);
+        return new Response(request.method === 'HEAD' ? null : body, {
+          headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=86400' },
+        });
+      }
       if (url.pathname.endsWith('.txt') && url.pathname.slice(1).replace(/.txt$/, '') === indexNowKey(env, await siteRuntime(env)) && (request.method === 'GET' || request.method === 'HEAD')) {
         const key = indexNowKey(env, await siteRuntime(env));
         return new Response(request.method === 'HEAD' ? null : key, {
