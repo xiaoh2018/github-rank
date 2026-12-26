@@ -14947,5 +14947,15 @@
  "Plogue Bidule is a modular audio and MIDI patching environment for building custom signal routing and generative setups on Windows.": "Plogue Bidule 是一款模块化音频和MIDI补丁环境，用于在Windows上构建自定义信号路由和生成性设置。",
  "Open-source Windows PC display streamer and native 5.8 GHz analog FPV receiver mod for DJI Goggles N3. Low-latency USB streaming, dual-antenna SDR demodulation, on-goggles UI, and DVR.": "开源 Windows PC 显示屏流媒体传输器和适用于 DJI Goggles N3 的原生 5.8 GHz 模拟 FPV 接收器改装件。低延迟 USB 流媒体、双天线 SDR 解调、眼镜内置 UI 和 DVR。",
  "Agent skills (Claude Code, Codex, OpenCode, Antigravity) for PCB design with KiCad + the KiCad MCP server: workflow, scripts, self-routing, verification, current check, fab export, lessons learned": "用于 KiCad + KiCad MCP 服务器的 PCB 设计的代理技能（Claude Code、Codex、OpenCode、Antigravity）：工作流程、脚本、自动布线、验证、电流检查、制造导出、经验教训",
- "Extremely Fast Docker-compatible container runtime for macOS, Windows, and Linux, with Linux machines, Kubernetes, and built-in HTTPS sharing.": "适用于 macOS、Windows 和 Linux 的超快 Docker 兼容容器运行时，支持 Linux 机器、Kubernetes 和内置 HTTPS 共享。"
+ "Extremely Fast Docker-compatible container runtime for macOS, Windows, and Linux, with Linux machines, Kubernetes, and built-in HTTPS sharing.": "适用于 macOS、Windows 和 Linux 的超快 Docker 兼容容器运行时，支持 Linux 机器、Kubernetes 和内置 HTTPS 共享。",
+ "LitServe is a Python serving engine that wraps ML models in FastAPI and handles batching, streaming, and GPU workers behind one endpoint.": "LitServe 是一款 Python 服务引擎，它将机器学习模型封装在 FastAPI 中，并在一个端点后处理批处理、流式传输和 GPU 工作线程。",
+ "For modular synth composers, Arturia Buchla Easel V is the Windows instrument that recreates the West Coast experimental music easel for patching and recording.": "对于模块化合成器作曲家来说，Arturia Buchla Easel V是一款Windows乐器，可重现西海岸实验音乐的Easel，用于音色合成和录音。",
+ "Universal Audio's Space Echo recreates the classic Roland tape delay with its spring reverb and multi-head rhythm patterns, offered as a Windows plugin for studio and stage use.": "Universal Audio的Space Echo重现了经典的Roland磁带延迟效果，配备弹簧混响和多磁头节奏模式，作为Windows插件提供，适用于录音室和舞台使用。",
+ "HorizonKV": "HorizonKV",
+ "Control a Windows PC by voice, with any AI model": "使用任何 AI 模型通过语音控制 Windows PC",
+ "Best Free AI Image And Realistic Video Generation. https://huggingface.co/ai-undressing. https://huggingface.co/sites-for-ai-porn. https://huggingface.co/best-ai-porn-tools.": "最佳免费 AI 图片和逼真视频生成工具。https://huggingface.co/ai-undressing。https://huggingface.co/sites-for-ai-porn。https://huggingface.co/best-ai-porn-tools。",
+ "Baby Audio Transit 2; transition effects plugin for the Windows desktop; riser and impact generators, filter sweeps, beat-synced modulation. Music producers and sound designers.": "Baby Audio Transit 2；适用于 Windows 桌面的过渡效果插件；渐强和冲击音生成器、滤波器扫频、节拍同步调制。音乐制作人和声音设计师。",
+ "Redgate SQL Toolbelt Essentials; SQL Server development and deployment toolkit for Windows desktop; schema compare, source control integration and automated deployments. Database developers and DBAs.": "Redgate SQL Toolbelt Essentials；适用于 Windows 桌面的 SQL Server 开发和部署工具包；架构比较、源代码控制集成和自动化部署。数据库开发人员和数据库管理员。",
+ "Tessera: beautiful, easy touch screens for Home Assistant on affordable ESP32 panels, 2.8 to 10.1 inch (CYD, Guition, Waveshare). Drag-and-drop editor, no YAML, no MQTT.": "Tessera：适用于 Home Assistant 的美观易用触摸屏，基于价格实惠的 ESP32 面板，尺寸范围为 2.8 至 10.1 英寸（CYD、Guition、Waveshare）。拖放式编辑器，无需 YAML，无需 MQTT。",
+ "AI 时代的私人影库": "AI 时代的私人影库"
 }
