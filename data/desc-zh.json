@@ -15142,5 +15142,16 @@
  "A tiny Android phone that lives in your Mac. Unofficial, built around the Android CLI's apksim.": "一款存在于您的 Mac 中的小巧安卓手机。非官方，基于Android CLI的apksim构建。",
  "Real-time 24 FPS 800x448 video on an ESP32-S3. No video hardware, better compression than H.264.": "在 ESP32-S3 上实现实时 24 FPS 800x448 视频。无需视频硬件，压缩效果优于 H.264。",
  "Open-source physics engine for AI agents, starting in Blender. Cloth, soft bodies, rigid bodies, fracture and destruction, smoke, fire, liquid, particles and hair (preview). Keep your Blender scene and press Bake, or write it in Python.": "面向 AI 代理的开源物理引擎，从 Blender 开始。布料、软体、刚体、破碎和破坏、烟雾、火焰、液体、粒子和毛发（预览）。保留您的Blender场景并按下“烘焙”，或用Python编写。",
- "A Rust-native distributed engine for web crawling and extraction.": "一款基于 Rust 的原生分布式引擎，用于网页爬取和数据提取。"
+ "A Rust-native distributed engine for web crawling and extraction.": "一款基于 Rust 的原生分布式引擎，用于网页爬取和数据提取。",
+ "The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.": "AI 工厂的开放标准，在您已付费的 AI 方案上运行。在一个终端中连接 Claude Code、Codex、Grok 等：一个 AI 进行构建，另一个 AI 进行审核，而您来做出决策。",
+ "lara customization toolbox ported to the ANE kernel R/W exploit.": "Lara 定制工具箱已移植到 ANE 内核读写漏洞利用中。",
+ "Fortnite Cheat is a general term used to describe third-party software designed to modify or influence the standard gameplay experience in Fortnite.": "“《堡垒之夜》作弊”是一个通用术语，用于描述旨在修改或影响《堡垒之夜》标准游戏体验的第三方软件。",
+ "iOS app for controlling your fleet.  ": "用于管理您车队的iOS应用。",
+ "Local LLM inference engine in Rust for Macs with Apple silicon. More than 2x llama.cpp at 64 parallel requests. OpenAI-compatible server, GGUF, continuous batching, MTP.": "适用于搭载 Apple 芯片的 Mac 的 Rust 本地 LLM 推理引擎。在 64 个并行请求下，速度超过 llama.cpp 的 2 倍。OpenAI 兼容服务器、GGUF、连续批处理、MTP。",
+ "Agent skill that makes what you already have measurably better.": "让您现有的资源得到显著提升的客服代表技能。",
+ "Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model.": "OpenAI Skydive（<= 25 MiB）的原生 Rust 替代方案，适用于 Linux、macOS 和 Windows。捕获时间 <6 毫秒，MCP 用于编码代理，即时接管，适用于任何模型。",
+ "Shifts vocal pitch, formants and character in real time within the Windows audio workflow using Soundtoys Little AlterBoy.": "使用 Soundtoys Little AlterBoy，在 Windows 音频工作流程中实时改变音高、共振峰和音色。",
+ "Models and simulates multi-domain physical systems from a single schematic with the Windows desktop environment Wolfram System Modeler 14.": "使用 Windows 桌面环境 Wolfram System Modeler 14，从单个原理图对多域物理系统进行建模和模拟。",
+ "4,009+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.": "超过 4,009 项可重复使用的人工智能代理技能，适用于 Claude Code、Codex、Cursor 和 Gemini CLI。AAS Core 新增了本地目录发现、代理自有选择和计划预览功能。CLI、MCP 和插件。",
+ "An open-source personal learning agent with three-layer memory (learner profile / wiki knowledge base / cross-conversation recall), a proactive scheduler, personal IM channels, and a workspace-scoped Practice Lab — built on the Pi SDK.": "一款基于Pi SDK构建的开源个人学习代理，具备三层记忆（学习者档案/维基知识库/跨对话记忆）、主动调度器、个人即时消息频道以及工作空间范围的实践实验室。"
 }
