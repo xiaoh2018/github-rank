@@ -15135,5 +15135,12 @@
  "GPUI replicated in Bloodlang with full parity": "在 Bloodlang 中完全等效地复制了 GPUI",
  "Shapes and distorts audio through drive, filter and modulation stages in the Windows plugin Rp Distort.": "通过 Windows 插件 Rp Distort 中的驱动、滤波器和调制阶段来塑造和失真音频。",
  "Overture is a package manager and dependency manager for Windows build systems. Supports manifest-based installs, version pinning and reproducible dependency graphs.": "Overture 是适用于 Windows 构建系统的包管理器和依赖项管理器。支持基于清单的安装、版本锁定和可重现的依赖关系图。",
- "Ansys Discovery 2024 R2 is a 3D simulation and design exploration tool for Windows. Supports interactive geometry modeling, real-time physics simulation and automated design optimization studies.": "Ansys Discovery 2024 R2 是一款适用于 Windows 的 3D 仿真和设计探索工具。支持交互式几何建模、实时物理模拟和自动化设计优化研究。"
+ "Ansys Discovery 2024 R2 is a 3D simulation and design exploration tool for Windows. Supports interactive geometry modeling, real-time physics simulation and automated design optimization studies.": "Ansys Discovery 2024 R2 是一款适用于 Windows 的 3D 仿真和设计探索工具。支持交互式几何建模、实时物理模拟和自动化设计优化研究。",
+ "The open-source Skydive: talk to your computer and it clicks, types and opens things. A full-duplex voice agent for macOS, Windows and Linux, with ChatGPT, Claude, DeepSeek or a self-hosted Qwen4.": "开源的Skydive：与您的电脑对话，它就会点击、输入和打开各种内容。一款适用于 macOS、Windows 和 Linux 的全双工语音代理，可搭配 ChatGPT、Claude、DeepSeek 或自托管的 Qwen4 使用。",
+ "Run 32-bit Intel Mac apps and games on Apple silicon, without Rosetta. Breakthrough performance and rapidly improving compatibility.": "在 Apple 硅片上运行 32 位 Intel Mac 应用和游戏，无需 Rosetta。突破性性能，兼容性迅速提升。",
+ "CS2 Wallhack + Aimbot Modmenu is a term commonly used to describe third-party cheat software designed to provide unfair gameplay advantages in Counter-Strike 2.": "CS2 穿墙 + 瞄准辅助 Modmenu 是一个常用术语，用于描述旨在在《反恐精英 2》中提供不公平游戏优势的第三方作弊软件。",
+ "A tiny Android phone that lives in your Mac. Unofficial, built around the Android CLI's apksim.": "一款存在于您的 Mac 中的小巧安卓手机。非官方，基于Android CLI的apksim构建。",
+ "Real-time 24 FPS 800x448 video on an ESP32-S3. No video hardware, better compression than H.264.": "在 ESP32-S3 上实现实时 24 FPS 800x448 视频。无需视频硬件，压缩效果优于 H.264。",
+ "Open-source physics engine for AI agents, starting in Blender. Cloth, soft bodies, rigid bodies, fracture and destruction, smoke, fire, liquid, particles and hair (preview). Keep your Blender scene and press Bake, or write it in Python.": "面向 AI 代理的开源物理引擎，从 Blender 开始。布料、软体、刚体、破碎和破坏、烟雾、火焰、液体、粒子和毛发（预览）。保留您的Blender场景并按下“烘焙”，或用Python编写。",
+ "A Rust-native distributed engine for web crawling and extraction.": "一款基于 Rust 的原生分布式引擎，用于网页爬取和数据提取。"
 }
