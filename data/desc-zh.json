@@ -15267,5 +15267,21 @@
  "For film and game composers, Spitfire Audio Appassionata Strings is the sampled string library that captures sustained ensemble performances for scoring sessions.": "对于电影和游戏作曲家来说，Spitfire Audio Appassionata Strings是一个采样弦乐库，可捕捉持续的合奏表演，用于配乐录制。",
  "A modern desktop GUI for Mihomo, powered by MyGo.": "Mihomo 的现代桌面图形用户界面，由 MyGo 提供支持。",
  "Native SceGxm engine for PS Vita": "适用于 PS Vita 的原生 SceGxm 引擎",
- "4,028+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.": "超过4,028项可重复使用的人工智能代理技能，适用于Claude Code、Codex、Cursor和Gemini CLI。AAS Core 新增了本地目录发现、代理自有选择和计划预览功能。CLI、MCP 和插件。"
+ "4,028+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.": "超过4,028项可重复使用的人工智能代理技能，适用于Claude Code、Codex、Cursor和Gemini CLI。AAS Core 新增了本地目录发现、代理自有选择和计划预览功能。CLI、MCP 和插件。",
+ "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.": "一个完整的Android模拟器，仅需50 MB的RAM。在 Windows、Linux 和浏览器上，无需虚拟机，即可在一个进程中运行 Android 11 应用。",
+ "Tokyo Dawn Labs TDR Nova Ge brings the company's parallel dynamic EQ to Windows, pairing four bands of compression with a match EQ mode for corrective mastering work.": "Tokyo Dawn Labs TDR Nova Ge 将该公司的并行动态均衡器带到 Windows 平台上，将四频段压缩与匹配均衡器模式相结合，用于校正性母带处理工作。",
+ "Liquid Sonics Seventh Heaven Professional brings the company's convolution reverb engine to Windows mixers, modeling classic hall and chamber spaces with 243 captured impulse responses.": "Liquid Sonics的Seventh Heaven Professional将该公司的卷积混响引擎带到Windows混音器上，通过243个采集的脉冲响应来建模经典的厅堂和房间空间。",
+ "Synapse Audio Obsession models the classic analog polysynth as a Windows plugin, pairing dual oscillators with a built-in chorus effect for warm pads and lead tones.": "Synapse Audio Obsession将经典的模拟多音合成器建模为Windows插件，将双振荡器与内置合唱效果相结合，带来温暖的垫音和主音。",
+ "A customizable taskbar for Windows 11. 100+ widgets, 32 themes, 11 languages. No account, no data collection.": "适用于 Windows 11 的可定制任务栏。100 多个小部件、32 个主题、11 种语言。无需账号，不收集数据。",
+ "Inference code for MAGI-2, an open-weight audio-video generation model (T2V, I2V, R2V)": "MAGI-2 的推理代码，这是一种开放权重音视频生成模型（T2V、I2V、R2V）",
+ "Homebrew: an app store for Volvo SPA Sensus head units": "Homebrew：适用于沃尔沃 SPA Sensus 主机的应用商店",
+ "Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg/verify proofs, and zero-install 60 FPS browser viewer.": "超快、内存安全的AnyDesk/RustDesk在Blood中焕然一新：1.2 MB的单个二进制文件、5.4 MiB的RAM、64x64脏块编码解码器、统一的hbbs+hbbr服务器、正式的pkg/验证证明以及零安装的60 FPS浏览器查看器。",
+ "Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent.": "画点什么，它就会在黏土中栩栩如生。适用于 three.js 的定格动画黏土套件，为您的编程代理提供一项技能。",
+ "Weasis is a medical image viewer that displays DICOM studies and connects to PACS servers for clinical review on Windows.": "Weasis是一款医学影像查看器，可在Windows上显示DICOM检查并连接到PACS服务器以进行临床审核。",
+ "Autodesk Smoke 2026; finishing and VFX software for native Windows; timeline editing, node-based compositing, 3D tracking, conform and color grading. Post-production and finishing artists.": "Autodesk Smoke 2026；适用于原生 Windows 的精修和视觉特效软件；时间线编辑、基于节点的合成、3D 跟踪、画幅匹配和调色。后期制作和精修艺术家。",
+ "ViceFX: FSR4 upscaling and frame generation for GTA VI on PS5 (fork of Swordpdf/ps5-mvfg)": "ViceFX：PS5版《GTA VI》的FSR4上采样和帧生成（Swordpdf/ps5-mvfg的衍生版）",
+ "A drop-in Rust container engine implementing the Docker Engine API (1.48) and, on Linux, Kubernetes CRI v1, for macOS, Windows and Linux.": "一种基于Rust的即插即用容器引擎，实现了Docker Engine API (1.48)，并在Linux上实现了Kubernetes CRI v1，适用于macOS、Windows和Linux。",
+ "The Best Native Agents Workspace. Fully Rust & GPUI based. Mobile apps. 20+ agents. Coordinators & Inbox.": "最佳原生客服代表工作空间。完全基于 Rust 和 GPUI。移动应用。20多名客服代表。协调员和收件箱。",
+ "Overdrive, a PS5 homebrew game store with 3,000+ games.": "Overdrive，一家拥有 3000 多款游戏的 PS5 自制游戏商店。",
+ "DeepSeek Harness 提示词破限插件：通过系统提示词解除模型回答限制，深度适配 Web 与桌面端多模式及工具调用": "DeepSeek Harness 提示词破限插件：通过系统提示词解除模型回答限制，深度适配 Web 与桌面端多模态及工具调用"
 }
