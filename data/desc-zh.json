@@ -15255,5 +15255,17 @@
  "Streams and manages sample libraries with articulation control and mic mixing in the Windows app Orchestral Tools Sine Player.": "在 Windows 应用程序 Orchestral Tools Sine Player 中，通过力度控制和麦克风混音来流式传输和管理采样库。",
  "For mastering engineers, Goodhertz Lossy is the Windows plugin that reproduces the artifacts of compressed audio formats and lets you dial in how much degradation you hear.": "对于母带工程师来说，Goodhertz Lossy是一款Windows插件，它可以再现压缩音频格式的失真，并让您调节所听到的音质劣化程度。",
  "Autodesk Alias Autostudio 2026; industrial design and Class A surface modeling CAD for Windows desktop; sketch-based concept modeling, NURBS surface evaluation, and curvature analysis. Automotive and product design studios.": "Autodesk Alias Autostudio 2026；适用于 Windows 桌面的工业设计和 A 级曲面建模 CAD；基于草图的概念建模、NURBS 曲面评估和曲率分析。汽车和产品设计工作室。",
- "File explorer: fast, lightweight and modern built with Rust and Rune.": "文件资源管理器：使用 Rust 和 Rune 构建的快速、轻量级和现代化工具。"
+ "File explorer: fast, lightweight and modern built with Rust and Rune.": "文件资源管理器：使用 Rust 和 Rune 构建的快速、轻量级和现代化工具。",
+ "Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task": "使用 Rust 构建的超快计算机使用代理。在它工作时说话。在任务进行中改变主意",
+ "Zero-dep Rust + Blackwell sm_121a 100% lossless DeepSeek-V4.1-Flash 4x DGX Spark engine: 4-Rank Vision DP (5.40s 43x720p / 0.36s pause), -16.16 GiB VRAM, 4.0ms replay, 219.3 Agent / 397.2 C=32 / 16.3K Prefill, 288/288 0-spill SASS.": "零折旧 Rust + Blackwell sm_121a 100% 无损 DeepSeek-V4.1-Flash 4x DGX Spark 引擎：4-Rank Vision DP（5.40s 43x720p/0.36s 暂停），-16.16 GiB VRAM，4.0ms 回放，219.3 Agent/397.2 C=32/16.3K 预填充，288/288 0-spill SASS。",
+ "Project to take Fallout 4's recompiled source code and add an rhi layer for dx12 calls and the various enhancements that come with it": "该项目将对《辐射4》的源代码进行重新编译，并为其添加一个用于DX12调用的RHI层以及随之而来的各种增强功能。",
+ "Lightweight cross-platform CLI disk health & S.M.A.R.T. sentinel that monitors SSD/NVMe wear levels, temperature anomalies, and predicts drive failure.": "轻量级跨平台 CLI 磁盘健康和 S.M.A.R.T. 监控工具，可监控 SSD/NVMe 磨损程度、温度异常并预测驱动器故障。",
+ "Lightweight behavioral Endpoint Detection & Response (EDR) agent for Windows that monitors suspicious process execution, LOLBins, and encoded PowerShell attacks in real time.": "适用于Windows的轻量级行为端点检测与响应（EDR）代理，可实时监控可疑进程执行、LOLBin和编码的PowerShell攻击。",
+ "Privacy-first, 100% offline desktop grammar, spelling, and style checker CLI — a zero-cloud alternative to Grammarly Desktop.": "以隐私为先的 100% 离线桌面语法、拼写和文风检查 CLI——Grammarly Desktop 的零云端替代方案。",
+ "A free, open source video editor for Mac. Make videos with your Claude or Codex subscription.": "一款适用于 Mac 的免费开源视频编辑器。使用您的 Claude 或 Codex 订阅制作视频。",
+ "Insydium X Particles; particle simulation plugin for Cinema 4D on Windows; emitter workflows, fluid dynamics, GPU-accelerated caching. Motion graphics and VFX artists.": "Insydium X Particles；适用于 Windows 版 Cinema 4D 的粒子模拟插件；发射器工作流、流体动力学、GPU 加速缓存。动态图形和视觉特效艺术家。",
+ "For film and game composers, Spitfire Audio Appassionata Strings is the sampled string library that captures sustained ensemble performances for scoring sessions.": "对于电影和游戏作曲家来说，Spitfire Audio Appassionata Strings是一个采样弦乐库，可捕捉持续的合奏表演，用于配乐录制。",
+ "A modern desktop GUI for Mihomo, powered by MyGo.": "Mihomo 的现代桌面图形用户界面，由 MyGo 提供支持。",
+ "Native SceGxm engine for PS Vita": "适用于 PS Vita 的原生 SceGxm 引擎",
+ "4,028+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.": "超过4,028项可重复使用的人工智能代理技能，适用于Claude Code、Codex、Cursor和Gemini CLI。AAS Core 新增了本地目录发现、代理自有选择和计划预览功能。CLI、MCP 和插件。"
 }
