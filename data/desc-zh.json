@@ -15195,5 +15195,13 @@
  "dsh-purge · DeepSeek Harness 破甲 — 提示词管理、状态诊断、一键回滚的 DSH 插件；dsh purge CLI 检查并清除六类提示词策略（refusal_preamble / disclaimer_tail / hedging_phrases / safety_boilerplate / moralizing_closer），支持 Windows / macOS / Linux。dsh purge jailbreak for DeepSeek Harness.": "dsh-purge · DeepSeek Harness 破甲 — 提供提示词管理、状态诊断、一键回滚功能的 DSH 插件；dsh purge 命令行工具可检查并清除六类提示词策略（refusal_preamble / disclaimer_tail / hedging_phrases / safety_boilerplate / moralizing_closer），支持 Windows / macOS / Linux。dsh purge 是用于 DeepSeek Harness 的越狱工具。",
  "Autodesk Recap Pro 2026 is Autodesk's reality capture software for Windows, turning scan and photo data into meshes, with registration tools and measurement features.": "Autodesk Recap Pro 2026 是 Autodesk 针对 Windows 的现实捕捉软件，可将扫描和照片数据转换为网格，并提供配准工具和测量功能。",
  "Golaem Crowd is a crowd simulation and character layout tool for VFX and animation on Windows. Supports agent-based simulation, procedural animation and per-agent motion variation.": "Golaem Crowd是一款适用于Windows的视觉特效和动画的群体模拟和角色布局工具。支持基于代理的模拟、程序化动画和每个代理的运动变化。",
- "We're rebuilding and open-sourcing the world’s software from scratch.": "我们正在从零开始重建并开源世界的软件。"
+ "We're rebuilding and open-sourcing the world’s software from scratch.": "我们正在从零开始重建并开源世界的软件。",
+ "A small Clawd on Claude Code's message box who acts out what Claude is doing": "克劳德·科德的留言板上有一个小克劳德，会模仿克劳德的动作。",
+ "Arturia Modular V; software emulation of a modular synthesizer for the Windows desktop; virtual patch cables, 9 oscillator modules and onboard sequencer. Sound designers and electronic musicians.": "Arturia Modular V；适用于Windows桌面的模块化合成器软件仿真；虚拟接线、9个振荡器模块和内置步进音序器。声音设计师和电子音乐人。",
+ "DSH-Grind：DeepSeek Harness 的白板导师。没懂的地方圈住就能问，听完换你讲一遍。": "DSH-Grind：DeepSeek Harness 的白板导师。没懂的地方圈住就能问，听完换你讲一遍。",
+ "Benchmarking Superhuman Visual Intelligence": "对超乎人类的视觉智能进行基准测试",
+ "Apache-2.0 AI agent skills & stdlib CLIs for deep primary-source genealogy (US 1950 Census/PHMC OCR, Southern Italian State Archives, Ulster-Scots/PRONI, surname reverse-engineering, GPS research)": "Apache-2.0 AI 代理技能和 stdlib CLI，用于深入研究一手资料族谱（美国 1950 年人口普查/PHMC OCR、意大利南部国家档案馆、阿尔斯特-苏格兰/PRONI、姓氏逆向工程、GPS 研究）",
+ "Fuse Audio Labs Sol Ec is an analog-style EQ plugin for Windows mixing workflows. Includes low and high shelf bands, three parametric mid bands, and switchable high-pass filtering.": "Fuse Audio Labs Sol Ec是一款模拟风格的均衡器插件，适用于Windows混音工作流程。包括低频和高频搁置频段、三个参量中频频段以及可切换的高通滤波器。",
+ "For video creators working with node-based compositions, Vuo composes interactive visuals from a graph of patches and renders them live.": "对于使用基于节点的合成的视频创作者，Vuo 可以从补丁图谱中合成交互式视觉效果，并实时渲染。",
+ "Free, open-source AI agent for your desktop and terminal. An alternative to Claude Cowork and ChatGPT Work that runs open models through OpenRouter, local models, or your own provider.": "适用于桌面和终端的免费开源 AI 代理。Claude Cowork 和 ChatGPT Work 的替代方案，通过 OpenRouter、本地模型或您自己的提供商运行开源模型。"
 }
