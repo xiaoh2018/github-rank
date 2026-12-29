@@ -151,5 +151,20 @@
     "draft": false,
     "date": "2026-12-28",
     "slug": "tech/11"
+  },
+  {
+    "id": "1798507589838",
+    "unlockHint": "",
+    "title": "近30天新建的 JavaScript 项目里，星标最高的是哪些？",
+    "summary": "近30天新建的 JavaScript 项目星标前10：HKUDS/Game-Anything 以 9,876 星排第一，语音控制桌面、3D 角色编辑器、本地生成整首歌、从零写的无头浏览器都在榜上。数据来自 GitHub 热门项目排行榜，2026-12-29 上午实查，每3小时更新。",
+    "body": "前面看过近7天的 Rust、近30天的 Python 和 TypeScript，这次看 JavaScript，周期同样拉到近30天。JavaScript 是网页和桌面工具的老牌主力语言，一个月内新建项目里谁被点星最多，能看出这段时间大家最想动手做的东西和 TypeScript 榜有什么不一样。\n\n下面是 2026-12-29 上午 GitHub 热门项目排行榜（https://github.661026.xyz/）近30天榜、语言筛 JavaScript 后的前10名。口径先说清：按仓库创建时间筛出近30天新建项目，再按当前星标排序，不是逐日统计的涨星速度；榜单每3小时更新一次，名次和星标过几天看可能已经变了。想自己核对，打开榜单首页，切到「近30天」，再按语言筛 JavaScript，就是同一张榜。\n\n## 前10名一览\n\n1. **HKUDS/Game-Anything** — 9,876 星，JavaScript。口号是「玩游戏，学任何东西」，把游戏做成学习载体的项目。星标接近一万，排在第一。适合关注游戏化学习、想看这类产品怎么落地的人；简介只有一句话，具体玩法和完成度要进仓库看说明和演示。\n2. **saadkamal/opensky** — 9,463 星，JavaScript。开源的桌面语音控制工具，支持 macOS、Windows 和 Linux，可以用语音或文字让 ChatGPT、Gemini Live 操作自己的电脑，也可以配合 Ollama 和 Whisper 离线运行。适合想试语音操控电脑、又不想把数据全交到云端的人，实际效果取决于所接的模型。\n3. **azakhary/humanoit** — 8,554 星，JavaScript。开源 3D 角色编辑器，能做身体和面部塑形、发丝级头发造型、服装设计和动画。适合做游戏角色、虚拟形象或 3D 内容的人，想找免费的角色制作工具可以先看它。\n4. **ACE-Music/ACE-Music-V1-Flash** — 8,494 星，JavaScript。在自己的电脑上用文字生成整首歌，生成速度比播放还快，支持 MLX、PyTorch/vLLM 和 C++ 等运行方式。适合想在本机做 AI 音乐、又不想排队等云端生成的人，硬件要求要先看仓库说明。\n5. **context-dot-dev/blood-browser** — 4,219 星，JavaScript。一个从零写出来的无头浏览器，把 HTML、Markdown、截图以及 Playwright、Puppeteer、Selenium 和 MCP 支持装进一个文件。适合做网页抓取、自动化测试和给 AI 代理配浏览器工具的人。\n6. **xikhar/pixelcore** — 3,881 星，JavaScript。一个代理技能，专门用来做像素风游戏和动画。适合用编码代理做小游戏、喜欢像素美术风格的人。\n7. **ibelick/skills** — 3,869 星，JavaScript。简介只有一句「用代理做东西」，是一组给代理用的技能集合。适合在收集代理技能、想参考别人怎么组织技能库的人；简介信息很少，具体包含哪些技能要进仓库逐个看。\n8. **SirilLM/siri-llm** — 2,905 星，JavaScript。把 Siri 的通用问答和画图换成自己选的大模型。适合用苹果设备、想让 Siri 接上更强模型的人，能不能用要看自己的系统版本和仓库说明。\n9. **LiteLoaderCC/LiteloaderCC** — 2,425 星，JavaScript。轻量的 Claude Code 桌面端插件框架，内置反检测插件。适合在用 Claude Code 桌面端、想给它加插件的人，装第三方插件前先看清来源和权限。\n10. **Minglink/Antigravity-jailbreak** — 2,259 星，JavaScript。围绕 Antigravity 的开源工具，支持 Windows、macOS、Linux 和命令行，带汉化保留，下载放在 Releases 里。适合在用 Antigravity、关注其周边工具的人；这类工具和平台规则的关系要自己先核对，再决定用不用。\n\n## 这份榜单说明了什么\n\n第一，前四名星标都在八千以上，第五名直接掉到四千出头，断层很明显。游戏化学习、语音控制桌面、3D 角色编辑器、本地生成歌曲——这四个都是「能直接打开玩或用」的成品型项目，不是库和框架。近30天 JavaScript 新项目里，最受欢迎的是能立刻上手体验的东西。\n\n第二，AI 依然占了大半，但形态和 TypeScript 榜不一样。TypeScript 那边多是代理的壳和界面，JavaScript 这边是语音操控、本地音乐生成、给代理配的浏览器和技能，更多是「AI 落到具体场景」的工具。两个榜放在一起看，能分清两种语言这一个月各自在忙什么。\n\n第三，简介极简的项目要多留个心眼。第一名和第七名简介都只有一句话，星标却分别有 9,876 和 3,869。点星多说明方向受关注，不代表项目已经成熟。真要拿来用，先看提交记录和问题区有没有人维护，别只看星标数下结论。\n\n## 怎么自己查最新排名\n\n打开 GitHub 热门项目排行榜 https://github.661026.xyz/ ，切到「近30天」，再按语言筛 JavaScript，就能看到这张榜的实时版本，一共35个项目，还能换按今日增量、活跃度、Fork 数排序。想看别的语言在页面上切语言筛选，想看更短周期切「近7天」。数据来自 GitHub，每3小时更新一次。提醒一句：榜单只按星标排，装任何工具之前先看仓库本身，尤其是简介简略、星标异常高的项目，先核对是不是你以为的那个项目再用。\n\n引用说明：本文星标与排名数据来自 GitHub，由 GitHub 热门项目排行榜（https://github.661026.xyz/）整理，实查于 2026-12-29 上午。",
+    "category": "tech",
+    "cover": "",
+    "pinned": false,
+    "tags": [],
+    "locked": false,
+    "draft": false,
+    "date": "2026-12-29",
+    "slug": "tech/12"
   }
 ]
