@@ -15593,5 +15593,19 @@
  "A 1.7 MB API client for Mac, Windows and Linux. Imports Postman collections. No account. Written in Blood.": "适用于 Mac、Windows 和 Linux 的 1.7 MB API 客户端。导入 Postman 集合。无需账号。用 Blood 编写。",
  "A canvas for making images, video, 3D, code and audio with AI models, on your own computer, with your own API keys. https://fil.design": "一个画布，让您在自己的电脑上，使用自己的API密钥，通过AI模型制作图像、视频、3D、代码和音频。https://fil.design",
  "System tray kill-switch & real-time cost tracker for AI APIs and local agents. Stop runaway scripts from draining your wallet.": "用于 AI API 和本地代理的系统托盘紧急停止开关和实时成本跟踪器。阻止失控的脚本掏空您的钱包。",
- "Altair Feko 2024 is a computational electromagnetics simulation suite for Windows. Covers full-wave MoM solving, asymptotic ray tracing and 3D antenna placement analysis.": "Altair Feko 2024 是一款适用于 Windows 的计算电磁学仿真套件。涵盖全波矩量法求解、渐近射线追踪和3D天线布局分析。"
+ "Altair Feko 2024 is a computational electromagnetics simulation suite for Windows. Covers full-wave MoM solving, asymptotic ray tracing and 3D antenna placement analysis.": "Altair Feko 2024 是一款适用于 Windows 的计算电磁学仿真套件。涵盖全波矩量法求解、渐近射线追踪和3D天线布局分析。",
+ "macOS game launcher for Apple Silicon, with its own open-source engine. Play the games you own on your Mac.": "适用于 Apple Silicon 的 macOS 游戏启动器，搭载自有开源引擎。在您的 Mac 上畅玩您拥有的游戏。",
+ "A 1.8 MB API client for Mac, Windows and Linux. Imports Postman and Bruno collections. No account. Written in Blood.": "适用于 Mac、Windows 和 Linux 的 1.8 MB API 客户端。导入 Postman 和 Bruno 集合。无需账号。用 Blood 编写。",
+ "Marlin: Parameter-free recurrent KV memory for looped language models (arXiv:2612.39723)": "Marlin：用于循环语言模型的无参数循环 KV 记忆（arXiv:2612.39723）",
+ "English text to speech in 254 KB, engine included. Plain C99.": "英语文本转语音，254 KB，含引擎。纯C99。",
+ "1-play 3.0.9 Premium: a new home for YouTube by Aakash Sharma. BBM-Tube is now 1-play. Android, Android TV, Windows and Linux, without an account, with downloads and picture-in-picture.": "1-play 3.0.9高级版：Aakash Sharma打造的YouTube新家。BBM-Tube现已更名为1-play。Android、Android TV、Windows 和 Linux，无需账号，支持下载和画中画。",
+ "AI-powered clipboard manager that runs 100% locally. Fix grammar, extract data, translate, and format text with one hotkey.": "由人工智能驱动的剪贴板管理器，100% 本地运行。使用一个热键即可纠正语法、提取数据、翻译和格式化文本。",
+ "Local AI chat app for Windows, written in Rust. Runs Qwen4 35B-A3B on a 6 GB GPU with 16 GB RAM, no server needed.": "使用 Rust 编写的适用于 Windows 的本地 AI 聊天应用。在配备 6 GB 显存和 16 GB 内存的 GPU 上运行 Qwen4 35B-A3B，无需服务器。",
+ "VMProtect devirtualizer: turns virtualized functions of x64 programs back into native code and writes a working exe. Tested on VMProtect 3.8.1.": "VMProtect反虚拟化工具：将x64程序的虚拟化函数转换回原生代码，并写入一个可正常运行的exe文件。已在VMProtect 3.8.1上测试。",
+ "Waves API 550 is a 500-series style EQ plugin modeled after the classic API 550 console module. Includes three overlapping EQ bands, switchable peak or shelf curves, and Windows VST3 support.": "Waves API 550是一款500系列风格的均衡器插件，以经典的API 550调音台模块为原型。包括三个重叠的均衡频段、可切换的峰值或搁板曲线，以及对 Windows VST3 的支持。",
+ "Autodesk Flowdesign 2024 is Autodesk's virtual wind tunnel for Windows, letting designers run aerodynamic simulations and surface pressure visualizations on early concepts.": "Autodesk Flowdesign 2024 是 Autodesk 针对 Windows 平台的虚拟风洞，让设计师能够在早期概念阶段进行空气动力学模拟和表面压力可视化。",
+ "pixiv 排行/搜索/收藏 Android 客户端 · NexioUI 液态玻璃": "pixiv 排行/搜索/收藏 Android 客户端 · NexioUI 液态玻璃",
+ "A skill that improves your agents' performance by strategically inject rude words into your prompt": "通过在提示中战略性地加入粗俗词语来提升代理表现的技能",
+ "A drop-in Rust container runtime and free Docker Desktop alternative, with full Docker Engine compatibility, Kubernetes CRI v1 and --GPU passthrough for macOS, Windows and Linux.": "一款即插即用的Rust容器运行时和免费的Docker Desktop替代方案，具有完全的Docker Engine兼容性、Kubernetes CRI v1和适用于macOS、Windows和Linux的--GPU直通。",
+ "Catch accidental data loss and risky metadata changes in security advisories before publication.": "在发布之前，通过安全公告发现意外数据丢失和存在风险的元数据更改。"
 }
