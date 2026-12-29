@@ -15574,5 +15574,7 @@
  "Editor video open source untuk Windows dan Android, tanpa watermark | Free video editor in Rust": "适用于Windows和Android的开源视频编辑器，无水印 | 基于Rust的免费视频编辑器",
  "Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.": "通过命令行或MCP控制真机iPhone（iOS 27+，无需Xcode）和Android设备。",
  "Arch Linux desktop as an ordinary Android app: no root, no VM, GPU accelerated on Snapdragon. camera microphone audio all work in nixbox.": "Arch Linux桌面作为一款普通的Android应用：无需Root，无需虚拟机，在骁龙处理器上支持GPU加速。摄像头、麦克风、音频在nixbox中均可正常工作。",
- "Claude Code skill: turn a few phone videos of your face into a realistic 3D head that moves, in the browser and in Blender": "Claude Code技能：在浏览器和Blender中，将几段拍摄您面部的手机视频转换为会动的逼真3D头部"
+ "Claude Code skill: turn a few phone videos of your face into a realistic 3D head that moves, in the browser and in Blender": "Claude Code技能：在浏览器和Blender中，将几段拍摄您面部的手机视频转换为会动的逼真3D头部",
+ "WhatsApp, how it's supposed to be! Unofficial, independent desktop client for WhatsApp, built in Rust": "WhatsApp，本该如此！使用 Rust 构建的非官方独立 WhatsApp 桌面客户端",
+ "Ayon is a pipeline management platform that oversees creative production workflows across VFX and animation studios.": "Ayon 是一个管道管理平台，负责监督视觉特效和动画工作室的创意制作工作流程。"
 }
