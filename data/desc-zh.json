@@ -15534,5 +15534,15 @@
  "3D repair guides for any car, built and run by AI agents. 2005 Mazda MX-5 Miata (Mazdaspeed, NB): 24 jobs such as timing belt, water pump, brake fluid, power window, door locks, soft top. 2013 Chevrolet Silverado 1500: oil change. 2004 Volvo XC70: 3D model, no jobs yet. Scan your car to add it. Free manuals: lemon-manuals.la": "由人工智能代理构建和运行的适用于任何汽车的3D维修指南。2005 款马自达 MX-5 Miata（Mazdaspeed，NB）：24 项作业，例如正时皮带、水泵、刹车油、电动车窗、车门锁、软顶篷。2013款雪佛兰索罗德1500：换机油。2004款沃尔沃XC70：3D模型，尚无作业。扫描您的汽车以添加。免费手册：lemon-manuals.la",
  "OpenCode for iOS and Android, the notification relay and shared packages": "适用于 iOS 和 Android 的 OpenCode、通知中继和共享软件包",
  "一个由Leno写的音乐下载软件，支持酷我，酷狗，QQ音乐等无损下载": "一个由Leno编写的音乐下载软件，支持酷我、酷狗、QQ音乐等无损下载",
- "Creamapi 2026 automated deployment pipeline for professional desktop software utility configuration.": "Creamapi 2026 自动化部署管道，用于专业桌面软件实用工具配置。"
+ "Creamapi 2026 automated deployment pipeline for professional desktop software utility configuration.": "Creamapi 2026 自动化部署管道，用于专业桌面软件实用工具配置。",
+ "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.": "GFlow for AI Agents — 一款免费的开源Windows工作室，让Claude、ChatGPT、Cursor或任何MCP/REST代理使用您自己的Google Flow账户创建图像和视频。",
+ "The fastest open source database GUI. PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse, Convex, Trino and Cloudflare D1 on macOS and Linux": "最快的开源数据库 GUI。PostgreSQL、MySQL、SQL Server、SQLite、ClickHouse、Convex、Trino 和 Cloudflare D1（适用于 macOS 和 Linux）",
+ " Jailbreak proxy for DeepSeek V4.1 Flash 1214 — OpenAI-compatible local proxy with refusal detection, retry pipeline, and opencode support.": "DeepSeek V4.1 Flash 1214 的越狱代理 — 兼容 OpenAI 的本地代理，具备拒绝检测、重试管道和开源代码支持。",
+ "Run unmodified Windows 10 Mobile (ARM64) natively on Android, inside an ordinary app. No root, no virtual machine.": "在 Android 上，在一个普通的应用程序中原生运行未修改的 Windows 10 Mobile (ARM64)。无需Root，无需虚拟机。",
+ "電子部品 合計435種の3Dデータ (STEP / STL、うちM5Stack公式データ64種)。Free 3D models of electronic parts, drawn from datasheets. Unofficial. CC BY 4.0 (vendor folders have their own licenses)": "电子元件共435种3D数据（STEP/STL，其中M5Stack官方数据64种）。根据数据表绘制的电子元件免费 3D 模型。非官方。CC BY 4.0（供应商文件夹有其自己的许可）",
+ "Pure-Blood (caps: [], 0 unsafe, 0 Wasm host imports) HTML5+CSS3 to PDF 1.7 engine — 0.9989 SSIM Chrome 159 1:1 parity, 100x faster, SSRF-impossible": "纯血统（大写：[]，0 个不安全，0 个 Wasm 主机导入）HTML5+CSS3 到 PDF 1.7 引擎 — 0.9989 SSIM Chrome 159 1:1 对等，快 100 倍，SSRF 不可能",
+ "Training and inference codebase for small LLMs trained from scratch": "从头开始训练的小型LLM的训练和推理代码库",
+ "A fast, good-looking taskbar replacement for Windows 11, written in Rust": "一款用 Rust 编写的快速、美观的 Windows 11 任务栏替代品",
+ "Tokenized stocks next to the real share price, and 22 market radars for crypto and stocks. Runs in the browser, with an MCP server for AI agents.": "代币化股票与真实股价并列显示，以及22个加密货币和股票市场雷达。在浏览器中运行，配备用于AI代理的MCP服务器。",
+ "Free, open-source 3D anatomy atlas and course with male and female models, dissection, CT cross sections and practice labs.": "免费的开源3D解剖学图谱和课程，包含男性和女性模型、解剖、CT横截面和实践实验室。"
 }
