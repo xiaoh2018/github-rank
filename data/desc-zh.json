@@ -15607,5 +15607,10 @@
  "pixiv 排行/搜索/收藏 Android 客户端 · NexioUI 液态玻璃": "pixiv 排行/搜索/收藏 Android 客户端 · NexioUI 液态玻璃",
  "A skill that improves your agents' performance by strategically inject rude words into your prompt": "通过在提示中战略性地加入粗俗词语来提升代理表现的技能",
  "A drop-in Rust container runtime and free Docker Desktop alternative, with full Docker Engine compatibility, Kubernetes CRI v1 and --GPU passthrough for macOS, Windows and Linux.": "一款即插即用的Rust容器运行时和免费的Docker Desktop替代方案，具有完全的Docker Engine兼容性、Kubernetes CRI v1和适用于macOS、Windows和Linux的--GPU直通。",
- "Catch accidental data loss and risky metadata changes in security advisories before publication.": "在发布之前，通过安全公告发现意外数据丢失和存在风险的元数据更改。"
+ "Catch accidental data loss and risky metadata changes in security advisories before publication.": "在发布之前，通过安全公告发现意外数据丢失和存在风险的元数据更改。",
+ "LibreYOLO26: an Apache-2.0 YOLO family for detection, segmentation, pose, oriented boxes, and classification.": "LibreYOLO26：一个用于检测、分割、姿态、定向框和分类的 Apache-2.0 YOLO 系列。",
+ "An anime-style landscape built entirely from code in Clay Engine: grass, trees, rocks, sky, light and sound": "在Clay Engine中完全由代码构建的动漫风格景观：草地、树木、岩石、天空、光线和声音",
+ "SSH terminal and session manager with SFTP, RDP, VNC and X11 built in. For Windows, macOS and Linux.": "SSH 终端和会话管理器，内置 SFTP、RDP、VNC 和 X11。适用于 Windows、macOS 和 Linux。",
+ "Durable, searchable memory of your past agent sessions.": "对您过去的客服代表会话进行持久、可搜索的记录。",
+ "Agentic Android launcher: build your own apps and widgets with AI agents, Omarchy themes, Arch Linux without root": "Agentic Android 启动器：使用 AI 代理、Omarchy 主题、Arch Linux（无需 Root）构建您自己的应用程序和小部件"
 }
