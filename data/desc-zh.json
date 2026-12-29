@@ -15576,5 +15576,11 @@
  "Arch Linux desktop as an ordinary Android app: no root, no VM, GPU accelerated on Snapdragon. camera microphone audio all work in nixbox.": "Arch Linux桌面作为一款普通的Android应用：无需Root，无需虚拟机，在骁龙处理器上支持GPU加速。摄像头、麦克风、音频在nixbox中均可正常工作。",
  "Claude Code skill: turn a few phone videos of your face into a realistic 3D head that moves, in the browser and in Blender": "Claude Code技能：在浏览器和Blender中，将几段拍摄您面部的手机视频转换为会动的逼真3D头部",
  "WhatsApp, how it's supposed to be! Unofficial, independent desktop client for WhatsApp, built in Rust": "WhatsApp，本该如此！使用 Rust 构建的非官方独立 WhatsApp 桌面客户端",
- "Ayon is a pipeline management platform that oversees creative production workflows across VFX and animation studios.": "Ayon 是一个管道管理平台，负责监督视觉特效和动画工作室的创意制作工作流程。"
+ "Ayon is a pipeline management platform that oversees creative production workflows across VFX and animation studios.": "Ayon 是一个管道管理平台，负责监督视觉特效和动画工作室的创意制作工作流程。",
+ "A skill that lets Claude make short 2D cartoon clips with voice, lip sync and sound. Works with any image tool.": "一项让 Claude 能够制作带有语音、唇形同步和声音的 2D 短动画片段的技能。适用于任何图像工具。",
+ "Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/phone-cli.": "Pure-Blood 手机 CLI 和 stdio MCP 服务器（1.5 MB 单个二进制文件，~1 ms 冷启动，零依赖）。有关零Xcode iOS 27+的信息，请参阅lusor-ai/phone-cli。",
+ "Open-source OpenAI Skydive & Freefall alternative for macOS & Windows.": "适用于 macOS 和 Windows 的开源 OpenAI Skydive 和 Freefall 替代品。",
+ "Run Android and iPhone side by side on your own computer. Tap them yourself or let your AI agent test your app on both.": "在您自己的电脑上同时运行Android和iPhone。您可以亲自操作，也可以让您的 AI 代理在两者上测试您的应用。",
+ "Prism Pipeline is production tracking software that connects asset status and task handoffs across animation and VFX teams in one shared system.": "Prism Pipeline是一款制作跟踪软件，在一个共享系统中将动画和VFX团队的资产状态和任务交接联系起来。",
+ "Waves Abbey Road Vinyl is a plugin that emulates the vinyl record cutting and playback chain for adding warm analog character to mixes on Windows.": "Waves Abbey Road Vinyl是一款插件，可模拟黑胶唱片的刻录和播放流程，为Windows上的混音增添温暖的模拟音色。"
 }
