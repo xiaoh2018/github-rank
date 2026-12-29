@@ -15544,5 +15544,14 @@
  "Training and inference codebase for small LLMs trained from scratch": "从头开始训练的小型LLM的训练和推理代码库",
  "A fast, good-looking taskbar replacement for Windows 11, written in Rust": "一款用 Rust 编写的快速、美观的 Windows 11 任务栏替代品",
  "Tokenized stocks next to the real share price, and 22 market radars for crypto and stocks. Runs in the browser, with an MCP server for AI agents.": "代币化股票与真实股价并列显示，以及22个加密货币和股票市场雷达。在浏览器中运行，配备用于AI代理的MCP服务器。",
- "Free, open-source 3D anatomy atlas and course with male and female models, dissection, CT cross sections and practice labs.": "免费的开源3D解剖学图谱和课程，包含男性和女性模型、解剖、CT横截面和实践实验室。"
+ "Free, open-source 3D anatomy atlas and course with male and female models, dissection, CT cross sections and practice labs.": "免费的开源3D解剖学图谱和课程，包含男性和女性模型、解剖、CT横截面和实践实验室。",
+ "Excalidraw's editor as a native app for Windows, Linux and macOS, written in Rust": "Excalidraw 编辑器是一款原生应用程序，适用于 Windows、Linux 和 macOS，使用 Rust 编写",
+ "Native desktop office suite — Writer, Calc and Slides — written in the Blood programming language. Reads and writes DOCX, XLSX, PPTX, PDF, CSV, Markdown and native JSON on a GPU-accelerated UI. Windows, Linux and macOS.": "原生桌面办公套件——Writer、Calc 和 Slides——使用 Blood 编程语言编写。在 GPU 加速的 UI 上读取和写入 DOCX、XLSX、PPTX、PDF、CSV、Markdown 和原生 JSON。Windows、Linux 和 macOS。",
+ "AE九转还魂丹skills｜从老胡（AE胡老师，已获原作者授权）的教程中提炼面向 AI Agent 的丹药，后续将加入更多创作者。教 AI 操作 After Effects 插件、制作与核验动效。v0.7.0：151 份 Skills · 1,219 张图 · 79 个 JSX · 147 个 GLB，支持原生动效、Particular、Form 和 E3D / Blender 双路线。": "AE 九转还魂丹技能｜从老胡（AE 胡老师，已获原作者授权）的教程中提炼面向 AI Agent 的丹药，后续将加入更多创作者。教 AI 操作 After Effects 插件、制作与核验动效。v0.7.0：151 份 Skills · 1,219 张图 · 79 个 JSX · 147 个 GLB，支持原生动效、Particular、Form 和 E3D / Blender 双路线。",
+ "Up to 128x smaller LLM KV caches (2 KB/token). Faster than bf16, 99-100% lossless; 169 simultaneous 32k contexts on 24GB (1,064 on 96GB).": "LLM KV 缓存最多可缩小 128 倍（2 KB/token）。比 bf16 更快，99-100% 无损；24GB 上可同时处理 169 个 32k 上下文（96GB 上可处理 1,064 个）。",
+ "Hsmworks is CAM software for CNC machinists that generates toolpaths and machining strategies directly inside SolidWorks on Windows.": "Hsmworks 是一款面向数控机床操作员的 CAM 软件，可在 Windows 上的 SolidWorks 中直接生成刀具路径和加工策略。",
+ "Simulates structural, motion and fluid physics for design validation with the Windows build of Altair Inspire 2024.": "使用 Altair Inspire 2024 的 Windows 版本模拟结构、运动和流体物理学，以进行设计验证。",
+ "Catalogs and tags photos, video and documents with facial recognition, version control and metadata sync in the Windows desktop app Daminion.": "使用 Windows 桌面应用程序 Daminion，通过面部识别、版本控制和元数据同步来对照片、视频和文档进行编目和标记。",
+ "Chaos Vray 6 is a rendering plugin that brings V-Ray to Revit on Windows. Includes real-time ray tracing, proxy scene assembly and light baking for photoreal architectural visualization.": "Chaos Vray 6 是一款渲染插件，将 V-Ray 带到 Windows 上的 Revit。包括实时光线追踪、代理场景组装和光照烘焙，用于实现逼真的建筑可视化。",
+ "Free, self-hosted 4K HDR home cinema for all your screens — Android TV, Google TV, Fire TV, LG webOS (preview), and any phone or laptop browser.": "免费的自托管 4K HDR 家庭影院，适用于您的所有屏幕：Android TV、Google TV、Fire TV、LG webOS（预览版）以及任何手机或笔记本电脑浏览器。"
 }
