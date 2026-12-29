@@ -15582,5 +15582,10 @@
  "Open-source OpenAI Skydive & Freefall alternative for macOS & Windows.": "适用于 macOS 和 Windows 的开源 OpenAI Skydive 和 Freefall 替代品。",
  "Run Android and iPhone side by side on your own computer. Tap them yourself or let your AI agent test your app on both.": "在您自己的电脑上同时运行Android和iPhone。您可以亲自操作，也可以让您的 AI 代理在两者上测试您的应用。",
  "Prism Pipeline is production tracking software that connects asset status and task handoffs across animation and VFX teams in one shared system.": "Prism Pipeline是一款制作跟踪软件，在一个共享系统中将动画和VFX团队的资产状态和任务交接联系起来。",
- "Waves Abbey Road Vinyl is a plugin that emulates the vinyl record cutting and playback chain for adding warm analog character to mixes on Windows.": "Waves Abbey Road Vinyl是一款插件，可模拟黑胶唱片的刻录和播放流程，为Windows上的混音增添温暖的模拟音色。"
+ "Waves Abbey Road Vinyl is a plugin that emulates the vinyl record cutting and playback chain for adding warm analog character to mixes on Windows.": "Waves Abbey Road Vinyl是一款插件，可模拟黑胶唱片的刻录和播放流程，为Windows上的混音增添温暖的模拟音色。",
+ "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python": "自然な乳揺れを、科学する。用Python模拟自然乳房运动的物理学",
+ "Killzone 3 running natively on Windows, built from your own copy of the game. Not an emulator: the original PS3 code is translated to x86-64, with a Vulkan renderer. Full campaign, split-screen co-op and BOTZONE, up to 4K, mouse and keyboard. No online multiplayer. Contains no game files.": "《杀戮地带3》在Windows上原生运行，由您自己的游戏版本构建。这不是模拟器：原始PS3代码被转换为x86-64，并使用Vulkan渲染器。完整战役、分屏合作和BOTZONE，最高支持4K，支持鼠标和键盘。不支持在线多人游戏。不包含游戏文件。",
+ "A design tool in your browser. Layout, photo editing, live shaders, and code on one canvas, for people and agents. Free, no account.": "一款浏览器中的设计工具。在一个画布上进行布局、照片编辑、实时着色器和代码编写，适用于人类和智能体。免费，无需账号。",
+ "4,039+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.": "超过4,039项可重复使用的人工智能代理技能，适用于Claude Code、Codex、Cursor和Gemini CLI。AAS Core 新增了本地目录发现、代理所有选择和计划预览功能。CLI、MCP 和插件。",
+ "Minecraft 26.4.1 rewritten in Rust.": "用 Rust 重写的 Minecraft 26.4.1。"
 }
