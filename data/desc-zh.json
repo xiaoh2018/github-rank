@@ -15565,5 +15565,14 @@
  "New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). Created by Thom Heinrich.": "新版本：Freebotter - 为您的免费聊天机器人提供其他付费功能：终端、屏幕共享、无限 上传、记忆等众多功能。基于PCP：您只需一个链接，即可将您的LLM连接到您控制的任何内容。这就是PCP（海盗上下文协议）背后的前提。由Thom Heinrich创建。",
  "交流QQ群号：972442239": "交流QQ群号：972442239",
  "《吞食天地》HD-2D 版 · 林克斯制作的非官方同人作品。使用 Godot 4.8 和 GDScript 开发，支持 Windows 与安卓，包含八章战役、地形计策、阵法、名将装备掉落与通关挑战。": "《吞食天地》HD-2D 版 · 林克斯制作的非官方同人作品。使用 Godot 4.8 和 GDScript 开发，支持 Windows 与安卓，包含八章战役、地形计策、阵法、名将装备掉落与通关挑战。",
- "Stop AI coding agents from hallucinating premature code. 11 Agent Skills for Claude, Cursor, Codex & Gemini that enforce traceable specs (BRD/SRD/UML) and governed ERP write-backs before a single line of MVP code is written. npx senior-fde": "阻止 AI 编码代理幻觉性地生成不成熟的代码。适用于 Claude、Cursor、Codex 和 Gemini 的 11 项代理技能，可在编写一行 MVP 代码之前强制执行可追溯的规范（BRD/SRD/UML）并管控 ERP 写回。npx senior-fde"
+ "Stop AI coding agents from hallucinating premature code. 11 Agent Skills for Claude, Cursor, Codex & Gemini that enforce traceable specs (BRD/SRD/UML) and governed ERP write-backs before a single line of MVP code is written. npx senior-fde": "阻止 AI 编码代理幻觉性地生成不成熟的代码。适用于 Claude、Cursor、Codex 和 Gemini 的 11 项代理技能，可在编写一行 MVP 代码之前强制执行可追溯的规范（BRD/SRD/UML）并管控 ERP 写回。npx senior-fde",
+ "A free, open-source code editor and GUI for Claude Code on Mac, Windows and Linux: see each step, check every change, run several agents at once": "适用于 Mac、Windows 和 Linux 的 Claude Code 免费开源代码编辑器和图形用户界面：查看每个步骤，检查每项更改，同时运行多个代理",
+ "Nemo Kit: the power of Blender, the simplicity of a motion design app. Layer timeline, keys, expressions, effects, 2D drawing. Independent project, not affiliated with Adobe.": "Nemo Kit：具备 Blender 的强大功能，同时又是一款简洁的动态设计应用。图层时间轴、关键帧、表达式、特效、2D 绘图。独立项目，与 Adobe 无关。",
+ "A skill for coding agents to write clearer button labels, dialogs, and error messages.": "一项用于编写代码的技能，可帮助代理编写更清晰的按钮标签、对话框和错误消息。",
+ "A tiny Chinese neural speech synthesizer: text to 24 kHz audio in pure Rust & GGUF": "一款小巧的中文神经语音合成器：使用纯 Rust 和 GGUF 将文本转换为 24 kHz 音频",
+ "A desktop-style Muse Space with files, terminal, editor, previews, and live system status.": "桌面风格的 Muse Space，包含文件、终端、编辑器、预览和实时系统状态。",
+ "Editor video open source untuk Windows dan Android, tanpa watermark | Free video editor in Rust": "适用于Windows和Android的开源视频编辑器，无水印 | 基于Rust的免费视频编辑器",
+ "Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.": "通过命令行或MCP控制真机iPhone（iOS 27+，无需Xcode）和Android设备。",
+ "Arch Linux desktop as an ordinary Android app: no root, no VM, GPU accelerated on Snapdragon. camera microphone audio all work in nixbox.": "Arch Linux桌面作为一款普通的Android应用：无需Root，无需虚拟机，在骁龙处理器上支持GPU加速。摄像头、麦克风、音频在nixbox中均可正常工作。",
+ "Claude Code skill: turn a few phone videos of your face into a realistic 3D head that moves, in the browser and in Blender": "Claude Code技能：在浏览器和Blender中，将几段拍摄您面部的手机视频转换为会动的逼真3D头部"
 }
