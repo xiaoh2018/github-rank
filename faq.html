@@ -18,6 +18,7 @@
 <meta name="twitter:image" content="https://github.661026.xyz/og-image.png">
 <link rel="alternate" type="application/rss+xml" title="文章 RSS" href="https://github.661026.xyz/rss.xml">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script>/* 三版主题：首屏即按记住的选择渲染，避免闪烁 */(function(){try{var t=localStorage.getItem('ghrank:theme')||localStorage.getItem('ghrankTheme')||localStorage.getItem('ghrank-theme')||'';var m={dark:'darkdata',ink:'darkdata',stripe:'pro',paper:'mag',notion:'mag',light:'mag'};if(m[t])t=m[t];if(['mag','darkdata','pro'].indexOf(t)<0)t='mag';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 :root{
   /* 版式 token：四个页面共用一套；改间距/描边/焦点环只改这一块 */
@@ -194,6 +195,15 @@ html[data-theme="notion"]{
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
+
+/* ---- 三版主题切换（2026-12-30 设计台三版全要）：A杂志墨绿 / B深色数据 / C专业清单 ---- */
+html[data-theme="mag"]{--bg:#f6f1e7;--card:#fffdf6;--text:#1d2b21;--muted:#5d6b5f;--border:#ddd3bd;--accent:#14532d;--accent-ink:#14532d;--accent-text:#14532d;--gold:#b45309;--chip:#ece4d0;--bar-track:#e7dec9;--accent-on:#fff;--radius:4px;--radius-sm:3px;--shadow:0 1px 0 rgba(20,83,45,.08),0 14px 30px -24px rgba(20,83,45,.45)}
+html[data-theme="mag"] body{font-family:Georgia,"Songti SC","STSong","SimSun",serif}
+html[data-theme="mag"] h1,html[data-theme="mag"] h2,html[data-theme="mag"] .brand,html[data-theme="mag"] .name{font-family:Georgia,"Songti SC","STSong",serif;letter-spacing:.01em}
+html[data-theme="mag"] header{border-bottom:3px double var(--accent)}
+html[data-theme="darkdata"]{color-scheme:dark;--bg:#070b14;--card:#0d1526;--text:#e6edf7;--muted:#8fa3bf;--border:#1d2c47;--accent:#22d3ee;--accent-ink:#0891b2;--accent-text:#67e8f9;--gold:#f59e0b;--chip:#12203a;--bar-track:#16263f;--accent-on:#04202b;--radius:8px;--radius-sm:6px;--shadow:0 0 0 1px rgba(34,211,238,.06),0 16px 36px -20px rgba(0,0,0,.85)}
+html[data-theme="darkdata"] .stat b,html[data-theme="darkdata"] .meta,html[data-theme="darkdata"] .rank{font-family:ui-monospace,Consolas,monospace}
+html[data-theme="pro"]{--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#2563eb;--accent-ink:#1d4ed8;--accent-text:#1d4ed8;--gold:#2563eb;--chip:#eff6ff;--bar-track:#e8eef7;--accent-on:#fff;--radius:6px;--radius-sm:5px;--row-pad-y:10px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 24px -20px rgba(15,23,42,.35)}
 </style>
 <style>
 /* 手机端表单字号 16px：小于 16px 时 iOS Safari 聚焦会自动放大整页 */
@@ -650,44 +660,44 @@ window.__sb = function () { return window.__motionQuery && window.__motionQuery.
   });
 
   // 主题：跟随站点默认，访客在其他页面选过就沿用（与首页一致）
-  var THEME_KEY = 'ghrank-theme';
-  var THEMES = ['paper', 'ink', 'stripe', 'notion'];
-  var THEME_BG = { paper: '#faf7f0', ink: '#08090b', stripe: '#ffffff', notion: '#f7f6f3' };
-  var THEME_LABEL = { paper: '暖纸白', ink: 'Linear 冷暗', stripe: 'Stripe 亮白', notion: 'Notion 柔灰' };
+  var THEME_KEY = 'ghrank:theme';
+  var THEMES = ['mag', 'darkdata', 'pro'];
+  var THEME_BG = { mag: '#f6f1e7', darkdata: '#070b14', pro: '#f8fafc' };
+  var THEME_LABEL = { mag: 'A · 杂志墨绿', darkdata: 'B · 深色数据', pro: 'C · 专业清单' };
   function paintThemeBtn(t) {
     var btn = document.getElementById('btnTheme');
     if (!btn) return;
-    var short = { paper: '暖纸白', ink: '冷暗', stripe: '亮白', notion: '柔灰' }[t] || '暖纸白';
+    var short = { mag: 'A 墨绿', darkdata: 'B 深色', pro: 'C 清单' }[t] || 'A · 杂志墨绿';
     btn.textContent = '主题 · ' + short;
-    btn.title = '切换配色主题（当前：' + (THEME_LABEL[t] || '暖纸白') + '）';
-    btn.setAttribute('aria-label', '切换配色主题，当前 ' + (THEME_LABEL[t] || '暖纸白'));
+    btn.title = '切换配色主题（当前：' + (THEME_LABEL[t] || 'A · 杂志墨绿') + '）';
+    btn.setAttribute('aria-label', '切换配色主题，当前 ' + (THEME_LABEL[t] || 'A · 杂志墨绿'));
   }
   function applyTheme(t) {
-    if (THEMES.indexOf(t) < 0) t = 'paper';
+    if (THEMES.indexOf(t) < 0) t = 'mag';
     document.documentElement.setAttribute('data-theme', t);
     var meta = document.querySelector("meta[name=\"theme-color\"]");
-    if (meta) meta.setAttribute("content", THEME_BG[t] || THEME_BG.paper);
+    if (meta) meta.setAttribute("content", THEME_BG[t] || THEME_BG.mag);
     paintThemeBtn(t);
   }
   fetch('/api/site', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (j) {
-      var st = (j && j.site && j.site.theme) || { name: 'paper', allowUser: true };
+      var st = (j && j.site && j.site.theme) || { name: 'mag', allowUser: true };
       var saved = '';
-      try { saved = localStorage.getItem(THEME_KEY) || ''; } catch (e) {}
+      try { saved = localStorage.getItem(THEME_KEY) || localStorage.getItem('ghrankTheme') || localStorage.getItem('ghrank-theme') || ''; } catch (e) {}
       if (saved === 'light') saved = 'paper';
-      if (saved === 'dark') saved = 'ink';
-      var use = (st.allowUser !== false && THEMES.indexOf(saved) >= 0) ? saved : (st.name || 'paper');
+      if (saved === 'dark' || saved === 'ink') saved = 'darkdata'; if (saved === 'stripe') saved = 'pro'; if (saved === 'paper' || saved === 'notion' || saved === 'light') saved = 'mag';
+      var use = (st.allowUser !== false && THEMES.indexOf(saved) >= 0) ? saved : (st.name || 'mag');
       applyTheme(use);
       var tb = document.getElementById('btnTheme');
       if (tb) tb.onclick = function () {
-        var cur = document.documentElement.getAttribute('data-theme') || 'paper';
+        var cur = document.documentElement.getAttribute('data-theme') || 'mag';
         var next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
         try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
         applyTheme(next);
       };
     })
-    .catch(function () { applyTheme('paper'); });
+    .catch(function () { applyTheme('mag'); });
 
   renderSkeleton();
 
