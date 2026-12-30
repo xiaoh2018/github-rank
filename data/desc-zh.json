@@ -15673,5 +15673,10 @@
  "纯原生极简 GPU 加速跨平台图片查看器 | Fast, minimalist GPU-accelerated image viewer (Rust + GPUI, MIT, ~7 MB installer / ~21 MB unpacked, 30 MB RAM, SVG/JXL, EXIF/AI metadata, crop/convert/print)": "纯原生极简 GPU 加速跨平台图片查看器 | 快速、极简的 GPU 加速图片查看器（Rust + GPUI，MIT 许可证，~7 MB 安装包 / ~21 MB 解压后，30 MB RAM，SVG/JXL，EXIF/AI 元数据，裁剪/转换/打印）",
  "Live translated subtitles for any stream or video in VLC, made offline on your own computer. Whisper + TranslateGemma-4B / NLLB-200, up to 3 languages at once. macOS, Windows, Linux. User manual: MANUAL.md": "在 VLC 中为任何直播或视频提供实时翻译字幕，在您自己的电脑上离线生成。Whisper + TranslateGemma-4B/NLLB-200，一次最多可翻译 3 种语言。macOS、Windows、Linux。用户手册：MANUAL.md",
  "👆 Point at a step on paper, ask out loud, get a hint for that step. A nonintrusive multi-modal AI tutor · 会看纸面的无感多模态AI 学习伙伴": "👆 指向纸上的一个步骤，大声提问，即可获得该步骤的提示。一款无感多模态AI学习伙伴 · 会看纸面的无感多模态AI学习伙伴",
- "壳 + 内容插件 + 播放内核完全分离的 Android 短剧客户端（MIT）": "壳 + 内容插件 + 播放内核完全分离的 Android 短剧客户端（MIT）"
+ "壳 + 内容插件 + 播放内核完全分离的 Android 短剧客户端（MIT）": "壳 + 内容插件 + 播放内核完全分离的 Android 短剧客户端（MIT）",
+ "Ichor: 100% self-hosted, zero-GC systems language with real Antoine Miné Octagon DBM proofs, executable algebraic effects, and LLVM/Wasm32 backends": "Ichor：100% 自托管、零 GC 系统语言，具有真正的 Antoine Miné Octagon DBM 证明、可执行代数效应和 LLVM/Wasm32 后端",
+ "Ekahau Site Survey; Wi-Fi site survey and planning tool for the Windows desktop; heatmap visualisation, AP placement and spectrum analysis. Network engineers and wireless deployment teams.": "Ekahau Site Survey；适用于 Windows 桌面的 Wi-Fi 现场勘测和规划工具；热图可视化、AP 布置和频谱分析。网络工程师和无线部署团队。",
+ "Generate Anima illustrations on a CPU-only, low-memory Linux VM with stable-diffusion.cpp (agent skill + installer)": "使用 stable-diffusion.cpp（代理技能 + 安装程序）在仅配备 CPU、内存较少的 Linux VM 上生成 Anima 插图",
+ "ReimV — Cross-platform vphone & iOS / Darwin ARM64 virtualization workbench (Go + Mujica + FastQVM)": "ReimV — 跨平台vphone和iOS/Darwin ARM64虚拟化工作台（Go + Mujica + FastQVM）",
+ "When Claude keeps giving you bad answers, make 100 versions of it fight to the death. Same task, 100 different strategies, a bracket, one answer left. Free Claude Code skill.": "当Claude不断给你错误的答案时，让它的100个版本进行生死对决。相同的任务，100种不同的策略，一个淘汰赛，只剩下一个答案。免费的Claude Code技能。"
 }
