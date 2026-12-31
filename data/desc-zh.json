@@ -16042,5 +16042,8 @@
  "A faster, drop-in Lean 4 toolchain across every version — it just works.": "在每个版本中都提供更快、即插即用的 Lean 4 工具链——它就是能用。",
  "A growing catalogue of gym equipment modelled in code with three.js and GLSL, 68 pieces so far: real-world sizes, moving parts, live colours": "使用three.js和GLSL以代码建模的健身器材目录不断扩充，迄今已有68件：真实尺寸、可移动部件、真实色彩",
  "Claude skill + Claude Code plugin: design Gridfinity bins, baseplates and custom tool bins traced from a photo (OpenSCAD)": "Claude技能 + Claude Code插件：根据照片设计Gridfinity收纳盒、底板和定制工具盒（OpenSCAD）",
- "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience. DESKTOP devices only. ": "一款基于 Tauri 的现代 GUI 客户端，专为在 Windows、macOS 和 Linux 上运行而设计，旨在提供量身定制的代理体验。仅适用于桌面设备。"
+ "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience. DESKTOP devices only. ": "一款基于 Tauri 的现代 GUI 客户端，专为在 Windows、macOS 和 Linux 上运行而设计，旨在提供量身定制的代理体验。仅适用于桌面设备。",
+ "GTA6-UltraFix — The definitive bugfix and FPS boost mod for GTA 6, Any GPU Can Play It Now": "GTA6-UltraFix — 适用于 GTA 6 的终极漏洞修复和帧率提升模组，现在任何显卡都能玩了",
+ "Run Windows XP, Vista, 7, 10 and 11, Linux and Haiku on Apple Silicon Macs. A fast x86-64 emulator with its own 3D graphics driver.": "在搭载 Apple Silicon 的 Mac 上运行 Windows XP、Vista、7、10 和 11、Linux 和 Haiku。一款快速的 x86-64 模拟器，配备专属 3D 图形驱动程序。",
+ "Free game character database: 2,375 original 3D characters, rigged and animated, as GLB and FBX for Unity, Unreal, Godot, Blender and three.js. MCP server, CLI and API.": "免费游戏角色数据库：2375个原创3D角色，已进行骨骼绑定和动画处理，提供GLB和FBX格式，适用于Unity、Unreal、Godot、Blender和three.js。MCP 服务器、CLI 和 API。"
 }
