@@ -16092,5 +16092,8 @@
  "awesome-no-signup-tools is a curated list of free browser tools that work without an account: no signup, no login, no paywall, links checked weekly": "awesome-no-signup-tools 是一个精选的免费浏览器工具列表，这些工具无需账号即可使用：无需注册、无需登录、无付费墙，每周都会检查链接",
  "光影箱庭 · 换个世界，看场电影。支持多窗口播放、3D 沉浸观影和 AI 共创扩展的 Windows 桌面播放器。": "光影箱庭 · 换个世界，看场电影。支持多窗口播放、3D 沉浸观影和 AI 共创扩展的 Windows 桌面播放器。",
  "A drop-in Rust container runtime and free Docker alternative, with full Docker Engine compatibility, Kubernetes CRI v1 and --GPU passthrough for macOS, Windows and Linux.": "一款即用型 Rust 容器运行时和免费的 Docker 替代方案，具有完全的 Docker Engine 兼容性、Kubernetes CRI v1 和适用于 macOS、Windows 和 Linux 的 --GPU 直通。",
- ":cn: GitHub中文排行榜，各语言分设「软件 | 资料」榜单，精准定位中文好项目。各取所需，高效学习。": ":cn: GitHub 中文排行榜，各语言分设「软件 | 资料」榜单，精准定位中文好项目。各取所需，高效学习。"
+ ":cn: GitHub中文排行榜，各语言分设「软件 | 资料」榜单，精准定位中文好项目。各取所需，高效学习。": ":cn: GitHub 中文排行榜，各语言分设「软件 | 资料」榜单，精准定位中文好项目。各取所需，高效学习。",
+ "Anti-slop and humanizer skill for every medium: English and Indonesian, with beta Mandarin, Japanese, Korean and French. Detects machine-made habits, keeps facts and voice. No frontier model required.": "适用于各种语言的防错误和人性化技能：英语和印尼语，以及测试版普通话、日语、韩语和法语。检测机器生成的习惯，保留事实和语气。无需前沿模型。",
+ "A mouse cursor for Windows that glides, made of liquid glass, metal, ink or clay. Built with Rust.": "一款适用于Windows的鼠标光标，由液态玻璃、金属、墨水或黏土制成，可平滑移动。使用Rust编写。",
+ "TornadoCash withdrawal client — Rust CLI for Tornado Cash Classic over Tor": "TornadoCash 提款客户端 — 用于 Tornado Cash Classic 的 Rust CLI，通过 Tor 运行"
 }
