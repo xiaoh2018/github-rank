@@ -16086,5 +16086,11 @@
  "Quick Spectral Super Resolution for Grand Theft Auto VI on PS5.": "PS5 版《侠盗猎车手 VI》的快速频谱超分辨率。",
  "AI API gateway ranking · OpenAI API reseller · Claude API relay · cheapest OpenAI API gateway · Claude API discount · AI API proxy ranking · GPT API gateway worldwide · Codex API gateway · Claude Code API relay · AI API gateway comparison · best AI API gateways": "AI API 网关排名 · OpenAI API 转售商 · Claude API 中继 · 最便宜的 OpenAI API 网关 · Claude API 折扣 · AI API 代理排名 · 全球 GPT API 网关 · Codex API 网关 · Claude Code API 中继 · AI API 网关比较 · 最佳 AI API 网关",
  "Build your own hacking lab on Ubuntu instead of Kali. 90+ hand-picked tools for bug bounty, pentesting, red teaming, Hack The Box and smart contracts, with setup by an AI agent.": "在 Ubuntu 而非 Kali 上搭建您自己的黑客实验室。90 多种精心挑选的工具，适用于漏洞赏金、渗透测试、红队演练、Hack The Box 和智能合约，并由 AI 代理进行设置。",
- "Open-source, self-hosted WhatsApp OTP Gateway API & React 19 dashboard with per-app endpoints, 8-digit pairing auth, and SHA-256 API key protection.": "开源、自托管的 WhatsApp OTP 网关 API 和 React 19 控制面板，具备每个应用的端点、8 位配对身份验证和 SHA-256 API 密钥保护。"
+ "Open-source, self-hosted WhatsApp OTP Gateway API & React 19 dashboard with per-app endpoints, 8-digit pairing auth, and SHA-256 API key protection.": "开源、自托管的 WhatsApp OTP 网关 API 和 React 19 控制面板，具备每个应用的端点、8 位配对身份验证和 SHA-256 API 密钥保护。",
+ "awesome-remote-mcp-servers is a curated list of hosted remote MCP servers: endpoint, transport and auth per entry, each probed weekly against the MCP spec": "awesome-remote-mcp-servers 是一个精选的托管远程 MCP 服务器列表：每个条目都有端点、传输和身份验证，每周都会根据 MCP 规范进行一次探测",
+ "A Blood language pipeline that converts images to 3d models with skeletons and procedural animation. Run by your Claude Code or Codex agent.": "一种 Blood 语言管道，可将图像转换为带有骨架和程序化动画的 3D 模型。由您的 Claude Code 或 Codex 代理运行。",
+ "awesome-no-signup-tools is a curated list of free browser tools that work without an account: no signup, no login, no paywall, links checked weekly": "awesome-no-signup-tools 是一个精选的免费浏览器工具列表，这些工具无需账号即可使用：无需注册、无需登录、无付费墙，每周都会检查链接",
+ "光影箱庭 · 换个世界，看场电影。支持多窗口播放、3D 沉浸观影和 AI 共创扩展的 Windows 桌面播放器。": "光影箱庭 · 换个世界，看场电影。支持多窗口播放、3D 沉浸观影和 AI 共创扩展的 Windows 桌面播放器。",
+ "A drop-in Rust container runtime and free Docker alternative, with full Docker Engine compatibility, Kubernetes CRI v1 and --GPU passthrough for macOS, Windows and Linux.": "一款即用型 Rust 容器运行时和免费的 Docker 替代方案，具有完全的 Docker Engine 兼容性、Kubernetes CRI v1 和适用于 macOS、Windows 和 Linux 的 --GPU 直通。",
+ ":cn: GitHub中文排行榜，各语言分设「软件 | 资料」榜单，精准定位中文好项目。各取所需，高效学习。": ":cn: GitHub 中文排行榜，各语言分设「软件 | 资料」榜单，精准定位中文好项目。各取所需，高效学习。"
 }
