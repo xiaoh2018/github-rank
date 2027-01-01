@@ -16647,5 +16647,8 @@
  "Therapy Workspace — учебный кабинет для разбора вымышленных случаев в схема-терапии, КПТ и ДБТ.": "Therapy Workspace — 模式疗法、认知行为疗法和辩证行为疗法虚构案例分析的教学工作室。",
  "Custom Windows CUDA patch for Strata running Qwen4-35B-A3B at 160.8 tok/s (+57.2% vs stock, 0 fast-math) & 512K context on a 12 GB RTX 3060.": "适用于 Strata 的自定义 Windows CUDA 补丁，在 12 GB RTX 3060 上以 160.8 tok/s（比原版高 57.2%，0 fast-math）的速度运行 Qwen4-35B-A3B，上下文长度为 512K。",
  "Fully local MOVA robot vacuum in Home Assistant: no MOVA cloud, no internet needed. Stock firmware, no root. Home Assistant add-on.": "Home Assistant 中的全本地 MOVA 扫地机器人：无需 MOVA 云，也无需互联网。原厂固件，无需 Root。Home Assistant 附加组件。",
- "Agent skills that make 2D game assets: pixel art characters, spritesheets, character animation, tilemaps, effects and whole games you can play in the browser. An AI sprite generator for Claude Code, Codex, Grok and Antigravity, with export to Godot, Unity and Tiled.": "制作2D游戏资源的Agent技能：像素画角色、精灵图集、角色动画、瓦片地图、特效以及您可以在浏览器中游玩的完整游戏。一款适用于 Claude Code、Codex、Grok 和 Antigravity 的 AI 精灵生成器，可导出到 Godot、Unity 和 Tiled。"
+ "Agent skills that make 2D game assets: pixel art characters, spritesheets, character animation, tilemaps, effects and whole games you can play in the browser. An AI sprite generator for Claude Code, Codex, Grok and Antigravity, with export to Godot, Unity and Tiled.": "制作2D游戏资源的Agent技能：像素画角色、精灵图集、角色动画、瓦片地图、特效以及您可以在浏览器中游玩的完整游戏。一款适用于 Claude Code、Codex、Grok 和 Antigravity 的 AI 精灵生成器，可导出到 Godot、Unity 和 Tiled。",
+ "リファレンススコア：見本（リファレンス）の絵を100点として、いまの絵に場所ごとの点をつける道具": "参考分数：将参考图（参考）定为 100 分，用于为当前图片按位置评分的工具",
+ "米多岚角色画室 · 两套角色制作 Skill，从数学原画、逐笔回放到 Blender 绑定、步态和衣发模拟。含 17 张例图与复现指南。": "米多岚角色画室 · 两套角色制作技能，从数学原画、逐笔回放到 Blender 绑定、步态和衣发模拟。含 17 张例图与复现指南。",
+ "Mediatek Flash and Repair Utility": "联发科刷机和修复工具"
 }
