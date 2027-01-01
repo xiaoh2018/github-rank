@@ -13,6 +13,7 @@ jobs:
         env:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
+          mkdir -p empty
           lftp -u "ftp6617021,$FTP_PASSWORD" 43.226.53.133 <<'EOF'
           set ftp:ssl-allow no
           set ftp:passive-mode yes
@@ -20,6 +21,7 @@ jobs:
           echo BEFORE_DELETE
           ls -la web/
           glob rm -r web/*
+          mirror -R --delete --verbose --no-perms empty/ web/
           echo AFTER_DELETE
           ls -la web/
           bye
