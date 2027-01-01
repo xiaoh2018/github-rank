@@ -19,7 +19,7 @@ jobs:
           set cmd:fail-exit yes
           echo BEFORE_DELETE
           ls -la web/
-          rm -r web/*
+          glob rm -r web/*
           echo AFTER_DELETE
           ls -la web/
           bye
