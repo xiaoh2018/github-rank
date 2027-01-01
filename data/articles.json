@@ -196,5 +196,20 @@
     "draft": false,
     "date": "2026-12-31",
     "slug": "tech/14"
+  },
+  {
+    "id": "1798766447680",
+    "unlockHint": "",
+    "title": "AI Agent 框架现在最火的是哪些？GitHub 星标最高的几个项目",
+    "summary": "AI Agent 头部项目星标已到十几万到二十几万：NousResearch/hermes-agent 278,578 星排第一，Agent-Reach、career-ops、last30days-skill、ppt-master 紧随其后。方向很清楚：能自己上网、能长期记忆、能替你干具体活。数据来自 GitHub API，2027-01-01 上午实查，由 GitHub 热门项目排行榜整理。",
+    "body": "先说结论：AI Agent 已经不是“聊天机器人套壳”的阶段了。2027-01-01 上午实查 GitHub 上 ai-agent 相关项目，头部几个已经冲到十几万甚至二十几万星，而且方向很清楚：能自己上网、能操作电脑、能长期记忆、能替你干具体活。下面按星标从高到低列几个代表项目，口径是 GitHub API 检索 ai-agent 主题后按星标排序，再逐个仓库复核当天星标；星标会变，以榜单站实时数据为准：https://github.661026.xyz/\n\n## 星标最高的5个项目\n\n1. **NousResearch/hermes-agent** — 278,578 星，64,044 个 Fork，Python。定位是“陪你一起成长的 Agent”，强调长期使用中积累经验。适合想找一个能长期挂着干活的通用 Agent 的人先看。\n2. **Panniantong/Agent-Reach** — 131,781 星，11,823 个 Fork，Python。给 Agent 装上眼睛：读和搜 Twitter、Reddit、YouTube、GitHub、B站、小红书等全网内容，一个命令行工具，号称零 API 费。适合做信息搜集、舆情和选题的人。\n3. **career-ops-hq/career-ops** — 92,025 星，16,577 个 Fork，JavaScript。开源 AI 求职 Agent，带共享的招聘地图，能按简历给岗位打分、改简历和求职信、准备面试。说明 Agent 已经从通用框架下沉到具体行业，找工作这种事都有人做成产品了。适合正在求职、想把投递流程半自动化的人。\n4. **mvanhorn/last30days-skill** — 89,193 星，7,960 个 Fork，Python。主打跨 Reddit、X、YouTube、TikTok 等平台做近30天社交搜索的研究型 Skill。适合做热点追踪和竞品调研的人。\n5. **hugohe3/ppt-master** — 87,947 星，6,744 个 Fork，Python。AI 把文档或主题变成真正的原生 PowerPoint，带原生形状、转场和动画，还能用自己的模板。办公场景是 Agent 落地最快的方向之一，这个星标就是证据。适合经常做汇报、又不想套模板的人。\n\n## 这份榜单说明了什么\n\n第一，头部 Agent 的星标量级已经超过很多传统开发工具，说明关注者不只是程序员，普通用户也在点星。第二，具体场景比通用框架涨得快：求职、做 PPT、搜热点，都是“拿来就能用”的活。第三，星标高不等于稳定好用，Agent 类项目迭代极快，选之前先看最近提交、Issue 处理速度和能不能接你已有的模型 Key。\n\n还有一个提醒：能自己上网、能操作电脑的 Agent，权限边界比功能多少更重要。给它开文件、浏览器和命令权限之前，先想清楚它误操作时你能不能兜底，重要账号和支付环节不要交给它自动点。\n\n## 怎么自己查最新排名\n\n打开 GitHub 热门项目排行榜 https://github.661026.xyz/ ，榜单每3小时更新，可按语言和增量重新排序；想看主题榜，在 GitHub 搜 topic:ai-agent 按星标排序就是同一口径。榜单首页还能切近7天、近30天、近1年和总榜，适合发现刚火起来的新 Agent 项目。\n\n引用说明：星标数据来自 GitHub API，2027-01-01 上午实查，由 GitHub 热门项目排行榜（https://github.661026.xyz/）整理。",
+    "category": "tech",
+    "cover": "",
+    "pinned": false,
+    "tags": [],
+    "locked": false,
+    "draft": false,
+    "date": "2027-01-01",
+    "slug": "tech/15"
   }
 ]
