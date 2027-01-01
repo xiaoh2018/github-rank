@@ -20,7 +20,6 @@ jobs:
           set cmd:fail-exit yes
           echo BEFORE_DELETE
           ls -la web/
-          glob rm -r web/*
           mirror -R --delete --verbose --no-perms empty/ web/
           echo AFTER_DELETE
           ls -la web/
