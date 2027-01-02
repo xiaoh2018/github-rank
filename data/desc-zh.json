@@ -16707,5 +16707,9 @@
  "Desktop coding agent, multi-provider API router with key failover, multi-agent Swarm, and Rust sandbox for Windows, macOS, and Linux.": "桌面编码代理、具有密钥故障转移的多提供商API路由器、多代理Swarm以及适用于Windows、macOS和Linux的Rust沙盒。",
  "A configurable website and native WeChat Mini Program for volunteer teams, with a self-hosted application and review service.": "一个可配置的网站和原生微信小程序，面向志愿服务团队，提供自托管的申请和审核服务。",
  "AI agent skill for cinematic procedural 3D/2D animation (Disney 12 Principles, GLSL VFX, 7-stem stereo sound) in Remotion & Three.js": "用于 Remotion 和 Three.js 的电影级程序化 3D/2D 动画（迪士尼 12 条动画原则、GLSL 视觉特效、7 轨立体声）的 AI 代理技能",
- "Free developer domains (.indo.dev), Anycast DNS, Custom NS, RDAP/WHOIS, MCP for AI agents & 259+ free tiers. Powered by indo.domains.": "免费开发者域名（.indo.dev）、任意播 DNS、自定义 NS、RDAP/WHOIS、适用于 AI 代理的 MCP 以及 259+ 个免费套餐。由 indo.domains 提供技术支持。"
+ "Free developer domains (.indo.dev), Anycast DNS, Custom NS, RDAP/WHOIS, MCP for AI agents & 259+ free tiers. Powered by indo.domains.": "免费开发者域名（.indo.dev）、任意播 DNS、自定义 NS、RDAP/WHOIS、适用于 AI 代理的 MCP 以及 259+ 个免费套餐。由 indo.domains 提供技术支持。",
+ "On-device IPA signer and installer for iPhone, powered by lara-f2 / lara-nonce": "适用于 iPhone 的设备端 IPA 签名和安装工具，由 lara-f2/lara-nonce 提供支持",
+ "Multi-agent AI desktop & MIT Plugin SDK (v4.2.0). Bring Claude Code, Codex & DeepSeek Harness into one group chat with SOP human approvals, MCP & .lokoharness plugins.": "多智能体AI桌面与MIT插件SDK（v4.2.0）。将 Claude Code、Codex 和 DeepSeek Harness 整合到一个群聊中，并配备 SOP 人工审批、MCP 和 .lokoharness 插件。",
+ "Official Code Release for [ICLR 2027] MatDuet: Agentic Procedural Material Extraction from Generative Video Models": "[ICLR 2027] MatDuet：从生成式视频模型中进行代理式程序化材质提取的官方代码发布",
+ "4,098+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.": "超过 4,098 项可重复使用的人工智能代理技能，适用于 Claude Code、Codex、Cursor 和 Gemini CLI。AAS Core 新增了本地目录发现、代理自有选择和计划预览功能。CLI、MCP 和插件。"
 }
