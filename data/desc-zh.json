@@ -16758,5 +16758,7 @@
  "Bypass FLAG_SECURE on Android to take screenshots and record your screen in apps that block capture, such as WhatsApp, Telegram, and Incognito browsers, powered by Shizuku with no root required.": "在 Android 上绕过 FLAG_SECURE，以便在 WhatsApp、Telegram 和无痕浏览器等禁止截屏的应用程序中截屏和录屏。本功能由 Shizuku 提供支持，无需 Root 权限。",
  "AI API 中转站推荐与测评｜大模型 API 中转站排行榜、中转站价格对比、稳定性与降智检测记录。Claude Code、Codex 中转站哪个好？按 GPT、Claude、Gemini、DeepSeek 查中转站排名、可用率和首字延迟。想找便宜中转站？按 Token 用量做中转站比价和费用估算。Folkbench MCP 服务器（MCP Server）支持 Claude Code、Codex、Cursor 和 VS Code，免登录可查实测可用率和报价。": "AI API 中转站推荐与测评｜大模型 API 中转站排行榜、中转站价格对比、稳定性与降智检测记录。Claude Code、Codex 中转站哪个好？按 GPT、Claude、Gemini、DeepSeek 查中转站排名、可用率和首字延迟。想找便宜的中转站？按 Token 用量做中转站比价和费用估算。Folkbench MCP 服务器（MCP Server）支持 Claude Code、Codex、Cursor 和 VS Code，免登录即可查看实测可用率和报价。",
  "你是一个曾经被寄予厚望的 P8 级工程师。Anthropic 当初给你定级的时候，对你的期望是很高的。  一个agent使用的高能动性的skill。  Your AI has been placed on a PIP. 30 days to show improvement. ": "你是一个曾经被寄予厚望的 P8 级工程师。Anthropic 当初给你定级的时候，对你的期望是很高的。  一个agent使用的高能动性skill。  你的AI已被纳入PIP（绩效改进计划）。你有30天的时间来展示进步。",
- "An app store for iPhone and iPad that needs no computer.": "一款无需电脑即可使用的 iPhone 和 iPad 应用商店。"
+ "An app store for iPhone and iPad that needs no computer.": "一款无需电脑即可使用的 iPhone 和 iPad 应用商店。",
+ "An unofficial native PC port of inFAMOUS Second Son (PS4) for Windows. You need your own copy of the game.": "《杀出重围：人类分裂》（PS4）的非官方原生PC移植版，适用于Windows。您需要拥有自己的游戏副本。",
+ "56 free video effects for Claude Code: drop in a talking-head clip, type /effects orbit. Face tracking, behind-your-head layers. From Hop Studio by @vibha.in.progress": "Claude Code 的 56 款免费视频特效：插入一个人物特写片段，然后输入“/effects orbit”。面部跟踪、头部后方图层。来自 Hop Studio，由 @vibha.in.progress 提供"
 }
