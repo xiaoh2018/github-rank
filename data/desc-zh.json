@@ -16715,5 +16715,7 @@
  "25 original 3D-printable mechanical toys. Catapults, gliders, walkers, orreries and more, with print files, build guides and the engineering behind each one.": "25款原创可3D打印的机械玩具。弹弓、滑翔机、步行器、天文仪等，附带打印文件、组装指南以及每个玩具背后的工程原理。",
  "An exam paper whose questions stand up from the page. Fold, cut and fit the solids yourself: spatial reasoning practice for China's civil service exam, generated and checked by code.": "一张试卷，上面的题目从纸面上凸显出来。自己折叠、裁剪并拼装立体图形：中国公务员考试的空间推理练习，由代码生成并检查。",
  "Boolean operations and fillets for B-rep solids. Header-only C++17 geometry kernel; reads and writes STEP.": "B-rep 实体的布尔运算和圆角。仅限头文件的C++17几何内核；读取和写入STEP。",
- "Final Fantasy VI: bit-exact decompilation": "《最终幻想VI》：位精确反编译"
+ "Final Fantasy VI: bit-exact decompilation": "《最终幻想VI》：位精确反编译",
+ "Cozy stylized water for three.js: waves, shore swash, foam, wakes and reflections. WebGL2 and WebGPU (TSL).": "适用于 three.js 的舒适风格化水面：波浪、岸边拍岸浪、泡沫、尾流和反射。WebGL2 和 WebGPU (TSL)。",
+ "Agent-native shopping for extreme value: verifiable same-product price evidence, checkout, orders, delivery, and after-sales.": "代理人以母语购物，追求极致性价比：可核实的同款产品价格证据、结账、下单、配送和售后。"
 }
